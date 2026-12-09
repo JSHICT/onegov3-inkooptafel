@@ -21,6 +21,9 @@ Adressen:
                                     waar een voorstel voor kan komen
     POST /api/voorstel              {omschrijving, al_beantwoord} -> voorstellen voor antwoorden (plek A).
                                     Verandert niets: alleen wat de inkoper overneemt gaat naar /api/uitkomst.
+                                    Het antwoord heeft 'aanroep_id', en elk voorstel een 'id'.
+    POST /api/voorstel/keuze        {voorstel_id, actie, eind_waarde} -> wat de inkoper met een voorstel
+                                    deed, in de lokale logboek-database (motor/database.py)
 
 Een fout in de invoer geeft 400 met een Nederlandse zin. Een onverwachte fout geeft 500 met een
 Nederlandse zin; de technische melding komt alleen in dit terminalvenster, nooit in de browser.
@@ -53,10 +56,13 @@ from motor.uitleg.uitleg import OngeldigeUitkomst, nepmodel_aan  # noqa: E402
 from motor.voorstel import VERSTUURD_IN_EEN_ZIN as VOORSTEL_VERSTUURD  # noqa: E402
 from motor.voorstel import OngeldigeInvoer, stel_voor  # noqa: E402
 from motor.voorstel.vragen import alle_vragen as voorstel_vragen  # noqa: E402
+from motor.database import OngeldigeKeuze, schrijf_keuze  # noqa: E402
 
 GEDEELD = ("static", "voorbeeld", "vendor")
 MAX_INVOER = 1_000_000  # bytes
 NAAM = re.compile(r"^[a-z0-9-]+$")
+# De map met de logboek-database. None = logboek/ (motor/database.py); de tests zetten hier een tijdelijke map.
+LOGMAP = None
 
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("text/css", ".css")
@@ -203,8 +209,24 @@ class Afhandelaar(BaseHTTPRequestHandler):
             traceback.print_exc()
             self._fout(500, "Er ging iets mis bij het maken van de voorstellen. Kijk in het terminalvenster.")
 
+    def _keuze(self) -> None:
+        try:
+            invoer = self._lees_json()
+            if invoer is None:
+                return
+            waarden = {v["id"]: list(v["waarden"]) for v in voorstel_vragen()}
+            self._json(200, schrijf_keuze(invoer, logmap=LOGMAP, waarden_per_vraag=waarden))
+        except OngeldigeKeuze as fout:
+            self._fout(400, zin(fout))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis bij het vastleggen van de keuze. Kijk in het terminalvenster.")
+
     def do_POST(self) -> None:  # noqa: N802
         pad = urlsplit(self.path).path
+        if pad == "/api/voorstel/keuze":
+            self._keuze()
+            return
         if pad == "/api/uitleg":
             self._uitleg()
             return

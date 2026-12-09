@@ -6,13 +6,14 @@ import copy
 import hashlib
 import json
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
 import yaml
 
-from .. import REGELS_DIR, TEAM_DIR
+from .. import REGELS_DIR, TEAM_DIR, database
 from . import greenpt, nepmodel
 from .controle import Afgekeurd, controleer
 from .invoer import VERSTUURD_IN_EEN_ZIN, schone_invoer, toegestane_ids
@@ -59,6 +60,23 @@ def _log(logmap: Path, regel: dict, nu: datetime) -> str:
     with open(pad, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(regel, ensure_ascii=False) + "\n")
     return pad.name
+
+
+def _bewaar(logmap: Path, regel: dict, nu: datetime, extra: dict) -> str:
+    """JSONL-logboek (zoals altijd) en daarnaast de lokale database (fail-soft, zie motor/database.py).
+
+    extra: wat niet in de logregel staat (naam van de aankoop, duur, impact). Telt niet mee voor
+    de sleutel, zodat een latere import van hetzelfde JSONL-bestand niets dubbel schrijft.
+    """
+    naam = _log(logmap, regel, nu)
+    database.bewaar_aanroep("uitleg", regel, logmap, extra=extra)
+    return naam
+
+
+def _impact_extra(antwoord, duur_ms: int) -> dict:
+    from ..voorstel import impact as impactmodule  # hier, om een kringverwijzing te vermijden
+    imp = impactmodule.omrekenen(antwoord.impact, antwoord.usage, duur_ms)
+    return {k: imp[k] for k in ("duur_ms", "tokens_in", "tokens_uit", "energie_wh", "co2_gram")}
 
 
 def _als_antwoord(ruw) -> greenpt.Antwoord:
@@ -124,15 +142,19 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
         "usage": None,
         "controle": None,
     }
+    extra = {"case_naam": uitkomst.get("naam") or (uitkomst.get("aanschaf") or {}).get("kort"),
+             "aanbieder": None if nep else "GreenPT"}
+    begin = time.monotonic()
     try:
         antwoord = _als_antwoord(aanroep(inst, geheim, berichten))
     except greenpt.NietBereikbaar as fout:
         regel["controle"] = {"geslaagd": False, "reden": f"niet bereikbaar: {fout}"}
-        _log(logmap, regel, nu)
+        _bewaar(logmap, regel, nu, {**extra, "duur_ms": round((time.monotonic() - begin) * 1000)})
         return {**basis, "status": "niet_bereikbaar",
                 "melding": f"GreenPT niet bereikbaar ({fout}). De eisenset hierboven is volledig; "
                            "alleen de uitleg in gewone taal ontbreekt."}
 
+    extra.update(_impact_extra(antwoord, round((time.monotonic() - begin) * 1000)))
     ruw = antwoord.tekst
     regel["antwoord"] = ruw
     regel["finish_reason"] = antwoord.finish_reason
@@ -140,7 +162,7 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
     uitgelopen = _uitgelopen(antwoord, inst["max_tokens"])
     if uitgelopen:
         regel["controle"] = {"geslaagd": False, "reden": uitgelopen}
-        _log(logmap, regel, nu)
+        _bewaar(logmap, regel, nu, extra)
         return {**basis, "status": "afgekeurd",
                 "melding": f"Het model liep uit zijn ruimte: {uitgelopen}. Er is niets getoond. De "
                            "eisenset hierboven is volledig; alleen de uitleg in gewone taal ontbreekt."}
@@ -148,9 +170,9 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
         uitleg = controleer(ruw, toegestane_ids(invoer), inst["samenvatting_max_woorden"], invoer=invoer)
     except Afgekeurd as fout:
         regel["controle"] = {"geslaagd": False, "reden": str(fout)}
-        _log(logmap, regel, nu)
+        _bewaar(logmap, regel, nu, extra)
         return {**basis, "status": "afgekeurd",
                 "melding": f"De uitleg kwam niet door de controle: {fout}. Het antwoord is weggegooid."}
     regel["controle"] = {"geslaagd": True, "reden": None}
-    logbestand = _log(logmap, regel, nu)
+    logbestand = _bewaar(logmap, regel, nu, extra)
     return {**basis, "status": "ok", "melding": None, "logbestand": logbestand, **uitleg}

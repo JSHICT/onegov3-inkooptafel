@@ -12,6 +12,7 @@ from typing import Callable
 import yaml
 
 from .. import REGELS_DIR
+from .. import database
 from ..uitleg import greenpt
 from ..uitleg.uitleg import ENV_PAD, LOGMAP, _uitgelopen, nepmodel_aan
 from . import impact as impactmodule
@@ -82,6 +83,13 @@ def _log(logmap: Path, regel: dict, nu: datetime) -> str:
     return pad.name
 
 
+def _bewaar(logmap: Path, regel: dict, nu: datetime, inst: dict) -> tuple[str, int | None, list[int]]:
+    """JSONL-logboek (zoals altijd) en daarnaast de lokale database (fail-soft, zie motor/database.py)."""
+    naam = _log(logmap, regel, nu)
+    aanroep_id, ids = database.bewaar_aanroep("voorstel", regel, logmap, extra={"aanbieder": inst["aanbieder"]})
+    return naam, aanroep_id, ids
+
+
 def stel_voor(invoer: dict, *, roep: Callable | None = None, sleutel: Callable[[], str | None] | None = None,
               nep: bool | None = None, logmap: Path | None = None, nu: datetime | None = None,
               inst: dict | None = None) -> dict:
@@ -97,7 +105,8 @@ def stel_voor(invoer: dict, *, roep: Callable | None = None, sleutel: Callable[[
     model = nepmodel.NAAM if nep else inst["model"]
     leeg_impact = impactmodule.omrekenen(None, None, 0)
     basis = {"model": model, "aanbieder": inst["aanbieder"], "nepmodel": nep,
-             "verstuurd": VERSTUURD_IN_EEN_ZIN, "voorstellen": [], "weggegooid": [], "impact": leeg_impact}
+             "verstuurd": VERSTUURD_IN_EEN_ZIN, "voorstellen": [], "weggegooid": [], "impact": leeg_impact,
+             "aanroep_id": None}
 
     vragen, overslaan = open_vragen(al_beantwoord)
     if not vragen:
@@ -133,7 +142,7 @@ def stel_voor(invoer: dict, *, roep: Callable | None = None, sleutel: Callable[[
         antwoord = ruw if isinstance(ruw, greenpt.Antwoord) else greenpt.Antwoord(tekst=ruw or "")
     except greenpt.NietBereikbaar as fout:
         regel["controle"] = {"geslaagd": False, "reden": f"niet bereikbaar: {fout}"}
-        _log(logmap, regel, nu)
+        _, basis["aanroep_id"], _ = _bewaar(logmap, regel, nu, inst)
         return {**basis, "status": "niet_bereikbaar",
                 "melding": f"GreenPT niet bereikbaar ({fout}). U kunt de vragen gewoon zelf beantwoorden."}
     duur_ms = round((time.monotonic() - begin) * 1000)
@@ -147,23 +156,26 @@ def stel_voor(invoer: dict, *, roep: Callable | None = None, sleutel: Callable[[
     uitgelopen = _uitgelopen(antwoord, inst["max_tokens"])
     if uitgelopen:
         regel["controle"] = {"geslaagd": False, "reden": uitgelopen}
-        _log(logmap, regel, nu)
+        _, basis["aanroep_id"], _ = _bewaar(logmap, regel, nu, inst)
         return {**basis, "status": "afgekeurd",
                 "melding": f"Het model liep uit zijn ruimte: {uitgelopen}. Er is niets voorgesteld."}
     try:
         goed, weg = controleer(antwoord.tekst, omschrijving, alle_vragen(), overslaan)
     except Afgekeurd as fout:
         regel["controle"] = {"geslaagd": False, "reden": str(fout)}
-        _log(logmap, regel, nu)
+        _, basis["aanroep_id"], _ = _bewaar(logmap, regel, nu, inst)
         return {**basis, "status": "afgekeurd",
                 "melding": f"Het voorstel kwam niet door de controle: {fout}. Er is niets voorgesteld."}
     if weg and not goed:
         regel["controle"] = {"geslaagd": False, "reden": "alle voorstellen weggegooid", "weggegooid": weg}
-        _log(logmap, regel, nu)
+        _, basis["aanroep_id"], _ = _bewaar(logmap, regel, nu, inst)
         return {**basis, "status": "afgekeurd", "weggegooid": weg,
                 "melding": "Geen enkel voorstel kwam door de controle. Er is niets voorgesteld."}
     regel["controle"] = {"geslaagd": True, "goedgekeurd": goed, "weggegooid": weg}
-    logbestand = _log(logmap, regel, nu)
+    logbestand, basis["aanroep_id"], ids = _bewaar(logmap, regel, nu, inst)
+    # Elk voorstel krijgt zijn id uit de database, zodat het scherm later kan melden wat de
+    # inkoper ermee deed (POST /api/voorstel/keuze). Faalt de database, dan is het id null.
+    goed = [{**v, "id": ids[i] if i < len(ids) else None} for i, v in enumerate(goed)]
     melding = None if goed else "De omschrijving zegt niets over de open vragen. Er is niets voorgesteld."
     return {**basis, "status": "ok", "melding": melding, "voorstellen": goed, "weggegooid": weg,
             "logbestand": logbestand}

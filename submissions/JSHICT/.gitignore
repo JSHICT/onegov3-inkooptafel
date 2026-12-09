@@ -5,3 +5,8 @@
 # Het logboek van echte aanroepen blijft lokaal. Alleen de nep-voorbeeldregel gaat mee.
 logboek/*.jsonl
 !logboek/VOORBEELD.jsonl
+# De logboek-database (motor/database.py) ook: met de omschrijvingen die inkopers typten.
+logboek/*.sqlite
+logboek/*.sqlite-journal
+logboek/*.sqlite-wal
+logboek/*.sqlite-shm

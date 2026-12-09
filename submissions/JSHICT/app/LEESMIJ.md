@@ -27,7 +27,8 @@ een GREENPT-sleutel is ingesteld (zie hieronder).
 | `GET /api/uitleg` | Wat er naar GreenPT gaat, en of het nepmodel aan staat |
 | `POST /api/uitleg` | Een uitkomst → de uitleg in gewone taal, of een melding (geen sleutel, controle mislukt). Verandert de uitkomst niet |
 | `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, of het nepmodel aan staat, en `vragen`: de vragen waar een voorstel voor kan komen |
-| `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst` |
+| `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst`. Met `aanroep_id`, en elk voorstel heeft een `id` |
+| `POST /api/voorstel/keuze` | `{"voorstel_id", "actie", "eind_waarde"}` → legt vast wat de inkoper met een voorstel deed, in de lokale logboek-database. Zie *Wat de inkoper met een voorstel deed* |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
 
 **Invoer van `POST /api/uitkomst`**: één JSON-object, dezelfde vorm als een bestand in `cases/`
@@ -161,11 +162,54 @@ die de controle gebruikt (`motor/voorstel/vragen.py`).
 `false` in de scope. In `al_beantwoord` telt `null`, `"weet ik niet"` of `"onbekend"` als nog open:
 daar mag een voorstel komen.
 
+### Wat de inkoper met een voorstel deed (`POST /api/voorstel/keuze`)
+
+Het antwoord van `POST /api/voorstel` heeft `aanroep_id` (een getal, of `null` als er geen aanroep
+was of de database niet werkte) en elk voorstel een `id`. Met dat `id` meldt het scherm wat de
+inkoper deed:
+
+```json
+{"voorstel_id": 12, "actie": "aangepast", "eind_waarde": "nee"}
+```
+
+| `actie` | `eind_waarde` |
+|---|---|
+| `overgenomen` | mag weg; anders gelijk aan de waarde van het voorstel |
+| `aangepast` | verplicht: een toegestane waarde van die vraag (`ja`/`nee`), anders dan het voorstel |
+| `genegeerd` | `null`, of de waarde die de inkoper zelf koos |
+
+Antwoord 200: `{keuze_id, voorstel_id, actie, eind_waarde, tijd}`. Foute invoer (onbekend
+voorstel, onbekende actie, verkeerde waarde, een veld te veel) geeft 400 met een zin in `fout`.
+Een inkoper die van gedachten verandert, stuurt gewoon een nieuwe keuze: de analyse telt de
+laatste. Het scherm stuurt dit nog niet (latere opdracht).
+
+### Wat er lokaal bewaard wordt, en hoe u het leegmaakt
+
+Elke aanroep van een taalmodel (voorstel en uitleg) komt in twee lokale logboeken in
+`logboek/`: de JSONL-bestanden (`voorstel-*.jsonl`, `greenpt-*.jsonl`) en de database
+`inkooptafel.sqlite` (`motor/database.py`). Daarin staan: tijd, model, status, duur, tokens,
+energie en CO₂, de voorstellen met reden en citaat, wat de controle weggooide en waarom, en wat de
+inkoper met elk voorstel deed. Bij een voorstel staat ook de **omschrijving die de inkoper
+typte**, want dat is wat naar het model ging. Typ daarom geen namen of persoonsgegevens in de
+omschrijving.
+
+- Het staat alleen op deze computer. Git negeert `logboek/*.jsonl` en `logboek/*.sqlite`; alleen
+  de nep-voorbeeldregel `logboek/VOORBEELD.jsonl` staat in git.
+- Overzicht zonder de omschrijvingen: `python -m motor.analyse` (of `--uit bestand.md`).
+- Oude JSONL-logboeken inladen (dubbele regels worden overgeslagen):
+  `python -m motor.database --importeer`.
+- **Leegmaken:** stop de server en verwijder `logboek/inkooptafel.sqlite` en de
+  `logboek/*.jsonl`-bestanden (behalve `VOORBEELD.jsonl`). Bij de volgende aanroep begint de tool
+  met een lege database.
+- Gaat er iets mis met de database, dan werkt de aanroep gewoon door. De fout staat dan in het
+  terminalvenster, en het JSONL-logboek is wel geschreven.
+
 ## Wat hier staat
 
 | Pad | Wat |
 |---|---|
 | `server.py` | De lokale server: het scherm en de API hierboven |
+| `../motor/database.py`, `../motor/analyse.py` | De lokale logboek-database en het overzicht daarvan (zie *Wat er lokaal bewaard wordt*) |
 | `static/index.html`, `static/variant-c.js`, `static/variant-c.css` | Het scherm, in de stijl van NL Design System |
 | `static/variant-c.html` | Stuurt alleen door naar `index.html`, zodat oude links blijven werken |
 | `static/scherm-oud.html`, `static/app.js`, `static/stijl.css` | Het vorige scherm, ter vergelijking |

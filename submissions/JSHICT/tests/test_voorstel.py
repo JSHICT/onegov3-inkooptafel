@@ -288,11 +288,14 @@ def _post(url, data):
 def test_endpoint_met_nepmodel_volgt_het_contract(adres):
     status, uit = _post(adres + "/api/voorstel", {"omschrijving": OMSCHRIJVING, "al_beantwoord": {}})
     assert status == 200 and uit["status"] == "ok" and uit["nepmodel"] is True
-    assert set(uit) >= {"status", "melding", "model", "aanbieder", "verstuurd", "voorstellen", "impact"}
+    assert set(uit) >= {"status", "melding", "model", "aanbieder", "verstuurd", "voorstellen", "impact",
+                        "aanroep_id"}
+    assert isinstance(uit["aanroep_id"], int)  # uit de logboek-database (motor/database.py)
     assert {(v["vraag"], v["waarde"]) for v in uit["voorstellen"]} == {
         ("leverancier_beheert_dienst", "ja"), ("cloud", "ja"), ("ketenkoppeling", "ja")}
     for v in uit["voorstellen"]:
-        assert set(v) == {"vraag", "waarde", "reden", "citaat"} and v["citaat"] in OMSCHRIJVING
+        assert set(v) == {"id", "vraag", "waarde", "reden", "citaat"} and v["citaat"] in OMSCHRIJVING
+        assert isinstance(v["id"], int)
     assert set(uit["impact"]) >= {"duur_ms", "tokens_in", "tokens_uit", "energie_wh", "co2_gram", "bron"}
     assert isinstance(uit["impact"]["duur_ms"], int) and uit["impact"]["energie_wh"] > 0
 
