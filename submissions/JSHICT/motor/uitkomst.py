@@ -34,7 +34,7 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
     niv = bepaal(feiten, prof["B"], invoer.get("niveau_keuze"), invoer.get("niveau_reden"))
 
     # stap 3
-    sel = selecteer(niv["seal"], feiten)
+    sel = selecteer(niv["seal"], feiten, niv["indicatief"])
 
     bib = regels.bibliotheek()
     tellers = {k: len(v) for k, v in sel.items()}

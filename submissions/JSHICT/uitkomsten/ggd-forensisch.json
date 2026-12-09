@@ -28,7 +28,8 @@
     "indicatief": "SEAL-3",
     "regel": "gevoelige gegevens",
     "citaat": "Profiel B ligt in de rede bij \"Verhoogde gegevensgevoeligheid of verwerking van bijzondere of maatschappelijk gevoelige persoonsgegevens.\" (SVB-Handreiking Soevereiniteitsprofielen, par. 4.2)",
-    "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md."
+    "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md.",
+    "waarschuwing": null
   },
   "scope": {
     "leverancier_beheert_dienst": true,

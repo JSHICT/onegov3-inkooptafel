@@ -132,6 +132,11 @@ def niveau() -> dict:
             raise RegelFout(f"niveau.yaml: onbekend profiel {r['profiel']}")
         if r["als"]:
             _check_blokken(r["als"], namen, f"niveau.yaml: regel {r['naam']}", extra={"B_score"})
+    af = doc.get("afwijken") or {}
+    for veld in ("waarschuwing_lager", "weggelaten_door_lager"):
+        tekst = af.get(veld) or ""
+        if "{gekozen}" not in tekst or "{toets}" not in tekst:
+            raise RegelFout(f"niveau.yaml: afwijken.{veld} ontbreekt of mist {{gekozen}} of {{toets}}")
     return doc
 
 

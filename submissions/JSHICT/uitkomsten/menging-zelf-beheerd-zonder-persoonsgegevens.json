@@ -30,7 +30,8 @@
     "indicatief": "SEAL-2",
     "regel": "geen verzwarende factor",
     "citaat": "\"Profiel A ligt in de rede wanneer de meeste stelknoppen op niveau 1 of 2 blijven en de stelknop bedrijfskritikaliteit en onderscheidend vermogen laag blijft.\" (SVB-Handreiking Soevereiniteitsprofielen, par. 2.4)",
-    "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md."
+    "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md.",
+    "waarschuwing": null
   },
   "scope": {
     "leverancier_beheert_dienst": false,

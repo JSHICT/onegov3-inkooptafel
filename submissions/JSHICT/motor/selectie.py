@@ -101,7 +101,7 @@ def _niveau_reden(req: dict, seal: str) -> str:
     return f"Hoort niet bij {seal}{profiel}; deze eis geldt op {', '.join(req['levels'])}."
 
 
-def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
+def beslis(req: dict, seal: str, feiten: dict, toets: str | None = None) -> tuple[str, dict]:
     """Geeft (uitkomst, record) voor een eis."""
     vlag_kort = {n: v["kort"] for n, v in regels.vlaggen()["vlaggen"].items()}
     vw = regels.voorwaarden().get(req["id"])
@@ -120,6 +120,14 @@ def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
     if seal not in req["levels"]:
         rec.update(soort="niveau", reden=_niveau_reden(req, seal))
         stap(f"Hoort niet bij niveau {seal}.", f"hoort niet bij {seal}")
+        # toets: het niveau waar de toets op uitkomt. Koos de inkoper zelf lager en zou de eis
+        # bij het toetsniveau wel gelden, dan valt hij alleen door die keuze weg: zeg dat erbij.
+        if toets and SEALS.index(seal) < SEALS.index(toets) and toets in req["levels"]:
+            extra = " ".join(regels.niveau()["afwijken"]["weggelaten_door_lager"]
+                             .format(gekozen=seal, toets=toets).split())
+            rec["reden"] = f"{rec['reden']} {extra}"
+            rec["door_lager_niveau"] = True
+            stap(extra, f"zou gelden bij {toets} (toets); weg door eigen keuze {seal}")
         return "weggelaten", rec
     stap(f"Hoort bij niveau {seal}" + (f" (SVB-profiel {req['profile']})." if req.get("profile") else "."),
          f"hoort bij {seal}{profiel}")
@@ -226,9 +234,10 @@ def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
     return "eisen", rec
 
 
-def selecteer(seal: str, feiten: dict) -> dict:
+def selecteer(seal: str, feiten: dict, toets: str | None = None) -> dict:
+    """toets: het niveau waar de toets op uitkomt, als de inkoper zelf een ander niveau koos."""
     uit = {"eisen": [], "weggelaten": [], "controleren": [], "actielijst": []}
     for req in regels.bibliotheek():
-        soort, rec = beslis(req, seal, feiten)
+        soort, rec = beslis(req, seal, feiten, toets)
         uit[soort].append(rec)
     return uit

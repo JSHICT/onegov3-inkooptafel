@@ -68,7 +68,10 @@ zelf niets; het stuurt de antwoorden naar de motor en toont wat terugkomt.
 - **Uitleg in gewone taal…**: het blok met GreenPT, zie hieronder.
 - **Draait de server niet**, dan zegt het scherm hoe u hem start (`python app/server.py`).
 - **Een eigen niveau kiezen** (`niveau_keuze` met verplichte reden) kan via de API en in het
-  vorige scherm, nog niet in dit scherm.
+  vorige scherm, nog niet in dit scherm. Kiest de inkoper een lager niveau dan de toets, dan
+  zet de motor een waarschuwing in `niveau.waarschuwing` (anders `null`; de tekst staat in
+  `regels/niveau.yaml`); toon die bovenaan, en in Weggelaten heeft een eis die alleen daardoor
+  wegvalt `door_lager_niveau: true`.
 
 Adressen voor controle: `?case=ggd-forensisch`, `?stap=3` (die vraag open), `?lijst=actielijst`
 (dat tabblad), `?blad=2` (die pagina van de lijst), `?eis=SVB-B-DS-01` (die eis in het

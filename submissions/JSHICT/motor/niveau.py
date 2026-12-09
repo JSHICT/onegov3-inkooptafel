@@ -70,6 +70,9 @@ def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: s
         "regel": regel["naam"],
         "citaat": " ".join(regel["citaat"].split()),
         "bron_koppeling": " ".join(doc["koppeling"]["bron"].split()),
+        # Alleen bij een eigen niveau LAGER dan de toets: de tekst uit niveau.yaml
+        # (afwijken.waarschuwing_lager). Anders null. Hoger kiezen mag zonder waarschuwing.
+        "waarschuwing": None,
     }
     if keuze:
         if keuze not in doc["afwijken"]["toegestaan"]:
@@ -91,4 +94,7 @@ def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: s
             ),
             redenering_technisch=f"eigen keuze {keuze} (indicatief {indicatief}); {technisch}",
         )
+        if verschil < 0:
+            uit["waarschuwing"] = " ".join(
+                doc["afwijken"]["waarschuwing_lager"].format(gekozen=keuze, toets=indicatief).split())
     return uit

@@ -75,3 +75,21 @@ afwijken:
   bron: >-
     docs/sovereignty-levels.md: "You may still argue for a different level for a specific case, if you
     justify it."
+  # Lager dan de toets: mag, met reden, maar altijd met deze waarschuwing bovenaan de uitkomst
+  # (besluit van Josh, 9 december). Hoger mag met reden, zonder waarschuwing.
+  # {gekozen} is het niveau dat de inkoper koos, {toets} het niveau waar de toets op uitkomt.
+  # Wie toetst: de SVB-Handreiking Soevereiniteitsprofielen (par. 1.2) noemt bij de
+  # profielbepaling onder meer "CISO/ISMS" en de "privacyfunctie"; de Handreiking Maatregelen en
+  # bewijsvoering (par. 7.1) schrijft "Privacyfunctie / FG". Die woorden gebruiken we.
+  waarschuwing_lager: >-
+    U kiest een lager niveau dan de toets aangeeft ({gekozen} in plaats van {toets}). Daardoor
+    vallen eisen weg die bij deze inkoop zouden horen. Leg vast wie dit besloot en waarom, en laat
+    het toetsen door uw CISO en uw privacyfunctie (de FG).
+  waarschuwing_bron: >-
+    SVB-Handreiking Soevereiniteitsprofielen, par. 6.1: "Afwijking van het indicatieve vertrekpunt
+    blijft mogelijk, mits onderbouwd." Rollen: par. 1.2 ("CISO/ISMS, privacyfunctie") en
+    Handreiking Maatregelen en bewijsvoering, par. 7.1 ("Privacyfunctie / FG").
+  # Bij een eis die alleen door het lagere niveau wegvalt, komt deze zin achter de gewone reden.
+  weggelaten_door_lager: >-
+    Bij {toets}, het niveau dat de toets aangeeft, valt deze eis niet weg door het niveau. Hier wel,
+    doordat u zelf {gekozen} koos.
