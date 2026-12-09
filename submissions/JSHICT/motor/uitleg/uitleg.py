@@ -61,6 +61,23 @@ def _log(logmap: Path, regel: dict, nu: datetime) -> str:
     return pad.name
 
 
+def _als_antwoord(ruw) -> greenpt.Antwoord:
+    """Een aanroep mag een Antwoord teruggeven of alleen de tekst (het nepmodel, de tests)."""
+    return ruw if isinstance(ruw, greenpt.Antwoord) else greenpt.Antwoord(tekst=ruw or "")
+
+
+def _uitgelopen(antwoord: greenpt.Antwoord, max_tokens: int) -> str | None:
+    """De reden als het model stopte omdat zijn ruimte op was, anders None."""
+    if antwoord.finish_reason == "length":
+        extra = f", waarvan {antwoord.denktokens} om na te denken" if antwoord.denktokens else ""
+        return (f"het gebruikte alle {max_tokens} tokens{extra} en stopte voordat het antwoord af "
+                "was (finish_reason 'length')")
+    if not antwoord.tekst.strip() and antwoord.denktokens:
+        return (f"het gebruikte {antwoord.denktokens} tokens om na te denken en gaf daarna geen "
+                "antwoord")
+    return None
+
+
 def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = None,
             sleutel: Callable[[], str | None] | None = None, nep: bool | None = None,
             logmap: Path | None = None, nu: datetime | None = None) -> dict:
@@ -97,14 +114,18 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
         "adres": None if nep else inst["adres"],
         "temperatuur": inst["temperatuur"],
         "max_tokens": inst["max_tokens"],
+        "denken": inst.get("denken"),
+        "antwoordvorm": inst.get("antwoordvorm"),
         "prompt": f"regels/{inst['prompt']}",
         "prompt_sha256": hashlib.sha256(berichten[0]["content"].encode("utf-8")).hexdigest(),
         "invoer": invoer,
         "antwoord": None,
+        "finish_reason": None,
+        "usage": None,
         "controle": None,
     }
     try:
-        ruw = aanroep(inst, geheim, berichten)
+        antwoord = _als_antwoord(aanroep(inst, geheim, berichten))
     except greenpt.NietBereikbaar as fout:
         regel["controle"] = {"geslaagd": False, "reden": f"niet bereikbaar: {fout}"}
         _log(logmap, regel, nu)
@@ -112,7 +133,17 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
                 "melding": f"GreenPT niet bereikbaar ({fout}). De eisenset hierboven is volledig; "
                            "alleen de uitleg in gewone taal ontbreekt."}
 
+    ruw = antwoord.tekst
     regel["antwoord"] = ruw
+    regel["finish_reason"] = antwoord.finish_reason
+    regel["usage"] = antwoord.usage or None
+    uitgelopen = _uitgelopen(antwoord, inst["max_tokens"])
+    if uitgelopen:
+        regel["controle"] = {"geslaagd": False, "reden": uitgelopen}
+        _log(logmap, regel, nu)
+        return {**basis, "status": "afgekeurd",
+                "melding": f"Het model liep uit zijn ruimte: {uitgelopen}. Er is niets getoond. De "
+                           "eisenset hierboven is volledig; alleen de uitleg in gewone taal ontbreekt."}
     try:
         uitleg = controleer(ruw, toegestane_ids(invoer), inst["samenvatting_max_woorden"])
     except Afgekeurd as fout:

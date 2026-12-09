@@ -203,8 +203,85 @@ def test_logboek_heeft_invoer_antwoord_controle_en_geen_sleutel(uitkomst, tmp_pa
 def test_voorbeeldregel_in_het_logboek_heeft_dezelfde_vorm():
     from motor import TEAM_DIR
     regel = json.loads((TEAM_DIR / "logboek" / "VOORBEELD.jsonl").read_text(encoding="utf-8").splitlines()[0])
-    assert {"tijd", "model", "invoer", "antwoord", "controle"} <= set(regel)
-    assert regel["nepmodel"] is True
+    assert {"tijd", "model", "invoer", "antwoord", "controle", "finish_reason", "usage"} <= set(regel)
+    # Een echte, goedgekeurde aanroep (9 december 2026), zonder sleutel en zonder aanschaftekst.
+    assert regel["nepmodel"] is False and regel["controle"] == {"geslaagd": True, "reden": None}
+    assert regel["finish_reason"] == "stop" and regel["denken"] == "none"
+    assert set(regel["invoer"]) == {"niveau", "tellers", "eisen"}
+
+
+# ---------- de aanroep: denken uit, JSON als antwoordvorm, en een duidelijke melding bij 'length'
+
+def test_body_zet_denken_uit_en_vraagt_json():
+    from motor.uitleg.greenpt import body_voor
+    from motor.uitleg.uitleg import instellingen
+    inst = instellingen()
+    body = body_voor(inst, [{"role": "user", "content": "x"}])
+    assert body["reasoning_effort"] == "none"
+    assert body["response_format"] == {"type": "json_object"}
+    assert body["model"] == inst["model"] and body["max_tokens"] == inst["max_tokens"]
+    assert "sleutel" not in json.dumps(body).lower()
+
+
+def test_roep_aan_stuurt_de_body_en_leest_finish_reason_en_usage(monkeypatch):
+    """Nep-urlopen: er gaat niets over het netwerk."""
+    from motor.uitleg import greenpt
+    from motor.uitleg.uitleg import instellingen
+    gestuurd = {}
+
+    class Antw:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps({"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+                               "usage": {"prompt_tokens": 10, "completion_tokens": 5}}).encode()
+
+    def nep_urlopen(verzoek, timeout):
+        gestuurd["body"] = json.loads(verzoek.data)
+        gestuurd["kop"] = dict(verzoek.header_items())
+        return Antw()
+
+    monkeypatch.setattr(greenpt.urllib.request, "urlopen", nep_urlopen)
+    a = greenpt.roep_aan(instellingen(), "test-sleutel", [{"role": "user", "content": "x"}])
+    assert gestuurd["body"]["reasoning_effort"] == "none"
+    assert gestuurd["body"]["response_format"] == {"type": "json_object"}
+    assert "test-sleutel" not in json.dumps(gestuurd["body"])
+    assert a.tekst == "{}" and a.finish_reason == "stop" and a.usage["completion_tokens"] == 5
+
+
+def _uitgelopen_model(finish_reason, tekst=""):
+    from motor.uitleg.greenpt import Antwoord
+    usage = {"prompt_tokens": 1200, "completion_tokens": 2000,
+             "completion_tokens_details": {"reasoning_tokens": 2000}}
+    return lambda inst, sleutel, berichten: Antwoord(tekst=tekst, finish_reason=finish_reason, usage=usage)
+
+
+@pytest.mark.parametrize("finish_reason, tekst", [("length", ""), ("length", '{"samenvatting": "Het ni'),
+                                                   ("stop", "")])
+def test_model_dat_uit_zijn_ruimte_loopt_geeft_een_duidelijke_melding(uitkomst, tmp_path, finish_reason, tekst):
+    u = _leg_uit(uitkomst, _uitgelopen_model(finish_reason, tekst), tmp_path)
+    assert u["status"] == "afgekeurd"
+    assert u["melding"].startswith("Het model liep uit zijn ruimte")
+    assert "2000" in u["melding"]
+    assert "samenvatting" not in u
+
+
+def test_logregel_heeft_finish_reason_en_tokens_maar_geen_sleutel(uitkomst, tmp_path):
+    from motor.uitleg.greenpt import Antwoord
+    usage = {"prompt_tokens": 1200, "completion_tokens": 900}
+
+    def roep(inst, sleutel, berichten):
+        return Antwoord(tekst=_goed(berichten), finish_reason="stop", usage=usage)
+    assert _leg_uit(uitkomst, roep, tmp_path)["status"] == "ok"
+    tekst = (tmp_path / "greenpt-20261209.jsonl").read_text(encoding="utf-8")
+    regel = json.loads(tekst.splitlines()[0])
+    assert regel["finish_reason"] == "stop" and regel["usage"] == usage
+    assert regel["denken"] == "none" and regel["antwoordvorm"] == "json_object"
+    assert "test-sleutel" not in tekst
 
 
 # ---------- nepmodel en sleutel lezen

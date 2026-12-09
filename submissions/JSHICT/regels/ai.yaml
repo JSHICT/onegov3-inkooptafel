@@ -7,6 +7,9 @@
 #   https://docs.greenpt.ai/chat-completion  POST /v1/chat/completions, Authorization: Bearer <sleutel>,
 #                                            velden model, messages, temperature, max_tokens
 #   https://docs.greenpt.ai/model-cards      modellen en prijzen
+#   https://docs.greenpt.ai/reasoning        reasoning_effort: "Omit it to keep thinking enabled ...
+#                                            or pass \"none\" to switch thinking off" (none, minimal,
+#                                            low, medium, high); response_format json_object of json_schema
 #
 # Waarom dit model: het is het enige chatmodel dat GreenPT aanbeveelt met een vaste datum in de
 # naam ("The 17 October 2026 snapshot of DeepSeek V4.1 Flash"). De catalogus heeft nog meer
@@ -21,7 +24,17 @@ uitleg:
   model: deepseek-v4.1-flash-1017
   model_versie: snapshot van 17 oktober 2026
   temperatuur: 0.1        # laag: zo weinig mogelijk variatie tussen twee aanroepen
-  max_tokens: 3000        # ruim, omdat het model eerst 'nadenkt' en die tokens meetellen
+  # Denken uit. Beide geteste modellen denken standaard eerst na, en dat denkwerk telt mee in
+  # max_tokens. Bij de eerste echte aanroepen (9 december) at het denken alle 3000 tokens op
+  # (finish_reason 'length', reasoning_tokens 3000; bij 10000 hetzelfde) en kwam er geen antwoord.
+  # Met 'none' kwam er wel een antwoord, met 0 tot 5 denktokens. Uitleggen vraagt geen denkwerk:
+  # de beslissingen staan al in de uitkomst.
+  denken: none            # wordt "reasoning_effort" in de aanroep
+  antwoordvorm: json_object   # wordt "response_format": {"type": "json_object"}; de prompt vraagt al JSON
+  # Ruimte voor het antwoord. Een goedgekeurde uitleg kostte ongeveer 1000 tokens; 2000 geeft
+  # ruim twee keer die ruimte, en houdt een uitlopend antwoord toch kort en goedkoop. Raakt de
+  # ruimte op, dan zegt het scherm dat ("het model liep uit zijn ruimte") en toont het niets.
+  max_tokens: 2000
   wachttijd_seconden: 60
   prompt: prompts/uitleg.md
   samenvatting_max_woorden: 150   # de prompt vraagt ongeveer 120; de controle staat 150 toe

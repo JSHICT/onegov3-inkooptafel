@@ -3,7 +3,11 @@
 GreenPT is OpenAI-compatibel (https://docs.greenpt.ai/get-started):
   POST https://api.greenpt.ai/v1/chat/completions
   Authorization: Bearer <sleutel>
-  {"model", "messages", "temperature", "max_tokens"}  ->  choices[0].message.content
+  {"model", "messages", "temperature", "max_tokens", "reasoning_effort", "response_format"}
+    ->  choices[0].message.content, choices[0].finish_reason, usage
+
+reasoning_effort en response_format: https://docs.greenpt.ai/reasoning. Zonder "none" denken
+beide modellen eerst na, en dat denkwerk telt mee in max_tokens (zie regels/ai.yaml).
 """
 
 from __future__ import annotations
@@ -12,7 +16,21 @@ import json
 import os
 import urllib.error
 import urllib.request
+from dataclasses import dataclass, field
 from pathlib import Path
+
+
+@dataclass
+class Antwoord:
+    """Wat er terugkomt: de tekst, waarom het model stopte, en de tokens (nooit de sleutel)."""
+    tekst: str
+    finish_reason: str | None = None
+    usage: dict = field(default_factory=dict)
+
+    @property
+    def denktokens(self) -> int:
+        details = (self.usage or {}).get("completion_tokens_details") or {}
+        return int(details.get("reasoning_tokens") or 0)
 
 
 class GeenSleutel(Exception):
@@ -48,15 +66,25 @@ def lees_sleutel(variabele: str, env_pad: Path, omgeving=None) -> str | None:
     return None
 
 
-def roep_aan(instellingen: dict, sleutel: str, berichten: list[dict]) -> str:
-    """Eén chat-aanroep. Geeft de tekst van het antwoord terug, of gooit NietBereikbaar."""
-    body = json.dumps({
+def body_voor(instellingen: dict, berichten: list[dict]) -> dict:
+    """De body van de aanroep, uit regels/ai.yaml. Los, zodat de tests hem kunnen nakijken."""
+    body = {
         "model": instellingen["model"],
         "messages": berichten,
         "temperature": instellingen["temperatuur"],
         "max_tokens": instellingen["max_tokens"],
         "stream": False,
-    }).encode("utf-8")
+    }
+    if instellingen.get("denken"):
+        body["reasoning_effort"] = instellingen["denken"]
+    if instellingen.get("antwoordvorm"):
+        body["response_format"] = {"type": instellingen["antwoordvorm"]}
+    return body
+
+
+def roep_aan(instellingen: dict, sleutel: str, berichten: list[dict]) -> Antwoord:
+    """Eén chat-aanroep. Geeft een Antwoord terug, of gooit NietBereikbaar."""
+    body = json.dumps(body_voor(instellingen, berichten)).encode("utf-8")
     verzoek = urllib.request.Request(
         instellingen["adres"], data=body, method="POST",
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {sleutel}"})
@@ -73,6 +101,9 @@ def roep_aan(instellingen: dict, sleutel: str, berichten: list[dict]) -> str:
     except (json.JSONDecodeError, UnicodeDecodeError):
         raise NietBereikbaar("het antwoord van de dienst was geen JSON") from None
     try:
-        return data["choices"][0]["message"]["content"] or ""
+        keuze = data["choices"][0]
+        tekst = keuze["message"]["content"] or ""
     except (KeyError, IndexError, TypeError):
         raise NietBereikbaar("het antwoord van de dienst had een onbekende vorm") from None
+    usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+    return Antwoord(tekst=tekst, finish_reason=keuze.get("finish_reason"), usage=usage)
