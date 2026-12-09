@@ -104,6 +104,7 @@ def maak_uitkomst(case: dict, requirements: list[dict]) -> dict:
             weggelaten.append({
                 "id": req["id"],
                 "titel": req["title"],
+                "dimensie": req["dimension"],
                 "soort": "niveau",
                 "reden": f"Geldt pas vanaf {eerste}; dit profiel komt uit op {niveau}.",
             })
@@ -119,6 +120,7 @@ def maak_uitkomst(case: dict, requirements: list[dict]) -> dict:
                 controleren.append({
                     "id": req["id"],
                     "titel": req["title"],
+                    "dimensie": req["dimension"],
                     "tekst": req["text"],
                     "bron": bron(req),
                     "reden": f"Blijft staan omdat niet bekend is of dit speelt: {VLAGLABEL[vlag]}.",
@@ -137,6 +139,7 @@ def maak_uitkomst(case: dict, requirements: list[dict]) -> dict:
             actielijst.append({
                 "id": req["id"],
                 "titel": req["title"],
+                "dimensie": req["dimension"],
                 "tekst": req["text"],
                 "bron": bron(req),
                 "reden": HUISWERK[req["id"]],

@@ -1112,246 +1112,287 @@
     {
       "id": "SVB-C-DS-01",
       "titel": "Nederland als voorkeurslocatie voor kroonjuweel-data",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-02",
       "titel": "Sleutelbeheer bij organisatie — BYOK/HYOK/HSM/dual control",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-03",
       "titel": "Cryptografie en cryptografische continuïteit verzwaard",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-04",
       "titel": "Bestuurlijke governance bij informatieverzoeken en eigendomswijzigingen",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-05",
       "titel": "Maximale regie op toegang en verwerking kroonjuwelen",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-06",
       "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-07",
       "titel": "Sovereignty washing voorkomen — volledige datacontrole inclusief metadata",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-08",
       "titel": "Verzwaarde contracteisen onderaannemers als harde voorwaarde",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-DS-09",
       "titel": "Cryptografische behendigheid voor trust anchors",
+      "dimensie": "data",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-01",
       "titel": "Public cloud Profiel C: aantoonbaar of alternatieve plaatsing",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-02",
       "titel": "Beheer op afstand maximaal beperkt en volledig herleidbaar",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-03",
       "titel": "Leveranciers en afhankelijkheden volledig zichtbaar per te beschermen belang",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-04",
       "titel": "Eigendom en zeggenschap meldplichtig bij wijzigingen",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-05",
       "titel": "Speciale bevoegdheden kwartaalbeoordeling, externe toegang strikt tijdelijk",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-06",
       "titel": "Wettelijke CSIRT-meldingen en CVD-procedure ingericht",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-07",
       "titel": "Bestuurlijke besluitplicht bij change of control kritieke categorie",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-08",
       "titel": "Kritieke beheer- en supporttaken onder zwaardere organisatie/EU-regie",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-09",
       "titel": "Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-10",
       "titel": "Jurisdiction & Governance als knock-outcriterium",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-11",
       "titel": "Vitale dienstverlening alleen onder strikte voorwaarden uitbesteed",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-12",
       "titel": "Geschiktheidstest en risicoanalyse bij overname leverancier",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-13",
       "titel": "Forensische toegang onafhankelijk van leveranciersmedewerking geborgd",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-14",
       "titel": "Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-15",
       "titel": "Expliciete beoordeling leveranciers met onaanvaardbare risico's",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-16",
       "titel": "Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-17",
       "titel": "Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-18",
       "titel": "Crisisbestendige regie- en escalatieafspraken voor geselecteerde voorzieningen",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-OS-19",
       "titel": "Periodieke rapportage crisisbestendigheid Profiel C",
+      "dimensie": "operationeel",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-01",
       "titel": "Aantoonbare leveranciersondersteuning exit, architectuurtransparantie en toetsing",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-02",
       "titel": "Exit kroonjuwelen verbonden met hersteldoelen en getoetst herstelvermogen",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-03",
       "titel": "Portabiliteit-by-design; leveranciersafhankelijkheden op expliciet besluit",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-04",
       "titel": "Aantoonbaar alternatief landingpad, second source of gescheiden voorziening",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-05",
       "titel": "Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-06",
       "titel": "Minimumniveaus soevereiniteit als technische specificaties in aanbesteding",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-07",
       "titel": "Exit-plannen periodiek getest",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-08",
       "titel": "Dubbele dijkbewaking bij overdracht dienstverlening",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-09",
       "titel": "Aanvullende organisatie-eisen bij hoge bestuurlijke impactanalyse",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-10",
       "titel": "Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-11",
       "titel": "Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-12",
       "titel": "Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     },
     {
       "id": "SVB-C-TS-13",
       "titel": "Hersteldata kroonjuwelen niet volledig afhankelijk van één leverancier",
+      "dimensie": "technologisch",
       "soort": "niveau",
       "reden": "Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3."
     }
@@ -1361,6 +1402,7 @@
     {
       "id": "SVB-A-DS-07",
       "titel": "BIA en PIA als onderdeel risicoanalyse",
+      "dimensie": "data",
       "tekst": "Een BIA en PIA maken structureel deel uit van de voorafgaande risicoanalyse bij behoeftestelling; de behoeftefase levert daarnaast expliciet BIA, PIA en IB-scan op.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1372,6 +1414,7 @@
     {
       "id": "SVB-A-OS-03",
       "titel": "Rollen, verantwoordelijkheden en escalatiepaden vastgelegd",
+      "dimensie": "operationeel",
       "tekst": "Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet vastgelegd.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1383,6 +1426,7 @@
     {
       "id": "SVB-A-OS-05",
       "titel": "Jurisdictionele context beoordeeld",
+      "dimensie": "operationeel",
       "tekst": "Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1394,6 +1438,7 @@
     {
       "id": "SVB-B-OS-13",
       "titel": "Operationele soevereiniteitseisen in inkoopcriteria",
+      "dimensie": "operationeel",
       "tekst": "Voor strategische inkoop worden operationele soevereiniteitseisen expliciet opgenomen als technische specificaties en/of gunningscriteria, zodat de mate van feitelijke operationele beheersing meeweegt in de selectie.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",

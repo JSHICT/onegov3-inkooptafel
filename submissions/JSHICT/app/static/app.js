@@ -1,10 +1,13 @@
-/* Inkooptafel — scherm, eerste versie.
+/* Inkooptafel — scherm.
  *
  * Het scherm rekent niets uit. Het laadt een voorbeeldbestand uit ../voorbeeld/ en toont
  * wat daarin staat. Zodra de motor er is, komt dezelfde vorm uit POST /api/uitkomst
  * (docs/MOTOR-EN-AI.md, paragraaf 4) en kan laadVoorbeeld() daardoor vervangen worden.
  *
- * De vragen hieronder komen uit data/toets.yaml (classificatietoets) en
+ * Ook het vergelijkscherm rekent niets uit: het zet twee lijsten met eis-ID's naast elkaar
+ * en toont de redenen die al in de bestanden staan.
+ *
+ * De vragen komen uit data/toets.yaml (classificatietoets) en
  * tooling/examples/scope-example.yaml (de vijf startervlaggen). Niets is verzonnen.
  */
 
@@ -99,9 +102,12 @@ const JA_NEE_WEET_NIET = [
 ];
 
 const VOORBEELDEN = {
-  klein: '../voorbeeld/uitkomst-klein.json',
-  gevoelig: '../voorbeeld/uitkomst-gevoelig.json'
+  klein: { pad: '../voorbeeld/uitkomst-klein.json', naam: 'Roosterpakket' },
+  gevoelig: { pad: '../voorbeeld/uitkomst-gevoelig.json', naam: 'Forensische applicatie' }
 };
+
+const geladen = {};      // naam -> uitkomst
+let huidigeNaam = 'klein';
 
 /* ---------- kleine hulpjes ---------- */
 
@@ -125,6 +131,12 @@ function labelVan(opties, waarde) {
   return gevonden ? gevonden.label : '';
 }
 
+function naamVan(data, terugval) {
+  const a = data && data.aanschaf;
+  if (a && a.kort) return a.kort;
+  return terugval;
+}
+
 /* ---------- het vragenformulier ---------- */
 
 function bouwVraagblok(vraag, opties) {
@@ -139,8 +151,7 @@ function bouwVraagblok(vraag, opties) {
   samenvatting.append(samTitel, samAntwoord, samWijzig);
 
   const open = el('div', 'open-deel');
-  const label = el('p', 'materiaal-label', 'Jij vult in');
-  open.append(label);
+  open.append(el('p', 'materiaal-label', 'Jij vult in'));
 
   if (vraag.soort === 'tekst') {
     const veldId = 'veld-' + vraag.id;
@@ -177,7 +188,7 @@ function bouwVraagblok(vraag, opties) {
     open.append(fieldset);
   }
 
-  const herkomst = el('p', 'eis-voet', '');
+  const herkomst = el('div', 'eis-voet');
   herkomst.append(el('span', 'merkje', vraag.herkomst));
   open.append(herkomst);
 
@@ -221,7 +232,6 @@ function bouwFormulier() {
 }
 
 function vulFormulier(data) {
-  // Alles eerst weer openklappen en leegmaken.
   document.querySelectorAll('#vragen .blok-mens').forEach((blok) => {
     blok.querySelector('.samenvatting').classList.add('verborgen');
     blok.querySelector('.open-deel').classList.remove('verborgen');
@@ -288,7 +298,7 @@ function bouwRij(item, redenVoorvoegsel) {
   const titel = el('p', 'rij-titel');
   titel.append(el('span', 'eis-id', item.id), document.createTextNode(' — ' + item.titel));
   rij.append(titel);
-  rij.append(el('p', 'reden', redenVoorvoegsel + item.reden));
+  rij.append(el('p', 'reden', redenVoorvoegsel + (item.reden || '')));
   return rij;
 }
 
@@ -302,6 +312,47 @@ function vulLijst(doelId, items, maak) {
   items.forEach((item) => doel.append(maak(item)));
 }
 
+// De eisen per dimensie, elk als inklapbaar blok met een teller.
+function vulEisenPerDimensie(data) {
+  const doel = $('#eisen');
+  doel.textContent = '';
+
+  const eisen = data.eisen || [];
+  const actielijst = data.actielijst || [];
+
+  if (!eisen.length) {
+    doel.append(el('p', 'inklap-uitleg', 'Geen.'));
+    return;
+  }
+
+  window.Export.dimensiesVan(eisen).forEach((dim, index) => {
+    const vanDim = eisen.filter((e) => (e.dimensie || 'overig') === dim.id);
+    if (!vanDim.length) return;
+
+    // Eisen voor de opdrachtgever zelf staan al in de actielijst; die tellen we er apart bij,
+    // als het bestand de dimensie meegeeft.
+    const actieVanDim = actielijst.filter((a) => (a.dimensie || null) === dim.id).length;
+
+    const blok = el('details', 'inklap inklap-dim');
+    if (index === 0) blok.open = true;
+
+    const kop = el('summary');
+    kop.append(el('span', 'summary-tekst', `${dim.label} (${vanDim.length})`));
+    blok.append(kop);
+
+    const samenvatting = actielijst.length && !actieVanDim && !actielijst.some((a) => 'dimensie' in a)
+      ? `${vanDim.length} naar het bestek · verdeling over de actielijst staat niet in dit bestand`
+      : `${vanDim.length} naar het bestek · ${actieVanDim} naar de actielijst`;
+    blok.append(el('p', 'inklap-uitleg', samenvatting));
+
+    const vak = el('div', 'dim-vak');
+    vanDim.forEach((eis) => vak.append(bouwEiskaart(eis)));
+    blok.append(vak);
+
+    doel.append(blok);
+  });
+}
+
 function toonUitkomst(data) {
   const t = data.tellers || {};
 
@@ -311,7 +362,7 @@ function toonUitkomst(data) {
 
   $('#teller-tekst').textContent = `${t.eisen} eisen van toepassing · ${t.weggelaten} weggelaten`;
   $('#teller-sub').textContent =
-    `uit een bibliotheek van ${t.bibliotheek} · ${t.controleren} te controleren · ${t.actielijst} op de actielijst`;
+    `uit een bibliotheek van ${t.bibliotheek} · ${t.controleren} te controleren · ${t.actielijst} regelt u zelf`;
 
   $('#niveau-redenering').textContent = data.niveau ? data.niveau.redenering : '';
   const p = data.profiel || {};
@@ -323,27 +374,138 @@ function toonUitkomst(data) {
   $('#aantal-controleren').textContent = t.controleren;
   $('#aantal-actielijst').textContent = t.actielijst;
 
-  vulLijst('eisen', data.eisen || [], bouwEiskaart);
+  vulEisenPerDimensie(data);
   vulLijst('weggelaten', data.weggelaten || [], (i) => bouwRij(i, 'weggelaten: '));
   vulLijst('controleren', data.controleren || [], (i) => bouwRij(i, 'controleren: '));
   vulLijst('actielijst', data.actielijst || [], (i) => bouwRij(i, 'actie: '));
 
   const voorstel = (data.voorstellen || [])[0];
-  $('#model-tekst').textContent = voorstel
-    ? voorstel.tekst
-    : 'Geen voorstel in dit voorbeeld.';
+  $('#model-tekst').textContent = voorstel ? voorstel.tekst : 'Geen voorstel in dit voorbeeld.';
   $('#model-melding').textContent = '';
+}
+
+/* ---------- vergelijken ---------- */
+
+function idsVan(lijst) {
+  return new Set((lijst || []).map((item) => item.id));
+}
+
+// Waarom staat deze eis níet in de andere uitkomst? Het antwoord staat al in die uitkomst.
+function redenInAnder(ander, id) {
+  const weg = (ander.weggelaten || []).find((w) => w.id === id);
+  if (weg) return 'daar weggelaten: ' + weg.reden;
+  const ctrl = (ander.controleren || []).find((c) => c.id === id);
+  if (ctrl) return 'daar te controleren: ' + ctrl.reden;
+  const actie = (ander.actielijst || []).find((a) => a.id === id);
+  if (actie) return 'daar op de actielijst: ' + actie.reden;
+  return 'daar niet in de uitkomst';
+}
+
+function bouwVerschilRij(eis, ander) {
+  const rij = el('div', 'regel-rij');
+  const titel = el('p', 'rij-titel');
+  titel.append(el('span', 'eis-id', eis.id), document.createTextNode(' — ' + eis.titel));
+  rij.append(titel);
+  if (eis.spoor && eis.spoor.length) {
+    rij.append(el('p', 'reden', 'hier: ' + eis.spoor.join(' · ')));
+  }
+  rij.append(el('p', 'reden', redenInAnder(ander, eis.id)));
+  if (eis.status === 'wettelijk') {
+    const voet = el('div', 'eis-voet');
+    voet.append(el('span', 'merkje merkje-wet', 'wettelijk'));
+    rij.append(voet);
+  }
+  return rij;
+}
+
+function toonVergelijking() {
+  const a = geladen[$('#keuze-a').value];
+  const b = geladen[$('#keuze-b').value];
+  if (!a || !b) return;
+
+  const ta = a.tellers || {};
+  const tb = b.tellers || {};
+
+  $('#titel-a').textContent = naamVan(a, 'Links') + ' · ' + (a.niveau ? a.niveau.seal : '—');
+  $('#sub-a').textContent =
+    `${ta.eisen} van toepassing · ${ta.weggelaten} weggelaten · ${ta.controleren} te controleren · ${ta.actielijst} zelf regelen`;
+  $('#titel-b').textContent = naamVan(b, 'Rechts') + ' · ' + (b.niveau ? b.niveau.seal : '—');
+  $('#sub-b').textContent =
+    `${tb.eisen} van toepassing · ${tb.weggelaten} weggelaten · ${tb.controleren} te controleren · ${tb.actielijst} zelf regelen`;
+
+  const idsA = idsVan(a.eisen);
+  const idsB = idsVan(b.eisen);
+
+  const alleenA = (a.eisen || []).filter((e) => !idsB.has(e.id));
+  const alleenB = (b.eisen || []).filter((e) => !idsA.has(e.id));
+
+  $('#aantal-alleen-a').textContent = alleenA.length;
+  $('#aantal-alleen-b').textContent = alleenB.length;
+
+  vulLijst('alleen-a', alleenA, (eis) => bouwVerschilRij(eis, b));
+  vulLijst('alleen-b', alleenB, (eis) => bouwVerschilRij(eis, a));
+
+  const gelijk = (a.eisen || []).filter((e) => idsB.has(e.id)).length;
+  $('#vergelijk-gelijk').textContent =
+    `${gelijk} eisen staan in allebei de sets. Alleen de verschillen staan hierboven.`;
+}
+
+function naarVergelijking() {
+  $('#hoofdweergave').classList.add('verborgen');
+  $('#vergelijking').classList.remove('verborgen');
+  toonVergelijking();
+  $('#knop-terug').focus();
+}
+
+function terugNaarScherm() {
+  $('#vergelijking').classList.add('verborgen');
+  $('#hoofdweergave').classList.remove('verborgen');
+  $('#knop-vergelijk').focus();
+}
+
+/* ---------- exporteren ---------- */
+
+function bestandsnaamVan(data) {
+  const kort = naamVan(data, 'uitkomst').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const niveau = data.niveau ? data.niveau.seal.toLowerCase() : 'niveau';
+  return `eisen-${kort}-${niveau}.md`;
+}
+
+function downloadMarkdown() {
+  const data = geladen[huidigeNaam];
+  if (!data) return;
+  const tekst = window.Export.maakMarkdown(data);
+  const blob = new Blob([tekst], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = el('a');
+  link.href = url;
+  link.download = bestandsnaamVan(data);
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function wisselExportmenu(open) {
+  const menu = $('#exportmenu');
+  const knop = $('#knop-export');
+  const zichtbaar = open === undefined ? menu.classList.contains('verborgen') : open;
+  menu.classList.toggle('verborgen', !zichtbaar);
+  knop.setAttribute('aria-expanded', String(zichtbaar));
 }
 
 /* ---------- laden en wisselen ---------- */
 
 async function laadVoorbeeld(naam) {
-  const antwoord = await fetch(VOORBEELDEN[naam], { cache: 'no-store' });
-  if (!antwoord.ok) throw new Error('kon ' + VOORBEELDEN[naam] + ' niet laden (' + antwoord.status + ')');
-  return antwoord.json();
+  if (geladen[naam]) return geladen[naam];
+  const antwoord = await fetch(VOORBEELDEN[naam].pad, { cache: 'no-store' });
+  if (!antwoord.ok) throw new Error('kon ' + VOORBEELDEN[naam].pad + ' niet laden (' + antwoord.status + ')');
+  geladen[naam] = await antwoord.json();
+  return geladen[naam];
 }
 
 async function wissel(naam) {
+  huidigeNaam = naam;
   $('#knop-klein').setAttribute('aria-pressed', String(naam === 'klein'));
   $('#knop-gevoelig').setAttribute('aria-pressed', String(naam === 'gevoelig'));
   try {
@@ -357,10 +519,37 @@ async function wissel(naam) {
   }
 }
 
-function start() {
+function vulKeuzelijsten() {
+  [['#keuze-a', 'klein'], ['#keuze-b', 'gevoelig']].forEach(([sel, standaard]) => {
+    const lijst = $(sel);
+    lijst.textContent = '';
+    Object.keys(VOORBEELDEN).forEach((naam) => {
+      const optie = el('option', null, VOORBEELDEN[naam].naam);
+      optie.value = naam;
+      lijst.append(optie);
+    });
+    lijst.value = standaard;
+    lijst.addEventListener('change', toonVergelijking);
+  });
+}
+
+async function start() {
   bouwFormulier();
+  vulKeuzelijsten();
+
   $('#knop-klein').addEventListener('click', () => wissel('klein'));
   $('#knop-gevoelig').addEventListener('click', () => wissel('gevoelig'));
+  $('#knop-vergelijk').addEventListener('click', async () => {
+    await Promise.all(Object.keys(VOORBEELDEN).map(laadVoorbeeld));
+    naarVergelijking();
+  });
+  $('#knop-terug').addEventListener('click', terugNaarScherm);
+
+  $('#knop-export').addEventListener('click', () => wisselExportmenu());
+  $('#knop-markdown').addEventListener('click', () => { wisselExportmenu(false); downloadMarkdown(); });
+  $('#knop-print').addEventListener('click', () => { wisselExportmenu(false); window.print(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wisselExportmenu(false); });
+
   $('#knop-overnemen').addEventListener('click', () => {
     $('#model-melding').textContent =
       'Nog niet aangesloten. Straks neemt dit het voorstel over in de antwoorden, pas na jouw bevestiging.';
@@ -369,16 +558,31 @@ function start() {
     $('#model-melding').textContent =
       'Nog niet aangesloten. Straks open je hier het voorstel om het per veld aan te passen.';
   });
-  // Met ?voorbeeld=gevoelig open je meteen het tweede voorbeeld, en met
-  // ?open=weggelaten staat die lijst meteen uitgeklapt. Handig voor schermafdrukken.
+
+  // Hulpjes voor schermafdrukken en controle:
+  //   ?voorbeeld=gevoelig   opent meteen het tweede voorbeeld
+  //   ?open=weggelaten      klapt die lijst meteen uit
+  //   ?weergave=vergelijk   opent het vergelijkscherm
+  //   ?export=md            zet de Markdown-uitvoer zichtbaar in de pagina, om te controleren
   const params = new URLSearchParams(location.search);
   const gevraagd = params.get('voorbeeld');
   const uitgeklapt = params.get('open');
+
+  await wissel(gevraagd && VOORBEELDEN[gevraagd] ? gevraagd : 'klein');
+
   if (uitgeklapt) {
     const blok = document.getElementById('blok-' + uitgeklapt);
     if (blok) blok.open = true;
   }
-  wissel(gevraagd in VOORBEELDEN ? gevraagd : 'klein');
+  if (params.get('weergave') === 'vergelijk') {
+    await Promise.all(Object.keys(VOORBEELDEN).map(laadVoorbeeld));
+    naarVergelijking();
+  }
+  if (params.get('export') === 'md') {
+    const dump = $('#md-dump');
+    dump.textContent = window.Export.maakMarkdown(geladen[huidigeNaam]);
+    dump.classList.remove('verborgen');
+  }
 }
 
 document.addEventListener('DOMContentLoaded', start);

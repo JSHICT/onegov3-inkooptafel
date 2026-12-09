@@ -1722,6 +1722,7 @@
     {
       "id": "SVB-B-DS-07",
       "titel": "AI-diensten: datagebruik contractueel en technisch beheerst",
+      "dimensie": "data",
       "tekst": "Voor AI-diensten zijn datagebruik, no-training/no-retention, inferentielocatie, logging, modeltelemetrie, embeddings, fine-tuning, verwijderbaarheid en gebruik voor modelverbetering contractueel, technisch en bewijsbaar beheerst.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1733,6 +1734,7 @@
     {
       "id": "SVB-C-DS-06",
       "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
+      "dimensie": "data",
       "tekst": "Voor kritieke AI-toepassingen of AI-verwerking binnen Profiel C worden datagebruik, promptdata, embeddings, modeltelemetrie, inferentie, modelhosting, sleutelbeheer, logging, verwijderbaarheid en beheerketen maximaal of selectief gescheiden beheerst. Gebruik voor training, modelverbetering of niet-SVB-doeleinden is uitgesloten tenzij expliciet en bestuurlijk gemotiveerd afgeweken wordt.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1746,6 +1748,7 @@
     {
       "id": "SVB-A-DS-07",
       "titel": "BIA en PIA als onderdeel risicoanalyse",
+      "dimensie": "data",
       "tekst": "Een BIA en PIA maken structureel deel uit van de voorafgaande risicoanalyse bij behoeftestelling; de behoeftefase levert daarnaast expliciet BIA, PIA en IB-scan op.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1757,6 +1760,7 @@
     {
       "id": "SVB-A-OS-03",
       "titel": "Rollen, verantwoordelijkheden en escalatiepaden vastgelegd",
+      "dimensie": "operationeel",
       "tekst": "Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet vastgelegd.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1768,6 +1772,7 @@
     {
       "id": "SVB-A-OS-05",
       "titel": "Jurisdictionele context beoordeeld",
+      "dimensie": "operationeel",
       "tekst": "Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",
@@ -1779,6 +1784,7 @@
     {
       "id": "SVB-B-OS-13",
       "titel": "Operationele soevereiniteitseisen in inkoopcriteria",
+      "dimensie": "operationeel",
       "tekst": "Voor strategische inkoop worden operationele soevereiniteitseisen expliciet opgenomen als technische specificaties en/of gunningscriteria, zodat de mate van feitelijke operationele beheersing meeweegt in de selectie.",
       "bron": {
         "id": "svb-maatregelenbibliotheek",

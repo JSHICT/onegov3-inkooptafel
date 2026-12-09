@@ -30,9 +30,19 @@
     <button type="button" id="knop-klein" class="wissel-knop" aria-pressed="true">Roosterpakket</button>
     <button type="button" id="knop-gevoelig" class="wissel-knop" aria-pressed="false">Forensische applicatie</button>
   </div>
+  <div class="balk-acties">
+    <button type="button" id="knop-vergelijk" class="wissel-knop">Vergelijk met…</button>
+    <div class="menu">
+      <button type="button" id="knop-export" class="wissel-knop" aria-expanded="false" aria-controls="exportmenu">Exporteren</button>
+      <div class="menu-lade verborgen" id="exportmenu" role="group" aria-label="Exporteren">
+        <button type="button" id="knop-markdown" class="menu-keuze">Markdown-bestand downloaden</button>
+        <button type="button" id="knop-print" class="menu-keuze">Printversie (Ctrl+P)</button>
+      </div>
+    </div>
+  </div>
 </header>
 
-<main class="twee-kolommen">
+<main class="twee-kolommen" id="hoofdweergave">
 
   <section class="kolom kolom-vragen" aria-labelledby="kop-vragen">
     <h1 id="kop-vragen">Vragen over je inkoop</h1>
@@ -58,7 +68,7 @@
     </div>
 
     <h3 class="lijst-kop">Van toepassing (<span id="aantal-eisen">0</span>)</h3>
-    <div id="eisen" class="eisenvak" tabindex="0" role="region" aria-label="Eisen die van toepassing zijn"></div>
+    <div id="eisen"></div>
 
     <details class="inklap" id="blok-weggelaten">
       <summary><span class="summary-tekst">Weggelaten (<span id="aantal-weggelaten">0</span>)</span></summary>
@@ -74,7 +84,7 @@
     </details>
 
     <details class="inklap" id="blok-actielijst">
-      <summary><span class="summary-tekst">Actielijst (<span id="aantal-actielijst">0</span>)</span></summary>
+      <summary><span class="summary-tekst">Wat u zelf regelt (<span id="aantal-actielijst">0</span>)</span></summary>
       <p class="inklap-uitleg">
         Geen eis aan de leverancier: dit regelt de opdrachtgever zelf.
       </p>
@@ -95,14 +105,64 @@
   </section>
 </main>
 
+<section class="vergelijking verborgen" id="vergelijking" aria-labelledby="kop-vergelijk">
+  <div class="vergelijk-kop">
+    <div>
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h2 id="kop-vergelijk">Twee inkopen naast elkaar</h2>
+      <p class="kolom-uitleg">
+        Dit scherm vergelijkt alleen twee lijsten met eis-ID's uit de twee uitkomsten. Het
+        berekent niets; de redenen komen uit de bestanden zelf.
+      </p>
+    </div>
+    <div class="vergelijk-keuze">
+      <label for="keuze-a">Links</label>
+      <select id="keuze-a"></select>
+      <label for="keuze-b">Rechts</label>
+      <select id="keuze-b"></select>
+      <button type="button" id="knop-terug" class="wissel-knop">Terug naar het scherm</button>
+    </div>
+  </div>
+
+  <div class="vergelijk-tellers">
+    <div class="blok-regel" id="teller-a">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h3 id="titel-a">—</h3>
+      <p class="teller-sub" id="sub-a">—</p>
+    </div>
+    <div class="blok-regel" id="teller-b">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h3 id="titel-b">—</h3>
+      <p class="teller-sub" id="sub-b">—</p>
+    </div>
+  </div>
+
+  <div class="vergelijk-kolommen">
+    <section aria-labelledby="kop-alleen-a">
+      <h3 class="lijst-kop" id="kop-alleen-a">Alleen links (<span id="aantal-alleen-a">0</span>)</h3>
+      <div id="alleen-a"></div>
+    </section>
+    <section aria-labelledby="kop-alleen-b">
+      <h3 class="lijst-kop" id="kop-alleen-b">Alleen rechts (<span id="aantal-alleen-b">0</span>)</h3>
+      <div id="alleen-b"></div>
+    </section>
+  </div>
+  <p class="vergelijk-gelijk" id="vergelijk-gelijk">—</p>
+</section>
+
 <footer class="voet">
   <p>Uw inkoopgegevens verlaten uw computer niet.</p>
   <p class="voet-klein">
     Eisen uit de SVB-maatregelenbibliotheek (concept, geen vastgesteld beleid).
     Vragen uit de classificatietoets in <code>data/toets.yaml</code>.
+    Gemaakt met regels uit <code>submissions/JSHICT/regels</code>; geen eis is door een
+    taalmodel gekozen.
   </p>
 </footer>
 
+<pre id="md-dump" class="verborgen"></pre>
+
+<script src="export.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
