@@ -1,0 +1,187 @@
+/* Inkooptafel — de opmaak van het afgedrukte document (afdruk.js). Alleen voor papier en pdf.
+ *
+ * Een net document, geen scherm op papier: A4 staand, ruime marges, 10,5 punt broodtekst, zwart
+ * en donkergrijs op wit, en één accentkleur (het donkerblauw van het scherm) voor koppen en
+ * lijnen. Geen knoppen, iconen, schaduwen of gekleurde vlakken; alleen een waarschuwing krijgt
+ * een licht kader.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 20mm 20mm 22mm;
+  @bottom-left {
+    content: "Inkooptafel";
+    font-family: "Noto Sans", "Segoe UI", system-ui, Arial, sans-serif;
+    font-size: 8pt;
+    color: #4a515c;
+  }
+  @bottom-right {
+    content: "pagina " counter(page) " van " counter(pages);
+    font-family: "Noto Sans", "Segoe UI", system-ui, Arial, sans-serif;
+    font-size: 8pt;
+    color: #4a515c;
+  }
+}
+
+.afdruk {
+  --accent: #0f4a94;
+  --tekst: #111418;
+  --grijs: #4a515c;
+  --lijn: #b8c2cf;
+  font-family: "Noto Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: var(--tekst);
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.afdruk * { box-sizing: border-box; }
+.afdruk p { margin: 0 0 2.5mm; orphans: 3; widows: 3; }
+.afdruk ul { margin: 0 0 3mm; padding-left: 5mm; }
+.afdruk li { margin-bottom: 1mm; }
+.afdruk strong { font-weight: 700; }
+
+/* ---------- voorpagina ---------- */
+
+.afdruk-voorpagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 250mm;
+  break-after: page;
+}
+.afdruk-soort {
+  margin: 0 0 14mm;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grijs);
+}
+.afdruk-voorpagina h1 {
+  margin: 0;
+  padding-bottom: 4mm;
+  border-bottom: 1.2mm solid var(--accent);
+  font-size: 28pt;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--accent);
+}
+.afdruk-aankoop { margin: 6mm 0 6mm; font-size: 18pt; line-height: 1.25; font-weight: 700; }
+.afdruk-gegevens { display: grid; grid-template-columns: 32mm 1fr; gap: 1.5mm 4mm; margin: 0 0 12mm; }
+.afdruk-gegevens dt { color: var(--grijs); }
+.afdruk-gegevens dd { margin: 0; }
+
+.afdruk-niveau { margin: 0 0 8mm; padding: 5mm 0; border-top: 0.3mm solid var(--lijn); border-bottom: 0.3mm solid var(--lijn); }
+.afdruk-niveau-label { margin: 0; font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grijs); }
+.afdruk-niveau-waarde { margin: 1mm 0; font-size: 34pt; line-height: 1.1; font-weight: 700; color: var(--accent); }
+.afdruk-niveau-herkomst { margin: 0; color: var(--grijs); }
+
+.afdruk-aantallen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 0 10mm; }
+.afdruk-aantallen > div { padding: 0 4mm; border-left: 0.3mm solid var(--lijn); }
+.afdruk-aantallen > div:first-child { padding-left: 0; border-left: 0; }
+.afdruk-aantallen dd { margin: 0; font-size: 20pt; line-height: 1.1; font-weight: 700; }
+.afdruk-aantallen dt { margin-top: 1mm; color: var(--grijs); font-size: 9.5pt; }
+
+.afdruk .afdruk-samenvatting-kop { margin: 0 0 2mm; padding: 0; border: 0; font-size: 12pt; color: var(--accent); }
+.afdruk-samenvatting { max-width: 150mm; font-size: 11pt; }
+.afdruk-colofon { margin-top: auto; padding-top: 4mm; border-top: 0.3mm solid var(--lijn); font-size: 8.5pt; color: var(--grijs); }
+.afdruk-colofon p { margin: 0 0 1mm; }
+
+/* ---------- hoofdstukken ---------- */
+
+.afdruk-hoofdstuk { margin-top: 10mm; }
+.afdruk-hoofdstuk:first-of-type { margin-top: 0; }
+/* De kop en de inleiding blijven bij elkaar en bij wat erop volgt: een hoofdstuk begint zo niet
+   onderaan een pagina. */
+.afdruk-kop { break-inside: avoid; break-after: avoid; }
+.afdruk-hoofdstuk h2 {
+  margin: 0 0 3mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 0.5mm solid var(--accent);
+  font-size: 15pt;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--accent);
+  break-after: avoid;
+}
+.afdruk-hoofdstuknummer { display: inline-block; min-width: 7mm; }
+.afdruk-hoofdstuk h3 { margin: 5mm 0 1.5mm; font-size: 11.5pt; line-height: 1.3; font-weight: 700; break-after: avoid; }
+.afdruk-inleiding { color: var(--grijs); break-after: avoid; }
+.afdruk-noot { font-size: 9pt; color: var(--grijs); }
+.afdruk-open { color: var(--grijs); font-style: italic; }
+
+/* Het enige vlak met een kader: een waarschuwing. */
+.afdruk-letop {
+  margin: 0 0 4mm;
+  padding: 3mm 4mm;
+  border: 0.3mm solid #b3261e;
+  border-left-width: 1.5mm;
+  background: #fdf3f2;
+  break-inside: avoid;
+}
+
+/* ---------- tabellen ---------- */
+
+.afdruk-tabel {
+  width: 100%;
+  margin: 0 0 4mm;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9.5pt;
+  line-height: 1.38;
+}
+.afdruk-tabel thead { display: table-header-group; }   /* de kop herhaalt op elke pagina */
+.afdruk-tabel th {
+  padding: 1.5mm 2mm;
+  border-bottom: 0.5mm solid var(--accent);
+  text-align: left;
+  vertical-align: bottom;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.afdruk-tabel td {
+  padding: 2mm;
+  border-bottom: 0.2mm solid var(--lijn);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.afdruk-tabel tr { break-inside: avoid; }               /* een rij wordt niet gesplitst */
+.afdruk-tabel th:first-child, .afdruk-tabel td:first-child { padding-left: 0; }
+.afdruk-tabel th:last-child, .afdruk-tabel td:last-child { padding-right: 0; }
+.afdruk-tabel th:nth-child(1) { width: 23mm; }
+.afdruk-tabel th:nth-child(2) { width: 45mm; }
+.afdruk-tabel th:nth-child(4) { width: 48mm; }
+.afdruk-antwoorden th:nth-child(1) { width: auto; }
+.afdruk-antwoorden th:nth-child(2) { width: 62mm; }
+.afdruk-nummer { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.afdruk-titel { font-weight: 700; hyphens: manual; }
+.afdruk-merk {
+  display: block;
+  margin-top: 1mm;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--grijs);
+}
+.afdruk-bron { font-size: 8.5pt; color: var(--grijs); }
+.afdruk-bron p { margin: 0 0 1mm; }
+
+/* ---------- weggelaten, kort ---------- */
+
+.afdruk-reden { margin: 0 0 3mm; }
+.afdruk-reden-tekst { margin: 0 0 1mm; font-weight: 700; break-after: avoid; }
+.afdruk .afdruk-kort { margin: 0; padding: 0; list-style: none; font-size: 9pt; line-height: 1.35; }
+.afdruk-kort li { display: grid; grid-template-columns: 23mm 1fr; margin: 0 0 0.8mm; break-inside: avoid; }
+.afdruk-kolommen { columns: 2; column-gap: 8mm; }
+
+.afdruk-bronnen { font-size: 9.5pt; }
+.afdruk-bronnen li { break-inside: avoid; }
+.afdruk-url { display: block; font-size: 8pt; color: var(--grijs); overflow-wrap: anywhere; }
+
+/* Een kort slotstuk blijft op één pagina. */
+.afdruk-bijeen { break-inside: avoid; }

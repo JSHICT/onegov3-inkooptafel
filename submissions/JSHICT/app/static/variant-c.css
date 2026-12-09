@@ -997,20 +997,16 @@ main:focus { outline: none; }
   .verschil-tellers { grid-template-columns: 1fr; }
 }
 
-/* ---------- afdrukken: alleen het afdrukblok, alles uitgeschreven ---------- */
+/* ---------- afdrukken ---------- */
 
+/* Op papier staat niet het scherm, maar een eigen document (afdruk.js, opmaak in afdruk.css).
+   Hier alleen: het scherm weg, het document aan. */
 .printversie { display: none; }
 
 @media print {
-  body.variant-c { height: auto; overflow: visible; display: block; }
+  html, body.variant-c { height: auto; min-height: 0; overflow: visible; display: block; background: #fff; margin: 0; padding: 0; }
   body.variant-c > *:not(.printversie) { display: none !important; }
-  .printversie { display: block; padding: 0 8mm; }
-  .printversie h2 { font-size: 1.5rem; margin: 0 0 4px; }
-  .printversie h3 { font-size: 1.15rem; margin: 18px 0 6px; break-after: avoid; }
-  .printversie h4 { font-size: 1rem; margin: 0 0 6px; }
-  .print-eis { break-inside: avoid; border-top: 1px solid var(--rand); padding: 10px 0; }
-  .printversie .waarom h3 { margin: 0; font-size: 1rem; }
-  .printversie a::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+  .printversie { display: block; }
 }
 
 /* ---------- wat een antwoord veranderde ---------- */

@@ -1438,45 +1438,38 @@ function downloadMarkdown() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// Het scherm toont één pagina van één tabblad; op papier wil je alles. Vlak voor het afdrukken
-// komt er een apart blok met de kop, de getallen, de niveau-uitleg en alle vier de lijsten,
-// met bij elke eis de bron, de kruisverwijzing en het waarom. Na het afdrukken gaat het weg.
+// Afdrukken geeft geen afdruk van het scherm, maar een eigen document: een voorpagina en zeven
+// hoofdstukken, opgebouwd uit de uitkomst (afdruk.js, opmaak in afdruk.css). Het wordt vlak voor
+// het afdrukken gemaakt en gaat daarna weer weg. Het scherm zelf verandert niet.
+function vragenVoorAfdruk() {
+  // De omschrijving van de aankoop staat al boven de tabel; hier alleen de keuzevragen.
+  return alleVragen().filter((v) => v.soort !== 'tekst').map((v) => {
+    let antwoord = '';
+    if (v.beantwoord) {
+      const optie = (v.opties || []).find((o) => o.sleutel === v.gekozen);
+      antwoord = optie ? optie.label : String(v.gekozen);
+    }
+    return { vraag: v.vraag, antwoord, viaVoorstel: overgenomen.has(v.sleutel) };
+  });
+}
+
 function maakPrintversie() {
   verwijderPrintversie();
   if (!uitkomst) return;
   sluitPaneel();
-  const data = uitkomst;
-  const t = data.tellers || {};
-  const n = data.niveau || {};
-  const a = data.aanschaf || {};
-  const blok = el('section', 'printversie');
+  const blok = el('div', 'printversie');
   blok.id = 'printversie';
-  blok.append(el('h2', null, 'Eisen voor digitale autonomie — ' + (a.kort || 'aankoop')));
-  blok.append(el('p', null, [a.organisatie, n.seal ? n.seal + ' (' + (n.herkomst || '') + ')' : null].filter(Boolean).join(' · ')));
-  blok.append(el('p', null, tellerRegel(t) + ' · bibliotheek ' + t.bibliotheek));
-  if (n.redenering) {
-    blok.append(el('h3', null, 'Waarom dit niveau?'));
-    blok.append(el('p', null, n.redenering));
-    if (n.waarschuwing) blok.append(bouwLetOp(n.waarschuwing));
-  }
-  if (data.dacc) blok.append(bouwDaccUitleg(data));
-  LIJSTEN.forEach((l) => {
-    const items = data[l.id] || [];
-    blok.append(el('h3', null, l.label + ' (' + items.length + ')'));
-    blok.append(el('p', 'klein', LIJST_UITLEG[l.id]));
-    items.forEach((item) => {
-      const art = el('article', 'print-eis');
-      art.append(el('h4', null, item.id + ' — ' + item.titel), eisInhoud(item, data, l.id));
-      blok.append(art);
-    });
-    if (!items.length) blok.append(el('p', null, 'Geen.'));
-  });
+  const doc = window.Afdruk.bouw(uitkomst, { vragen: vragenVoorAfdruk(), voorstel: voorstelVoorExport() });
+  blok.append(doc);
+  document.head.append(window.Afdruk.voetStijl(doc.dataset.voet));
   document.body.append(blok);
 }
 
 function verwijderPrintversie() {
   const oud = document.getElementById('printversie');
   if (oud) oud.remove();
+  const voet = document.getElementById('afdruk-voet');
+  if (voet) voet.remove();
 }
 
 function sluitExportmenu() {
