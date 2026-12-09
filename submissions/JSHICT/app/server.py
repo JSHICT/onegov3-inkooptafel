@@ -13,6 +13,8 @@ Adressen:
     GET  /static/..., /voorbeeld/..., /vendor/...   bestanden uit app/
     POST /api/uitkomst              invoer (antwoorden, scope, niveau_keuze, niveau_reden) -> uitkomst
     GET  /api/naslag                begrippen en bronnen in gewone taal (zitten ook in elke uitkomst)
+    GET  /api/ibd-processen         de IBD-lijst met kritieke processen van gemeenten, met de bron
+                                    (regels/ibd-kritieke-processen.yaml, CC BY-NC-SA 4.0)
     GET  /api/testaankopen          lijst van de testaankopen in cases/
     GET  /api/testaankopen/<naam>   de invoer van een testaankoop
     GET  /api/uitleg                wat er naar GreenPT gaat, en of het nepmodel aan staat
@@ -57,7 +59,7 @@ TEAM_DIR = APP_DIR.parent
 if str(TEAM_DIR) not in sys.path:
     sys.path.insert(0, str(TEAM_DIR))
 
-from motor import CASES_DIR, bereken, regels  # noqa: E402
+from motor import CASES_DIR, bereken, ibd, regels  # noqa: E402
 from motor.naslag import naslag  # noqa: E402
 from motor.regels import RegelFout, laad_case  # noqa: E402
 from motor.stap1 import InvoerFout  # noqa: E402
@@ -147,6 +149,9 @@ class Afhandelaar(BaseHTTPRequestHandler):
                 # De begrippen en bronnen los op te vragen. Ze zitten ook in elke uitkomst;
                 # dit adres is er voor wie ze zonder berekening wil bekijken.
                 self._json(200, naslag())
+                return
+            if pad == "/api/ibd-processen":
+                self._json(200, ibd.voor_scherm())
                 return
             if pad == "/api/testaankopen":
                 self._json(200, testaankopen())

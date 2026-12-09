@@ -206,6 +206,32 @@
    * het veld niet, dan staat er niets en verandert het document niet. */
   const BETEKENT = 'Dit betekent voor u:';
 
+  /* Het IBD-proces (blok 'ibd' in de uitkomst, alleen als de inkoper er een koos), als regels
+   * Markdown: een kop, de regels, en als laatste regel de bron met de naamsvermelding. De
+   * afdrukversie (afdruk.js) gebruikt dezelfde regels. Geen blok: geen regels. */
+  function ibdRegels(ibd) {
+    if (!ibd || !ibd.bron) return [];
+    const b = ibd.bron;
+    const r = ['## Proces volgens de IBD (ter informatie)', ''];
+    const p = ibd.proces;
+    if (p) {
+      r.push('- **Proces:** ' + p.nr + '. ' + p.proces + ' (' + p.domein + ')');
+      r.push('- **Scores van de IBD:** B ' + p.B.score + ', I ' + p.I.score + ', V ' + p.V.score +
+        ', RPO ' + p.RPO.score + ', RTO ' + p.RTO.score + ' (1 zeer laag tot 5 zeer hoog)');
+      r.push('- **Uitval (RTO):** ' + p.RTO.tekst);
+      if (ibd.melding) r.push('- ' + ibd.melding);
+    } else {
+      r.push('- **Proces:** staat niet in de lijst van de IBD.');
+    }
+    r.push('- Het niveau verandert hier niet door. Alleen als uw gemeente het proces formeel als kritiek ' +
+      'heeft aangewezen, en u dat in de toets invult, telt het mee.');
+    r.push('');
+    r.push('Bron: ' + b.uitgever + ', "' + b.naam + '", versie ' + b.versie + '. ' + b.uitleg +
+      ' Naamsvermelding: "' + b.naamsvermelding + '", licentie ' + b.licentie + ' (' + b.licentie_url + ').');
+    r.push('');
+    return r;
+  }
+
   function maakMarkdown(data) {
     const r = [];
     const aanschaf = data.aanschaf || {};
@@ -257,6 +283,8 @@
         'vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.');
     }
     r.push('');
+    // Het IBD-proces: alleen als de inkoper er een koos. Ter informatie; het niveau verandert niet.
+    ibdRegels(data.ibd).forEach((regel) => r.push(regel));
     // De DACC-indicatie: een eigen voorstel van het team, informatief. Het niveau hierboven
     // komt uit de SVB-profielen en verandert er niet door.
     const dacc = data.dacc;
@@ -533,6 +561,7 @@
     kruisverwijzingVan: kruisverwijzingVan,
     bronLeesbaar: bronLeesbaar,
     impactZin: impactZin,
+    ibdRegels: ibdRegels,
     VANAF: VANAF
   };
 

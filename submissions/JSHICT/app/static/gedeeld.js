@@ -16,7 +16,32 @@
 // Bij de B-vragen: met twee van de zeven kan de score lager uitkomen dan met de hele toets.
 const HELE_TOETS = 'Heeft u de hele classificatietoets al ingevuld? Neem dan de hoogste score over.';
 
+// De IBD-lijst met kritieke processen van gemeenten (regels/ibd-kritieke-processen.yaml). De
+// keuzes komen van de server (GET /api/ibd-processen); 'geen' is 'Staat er niet bij'. Een gekozen
+// proces verandert het niveau NIET. De vraag daarna beantwoordt de inkoper zelf: alleen 'ja' geeft
+// formeel_kritiek: true. Beide worden nooit door het model voorgesteld (NIET_VOORGESTELD).
+const IBD_GEEN = 'geen';
 const VRAGEN_TOETS = [
+  {
+    id: 'ibd_proces',
+    soort: 'ibd',
+    vraag: 'Bij welk proces hoort deze aankoop?',
+    uitleg: 'De lijst met kritieke processen van gemeenten van de IBD (BIO2). Dit verandert het niveau niet.',
+    herkomst: 'regels/ibd-kritieke-processen.yaml · IBD',
+    opties: []
+  },
+  {
+    id: 'formeel_kritiek',
+    soort: 'formeel',
+    vraag: 'Is het proces formeel aangewezen als kritiek?',
+    uitleg: 'Dat weet uw CISO. Alleen "ja" maakt het proces kritiek in de toets.',
+    herkomst: 'toets.yaml · proceskritikaliteit (formeel_kritiek)',
+    opties: [
+      { waarde: 'ja', label: 'Ja' },
+      { waarde: 'nee', label: 'Nee' },
+      { waarde: 'weet-ik-niet', label: 'Weet ik niet' }
+    ]
+  },
   {
     id: 'gevolg_72u',
     vraag: 'Wat zijn de gevolgen als het proces 72 uur stilligt?',

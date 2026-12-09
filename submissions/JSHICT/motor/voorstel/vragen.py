@@ -7,7 +7,9 @@ Alleen vragen die het scherm toont en waar het een voorstel kan neerzetten:
 - de vragen uit de vragenboom (regels/vlaggen.yaml), behalve 'afgeleid': die worden niet gesteld.
 
 Niet: de vragen over proceskritikaliteit (gevolg_72u, noodoplossing, oordeel) en B/I. Die vragen een
-oordeel van de proceseigenaar, en dat staat niet in een omschrijving van wat u koopt.
+oordeel van de proceseigenaar, en dat staat niet in een omschrijving van wat u koopt. Ook niet: bij
+welk IBD-proces de aankoop hoort (ibd_proces) en of de gemeente het proces formeel als kritiek heeft
+aangewezen (formeel_kritiek). Dat weet alleen de gemeente zelf, en het tweede kan het niveau verhogen.
 
 Het scherm kan deze lijst opvragen met GET /api/voorstel (veld 'vragen').
 
@@ -22,7 +24,8 @@ from .. import regels
 
 WAARDEN = ["ja", "nee"]
 TOETSVRAGEN_OP_HET_SCHERM = ("V3", "V5")
-NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel", "B3", "B7")  # staan op het scherm, de mens beslist
+# Staan op het scherm, de mens beslist.
+NIET_VOORGESTELD = ("ibd_proces", "formeel_kritiek", "gevolg_72u", "noodoplossing", "oordeel", "B3", "B7")
 
 
 def toetsvragen() -> list[dict]:

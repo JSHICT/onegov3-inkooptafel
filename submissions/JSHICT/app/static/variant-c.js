@@ -45,6 +45,8 @@ let nootOpen = false;          // staat de uitleg over overslaan open?
 let wijziging = '';            // wat het laatste antwoord veranderde, als zin
 let veranderd = new Set();     // welke getallen en tabbladen daardoor even oplichten
 const cache = {};              // naam -> uitkomst van een onveranderde testaankoop
+let ibdLijst = null;           // de IBD-lijst met kritieke processen (GET /api/ibd-processen)
+let formeelWeetNiet = false;   // 'weet ik niet' bij formeel_kritiek: gaat NIET naar de motor
 
 // Op een breed en hoog genoeg scherm staat alles vast op één scherm. Anders staat het onder
 // elkaar en scrolt de pagina gewoon. Dezelfde grens staat in variant-c.css.
@@ -107,17 +109,7 @@ function alleVragen() {
     vraag: 'Wat ga je aanschaffen?',
     waarde: (invoer.aanschaf && invoer.aanschaf.omschrijving) || ''
   }];
-  VRAGEN_TOETS.forEach((v) => lijstVragen.push({
-    sleutel: 'toets-' + v.id,
-    soort: 'toets',
-    id: v.id,
-    vraag: v.vraag,
-    uitleg: v.uitleg,
-    noot: v.noot,
-    opties: v.opties.map((o) => ({ sleutel: o.waarde, waarde: o.waarde, label: o.label })),
-    beantwoord: v.id in (invoer.antwoorden || {}),
-    gekozen: (invoer.antwoorden || {})[v.id]
-  }));
+  VRAGEN_TOETS.forEach((v) => lijstVragen.push(toetsVraag(v)));
   ((uitkomst && uitkomst.vragen) || []).forEach((v) => {
     const scope = invoer.scope || {};
     const beantwoord = v.vlag in scope;
@@ -144,6 +136,45 @@ function alleVragen() {
   return lijstVragen;
 }
 
+// Het gekozen IBD-proces, of null (niets gekozen of 'Staat er niet bij').
+function ibdProces() {
+  const nr = invoer && invoer.ibd_proces;
+  if (nr == null || nr === IBD_GEEN || !ibdLijst) return null;
+  return ibdLijst.processen.find((p) => p.nr === nr) || null;
+}
+
+// Eén vraag uit VRAGEN_TOETS zoals het scherm hem toont. Twee vragen zijn anders dan de toets:
+// het IBD-proces (een keuzelijst, staat in invoer.ibd_proces) en formeel_kritiek (alleen 'ja'
+// geeft true; 'weet ik niet' gaat niet naar de motor).
+function toetsVraag(v) {
+  const antwoorden = invoer.antwoorden || {};
+  const proces = ibdProces();
+  const basis = { sleutel: 'toets-' + v.id, soort: v.soort || 'toets', id: v.id, vraag: v.vraag,
+    uitleg: v.uitleg, noot: v.noot };
+  if (v.soort === 'ibd') {
+    const opties = ((ibdLijst && ibdLijst.processen) || []).map((p) => (
+      { sleutel: String(p.nr), waarde: p.nr, label: p.nr + '. ' + p.proces, groep: p.domein }));
+    opties.push({ sleutel: IBD_GEEN, waarde: IBD_GEEN, label: 'Staat er niet bij' });
+    const beantwoord = invoer.ibd_proces != null;
+    return Object.assign(basis, { opties, beantwoord, gekozen: beantwoord ? String(invoer.ibd_proces) : undefined,
+      melding: proces && ibdLijst ? ibdLijst.melding : null });
+  }
+  const opties = v.opties.map((o) => ({ sleutel: o.waarde, waarde: o.waarde, label: o.label }));
+  if (v.soort === 'formeel') {
+    const w = antwoorden.formeel_kritiek;
+    const gekozen = w === true ? 'ja' : (w === false ? 'nee' : (formeelWeetNiet ? 'weet-ik-niet' : undefined));
+    return Object.assign(basis, { opties, beantwoord: gekozen !== undefined, gekozen,
+      melding: proces && ibdLijst ? ibdLijst.melding : null });
+  }
+  // Bij de uitvalvraag: wat de IBD voor het gekozen proces noemt. Alleen een hint, geen antwoord.
+  let hint = v.id === 'B3' && proces ? 'De IBD noemt voor dit proces: ' + proces.RTO.tekst + '.' : null;
+  // In de toets gaat het oordeel van de proceseigenaar vóór de formele aanwijzing.
+  if (v.id === 'oordeel' && antwoorden.formeel_kritiek === true) {
+    hint = 'U gaf aan dat het proces formeel als kritiek is aangewezen. Dit oordeel gaat in de toets voor: kies dan Kritiek.';
+  }
+  return Object.assign(basis, { opties, hint, beantwoord: v.id in antwoorden, gekozen: antwoorden[v.id] });
+}
+
 function eersteOpen(vragen) {
   const open = vragen.find((v) => !v.beantwoord);
   return open ? open.sleutel : null;
@@ -155,8 +186,10 @@ function eersteOpen(vragen) {
 const OVERSLAAN = {
   scope: 'Overslaan telt als "weet ik niet". Wij zetten de eisen die daarvan afhangen bij Controleren.',
   toets: 'Overslaan telt als "weet ik niet". Kan het antwoord het niveau zwaarder maken, dan rekenen wij met het zwaardere niveau tot u het weet.',
+  formeel: 'Overslaan telt als "weet ik niet". Dan gaat de toets verder met de vraag over 72 uur stilliggen.',
+  ibd: 'Overslaan laat deze vraag open. Het niveau verandert er niet door.',
   // Een vraag zonder 'weet ik niet' (de B-vragen): overslaan laat hem open.
-  open: 'Overslaan laat deze vraag open. Zolang het antwoord ontbreekt, rekenen wij met het zwaardere niveau.'
+  open:'Overslaan laat deze vraag open. Zolang het antwoord ontbreekt, rekenen wij met het zwaardere niveau.'
 };
 
 function weetNiet(v) {
@@ -177,6 +210,15 @@ function kiesAntwoord(v, optie, blijf) {
   eigenAntwoord(v.sleutel, optie);   // zelf gekozen: geen voorstel (meer)
   if (v.soort === 'toets') {
     invoer.antwoorden = Object.assign({}, invoer.antwoorden, { [v.id]: optie.sleutel });
+  } else if (v.soort === 'ibd') {
+    invoer.ibd_proces = optie.waarde;   // alleen ter informatie: het niveau verandert niet
+  } else if (v.soort === 'formeel') {
+    // Alleen wat de inkoper zelf kiest. 'Weet ik niet' zet niets: dan vraagt de toets door.
+    const antwoorden = Object.assign({}, invoer.antwoorden);
+    delete antwoorden.formeel_kritiek;
+    formeelWeetNiet = optie.sleutel === 'weet-ik-niet';
+    if (!formeelWeetNiet) antwoorden.formeel_kritiek = optie.sleutel === 'ja';
+    invoer.antwoorden = antwoorden;
   } else if (v.soort === 'scope') {
     invoer.scope = Object.assign({}, invoer.scope, { [v.vlag]: optie.waarde });
   }
@@ -280,6 +322,39 @@ function bouwRij(v, nr) {
   return rij;
 }
 
+// De procesvraag: 18 keuzes passen niet als rondjes. Een keuzelijst, gegroepeerd op domein.
+function bouwProceslijst(v, legendaId) {
+  const lijst = el('select', 'utrecht-select utrecht-select--html-select ibd-keuze');
+  lijst.id = 'veld-' + v.sleutel;
+  lijst.setAttribute('aria-labelledby', legendaId);
+  const leeg = el('option', null, 'Kies een proces');
+  leeg.value = '';
+  leeg.disabled = true;
+  lijst.append(leeg);
+  const groepen = new Map();
+  v.opties.forEach((o) => {
+    const o2 = el('option', null, o.label);
+    o2.value = o.sleutel;
+    if (!o.groep) { lijst.append(o2); return; }
+    if (!groepen.has(o.groep)) {
+      const g = el('optgroup');
+      g.label = o.groep;
+      groepen.set(o.groep, g);
+      lijst.append(g);
+    }
+    groepen.get(o.groep).append(o2);
+  });
+  // 'Staat er niet bij' achteraan, na de groepen.
+  const geen = [...lijst.children].find((x) => x.value === IBD_GEEN);
+  if (geen) lijst.append(geen);
+  lijst.value = v.beantwoord ? v.gekozen : '';
+  lijst.addEventListener('change', () => {
+    const optie = v.opties.find((o) => o.sleutel === lijst.value);
+    if (optie) kiesAntwoord(v, optie, true);
+  });
+  return lijst;
+}
+
 // De vraag die openstaat: groot, met de keuzes. De vraag zelf is de legenda van de groep
 // (of het label van het tekstveld), zoals de formulierrichtlijnen van NL Design System vragen.
 function bouwOpen(v, nr) {
@@ -316,10 +391,13 @@ function bouwOpen(v, nr) {
     groep.append(legenda);
     if (v.uitleg) groep.append(el('p', 'utrecht-form-field-description stap-uitleg', v.uitleg));
     if (v.noot) groep.append(el('p', 'utrecht-form-field-description stap-uitleg stap-toetsnoot', v.noot));
+    if (v.hint) groep.append(el('p', 'utrecht-form-field-description stap-uitleg stap-ibd', v.hint));
+    if (v.melding) groep.append(el('p', 'utrecht-form-field-description stap-uitleg stap-ibd', v.melding));
     // De keuzes staan naast elkaar als dat past: dan blijft de open vraag laag en zijn er
     // meer andere vragen te zien.
     const rooster = el('div', 'keuze-rooster');
-    v.opties.forEach((optie) => {
+    if (v.soort === 'ibd') rooster.append(bouwProceslijst(v, legenda.id));
+    else v.opties.forEach((optie) => {
       const veld = el('div', 'utrecht-form-field utrecht-form-field--radio keuze');
       const rondje = el('input', 'utrecht-radio-button utrecht-radio-button--html-input');
       rondje.type = 'radio';
@@ -359,7 +437,7 @@ function bouwOpen(v, nr) {
   if (v.soort !== 'tekst') {
     // Wat overslaan doet, staat achter een i-knop: zo blijft de open vraag kort. De knop
     // klapt de uitleg eronder open en dicht (geen tooltip: werkt ook met het toetsenbord).
-    const noot = el('p', 'stap-noot', weetNiet(v) ? OVERSLAAN[v.soort] : OVERSLAAN.open);
+    const noot = el('p', 'stap-noot', v.soort === 'ibd' ? OVERSLAAN.ibd : (weetNiet(v) ? OVERSLAAN[v.soort] : OVERSLAAN.open));
     noot.id = 'noot-overslaan';
     noot.hidden = !nootOpen;
     const info = el('button', 'info-knop');
@@ -1309,6 +1387,7 @@ async function kies(naam) {
     openStap = naam === VOORBEELD || naam === NIEUW ? 'aanschaf' : undefined;
     blad = 1;
     nootOpen = false;
+    formeelWeetNiet = false;
     wisVoorstellen();
     wijziging = '';
     veranderd = new Set();
@@ -1747,6 +1826,12 @@ async function start() {
   } catch (fout) {
     melding(GEEN_MOTOR, true);
     return;
+  }
+  // De IBD-lijst voor de procesvraag. Lukt dat niet, dan heeft die vraag alleen 'Staat er niet bij'.
+  try {
+    ibdLijst = await api('/api/ibd-processen');
+  } catch (fout) {
+    ibdLijst = null;
   }
   vulKeuzelijst($('#keuze-case'), true);
 

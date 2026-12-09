@@ -5,13 +5,15 @@ Invoer (een dict, of een YAML-bestand in cases/):
     antwoorden                antwoorden op de classificatietoets, plat
     scope                     vlag -> true / false / null (null = weet ik niet)
     niveau_keuze, niveau_reden  eigen SEAL-keuze; de reden is dan verplicht
+    ibd_proces                nummer uit regels/ibd-kritieke-processen.yaml, of 'geen'. Alleen
+                              ter informatie: het niveau verandert er NIET door (motor/ibd.py)
 """
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from . import regels
+from . import ibd, regels
 from .dacc import indicatie as dacc_indicatie
 from .naslag import naslag
 from .niveau import bepaal
@@ -19,14 +21,23 @@ from .selectie import selecteer
 from .stap1 import InvoerFout, profiel
 from .vragen import effectieve_scope
 
-TOEGESTAAN = {"naam", "aanschaf", "antwoorden", "scope", "niveau_keuze", "niveau_reden", "toelichting"}
+TOEGESTAAN = {"naam", "aanschaf", "antwoorden", "scope", "niveau_keuze", "niveau_reden", "toelichting",
+              "ibd_proces"}
 
 
 def bereken(invoer: dict, nu: datetime | None = None) -> dict:
     vreemd = set(invoer) - TOEGESTAAN
     if vreemd:
         raise InvoerFout(f"onbekende velden in de invoer: {sorted(vreemd)}")
+    uit = _bereken(invoer, nu)
+    # Het IBD-proces komt er pas NA de berekening bij: het kan dus niets aan het niveau of de
+    # selectie veranderen. Zonder keuze komt er geen blok bij (de uitkomsten in uitkomsten/ blijven gelijk).
+    if invoer.get("ibd_proces") is not None:
+        uit["ibd"] = ibd.gekozen(invoer["ibd_proces"])
+    return uit
 
+
+def _bereken(invoer: dict, nu: datetime | None) -> dict:
     # stap 1
     prof = profiel(invoer.get("antwoorden") or {}, invoer.get("naam") or "aankoop")
     feiten, herkomst, getoond = effectieve_scope(invoer.get("scope") or {}, prof)

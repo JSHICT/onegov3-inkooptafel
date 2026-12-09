@@ -1374,6 +1374,11 @@ p.stap-herkomst { margin: 2px 0 0; }
 /* De zin bij de B-vragen over de hele classificatietoets: klein, onder de uitleg. */
 .stap-toetsnoot { font-size: 0.85rem; font-style: italic; }
 
+/* De IBD-lijst (kritieke processen): een keuzelijst over de hele breedte, en de melding of hint
+   eronder als een smalle balk met een streep links. */
+.ibd-keuze { inline-size: 100%; max-inline-size: 100%; }
+.stap-ibd { border-inline-start: 3px solid currentColor; padding-inline-start: 8px; font-size: 0.9rem; }
+
 /* 'Nieuwe aankoop': naam en organisatie, twee korte velden naast elkaar boven de omschrijving. */
 .naam-velden { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 8px; }
 .naam-veld { margin: 0; min-width: 0; }

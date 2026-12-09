@@ -216,6 +216,16 @@
     const h = hoofdstuk('2', 'Het niveau en waarom');
     if (n.waarschuwing) h.append(letOp(n.waarschuwing));
     h.append(el('p', null, n.redenering || 'Het niveau is nog niet bepaald.'));
+    // Het IBD-proces (als de inkoper er een koos), met de naamsvermelding. Dezelfde zinnen als in
+    // de Markdown (ibdRegels in export.js): een kop, de regels, en de bron klein eronder.
+    const ibd = global.Export.ibdRegels(data.ibd).filter((r) => r);
+    if (ibd.length) {
+      h.append(el('h3', null, ibd[0].replace(/^#+\s*/, '')));
+      const lijst = el('ul');
+      ibd.slice(1, -1).forEach((r) => lijst.append(el('li', null, r.replace(/^- /, '').replace(/\*\*/g, ''))));
+      h.append(lijst);
+      h.append(el('p', 'afdruk-noot', ibd[ibd.length - 1]));
+    }
     if (d) {
       const status = String(d.status || 'eigen voorstel');
       h.append(el('h3', null, 'DACC-indicatie (' + status.split(',')[0] + ', informatief)'));

@@ -1,0 +1,181 @@
+# Kritieke processen van gemeenten volgens de IBD (BIO2).
+#
+# Bron: Informatiebeveiligingsdienst voor gemeenten (IBD), 'Lijst kritieke processen gemeente
+# BIO2', versie 1.1, tabblad 'Kritieke processen' (17 processen).
+#
+# Naamsvermelding, zoals het Colofon vraagt: "Vereniging van Nederlandse Gemeenten /
+# Informatiebeveiligingsdienst voor gemeenten", licentie onder: CC BY-NC-SA 4.0
+# (http://creativecommons.org/licenses/by-nc-sa/4.0).
+#
+# DIT BESTAND valt daarom ook onder CC BY-NC-SA 4.0, en niet onder CC BY 4.0 zoals de andere
+# regels in deze map. Het is een bewerking: alleen de 17 kritieke processen, met nummer, domein,
+# proces en de scores. De kolom 'Informatiesystemen', de lange toelichtingen, de scenario's en het
+# tabblad 'overige processen' zijn NIET overgenomen.
+#
+# Uit het tabblad Uitleg: "Het is een voorbeeld, het kan zijn dat er nog meer domeinen en
+# processen zijn die kritiek zijn." en "Deze tabel is een vertrekpunt voor de CISO om te bespreken
+# met het bestuur en management, proceseigenaren van de gemeente."
+#
+# Hoe de tool dit gebruikt: de inkoper kiest bij welk proces de aankoop hoort. Dat verandert het
+# niveau NIET. Het scherm zegt dan dat de IBD het proces kritiek noemt en vraagt of de gemeente het
+# formeel als kritiek heeft aangewezen; dat antwoord geeft de inkoper zelf (formeel_kritiek in de
+# classificatietoets). Bij de vraag over uitval toont het scherm de RTO hieronder als hint.
+#
+# Scores: 1 zeer laag, 2 laag, 3 midden, 4 hoog, 5 zeer hoog, zoals in de bron. Noemt de bron twee
+# scores (bijvoorbeeld 'zeer hoog rond betaaldag, midden op andere momenten'), dan staat hier de
+# hoogste. Dat zegt de IBD zelf bij proces 13: "neem de hoogste score (laagste waarde) over". De
+# tekst noemt dan beide. RPO is hoeveel gegevens verloren mogen gaan, RTO hoe snel het weer moet
+# werken. De korte teksten zijn door het team ingekort (hooguit 12 woorden).
+
+bron:
+  naam: Lijst kritieke processen gemeente BIO2
+  versie: "1.1"
+  uitgever: Informatiebeveiligingsdienst voor gemeenten (IBD)
+  naamsvermelding: Vereniging van Nederlandse Gemeenten / Informatiebeveiligingsdienst voor gemeenten
+  licentie: CC BY-NC-SA 4.0
+  licentie_url: http://creativecommons.org/licenses/by-nc-sa/4.0
+  uitleg: >-
+    Het is een voorbeeld en een vertrekpunt voor de CISO: het kan zijn dat er nog meer processen
+    kritiek zijn.
+
+melding: >-
+  De IBD noemt dit proces kritiek (BIO2). Vraag uw CISO of uw gemeente het formeel als kritiek
+  heeft aangewezen.
+
+processen:
+  - nr: 1
+    domein: Burgerzaken
+    proces: Verwerken aanvraag rijbewijzen en reisdocumenten
+    B: {score: 4, tekst: "hoog voor reisdocumenten, midden voor rijbewijzen"}
+    I: {score: 4, tekst: "fouten of vervalsing kunnen tot identiteitsfraude leiden"}
+    V: {score: 4, tekst: "aanvragen bevatten gevoelige gegevens"}
+    RPO: {score: 3, tekst: "midden"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 2
+    domein: Burgerzaken
+    proces: Bijhouden BRP (bijvoorbeeld registratie van geboorte en overlijden)
+    B: {score: 3, tekst: "weinig ruimte voor uitval, 2 dagen herstel"}
+    I: {score: 5, tekst: "fouten hebben ernstige juridische en administratieve gevolgen"}
+    V: {score: 4, tekst: "bevat persoonsgegevens"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 2, tekst: "max 2 dagen uitval, herstel binnen 1 werkdag"}
+  - nr: 3
+    domein: Sociale zaken en werkgelegenheid
+    proces: Bijstandsverlening
+    B: {score: 4, tekst: "midden tot hoog, nodig voor kwetsbare burgers"}
+    I: {score: 4, tekst: "nauwkeurigheid is essentieel, fraude ligt op de loer"}
+    V: {score: 5, tekst: "zeer gevoelige gegevens van kwetsbare burgers"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 4
+    domein: Sociale zaken en werkgelegenheid
+    proces: Uitbetalen uitkeringen en verstrekken voorschotten
+    B: {score: 5, tekst: "zeer hoog rond betaaldag, anders midden tot hoog"}
+    I: {score: 5, tekst: "fouten geven onjuiste betalingen"}
+    V: {score: 4, tekst: "gevoelige gegevens van kwetsbare burgers"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 5
+    domein: Sociale zaken en werkgelegenheid
+    proces: Jeugdzorg
+    B: {score: 4, tekst: "uitval moet snel worden opgelost"}
+    I: {score: 5, tekst: "fouten hebben ernstige juridische en maatschappelijke gevolgen"}
+    V: {score: 5, tekst: "zeer gevoelige gegevens over minderjarigen en gezinnen"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 6
+    domein: Sociale zaken en werkgelegenheid
+    proces: Wmo-aanvragen
+    B: {score: 3, tekst: "uitval vertraagt ondersteuning, niet direct levensbedreigend"}
+    I: {score: 4, tekst: "fouten geven verkeerde besluiten over ondersteuning"}
+    V: {score: 4, tekst: "persoonlijke en medische gegevens"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 7
+    domein: Openbare orde en veiligheid
+    proces: "Veiligheid in het sociaal domein: huiselijk geweld en personen met verward of onbegrepen gedrag"
+    B: {score: 4, tekst: "uitval kan tot levensbedreigende situaties leiden"}
+    I: {score: 4, tekst: "gegevens moeten kloppen om mensen goed te helpen"}
+    V: {score: 5, tekst: "bijzondere persoonsgegevens"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies"}
+    RTO: {score: 4, tekst: "max 4 uur uitval, herstel in 1 uur"}
+  - nr: 8
+    domein: Openbare orde en veiligheid
+    proces: Ondersteunen bij calamiteiten in de openbare ruimte en handhaven op straat
+    B: {score: 4, tekst: "hoog voor toezicht, midden voor beleid"}
+    I: {score: 4, tekst: "gegevens moeten kloppen voor de juiste beslissingen"}
+    V: {score: 4, tekst: "camerabeelden met persoonsgegevens"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies (toezicht)"}
+    RTO: {score: 4, tekst: "max 4 uur uitval, herstel in 1 uur (toezicht)"}
+  - nr: 9
+    domein: Openbare orde en veiligheid
+    proces: Crisismanagement
+    B: {score: 5, tekst: "essentieel voor veiligheid tijdens crises"}
+    I: {score: 5, tekst: "fouten geven verwarring tijdens crises"}
+    V: {score: 4, tekst: "sommige informatie is veiligheidsgevoelig"}
+    RPO: {score: 5, tekst: "hooguit 1 uur dataverlies"}
+    RTO: {score: 5, tekst: "bij crisis max 1 uur uitval, anders 1 dag"}
+  - nr: 10
+    domein: Bedrijfsvoering
+    proces: Communicatie
+    B: {score: 5, tekst: "snelle, betrouwbare communicatie is cruciaal tijdens een crisis"}
+    I: {score: 4, tekst: "miscommunicatie geeft verwarring of verkeerde beslissingen"}
+    V: {score: 4, tekst: "informatie moet veilig gedeeld kunnen worden"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies (actieve kanalen)"}
+    RTO: {score: 5, tekst: "bij crisis max 1 uur uitval, anders 1 dag"}
+  - nr: 11
+    domein: Fysieke leefomgeving
+    proces: Beheren operationele technologie (OT) openbare ruimte
+    B: {score: 4, tekst: "uitval kan tot chaotische situaties leiden"}
+    I: {score: 4, tekst: "gegevens moeten kloppen om OT te laten werken"}
+    V: {score: 4, tekst: "gevoelige informatie over OT en beheer"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies"}
+    RTO: {score: 4, tekst: "max 4 uur uitval, herstel in 1 uur"}
+  - nr: 12
+    domein: Burgerzaken
+    proces: Organiseren verkiezingen
+    B: {score: 4, tekst: "hoog wanneer er verkiezingen zijn"}
+    I: {score: 5, tekst: "kieslijsten, stempassen en uitslag moeten kloppen"}
+    V: {score: 5, tekst: "het kiesgeheim moet gewaarborgd zijn"}
+    RPO: {score: 5, tekst: "op cruciale momenten hooguit 1 uur dataverlies, anders 4"}
+    RTO: {score: 5, tekst: "op cruciale momenten max 1 uur uitval, anders 4"}
+  - nr: 13
+    domein: Bedrijfsvoering
+    proces: I&A/ICT-proces
+    B: {score: 5, tekst: "cruciaal voor alle processen van de organisatie"}
+    I: {score: 5, tekst: "zeer belangrijk voor bedrijfsvoering en rapportage"}
+    V: {score: 5, tekst: "gevoelige informatie over IT-infrastructuur en beveiliging"}
+    RPO: {score: 5, tekst: "kritieke systemen hooguit 1 uur dataverlies, overige 4"}
+    RTO: {score: 5, tekst: "kritieke systemen max 1 uur uitval"}
+  - nr: 14
+    domein: Bedrijfsvoering
+    proces: Personeelszaken en salarisproces
+    B: {score: 4, tekst: "salarissen moeten op tijd worden betaald"}
+    I: {score: 4, tekst: "fouten geven onjuiste salarisbetalingen"}
+    V: {score: 5, tekst: "gevoelige persoonsgegevens van medewerkers"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 15
+    domein: Bedrijfsvoering
+    proces: Innen gemeentelijke belastingen
+    B: {score: 2, tekst: "inkomstenbron, komt niet op dagen aan"}
+    I: {score: 5, tekst: "fouten geven grote financiële verliezen"}
+    V: {score: 3, tekst: "vooral de persoonsgegevens zijn gevoelig"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 16
+    domein: Bedrijfsvoering
+    proces: Bezwaarschriften belastingen
+    B: {score: 2, tekst: "enigszins flexibel binnen de termijnen van de Awb"}
+    I: {score: 4, tekst: "nauwkeurigheid is belangrijk voor de afwikkeling"}
+    V: {score: 4, tekst: "gevoelige gegevens over belastingbetalers"}
+    RPO: {score: 4, tekst: "hooguit 4 uur dataverlies"}
+    RTO: {score: 3, tekst: "max 1 dag uitval, herstel in uren"}
+  - nr: 17
+    domein: Fysieke leefomgeving
+    proces: Vergunningverlening bouwprojecten, ontheffingen en vergunningen
+    B: {score: 2, tekst: "wettelijke termijnen van minimaal enkele weken"}
+    I: {score: 5, tekst: "fouten geven vertraging en juridische problemen"}
+    V: {score: 4, tekst: "vergunningsgegevens zijn deels vertrouwelijk"}
+    RPO: {score: 2, tekst: "hooguit 24 uur dataverlies"}
+    RTO: {score: 2, tekst: "max 2 dagen uitval, herstel binnen 1 werkdag"}
