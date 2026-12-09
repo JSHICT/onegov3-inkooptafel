@@ -129,12 +129,22 @@
     return blok;
   }
 
+  // Het logo boven aan de voorpagina, klein. De maat staat in sovra.css (.afdruk-merk).
+  function merk() {
+    const logo = document.createElement('img');
+    logo.className = 'afdruk-merk';
+    logo.src = 'merk/sovra-navy.png';
+    logo.alt = 'SOVRA';
+    return logo;
+  }
+
   function voorpagina(data, datum) {
     const t = data.tellers || {};
     const n = data.niveau || {};
     const a = data.aanschaf || {};
     const meta = data.meta || {};
     const pagina = el('section', 'afdruk-voorpagina');
+    pagina.append(merk());
     pagina.append(el('p', 'afdruk-soort', 'Advies voor de inkooptafel'));
     pagina.append(el('h1', null, 'Eisen voor digitale autonomie'));
     pagina.append(el('p', 'afdruk-aankoop', a.kort || data.naam || 'Aankoop'));
@@ -168,7 +178,7 @@
     const voet = el('div', 'afdruk-colofon');
     // De regels hebben geen versienummer. Staat er later een in de uitkomst, dan komt het hier.
     const versie = meta.regels_versie || meta.versie;
-    voet.append(el('p', null, 'Gemaakt met Inkooptafel · ' +
+    voet.append(el('p', null, 'Gemaakt met SOVRA · ' +
       (versie ? 'regels versie ' + versie : 'regels en bibliotheek van ' + t.bibliotheek + ' eisen, stand van ' + datumVoluit(datum))));
     if (meta.let_op) voet.append(el('p', null, meta.let_op));
     pagina.append(voet);
@@ -336,7 +346,7 @@
     const a = data.aanschaf || {};
     const doc = el('article', 'afdruk');
     doc.lang = 'nl';
-    doc.dataset.voet = `Inkooptafel · ${a.kort || 'aankoop'} · ${datumVoluit(datum)}`;
+    doc.dataset.voet = `SOVRA · ${a.kort || 'aankoop'} · ${datumVoluit(datum)}`;
     doc.append(voorpagina(data, datum));
     doc.append(hoofdstukAankoop(data, o.vragen));
     doc.append(hoofdstukNiveau(data));
@@ -382,6 +392,7 @@
     doc.dataset.voet = `Vragenlijst voor leveranciers · ${naam} · ${datumVoluit(datum)}`;
 
     const pagina = el('section', 'afdruk-voorpagina');
+    pagina.append(merk());
     pagina.append(el('p', 'afdruk-soort', 'Uitvraag aan leveranciers'));
     pagina.append(el('h1', null, 'Vragenlijst voor leveranciers'));
     pagina.append(el('p', 'afdruk-aankoop', naam));
@@ -402,7 +413,7 @@
       document.createTextNode(' Deze afdruk is om te lezen; uw antwoorden lezen wij uit het bestand.'));
     pagina.append(slotVoor);
     const colofon = el('div', 'afdruk-colofon');
-    colofon.append(el('p', null, 'Gemaakt met Inkooptafel. In deze lijst staan alleen de eisen voor het bestek.'));
+    colofon.append(el('p', null, 'Gemaakt met SOVRA. In deze lijst staan alleen de eisen voor het bestek.'));
     pagina.append(colofon);
     doc.append(pagina);
 

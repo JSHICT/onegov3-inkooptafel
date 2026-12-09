@@ -1,0 +1,47 @@
+/* SOVRA — de huisstijl van de tool: de kleuren van het logo en de kop met het logo.
+ *
+ * Dit bestand wordt na de opmaak van het scherm geladen en zet alleen de kleuren van het merk.
+ * De betekenis van de andere kleuren blijft zoals hij was: oker is wat de mens beslist, paars is
+ * wat het model voorstelt. Die twee staan hier niet in en veranderen niet.
+ *
+ * Contrast, gemeten volgens WCAG 2 (AA vraagt 4,5:1 voor tekst en 3:1 voor grote tekst en vlakken):
+ *   wit op navy (kopbalk, logo)            16,9:1
+ *   titanium op navy (ondertitel)           6,6:1
+ *   navy op wit (grote getallen)           16,9:1
+ *   navy op lichtblauw #e8f1fb             14,8:1
+ *   werkblauw #0f4a94 op wit                8,7:1   (knoppen, links, actieve tab: ongewijzigd)
+ *   werkblauw #0f4a94 op #dbe8f7            7,0:1
+ *
+ * Waarom de knoppen en links niet het blauw van het logo krijgen: dat blauw (#2563eb) haalt op wit
+ * 5,2:1, maar op de lichtblauwe contextbalk 4,2:1. Dat is te weinig voor gewone tekst. Het blauw
+ * van het logo is daarom alleen de lijn onder de kopbalk. Teal (3,7:1 op wit) en titanium (2,6:1
+ * op wit) zijn te licht voor tekst op wit en worden daar niet gebruikt.
+ */
+
+:root {
+  --sovra-navy: #0b1d36;
+  --sovra-blauw: #2563eb;
+  --sovra-teal: #0d9488;
+  --sovra-titanium: #94a3b8;
+
+  --kop: var(--sovra-navy);            /* de kopbalk */
+  --regel-donker: var(--sovra-navy);   /* de grote getallen, en een knop waar de muis op staat */
+}
+
+.variant-c { --utrecht-backdrop-background-color: var(--sovra-navy); }
+
+/* ---------- de kop: het logo, de ondertitel, en één lijn in het blauw van het logo ---------- */
+
+.kopbalk { box-shadow: inset 0 -3px 0 var(--sovra-blauw); }   /* een schaduw naar binnen: de hoogte van de balk blijft gelijk */
+.kop-naam { align-items: center; gap: 4px 16px; }
+.kopbalk h1, .kop-merk { margin: 0; line-height: 0; }
+.kop-logo { display: block; height: 22px; width: auto; }
+.kopbalk .ondertitel { color: var(--sovra-titanium); line-height: 1.2; }
+
+@media (max-width: 700px) {
+  .kop-logo { height: 18px; }
+}
+
+/* ---------- op papier: klein logo boven aan de voorpagina ---------- */
+
+.afdruk-merk { display: block; align-self: flex-start; height: 5mm; width: auto; margin: 0 0 10mm; }
