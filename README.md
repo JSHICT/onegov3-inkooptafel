@@ -4,54 +4,95 @@ Gebaseerd op de starter govtechnl/onegov3-inkooptafel.
 
 Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
 
-**Status: plan, at the start of day 1.** This README describes what team JSHICT intends to
-build. Apart from the starter code inherited from govtechnl/onegov3-inkooptafel, nothing in
-this repository is our own work yet, and nothing here is claimed to work. Fields we do not
-know yet say "nog in te vullen" and are filled in as the work lands.
+**Status: working at the end of day 1.** What is done and what is not:
 
-## What it does (planned)
+| Done | Not done |
+|---|---|
+| Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have a worked-out scope condition (see *Assumptions*) |
+| Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
+| Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
+| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
+| 140 tests (121 for the engine, server and explanation, 19 for the written-out outcomes) | |
 
-Takes a SEAL level and the scope of a procurement (a handful of yes/no questions a buyer can
-answer) and returns a focused requirement set: every selected requirement with its public
-source, and every requirement left out with a reason in plain Dutch.
+## What it does
 
-The deliverable is a justified list, not a score. Requirements that follow from law stay in;
-requirements that do not fit this purchase drop out with the reason attached.
+1. The buyer answers a few questions from the "classificatietoets" and seven yes/no/don't-know questions about the service.
+2. The engine derives an SVB profile and an indicative SEAL level (the buyer may choose another level, only with a reason).
+3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
+4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is.
+5. No decision is made by a language model; the optional explanation only describes the result.
 
 ## Run it
 
-Nog in te vullen. We have not written any tool of our own yet.
+Requirements: Python 3.13 (the starter tooling asks for 3.10 or newer; we only tested 3.13),
+`pyyaml` and `jsonschema` (the same two the
+starter tooling needs), and `pytest` for the tests. No other packages; the server uses the Python
+standard library.
 
-The starter's optional Python tooling can be run as documented in
-[tooling/README.md](tooling/README.md); `inkooptafel/selectie.py` (step 03, SEAL level plus
-scope to a focused set) is starter code, not ours. One example command per demo case is added
-here once our own version runs.
+```bash
+pip install pyyaml jsonschema pytest
+cd submissions/JSHICT
+
+python app/server.py                        # the screen: http://127.0.0.1:8000/  (--port 8010 if 8000 is taken)
+python -m motor cases/ggd-forensisch.yaml --json   # one purchase, full outcome as JSON
+python -m motor --alle                      # all eight purchases as one table
+python -m pytest tests                      # the tests
+```
+
+The server listens on 127.0.0.1 only. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
 
 ## Where the rules live
 
-No decision is to be made by a language model (M4, X1).
+**No decision is in a prompt or made by a language model (M4).** Every choice the engine makes
+comes from these files in [submissions/JSHICT/regels/](submissions/JSHICT/regels/); the code in
+`motor/` only reads them. Explained for non-programmers in [regels/LEESMIJ.md](submissions/JSHICT/regels/LEESMIJ.md).
 
-- Scope vocabulary: nog in te vullen
-- Rules (`applies_when` + reason): nog in te vullen
-- Tests: nog in te vullen (command: nog in te vullen)
+- [`vlaggen.yaml`](submissions/JSHICT/regels/vlaggen.yaml): the scope vocabulary, the questions about the service, and when a follow-up question appears.
+- [`voorwaarden.yaml`](submissions/JSHICT/regels/voorwaarden.yaml): per requirement the condition (`applies_when`), the reason when it drops out, who arranges it, and the quote it rests on.
+- [`extra-eisen.yaml`](submissions/JSHICT/regels/extra-eisen.yaml): one requirement of our own from law (AVG article 28, processor agreement), with its condition.
+- [`niveau.yaml`](submissions/JSHICT/regels/niveau.yaml): from the classification to SVB profile A/B/C and indicative SEAL-2/3/4, each rule with its quote.
+- [`ai.yaml`](submissions/JSHICT/regels/ai.yaml) and [`prompts/uitleg.md`](submissions/JSHICT/regels/prompts/uitleg.md): settings and prompt for the explanation only; they cannot change the selection.
 
-Starter material we build on: `data/svb-maatregelen.yaml`, `data/sources.yaml`,
-`data/toets.yaml` and the schemas in `data/schemas/`.
+The requirement texts and sources come unchanged from the starter: `data/svb-maatregelen.yaml`,
+`data/sources.yaml`, `data/toets.yaml` and the schemas in `data/schemas/`. Step 1, the
+classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
+
+Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
+from `submissions/JSHICT`: 140 tests. They check among other things that every requirement is in
+exactly one list, that every left-out requirement has a reason, that the same input gives the same
+output, and that the outcome never changes through the explanation.
 
 ## Worked cases
 
-Planned: at least two cases of different scope (M1), taken from the starter's
-[cases/](cases/) folder. Which cases, and where their output lands: nog in te vullen.
+The eight purchases are in [submissions/JSHICT/cases/](submissions/JSHICT/cases/); their outcomes,
+as Markdown and JSON, with a summary table, are in
+[submissions/JSHICT/uitkomsten/LEESMIJ.md](submissions/JSHICT/uitkomsten/LEESMIJ.md).
+
+M1, two cases of different scope: the BAG application of Purmerend (`bag-purmerend-seal3`) and
+the forensic application of the GGD (`ggd-forensisch`) both come out at SEAL-3, so the level does
+not separate them. Their scope does:
+
+| Purchase | Level | "Bestek" | "Actielijst" | "Controleren" | Left out by level | Left out by scope |
+|---|---|---:|---:|---:|---:|---:|
+| BAG application | SEAL-3 | 38 | 21 | 0 | 41 | 14 |
+| Forensic application (GGD) | SEAL-3 | 37 | 19 | 10 | 41 | 7 |
+
+Seven requirements stay for the GGD and drop out for the BAG (SVB-B-DS-02, B-DS-06, B-DS-09,
+B-OS-01, B-OS-21, B-TS-06, B-TS-12), each with the reason in the BAG outcome; none goes the other
+way. Numbers from `python -m motor --alle`; a test (`tests/test_motor.py`) checks the seven.
 
 ## GreenPT
 
-Planned use: a plain-language explanation of the outcome for the buyer. Not for the SEAL
-level, not for the classification, not for the selection.
+Used for: a plain-language explanation of the outcome for the buyer. Not for the SEAL
+level, not for the classification, not for the selection. **No real call has been made yet**:
+there is no API key yet. Everything below is built and tested with a fake model.
 
 - Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
   DeepSeek V4.1 Flash on GreenPT, temperature 0.1, max 3000 tokens. Pinned in
   [`submissions/JSHICT/regels/ai.yaml`](submissions/JSHICT/regels/ai.yaml). Chosen because it is
   the only chat model in GreenPT's catalogue with a fixed snapshot date in its name.
+- Where it runs: GreenPT's European endpoint. GreenPT states that "Prompts are processed in the
+  EU and are not used to train models" ([greenpt.com/api](https://greenpt.com/api)).
 - Called from: `roep_aan()` in
   [`submissions/JSHICT/motor/uitleg/greenpt.py`](submissions/JSHICT/motor/uitleg/greenpt.py)
   (standard-library `urllib`, `POST https://api.greenpt.ai/v1/chat/completions`), only via
@@ -78,9 +119,22 @@ then says clearly that the explanation comes from a fake model.
 
 ## Assumptions and limitations
 
-- Nothing here has been demonstrated yet; this is the starting state of day 1.
-- SVB measures are concept material, not adopted policy.
-- Which parts of a case are simulated or assumed: nog in te vullen.
+- SVB measures are concept material, not adopted policy. The tool says so in every outcome
+  ("Advies, geen juridische conclusie").
+- Of the 113 SVB requirements, 48 have a worked-out scope condition (all 28 of profile A, 20 of
+  profile B). The other 24 of profile B and all 41 of profile C stay in on their level alone; the
+  outcome marks them "nog niet op scope beoordeeld" rather than dropping them silently
+  ([`voorwaarden.yaml`](submissions/JSHICT/regels/voorwaarden.yaml)).
+- "B-score 4 or higher gives profile B" is our own translation of the SVB's "Hogere
+  continuïteitseisen"; the SVB gives no number. Written out with its quote in
+  [`niveau.yaml`](submissions/JSHICT/regels/niveau.yaml).
+- The quote of AVG article 28(3) in [`extra-eisen.yaml`](submissions/JSHICT/regels/extra-eisen.yaml)
+  has not been checked against the Dutch text on EUR-Lex (the site gave no text to an automated
+  request). The file says so; a person must check it.
+- The GGD case ([`cases/ggd-forensisch.yaml`](submissions/JSHICT/cases/ggd-forensisch.yaml)) is
+  short. What it does not say is set to "don't know" (cloud, process criticality) and some
+  answers are assumptions (no AI, no chain links, no board decision), marked per line in the file.
+  The BAG case has the same kind of marked assumptions.
 
 ## Licence
 
@@ -91,6 +145,9 @@ Exception: material in `resources/svb/` and the measure texts in `data/svb-maatr
 come from the SVB and are not automatically covered by these licences (see
 [resources/svb/README.md](resources/svb/README.md), "Use and licence").
 
+`submissions/JSHICT/app/vendor/` contains NL Design System CSS under EUPL-1.2, copied unchanged
+with its licence files (see [app/vendor/HERKOMST.md](submissions/JSHICT/app/vendor/HERKOMST.md)).
+
 ## Team
 
-Team name: JSHICT. Members: nog in te vullen.
+Team JSHICT, a solo entry.

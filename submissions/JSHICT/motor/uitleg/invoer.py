@@ -16,6 +16,9 @@ NIVEAU_VELDEN = ("seal", "herkomst", "indicatief", "profiel_svb", "regel")
 TELLER_VELDEN = ("eisen", "actielijst", "controleren", "weggelaten",
                  "weggelaten_niveau", "weggelaten_scope", "bibliotheek")
 
+# "Europese servers": bron https://greenpt.com/api, waar GreenPT zegt dat aanvragen in de EU
+# worden verwerkt. (Wie in de VS wil laten rekenen, moet een ander adres kiezen, api.us.greenpt.ai;
+# dat doen wij niet, zie regels/ai.yaml.)
 VERSTUURD_IN_EEN_ZIN = (
     "Naar GreenPT (Europese servers) gaan alleen het niveau, de tellers en per eis het ID, de "
     "titel, de lijst en de reden; niet wat u aanschaft, niet uw organisatie en niet de eisteksten."

@@ -120,7 +120,7 @@ function alleenLezen() {
 }
 
 function getal(x) {
-  return x === null || x === undefined ? '–' : x;
+  return x === null || x === undefined ? 'onbekend' : x;
 }
 
 /* ---------- praten met de motor ---------- */
@@ -383,17 +383,28 @@ function bouwEiskaart(eis) {
 
   kaart.append(el('p', 'eis-tekst', eis.tekst));
 
+  // Waarom deze eis erin staat: het spoor als gewone zinnen.
+  if ((eis.spoor || []).length) {
+    const waarom = el('ul', 'spoor');
+    eis.spoor.forEach((zin) => waarom.append(el('li', null, zin)));
+    kaart.append(waarom);
+  }
+
   const voet = el('div', 'eis-voet');
   voet.append(el('span', 'bron', 'bron: ' + (eis.bron ? (eis.bron.label || eis.bron.id) : 'onbekend')));
-  (eis.spoor || []).forEach((stap) => {
-    voet.append(el('span', 'scheiding', '·'));
-    voet.append(el('span', 'merkje', stap));
-  });
   if (eis.status === 'wettelijk') {
     voet.append(el('span', 'scheiding', '·'));
     voet.append(el('span', 'merkje merkje-wet', 'wettelijk'));
   }
   kaart.append(voet);
+
+  // De technische vorm, voor wie de regels wil nalopen.
+  if ((eis.spoor_technisch || []).length) {
+    const tech = el('details', 'spoor-technisch');
+    tech.append(el('summary', null, 'technisch spoor'));
+    eis.spoor_technisch.forEach((stap) => tech.append(el('code', null, stap)));
+    kaart.append(tech);
+  }
   return kaart;
 }
 

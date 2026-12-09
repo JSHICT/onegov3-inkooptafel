@@ -38,6 +38,22 @@ def case(request) -> dict:
 
 # ------------------------------------------------------------------ elke testaankoop
 
+def test_spoor_is_leesbaar_en_de_technische_vorm_staat_ernaast(case):
+    for k in LIJSTEN:
+        for r in case[k]:
+            assert len(r["spoor"]) == len(r["spoor_technisch"]) >= 1
+            for zin in r["spoor"]:
+                assert zin[0].isupper() and zin.rstrip().endswith((".", ":")), zin
+                assert "->" not in zin and "_" not in zin and " = " not in zin, zin
+
+
+def test_spoor_noemt_de_vraag_in_gewone_woorden():
+    u = uitkomst("bag-purmerend-seal3")
+    rec = next(r for r in u["eisen"] if r["id"] == "SVB-A-DS-03")
+    assert "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier." in rec["spoor"]
+    assert any(t.startswith("voorwaarde leverancier_beheert_dienst = ja") for t in rec["spoor_technisch"])
+
+
 def test_minstens_vijf_testaankopen():
     assert len(CASES) >= 5
 

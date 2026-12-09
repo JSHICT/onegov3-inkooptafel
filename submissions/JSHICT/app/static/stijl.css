@@ -514,6 +514,16 @@ a { color: var(--regel); }
 
 #uitkomst[aria-busy="true"] .teller { opacity: 0.6; }
 
+/* ---------- spoor: waarom een eis erin staat ---------- */
+
+.spoor { margin: 10px 0 8px; padding: 0 0 0 18px; font-size: 13.5px; color: var(--inkt-2); }
+.spoor li { margin: 0 0 3px; }
+.spoor-technisch { margin-top: 6px; font-size: 12px; color: var(--inkt-3); }
+.spoor-technisch summary { cursor: pointer; }
+.spoor-technisch code { display: block; margin: 3px 0 0 12px; white-space: pre-wrap; }
+
+@media print { .spoor-technisch { display: none !important; } }
+
 /* ---------- uitleg in gewone taal (paars) ---------- */
 
 .model-uitleg { margin: 0 0 12px; font-size: 14px; color: var(--inkt-2); }
