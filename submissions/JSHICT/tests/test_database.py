@@ -184,7 +184,7 @@ def test_importeren_slaat_dubbele_regels_over(tmp_path):
     leg_uit(uitkomst, nep=True, logmap=tmp_path, nu=NU)
     (tmp_path / database.BESTANDSNAAM).unlink()
     eerste = database.importeer(tmp_path)
-    assert eerste == {"gelezen": 2, "nieuw": 2, "al_aanwezig": 0, "onleesbaar": 0}
+    assert eerste == {"gelezen": 2, "nieuw": 2, "al_aanwezig": 0, "onleesbaar": 0, "kosten_aangevuld": 0}
     tweede = database.importeer(tmp_path)
     assert tweede["nieuw"] == 0 and tweede["al_aanwezig"] == 2
     # en een live aanroep die er al stond, wordt bij import ook niet dubbel geschreven
@@ -216,3 +216,65 @@ def test_analyse_op_testdata(tmp_path):
 
 def test_analyse_zonder_database(tmp_path):
     assert "nog geen database" in analyse.maak(tmp_path, NU)
+
+
+# ------------------------------------------------------------------ kosten
+
+def test_kosten_uit_tokens_en_prijs():
+    tabel = {"m": {"in": 0.36, "uit": 1.45}}
+    assert database.kosten("m", False, 1_000_000, 0, tabel) == pytest.approx(0.36)
+    assert database.kosten("m", False, 1569, 418, tabel) == pytest.approx((1569 * 0.36 + 418 * 1.45) / 1e6)
+
+
+def test_prijzen_staan_in_de_regels():
+    p = database.prijzen()
+    assert p["deepseek-v4.1-flash-1017"] == {"in": 0.36, "uit": 1.45}
+    assert p["glm-5.3"] == {"in": 1.10, "uit": 4.40}
+
+
+def test_geen_prijs_of_geen_tokens_is_leeg():
+    assert database.kosten("onbekend-model", False, 100, 100, {"m": {"in": 1, "uit": 1}}) is None
+    assert database.kosten("m", False, None, 100, {"m": {"in": 1, "uit": 1}}) is None
+
+
+def test_nepmodel_kost_altijd_niets(tmp_path):
+    assert database.kosten("wat dan ook", True, 10**6, 10**6, {}) == 0.0
+    uit = _voorstel(tmp_path)                                    # nepmodel, met voorbeeldtokens
+    a = _db(tmp_path).execute("SELECT kosten_eur FROM aanroep WHERE id = ?", (uit["aanroep_id"],)).fetchone()
+    assert a["kosten_eur"] == 0.0
+
+
+def _echt(tmp_path, model):
+    regel = {"tijd": "2026-12-09T10:00:00+01:00", "model": model, "nepmodel": False,
+             "impact": {"tokens_in": 2000, "tokens_uit": 500, "duur_ms": 900},
+             "controle": {"geslaagd": True, "goedgekeurd": [], "weggegooid": []}}
+    db = _db(tmp_path)
+    aid, _ = database.schrijf_aanroep(db, "voorstel", regel)
+    return db, aid
+
+
+def test_kosten_bij_schrijven_en_in_de_analyse(tmp_path):
+    db, aid = _echt(tmp_path, "deepseek-v4.1-flash-1017")
+    verwacht = (2000 * 0.36 + 500 * 1.45) / 1e6
+    assert db.execute("SELECT kosten_eur FROM aanroep WHERE id = ?", (aid,)).fetchone()[0] == pytest.approx(verwacht)
+    db.close()
+    md = analyse.maak(tmp_path, NU)
+    assert "€ 0,0014 (0,1445 cent)" in md and "**Totale kosten: € 0,0014 (0,1445 cent)**" in md
+
+
+def test_model_zonder_prijs_in_de_analyse(tmp_path):
+    db, aid = _echt(tmp_path, "een-ander-model")
+    assert db.execute("SELECT kosten_eur FROM aanroep WHERE id = ?", (aid,)).fetchone()[0] is None
+    db.close()
+    md = analyse.maak(tmp_path, NU)
+    assert "geen prijs bekend voor een-ander-model" in md and "1 zonder bedrag" in md
+
+
+def test_import_vult_kosten_aan_bij_oude_regels(tmp_path):
+    db, aid = _echt(tmp_path, "deepseek-v4.1-flash-1017")
+    db.execute("UPDATE aanroep SET kosten_eur = NULL")        # zoals een regel van vóór de prijzen
+    db.commit()
+    db.close()
+    assert database.importeer(tmp_path, bestanden=[])["kosten_aangevuld"] == 1
+    assert _db(tmp_path).execute("SELECT kosten_eur FROM aanroep").fetchone()[0] > 0
+

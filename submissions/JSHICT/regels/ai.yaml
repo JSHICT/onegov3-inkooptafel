@@ -64,3 +64,18 @@ voorstel:
   prompt: prompts/voorstel.md
   omschrijving_max_tekens: 2000   # langer weigert de server met een nette zin (400)
   sleutel_variabele: GREENPT_API_KEY
+
+# Prijzen per model, in euro per miljoen tokens: 'in' is wat naar het model gaat (prompt), 'uit'
+# wat het model teruggeeft. GreenPT stuurt bij een antwoord geen prijs mee; motor/database.py rekent
+# de kosten van elke aanroep uit met deze tabel. Een model dat hier niet staat, krijgt geen kosten
+# (leeg), en de analyse zegt 'geen prijs bekend voor <model>'. Het nepmodel kost altijd 0.
+# Bron: https://docs.greenpt.ai/model-cards, gelezen op 9 december 2026 (overgenomen uit
+# docs/VOORSTELTEST.md van het team). Prijzen kunnen veranderen: pas dan dit blok aan.
+prijzen:
+  bron: https://docs.greenpt.ai/model-cards
+  gelezen_op: 2026-12-09
+  valuta: EUR
+  per: miljoen tokens
+  modellen:
+    deepseek-v4.1-flash-1017: {in: 0.36, uit: 1.45}
+    glm-5.3: {in: 1.10, uit: 4.40}

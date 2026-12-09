@@ -16,7 +16,10 @@ Vier tabellen, plus 'schema' met het versienummer:
 Fail-soft, niet fail-stil: bewaar_aanroep() laat een aanroep nooit mislukken door een fout in de
 database. De fout komt wel in het terminalvenster. Het JSONL-logboek blijft daarnaast bestaan.
 
-Eén keer de JSONL-logboeken inladen (dubbele regels worden overgeslagen):
+Kosten: GreenPT stuurt geen prijs mee. De motor rekent kosten_eur uit met de prijzen per model in
+regels/ai.yaml (euro per miljoen tokens in en uit). Geen prijs of geen tokens: leeg. Nepmodel: 0.
+
+Eén keer de JSONL-logboeken inladen (dubbele regels worden overgeslagen; kosten worden aangevuld):
 
     python -m motor.database --importeer
 """
@@ -31,7 +34,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import TEAM_DIR
+import yaml
+
+from . import REGELS_DIR, TEAM_DIR
 
 BESTANDSNAAM = "inkooptafel.sqlite"
 LOGMAP = TEAM_DIR / "logboek"
@@ -111,6 +116,28 @@ def verbind(pad: Path) -> sqlite3.Connection:
     return db
 
 
+def prijzen() -> dict:
+    """Euro per miljoen tokens per model, uit regels/ai.yaml (blok 'prijzen'). Leeg als het ontbreekt."""
+    with open(REGELS_DIR / "ai.yaml", encoding="utf-8") as f:
+        blok = (yaml.safe_load(f) or {}).get("prijzen") or {}
+    return blok.get("modellen") or {}
+
+
+def kosten(model: str | None, nepmodel: bool, tokens_in: int | None, tokens_uit: int | None,
+           tabel: dict | None = None) -> float | None:
+    """De kosten van één aanroep in euro, of None als dat niet te zeggen is.
+
+    Het nepmodel kost altijd 0 (het roept niets aan). Zonder prijs voor het model, of zonder
+    tokens, is het None: liever leeg dan een verzonnen bedrag.
+    """
+    if nepmodel:
+        return 0.0
+    prijs = (prijzen() if tabel is None else tabel).get(model or "")
+    if not prijs or tokens_in is None or tokens_uit is None:
+        return None
+    return (tokens_in * prijs["in"] + tokens_uit * prijs["uit"]) / 1_000_000
+
+
 def sleutel_van(regel: dict) -> str:
     """Dezelfde sleutel voor een live aanroep en voor dezelfde regel uit het JSONL-logboek."""
     tekst = json.dumps(regel, ensure_ascii=False, sort_keys=True)
@@ -152,7 +179,8 @@ def gegevens_uit_regel(soort: str, regel: dict) -> dict:
         "tokens_uit": _getal(impact.get("tokens_uit"), int) or _getal(usage.get("completion_tokens"), int),
         "energie_wh": _getal(impact.get("energie_wh"), (int, float)),
         "co2_gram": _getal(impact.get("co2_gram"), (int, float)),
-        # GreenPT geeft geen prijs per aanroep mee en in regels/ai.yaml staat er geen: dus leeg.
+        # GreenPT geeft geen prijs per aanroep mee; schrijf_aanroep() rekent het uit met de
+        # prijzen in regels/ai.yaml.
         "kosten_eur": _getal(regel.get("kosten_eur"), (int, float)),
     }, goed, weg
 
@@ -173,6 +201,9 @@ def schrijf_aanroep(db: sqlite3.Connection, soort: str, regel: dict,
         raise ValueError(f"onbekende soort {soort!r}")
     velden, goed, weg = gegevens_uit_regel(soort, regel)
     velden.update({k: v for k, v in (extra or {}).items() if k in velden and v is not None})
+    if velden["kosten_eur"] is None:
+        velden["kosten_eur"] = kosten(velden["model"], bool(velden["nepmodel"]),
+                                      velden["tokens_in"], velden["tokens_uit"])
     basis = sleutel_van(regel)
     velden["sleutel"] = basis
     namen = ", ".join(velden)
@@ -274,7 +305,7 @@ def importeer(logmap: Path | None = None, bestanden: list[Path] | None = None) -
     logmap = Path(logmap or LOGMAP)
     if bestanden is None:
         bestanden = sorted(logmap.glob("voorstel-*.jsonl")) + sorted(logmap.glob("greenpt-*.jsonl"))
-    telling = {"gelezen": 0, "nieuw": 0, "al_aanwezig": 0, "onleesbaar": 0}
+    telling = {"gelezen": 0, "nieuw": 0, "al_aanwezig": 0, "onleesbaar": 0, "kosten_aangevuld": 0}
     db = verbind(pad_in(logmap))
     try:
         for bestand in bestanden:
@@ -293,9 +324,24 @@ def importeer(logmap: Path | None = None, bestanden: list[Path] | None = None) -
                 gezien[s] = gezien.get(s, 0) + 1
                 aanroep_id, _ = schrijf_aanroep(db, soort, regel, keer=gezien[s])
                 telling["nieuw" if aanroep_id else "al_aanwezig"] += 1
+        telling["kosten_aangevuld"] = vul_kosten_aan(db)
     finally:
         db.close()
     return telling
+
+
+def vul_kosten_aan(db: sqlite3.Connection) -> int:
+    """Reken kosten uit voor regels die er al stonden zonder kosten (bijvoorbeeld van vóór de prijzen)."""
+    tabel = prijzen()
+    n = 0
+    with db:
+        for r in db.execute("SELECT id, model, nepmodel, tokens_in, tokens_uit FROM aanroep "
+                            "WHERE kosten_eur IS NULL").fetchall():
+            eur = kosten(r["model"], bool(r["nepmodel"]), r["tokens_in"], r["tokens_uit"], tabel)
+            if eur is not None:
+                db.execute("UPDATE aanroep SET kosten_eur = ? WHERE id = ?", (eur, r["id"]))
+                n += 1
+    return n
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -309,7 +355,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     telling = importeer(args.logmap)
     print(f"{telling['gelezen']} regels gelezen: {telling['nieuw']} nieuw, {telling['al_aanwezig']} stonden er al, "
-          f"{telling['onleesbaar']} onleesbaar. Database: {pad_in(args.logmap)}")
+          f"{telling['onleesbaar']} onleesbaar; kosten aangevuld bij {telling['kosten_aangevuld']}. "
+          f"Database: {pad_in(args.logmap)}")
     return 0
 
 

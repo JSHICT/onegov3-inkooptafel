@@ -27,6 +27,11 @@ def _getal(x, cijfers: int = 0) -> str:
     return f"{x:,.{cijfers}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
+def _euro(eur: float | None) -> str:
+    """'€ 0,0058 (0,5800 cent)': euro en cent, allebei op 4 decimalen."""
+    return f"€ {_getal(eur, 4)} ({_getal(eur * 100, 4)} cent)"
+
+
 def _procent(deel: int, totaal: int) -> str:
     return f"{round(100 * deel / totaal)}%" if totaal else "-"
 
@@ -122,13 +127,30 @@ def overzicht(db: sqlite3.Connection, nu: datetime | None = None) -> str:
                   m["n"],
                   f"{_getal(m['tin'])} / {_getal(m['tuit'])}",
                   f"{_getal(m['wh'], 4)} ({m['n_wh']} van {m['n']} gemeten)",
-                  _getal(m["co2"], 5), _getal(m["eur"], 4) if m["n_eur"] else "geen prijs bekend",
+                  _getal(m["co2"], 5), _kosten_cel(m),
                   f"{_getal(m['duur'])} ({m['n_duur']} van {m['n']} gemeten)"] for m in per_model])
+    totaal = db.execute("SELECT SUM(kosten_eur), COUNT(kosten_eur), COUNT(*) FROM aanroep").fetchone()
+    zonder = [m["model"] or "onbekend" for m in per_model if m["n_eur"] < m["n"]]
+    r += ["", f"**Totale kosten: {_euro(totaal[0] or 0.0)}**, over {totaal[1]} van {totaal[2]} aanroepen"
+          + (f"; {totaal[2] - totaal[1]} zonder bedrag, omdat het logboek geen tokens heeft of er geen prijs "
+             f"is ({', '.join(zonder)})." if zonder else ".")]
     r += ["", "Energie en CO₂ komen uit het impactblok dat GreenPT bij elk antwoord meestuurt "
           "(motor/voorstel/impact.py). Bij het nepmodel zijn het vaste voorbeeldwaarden, geen meting. "
-          "GreenPT stuurt geen prijs per aanroep mee; daarom staan de kosten leeg. Oudere uitleg-aanroepen "
-          "hebben geen duur en geen impact in het logboek; die tellen voor die kolommen niet mee.", ""]
+          "Kosten: tokens maal de prijs per model uit regels/ai.yaml (GreenPT, docs.greenpt.ai/model-cards, "
+          "gelezen op 9 december 2026); GreenPT stuurt zelf geen prijs mee. Het nepmodel kost 0. "
+          "Oudere uitleg-aanroepen hebben geen duur en geen impact in het logboek; die tellen voor "
+          "die kolommen niet mee.", ""]
     return "\n".join(r)
+
+
+def _kosten_cel(m) -> str:
+    model = m["model"] or "onbekend"
+    if not m["n_eur"]:
+        return f"geen prijs bekend voor {model}"
+    tekst = _euro(m["eur"])
+    if m["n_eur"] < m["n"]:
+        tekst += f" ({m['n_eur']} van {m['n']} met bedrag)"
+    return tekst
 
 
 def _met_laatste_keuze(db: sqlite3.Connection) -> None:
