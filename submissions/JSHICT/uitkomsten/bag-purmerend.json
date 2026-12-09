@@ -11,6 +11,12 @@
     "I": 4,
     "V": "vertrouwelijk",
     "redenen": [
+      "De proceseigenaar beoordeelt het als een kernproces, maar niet als kritiek.",
+      "Beschikbaarheid scoort 3 op een schaal van 1 tot 5. Dat volgt uit de vragen B1, B3 en B4 van de classificatietoets.",
+      "Integriteit scoort 4 op een schaal van 1 tot 5. Dat volgt uit de vragen I1 en I5 van de classificatietoets.",
+      "De gegevens zijn vertrouwelijk. Dat volgt uit het ja-antwoord op vraag V5 van de classificatietoets."
+    ],
+    "redenen_technisch": [
       "proceskritikaliteit kern: oordeel proceseigenaar",
       "B 3: bepaald door B1, B3, B4",
       "I 4: bepaald door I1, I5",
@@ -46,7 +52,7 @@
     "ai": "antwoord",
     "ketenkoppeling": "antwoord",
     "extra_eisen_bestuur": "antwoord",
-    "kritiek_proces": "afgeleid uit stap 1: proceskritikaliteit kern"
+    "kritiek_proces": "Niet gevraagd, maar afgeleid uit de classificatietoets. De proceseigenaar beoordeelt het als een kernproces, maar niet als kritiek."
   },
   "vragen": [
     {

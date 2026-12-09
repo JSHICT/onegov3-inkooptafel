@@ -325,5 +325,31 @@ def test_onbekende_vlag_in_de_scope_is_een_fout():
         bereken({"scope": {"maatwerk": True}}, nu=NU)
 
 
+MACHINETAAL = re.compile(r"bepaald door|proceskritikaliteit|stap 1|->|^[BIV] \S+:|_")
+
+
+def test_profielredenen_zijn_zinnen_voor_een_inkoper(case):
+    p = case["profiel"]
+    assert p["redenen"] and p["redenen_technisch"]
+    for zin in p["redenen"]:
+        assert not MACHINETAAL.search(zin), zin
+        assert zin[0].isupper() and zin.endswith("."), zin
+    # De technische vorm blijft bewaard, voor wie de toets wil nalopen.
+    assert p["redenen_technisch"][0].startswith("proceskritikaliteit ")
+
+
+def test_afgeleide_vraag_heeft_een_gewone_herkomst(case):
+    herkomst = case["scope_herkomst"]["kritiek_proces"]
+    assert herkomst.startswith("Niet gevraagd, maar afgeleid uit de classificatietoets.")
+    assert not MACHINETAAL.search(herkomst), herkomst
+
+
+@pytest.mark.parametrize("pad", CASES, ids=[p.stem for p in CASES])
+def test_geen_repopad_in_wat_een_inkoper_leest(pad):
+    c = laad_case(pad)
+    for veld in (c.get("niveau_reden") or "", c.get("naam") or "", str(c.get("aanschaf") or "")):
+        assert not re.search(r"docs/|\.md\b|par\. \d", veld), f"{pad.name}: {veld}"
+
+
 def test_cases_staan_in_eigen_map():
     assert all(Path(p).parent == CASES_DIR for p in CASES)

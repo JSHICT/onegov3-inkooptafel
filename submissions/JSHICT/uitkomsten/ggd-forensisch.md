@@ -10,8 +10,8 @@ Uw aankoop komt uit op SVB-profiel B en daarmee indicatief op SEAL-3, omdat er b
 
 Profiel: proceskritikaliteit onbekend, beschikbaarheid nog niet bepaald, integriteit nog niet bepaald, vertrouwelijkheid onbekend.
 Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
-- proceskritikaliteit onbekend: gevolg of noodoplossing onbekend: laten uitzoeken
-- Vertrouwelijkheid onbekend: bepaald door vraag V3 in de classificatietoets
+- Of het proces kritiek is, is nog niet bekend: de gevolgen van uitval of de noodoplossing zijn nog onbekend. Laat dit uitzoeken.
+- Hoe vertrouwelijk de gegevens zijn, is nog niet bekend: het antwoord op vraag V3 van de classificatietoets is nog onbekend. Laat dit uitzoeken.
 
 ## Samenvatting
 

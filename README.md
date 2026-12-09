@@ -12,7 +12,7 @@ Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naa
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
 | Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
-| 181 tests (121 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| 205 tests (145 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## What it does
 
@@ -59,7 +59,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 181 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 205 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 

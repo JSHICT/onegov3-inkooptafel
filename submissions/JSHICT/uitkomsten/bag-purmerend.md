@@ -10,10 +10,10 @@ Uw aankoop komt uit op SVB-profiel A en daarmee indicatief op SEAL-2, omdat geen
 
 Profiel: proceskritikaliteit kern, beschikbaarheid 3, integriteit 4, vertrouwelijkheid vertrouwelijk.
 Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
-- proceskritikaliteit kern: oordeel proceseigenaar
-- Beschikbaarheid 3 op een schaal van 1 tot 5: bepaald door de vragen B1, B3, B4 in de classificatietoets
-- Integriteit 4 op een schaal van 1 tot 5: bepaald door de vragen I1, I5 in de classificatietoets
-- Vertrouwelijkheid vertrouwelijk: bepaald door vraag V5 in de classificatietoets
+- De proceseigenaar beoordeelt het als een kernproces, maar niet als kritiek.
+- Beschikbaarheid scoort 3 op een schaal van 1 tot 5. Dat volgt uit de vragen B1, B3 en B4 van de classificatietoets.
+- Integriteit scoort 4 op een schaal van 1 tot 5. Dat volgt uit de vragen I1 en I5 van de classificatietoets.
+- De gegevens zijn vertrouwelijk. Dat volgt uit het ja-antwoord op vraag V5 van de classificatietoets.
 
 ## Samenvatting
 

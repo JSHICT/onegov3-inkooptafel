@@ -48,7 +48,12 @@ def effectieve_scope(scope: dict, profiel: dict | None = None) -> tuple[dict, di
         if v["soort"] == "afgeleid":
             pk = profiel["proceskritikaliteit"] if profiel else "onbekend"
             waarden[naam] = kritiek_proces(pk)
-            herkomst[naam] = f"afgeleid uit stap 1: proceskritikaliteit {pk}"
+            # In gewone taal; de zinnen staan in regels/begrippen.yaml (toetsredenen).
+            z = regels.begrippen()["toetsredenen"]
+            if profiel and profiel.get("redenen"):
+                herkomst[naam] = z["afgeleid"].format(zin=profiel["redenen"][0])
+            else:
+                herkomst[naam] = " ".join(z["afgeleid_zonder_toets"].split())
             continue
         zichtbaar = True
         if v["soort"] == "vervolg":

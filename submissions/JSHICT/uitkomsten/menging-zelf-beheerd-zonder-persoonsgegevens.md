@@ -10,9 +10,9 @@ Uw aankoop komt uit op SVB-profiel A en daarmee indicatief op SEAL-2, omdat geen
 
 Profiel: proceskritikaliteit ondersteunend, beschikbaarheid 2, integriteit nog niet bepaald, vertrouwelijkheid openbaar.
 Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
-- proceskritikaliteit ondersteunend: oordeel proceseigenaar
-- Beschikbaarheid 2 op een schaal van 1 tot 5: bepaald door vraag B1 in de classificatietoets
-- Vertrouwelijkheid openbaar: bepaald door vraag V8 in de classificatietoets
+- De proceseigenaar beoordeelt het als een ondersteunend proces.
+- Beschikbaarheid scoort 2 op een schaal van 1 tot 5. Dat volgt uit vraag B1 van de classificatietoets.
+- De gegevens zijn openbaar. Dat volgt uit vraag V8 van de classificatietoets.
 
 ## Samenvatting
 

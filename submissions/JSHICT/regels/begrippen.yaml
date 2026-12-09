@@ -179,6 +179,54 @@ actielijst_redenen:
       Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de
       leverancier neerleggen.
 
+# Hoe de uitkomst van de classificatietoets in gewone taal in de uitkomst komt (profiel.redenen).
+# De toets zelf (tooling/inkooptafel/toets.py van de starter) blijft ongewijzigd; de technische
+# vorm staat in de uitkomst in profiel.redenen_technisch. motor/stap1.py kiest de zin en vult in:
+#   {gevolg}  het antwoord op 'gevolgen als het proces 72 uur stilligt'
+#   {score}   de score 1-5 uit de toets
+#   {vragen}  de toetsvragen die de uitkomst bepaalden, bijvoorbeeld 'vraag V5' of 'de vragen B1, B3 en B4'
+toetsredenen:
+  proceskritikaliteit:
+    oordeel_kritiek: De proceseigenaar beoordeelt het proces als kritiek.
+    oordeel_kern: De proceseigenaar beoordeelt het als een kernproces, maar niet als kritiek.
+    oordeel_ondersteunend: De proceseigenaar beoordeelt het als een ondersteunend proces.
+    oordeel_onbekend: >-
+      De proceseigenaar weet nog niet hoe kritiek het proces is. Laat dit uitzoeken.
+    formeel: Het proces is formeel als kritiek aangewezen.
+    gevolg: >-
+      Het proces is kritiek: de gevolgen van 72 uur uitval zijn {gevolg}, en er is geen
+      noodoplossing.
+    onbekend: >-
+      Of het proces kritiek is, is nog niet bekend: de gevolgen van uitval of de noodoplossing
+      zijn nog onbekend. Laat dit uitzoeken.
+    beoordeling_nodig: >-
+      Het proces is niet kritiek, maar of het een kernproces of ondersteunend is, moet de
+      proceseigenaar nog beoordelen.
+  beschikbaarheid: >-
+    Beschikbaarheid scoort {score} op een schaal van 1 tot 5. Dat volgt uit {vragen} van de
+    classificatietoets.
+  integriteit: >-
+    Integriteit scoort {score} op een schaal van 1 tot 5. Dat volgt uit {vragen} van de
+    classificatietoets.
+  vertrouwelijkheid:
+    geheim: De gegevens zijn geheim. Dat volgt uit het ja-antwoord op {vragen} van de classificatietoets.
+    vertrouwelijk: >-
+      De gegevens zijn vertrouwelijk. Dat volgt uit het ja-antwoord op {vragen} van de
+      classificatietoets.
+    openbaar: De gegevens zijn openbaar. Dat volgt uit {vragen} van de classificatietoets.
+    onbekend: >-
+      Hoe vertrouwelijk de gegevens zijn, is nog niet bekend: het antwoord op {vragen} van de
+      classificatietoets is nog onbekend. Laat dit uitzoeken.
+    onvolledig: >-
+      Hoe vertrouwelijk de gegevens zijn, is nog niet bekend: niet alle vragen zijn beantwoord,
+      of de openbaarheid is niet gecontroleerd. Laat dit uitzoeken.
+  # Bij een vraag die de motor zelf invult (kritiek_proces), in scope_herkomst.
+  # {zin} is de zin over proceskritikaliteit hierboven.
+  afgeleid: 'Niet gevraagd, maar afgeleid uit de classificatietoets. {zin}'
+  afgeleid_zonder_toets: >-
+    Niet gevraagd, maar afgeleid uit de classificatietoets. Die is nog niet ingevuld, dus dit is
+    nog onbekend.
+
 # Eén zin boven de actielijst, afhankelijk van wat er over de aankoop bekend is.
 # De eerste regel waarvan alle voorwaarden kloppen, wordt gebruikt; de laatste heeft geen
 # voorwaarden en geldt dus altijd als vangnet.

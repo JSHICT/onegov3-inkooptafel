@@ -10,8 +10,8 @@ U kiest zelf SEAL-4. Dat is hoger dan SEAL-3, waar de tool op uitkomt: uw aankoo
 
 Profiel: proceskritikaliteit kritiek, beschikbaarheid nog niet bepaald, integriteit nog niet bepaald, vertrouwelijkheid geheim.
 Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
-- proceskritikaliteit kritiek: gevolg bij 72 uur uitval ernstig en geen noodoplossing
-- Vertrouwelijkheid geheim: bepaald door vraag V3 in de classificatietoets
+- Het proces is kritiek: de gevolgen van 72 uur uitval zijn ernstig, en er is geen noodoplossing.
+- De gegevens zijn geheim. Dat volgt uit het ja-antwoord op vraag V3 van de classificatietoets.
 
 ## Samenvatting
 

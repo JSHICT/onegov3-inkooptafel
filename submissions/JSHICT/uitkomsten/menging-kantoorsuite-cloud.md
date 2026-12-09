@@ -10,8 +10,8 @@ Uw aankoop komt uit op SVB-profiel B en daarmee indicatief op SEAL-3. Dat komt d
 
 Profiel: proceskritikaliteit kern, beschikbaarheid nog niet bepaald, integriteit nog niet bepaald, vertrouwelijkheid vertrouwelijk.
 Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
-- proceskritikaliteit kern: oordeel proceseigenaar
-- Vertrouwelijkheid vertrouwelijk: bepaald door vraag V5 in de classificatietoets
+- De proceseigenaar beoordeelt het als een kernproces, maar niet als kritiek.
+- De gegevens zijn vertrouwelijk. Dat volgt uit het ja-antwoord op vraag V5 van de classificatietoets.
 
 ## Samenvatting
 

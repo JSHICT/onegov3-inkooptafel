@@ -50,7 +50,7 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
     return {
         "naam": invoer.get("naam"),
         "aanschaf": invoer.get("aanschaf"),
-        "profiel": {k: prof[k] for k in ("proceskritikaliteit", "B", "I", "V", "redenen")},
+        "profiel": {k: prof[k] for k in ("proceskritikaliteit", "B", "I", "V", "redenen", "redenen_technisch")},
         "niveau": niv,
         "scope": feiten,
         "scope_herkomst": herkomst,

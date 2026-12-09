@@ -136,7 +136,7 @@ def begrippen() -> dict:
     Hier staat geen enkele beslissing in; alleen hoe de uitkomst wordt opgeschreven.
     """
     doc = catalog.load_yaml(REGELS_DIR / "begrippen.yaml")
-    for veld in ("begrippen", "bronnen_legenda", "actielijst_zinnen", "actielijst_redenen"):
+    for veld in ("begrippen", "bronnen_legenda", "actielijst_zinnen", "actielijst_redenen", "toetsredenen"):
         if not doc.get(veld):
             raise RegelFout(f"begrippen.yaml: '{veld}' ontbreekt of is leeg")
     for g in doc["begrippen"]:
