@@ -139,6 +139,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Uw gegevens met een bijzonder belang worden apart gehouden, en alleen medewerkers die ze voor hun werk nodig hebben, kunnen erbij.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -167,6 +168,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Wat er in uw systeem gebeurt wordt vastgelegd en lang genoeg bewaard, zodat u ook een aanval die lang onopgemerkt bleef kunt nagaan.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -201,6 +203,7 @@
         ],
         "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
       },
+      "betekent_voor_u": "In contract en techniek ligt vast waar uw gegevens staan, wie ze verwerkt en wie erbij kan, binnen het juridische kader dat u kiest.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
@@ -257,6 +260,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Het is vastgelegd, en het werkt ook, hoe u uw gegevens exporteert, hoe lang ze bewaard worden en hoe ze aan het einde worden vernietigd.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -302,6 +306,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Accounts met beheerrechten op uw gegevens zijn beperkt; wat ermee gebeurt wordt vastgelegd, en wie ze heeft wordt regelmatig opnieuw bekeken.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -350,6 +355,7 @@
           }
         ]
       },
+      "betekent_voor_u": "De leverancier laat elk jaar zien dat hij aan de eisen voldoet. U controleert dat ook zelf, en u kunt een externe audit laten doen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
@@ -381,6 +387,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U heeft één plek om incidenten te melden, een vaste werkwijze, iemand die ze oplost, een maandelijks verslag en een lijn naar crisisbeheersing.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -415,6 +422,7 @@
         ],
         "sov_herkomst": "source_label 'EU | SOV-4 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
       },
+      "betekent_voor_u": "U legt vast wie in de beheerketen waarvoor verantwoordelijk is, en bij wie een probleem terechtkomt als het niet wordt opgelost.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -460,6 +468,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U kunt laten zien dat incidenten worden afgehandeld, dat wordt vastgelegd wat er gebeurt en dat de dienst wordt bewaakt, op een basisniveau.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -504,6 +513,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U weet welk recht geldt voor de leverancier en zijn hele keten, en of overheden buiten de EU, sancties of leveringsbeperkingen daar invloed op kunnen hebben.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -555,6 +565,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U weet wie de leverancier bezit en bestuurt, van welke onderaannemers hij afhangt en wat een overname betekent, en u weegt dat mee in uw keuze.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -593,6 +604,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
@@ -642,6 +654,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Voordat u tekent, beoordeelt u of u niet te afhankelijk wordt van de leverancier, en het contract bevat een uitgewerkt plan om over te stappen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -688,6 +701,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Van uw gegevens zijn back-ups op een aparte plek, met afspraken over aanvaardbaar verlies en stilstand, en minstens jaarlijks een test van het terugzetten.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -736,6 +750,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Bij de keuze hoe u de dienst afneemt, telt mee of hij standaarden volgt en of u hem later naar een ander kunt overzetten.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -762,6 +777,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd, en dat wordt aantoonbaar toegepast.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
@@ -803,6 +819,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Uw gegevens, ook die over gebruik, blijven waar passend in Nederland, of na een bewust besluit in de Europese Economische Ruimte; ook het beheer gebeurt daar.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
@@ -904,6 +921,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Komt de leverancier via support of beheer bij uw gegevens, dan gelden extra meldafspraken. Vraagt een buitenlandse overheid erom, dan hoort u dat, waar dat mag.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
@@ -979,6 +997,7 @@
           }
         ]
       },
+      "betekent_voor_u": "De leverancier laat u met een onafhankelijk controlerapport zien dat zijn beveiliging werkt, en hoe hij de erkende maatregelen voor cloudbeveiliging heeft ingevoerd.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
@@ -1251,6 +1270,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Met de leverancier en ketenpartners ligt vast hoe u elkaar bij een verstoring informeert, wie bereikbaar is en hoe u samen herstelt.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn nee en ja, dus hij geldt hier."
@@ -1468,6 +1488,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U sluit met de leverancier een verwerkersovereenkomst volgens de privacywet (AVG), en hij gebruikt persoonsgegevens alleen zoals u schriftelijk opdraagt.",
       "spoor": [
         "Hoort bij niveau SEAL-3.",
         "Wettelijke eis. Of hij geldt, volgt uit de wet zelf:",
@@ -1491,40 +1512,6 @@
   ],
   "weggelaten": [
     {
-      "id": "SVB-B-DS-02",
-      "titel": "Sleutelbeheer onder regie organisatie of goedgekeurde derde",
-      "tekst": "Sleutelbeheer staat aantoonbaar onder regie van de opdrachtgever of van een expliciet goedgekeurde derde partij, niet van de CSP zelf.",
-      "type": "eis",
-      "dimensie": "data",
-      "profiel_svb": "B",
-      "status": "referentie",
-      "bron": {
-        "id": "svb-maatregelenbibliotheek",
-        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
-        "label": "ABRO | 5.4.1",
-        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
-        "concept": true
-      },
-      "spoor": [
-        "Hoort bij niveau SEAL-3 (SVB-profiel B).",
-        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
-        "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is nee, dus hij valt weg."
-      ],
-      "spoor_technisch": [
-        "hoort bij SEAL-3 (profiel B)",
-        "voorwaarde cloud = ja: cloud is ja -> ja",
-        "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is nee -> nee"
-      ],
-      "scope_beoordeeld": true,
-      "grond": {
-        "citaat": "ABRO: \"Alleen toepassen waar nationale veiligheidsbelangen, bijzondere opdrachten of vergelijkbare context daarom vragen; niet generiek voor iedere workload.\"",
-        "uit": "bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1) en eistekst (\"niet van de CSP zelf\")",
-        "sterkte": "middel"
-      },
-      "soort": "scope",
-      "reden": "Er zitten geen bijzondere of geheime gegevens in. Sleutelbeheer buiten de cloudaanbieder komt uit de ABRO, en die bron zet de SVB alleen in waar bijzondere gevoeligheid daarom vraagt."
-    },
-    {
       "id": "SVB-B-DS-06",
       "titel": "Aanvullende datacontroles waar risico dat vereist",
       "tekst": "Aanvullende datacontroles worden toegepast waar risico of gevoeligheid dat vereist, zoals segmentatie, pseudonimisering, scheiding van datasets of verscherpte export- en verwijdermechanismen.",
@@ -1545,6 +1532,7 @@
         ],
         "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-3 versterkt' (EU Cloud Sovereignty Framework)"
       },
+      "betekent_voor_u": "Vraagt het risico of de gevoeligheid daarom, dan krijgen uw gegevens extra bescherming, zoals apart zetten, namen vervangen door codes of strenger verwijderen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is nee, dus hij valt weg."
@@ -1593,6 +1581,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Bij een AI-dienst ligt vast wat er met uw gegevens gebeurt: waar ze verwerkt worden, of ze bewaard worden en of het model ervan leert.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als er AI in de dienst zit. Het antwoord is nee, dus hij valt weg."
@@ -1625,6 +1614,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Al uw gegevens, ook de back-ups, blijven binnen de EU, en de aanbieder kan aantoonbaar niet bij uw onversleutelde gegevens.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
@@ -1659,6 +1649,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken op over onderaannemers, beveiliging en uw recht om te controleren.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als er bijzondere of geheime gegevens in zitten, of als het proces kritiek is. De antwoorden zijn nee en nee, dus hij valt weg."
@@ -1675,40 +1666,6 @@
       },
       "soort": "scope",
       "reden": "Er zitten geen bijzondere gegevens in en het proces is niet kritiek."
-    },
-    {
-      "id": "SVB-B-OS-01",
-      "titel": "Risicoanalyse inclusief statelijke dreigingen",
-      "tekst": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen en is verwerkt in het beveiligingsplan.",
-      "type": "eis",
-      "dimensie": "operationeel",
-      "profiel_svb": "B",
-      "status": "referentie",
-      "bron": {
-        "id": "svb-maatregelenbibliotheek",
-        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
-        "label": "ABRO | 5.2.1",
-        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
-        "concept": true
-      },
-      "spoor": [
-        "Hoort bij niveau SEAL-3 (SVB-profiel B).",
-        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
-        "Deze eis geldt als er bijzondere of geheime gegevens in zitten, of als het proces kritiek is. De antwoorden zijn nee en nee, dus hij valt weg."
-      ],
-      "spoor_technisch": [
-        "hoort bij SEAL-3 (profiel B)",
-        "voorwaarde cloud = ja: cloud is ja -> ja",
-        "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is nee, kritiek_proces is nee -> nee"
-      ],
-      "scope_beoordeeld": true,
-      "grond": {
-        "citaat": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen.",
-        "uit": "eistekst en bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
-        "sterkte": "middel"
-      },
-      "soort": "scope",
-      "reden": "Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Een analyse van statelijke dreigingen komt uit de ABRO, die alleen geldt waar bijzondere belangen spelen."
     },
     {
       "id": "SVB-B-OS-12",
@@ -1737,6 +1694,7 @@
           }
         ]
       },
+      "betekent_voor_u": "De hele dienst die u afneemt, met datacenters, besturing en personeel met beheerrechten, zit in Europa en wordt vanuit Europa beheerd.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
@@ -1771,6 +1729,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij strategische inkoop neemt u eisen op over hoeveel grip u houdt op het dagelijkse beheer, zodat die meetellen bij de keuze van de leverancier.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is nee, dus hij valt weg."
@@ -1803,6 +1762,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere geavanceerde dreigingen, voor zover die bij deze dienst passen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is nee, dus hij valt weg."
@@ -1835,6 +1795,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een incident of een forensisch onderzoek.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
@@ -1881,6 +1842,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Voor kritieke of gevoelige diensten heeft u uitvoerbare plannen voor herstel, escalatie en communicatie, en u oefent die, bijvoorbeeld in een oefening aan tafel.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is, of als er bijzondere of geheime gegevens in zitten. De antwoorden zijn nee en nee, dus hij valt weg.",
@@ -1931,6 +1893,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Voor de belangrijkste onderdelen heeft u een concreet alternatief klaar: een andere plek, of een uitgewerkte route om daarheen te verhuizen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is. Uit de classificatietoets volgt nee, dus hij valt weg."
@@ -1975,6 +1938,7 @@
           }
         ]
       },
+      "betekent_voor_u": "De dienst is gebouwd op open standaarden en vooral op open-sourcesoftware, zodat u minder vastzit aan één leverancier en later kunt overstappen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is nee, dus hij valt weg."
@@ -2007,6 +1971,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na een verstoring op tijd te herstellen of elders te laten draaien.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is. Uit de classificatietoets volgt nee, dus hij valt weg."
@@ -3009,7 +2974,80 @@
       "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
     }
   ],
-  "controleren": [],
+  "controleren": [
+    {
+      "id": "SVB-B-DS-02",
+      "titel": "Sleutelbeheer onder regie organisatie of goedgekeurde derde",
+      "tekst": "Sleutelbeheer staat aantoonbaar onder regie van de opdrachtgever of van een expliciet goedgekeurde derde partij, niet van de CSP zelf.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.4.1",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "betekent_voor_u": "De sleutels waarmee uw gegevens versleuteld zijn, beheert u zelf of een partij die u goedkeurt, en niet de cloudaanbieder.",
+      "spoor": [
+        "Hoort bij niveau SEAL-3 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is nee, dat is een twijfelgeval, dus hij blijft staan om te controleren."
+      ],
+      "spoor_technisch": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja",
+        "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is nee -> nee; bij_twijfel: controleren"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "ABRO: \"Alleen toepassen waar nationale veiligheidsbelangen, bijzondere opdrachten of vergelijkbare context daarom vragen; niet generiek voor iedere workload.\"",
+        "uit": "bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1) en eistekst (\"niet van de CSP zelf\")",
+        "sterkte": "middel"
+      },
+      "reden": "Er zitten geen bijzondere of geheime gegevens in. Toch valt deze eis niet zomaar weg: de ABRO zegt dat deze maatregel niet voor iedere dienst nodig is, alleen waar nationale veiligheidsbelangen, bijzondere opdrachten of iets vergelijkbaars daarom vragen. Ga na of uw aankoop zo'n geval is.",
+      "twijfel": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-01",
+      "titel": "Risicoanalyse inclusief statelijke dreigingen",
+      "tekst": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen en is verwerkt in het beveiligingsplan.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.2.1",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "betekent_voor_u": "U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere staten, en baseert daarop uw maatregelen en beveiligingsplan.",
+      "spoor": [
+        "Hoort bij niveau SEAL-3 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten, of als het proces kritiek is. De antwoorden zijn nee en nee, dat is een twijfelgeval, dus hij blijft staan om te controleren."
+      ],
+      "spoor_technisch": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja",
+        "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is nee, kritiek_proces is nee -> nee; bij_twijfel: controleren"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen.",
+        "uit": "eistekst en bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "middel"
+      },
+      "reden": "Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Toch valt deze eis niet zomaar weg: de ABRO zegt dat deze maatregel niet voor iedere dienst nodig is, alleen waar nationale veiligheidsbelangen, bijzondere opdrachten of iets vergelijkbaars daarom vragen. Ga na of uw aankoop zo'n geval is.",
+      "twijfel": true,
+      "doelgroep": "opdrachtgever"
+    }
+  ],
   "actielijst": [
     {
       "id": "SVB-A-DS-04",
@@ -3032,6 +3070,7 @@
         ],
         "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
       },
+      "betekent_voor_u": "U weet welke soorten gegevens de dienst verwerkt, ook de gegevens over gebruik en beheer die iets gevoeligs kunnen verraden.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3059,6 +3098,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voordat u inkoopt, onderzoekt u de gevolgen voor uw werk (BIA) en voor de privacy (PIA), en laat u een scan van de informatiebeveiliging maken.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3086,6 +3126,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u bekijkt dat regelmatig opnieuw.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
@@ -3118,6 +3159,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3146,6 +3188,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "De manier waarop u de dienst afneemt past bij hoe u de regie organiseert, en u houdt rekening met de gevolgen voor de hele overheidsketen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3173,6 +3216,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van hen blijft.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3200,6 +3244,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3244,6 +3289,7 @@
           }
         ]
       },
+      "betekent_voor_u": "U heeft een overzicht van de belangrijke koppelingen, van de platforms waar de dienst van afhangt en van de kennis die nodig is om hem te gebruiken.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3295,6 +3341,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Er ligt een plan, al is het eenvoudig, voor hoe u de dienst afbouwt als het contract volgens plan afloopt.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3338,6 +3385,7 @@
           }
         ]
       },
+      "betekent_voor_u": "Bij ontwerp en keuze maakt u zichtbaar waar u onnodig vastzit aan één leverancier, ook als dat op dit niveau nog niet wordt beperkt.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -3365,6 +3413,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse liggen, en de dienst blijft beschikbaar tijdens de invoering.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
@@ -3397,6 +3446,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken over back-up en herstel, en dat wordt aantoonbaar gevolgd.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3571,6 +3621,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de leveranciersketen, de verbindingen, de toegang of het herstel.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn nee en ja, dus hij geldt hier."
@@ -3603,6 +3654,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U heeft beleid voor het kiezen, beoordelen, beheren en beëindigen van clouddiensten, en herziet dat minstens eens per drie jaar en bij grote leverancierswijzigingen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
@@ -3679,14 +3731,14 @@
   ],
   "tellers": {
     "eisen": 38,
-    "weggelaten": 55,
-    "controleren": 0,
+    "weggelaten": 53,
+    "controleren": 2,
     "actielijst": 21,
     "bibliotheek": 114,
     "bibliotheek_svb": 113,
     "extra_eisen": 1,
     "weggelaten_niveau": 41,
-    "weggelaten_scope": 14
+    "weggelaten_scope": 12
   },
   "naslag": {
     "begrippen": [

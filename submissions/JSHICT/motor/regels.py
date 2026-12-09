@@ -16,6 +16,7 @@ from . import BIBLIOTHEEK, REGELS_DIR
 
 DOELGROEPEN = {"leverancier", "opdrachtgever", "beheerder"}
 STERKTES = {"sterk", "middel"}
+BIJ_TWIJFEL = {"controleren"}
 SOORTEN = {"basis", "vervolg", "afgeleid"}
 
 
@@ -109,6 +110,16 @@ def voorwaarden() -> dict:
                     raise RegelFout(f"{waar}: '{veld}' ontbreekt; geen citaat = geen voorwaarde")
             if v.get("sterkte") not in STERKTES:
                 raise RegelFout(f"{waar}: sterkte moet sterk of middel zijn")
+            for b in v["applies_when"]:
+                if "bij_twijfel" not in b:
+                    continue
+                if b["bij_twijfel"] not in BIJ_TWIJFEL:
+                    raise RegelFout(f"{waar}: bij_twijfel moet een van {sorted(BIJ_TWIJFEL)} zijn")
+                if v.get("sterkte") != "middel":
+                    raise RegelFout(f"{waar}: bij_twijfel hoort alleen bij sterkte middel; "
+                                    "bij sterk noemt het citaat het kenmerk letterlijk en is er geen twijfel")
+                if not (b.get("twijfel_reden") or "").strip():
+                    raise RegelFout(f"{waar}: bij_twijfel heeft een twijfel_reden nodig")
     return vw
 
 
@@ -211,6 +222,32 @@ def kruisverwijzing_voor(eid: str, label: str) -> dict | None:
     return uit
 
 
+WOORDEN_MAX = 30  # richtlijn is ongeveer 25; de test houdt een kleine marge aan
+
+
+@lru_cache(maxsize=1)
+def gewone_taal() -> dict:
+    """Per eis-ID één zin in gewone taal: wat de eis voor de inkoper betekent.
+
+    Verandert niets aan de selectie; de zin komt alleen bij de eis in de uitkomst
+    (veld 'betekent_voor_u'). Een eis zonder zin krijgt dat veld niet.
+    """
+    doc = catalog.load_yaml(REGELS_DIR / "eisen-in-gewone-taal.yaml")
+    ids = {r["id"] for r in bibliotheek()}
+    uit = {}
+    for eid, zin in (doc.get("eisen") or {}).items():
+        waar = f"eisen-in-gewone-taal.yaml: {eid}"
+        if eid not in ids:
+            raise RegelFout(f"{waar}: deze eis bestaat niet in de bibliotheek")
+        zin = " ".join((zin or "").split())
+        if not zin:
+            raise RegelFout(f"{waar}: lege zin; laat de eis dan weg")
+        if len(zin.split()) > WOORDEN_MAX:
+            raise RegelFout(f"{waar}: {len(zin.split())} woorden; houd het bij ongeveer 25")
+        uit[eid] = zin
+    return uit
+
+
 def actielijst_reden(geval: str) -> str:
     for r in begrippen()["actielijst_redenen"]:
         if r["geval"] == geval:
@@ -220,7 +257,8 @@ def actielijst_reden(geval: str) -> str:
 
 def vergeet() -> None:
     """Lees de regelbestanden bij de volgende aanroep opnieuw in (na een wijziging in de YAML)."""
-    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen, begrippen, kruisverwijzing):
+    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen, begrippen, kruisverwijzing,
+              gewone_taal):
         f.cache_clear()
 
 

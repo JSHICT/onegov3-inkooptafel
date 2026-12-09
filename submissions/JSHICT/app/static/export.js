@@ -132,8 +132,14 @@
   // Eén eis in een korte lijst: titel, reden, eventuele extra regels en de kruisverwijzing.
   function kortItem(r, item, reden, extra) {
     r.push('- **' + item.id + ' — ' + item.titel + '**  ');
-    r.push.apply(r, zonderHardeBreuk(['  ' + reden + '  '].concat(extra || [], kruisverwijzingKort(item))));
+    const betekent = item.betekent_voor_u ? ['  ' + BETEKENT + ' ' + item.betekent_voor_u + '  '] : [];
+    r.push.apply(r, zonderHardeBreuk(betekent.concat(['  ' + reden + '  '], extra || [], kruisverwijzingKort(item))));
   }
+
+  /* Wat een eis voor de inkoper betekent, in gewone taal: het veld 'betekent_voor_u' dat de
+   * regels bij een eis kunnen zetten. Staat direct onder de titel van de eis. Heeft een eis
+   * het veld niet, dan staat er niets en verandert het document niet. */
+  const BETEKENT = 'Dit betekent voor u:';
 
   function maakMarkdown(data) {
     const r = [];
@@ -210,6 +216,10 @@
       vanDim.forEach((eis) => {
         r.push('#### ' + eis.id + ' — ' + eis.titel);
         r.push('');
+        if (eis.betekent_voor_u) {
+          r.push('**' + BETEKENT + '** ' + eis.betekent_voor_u);
+          r.push('');
+        }
         r.push(eis.tekst || '');
         r.push('');
         // 'Type' was verwarrend: in de bibliotheek is het veld type bij elke eis 'eis'.

@@ -1,4 +1,5 @@
-/* Inkooptafel — indeling C: alles op één scherm, zonder te scrollen.
+/* Inkooptafel — het hoofdscherm (index.html, eerder 'indeling C'): alles op één scherm,
+ * zonder te scrollen.
  *
  * Net als app.js en variant.js beslist dit bestand niets. Het houdt de invoer bij, stuurt die
  * bij elk antwoord naar de motor (POST /api/uitkomst) en toont wat terugkomt. Zoeken, filteren
@@ -246,6 +247,9 @@ function bouwOpen(v, nr) {
     legenda.tabIndex = -1;
     groep.append(legenda);
     if (v.uitleg) groep.append(el('p', 'utrecht-form-field-description stap-uitleg', v.uitleg));
+    // De keuzes staan naast elkaar als dat past: dan blijft de open vraag laag en zijn er
+    // meer andere vragen te zien.
+    const rooster = el('div', 'keuze-rooster');
     v.opties.forEach((optie) => {
       const veld = el('div', 'utrecht-form-field utrecht-form-field--radio keuze');
       const rondje = el('input', 'utrecht-radio-button utrecht-radio-button--html-input');
@@ -257,8 +261,9 @@ function bouwOpen(v, nr) {
       const label = el('label', 'utrecht-form-label utrecht-form-label--radio', optie.label);
       label.setAttribute('for', rondje.id);
       veld.append(rondje, label);
-      groep.append(veld);
+      rooster.append(veld);
     });
+    groep.append(rooster);
     blok.append(groep);
   }
 
@@ -355,6 +360,94 @@ function bouwGetallen(data) {
   $('#voortgang-tekst').textContent = `${t.eisen} van de ${t.bibliotheek} eisen gaan het bestek in. ` +
     `${t.actielijst} regelt u zelf, ${t.controleren} moet u nog controleren. `;
   $('#knop-niveau').classList.toggle('verborgen', !n.redenering);
+
+  // 'Wat betekent SEAL-3?': alleen als de naslag het begrip kent.
+  const kort = sealKort(data);
+  const knopSeal = $('#knop-seal');
+  knopSeal.textContent = 'Wat betekent ' + (n.seal || 'dit niveau') + '?';
+  knopSeal.classList.toggle('verborgen', !kort);
+  $('#seal-kort').textContent = kort || '';
+  if (!kort) toonSealUitleg(false);
+}
+
+/* ---------- wat betekent het niveau? ---------- */
+
+// De uitleg van de schaal staat in de naslag van de uitkomst (regels/begrippen.yaml), als één
+// stuk tekst waarin elk niveau tussen haakjes is toegelicht. Het scherm knipt daar alleen het
+// getoonde niveau uit; het verzint geen eigen uitleg.
+function sealBegrip(data) {
+  return (((data && data.naslag) || {}).begrippen || []).find((b) => /^SEAL/.test(b.term)) || null;
+}
+
+function sealStappen(uitleg) {
+  const uit = [];
+  const patroon = /(SEAL-\d) \(([^)]+)\)/g;
+  let m;
+  while ((m = patroon.exec(uitleg))) uit.push({ seal: m[1], tekst: m[2] });
+  return uit;
+}
+
+function zinnenVan(tekst) {
+  return String(tekst).split(/(?<=\.)\s+(?=[A-Z])/);
+}
+
+function sealKort(data) {
+  const begrip = sealBegrip(data);
+  const seal = data.niveau && data.niveau.seal;
+  if (!begrip || !seal) return null;
+  const zinnen = zinnenVan(begrip.uitleg);
+  const slot = zinnen.length > 1 ? ' ' + zinnen[zinnen.length - 1] : '';
+  const stap = sealStappen(begrip.uitleg).find((s) => s.seal === seal);
+  if (stap) return `${seal} betekent: ${stap.tekst}.${slot}`;
+  return zinnen[0] + slot;
+}
+
+function toonSealUitleg(open) {
+  $('#seal-uitleg').classList.toggle('verborgen', !open);
+  $('#knop-seal').setAttribute('aria-expanded', String(open));
+}
+
+function sealUitlegOpen() {
+  return !$('#seal-uitleg').classList.contains('verborgen');
+}
+
+function openSchaal() {
+  const begrip = sealBegrip(uitkomst);
+  if (!begrip) return;
+  toonSealUitleg(false);
+  const seal = uitkomst.niveau && uitkomst.niveau.seal;
+  const doel = $('#paneel-schaal');
+  doel.textContent = '';
+  const stappen = sealStappen(begrip.uitleg);
+  const zinnen = zinnenVan(begrip.uitleg);
+  if (stappen.length && zinnen.length > 2) {
+    doel.append(el('p', null, zinnen[0]));
+    const lijstje = el('ul', 'schaal');
+    stappen.forEach((s) => {
+      const li = el('li', s.seal === seal ? 'schaal-nu' : null);
+      li.append(el('strong', null, s.seal));
+      if (s.seal === seal) li.append(el('span', 'utrecht-data-badge plek-merk', 'uw niveau'));
+      li.append(el('span', 'schaal-tekst', s.tekst.charAt(0).toUpperCase() + s.tekst.slice(1) + '.'));
+      lijstje.append(li);
+    });
+    doel.append(lijstje);
+    doel.append(el('p', null, zinnen[zinnen.length - 1]));
+  } else {
+    doel.append(el('p', null, begrip.uitleg));
+  }
+  const kader = ((uitkomst.naslag || {}).bronnen || []).find((b) => b.label === 'EU');
+  if (kader && kader.url) {
+    const p = el('p');
+    const link = el('a', 'utrecht-link', 'Lees het ' + kader.naam.split(' (')[0]);
+    link.href = kader.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.append(el('span', 'sr-only', ' (opent in een nieuw venster)'));
+    p.append(link);
+    doel.append(p);
+  }
+  if (begrip.bron) doel.append(el('p', 'klein', 'Deze uitleg komt uit: ' + begrip.bron));
+  toonPaneel('schaal', 'Naslag', 'label-regel', 'De schaal van soevereiniteitsniveaus');
 }
 
 function kiesLijst(id, focus) {
@@ -398,22 +491,85 @@ function vraagBijVlag(data, vlag) {
   return v ? v.vraag : null;
 }
 
+function opsomming(woorden) {
+  if (woorden.length < 2) return woorden.join('');
+  return woorden.slice(0, -1).join(', ') + ' en ' + woorden[woorden.length - 1];
+}
+
+// De bron van een eis, leesbaar. In de bibliotheek staat een kort label, zoals
+// 'EU | SOV-3 / SOV-6 | SEAL-2 basis': de bron, de plek in de bron en de zwaarte. Hier wordt
+// dat 'European Cloud Sovereignty Framework (EU)' en 'doelen SOV-3 en SOV-6'. De volle naam en
+// de link komen uit de naslag van de uitkomst. Alleen de weergave verandert; de data niet.
+function bronDelen(item, data) {
+  const bron = item.bron || {};
+  const stukken = String(bron.label || '').split('|').map((s) => s.trim()).filter(Boolean);
+  if (!stukken.length) return { naam: bron.naam || bron.id || 'onbekend', url: bron.url || null, rest: [] };
+  const kort = stukken[0];
+  const bekend = ((data.naslag || {}).bronnen || []).find((b) => b.label === kort);
+  let naam = kort;
+  if (bekend && bekend.naam && !/^geen volledige naam/.test(bekend.naam) && kort.length <= 10) {
+    // 'Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)' -> 'Cyberbeveiligingswet (Cbw/Cbb)'
+    naam = bekend.naam.split(' (')[0].trim() + ' (' + kort + ')';
+  }
+  const rest = [];
+  let doelenGenoemd = false;
+  stukken.slice(1).forEach((stuk) => {
+    const doelen = stuk.match(/SOV-\d+/g);
+    if (doelen && /^SOV-\d+(\s*\/\s*SOV-\d+)*$/.test(stuk)) {
+      rest.push((doelen.length > 1 ? 'doelen ' : 'doel ') + opsomming(doelen));
+      doelenGenoemd = true;
+    } else if (/^(SEAL-[\d/]+\s+)?(basis|versterkt|maximaal)$/.test(stuk) && VANAF[item.profiel_svb]) {
+      // 'SEAL-2 basis', 'versterkt': dat is het profiel (A basis, B versterkt, C maximaal),
+      // en dat staat verderop al als 'geldt vanaf SEAL-…'. Niet twee keer zeggen.
+    } else {
+      rest.push(stuk);
+    }
+  });
+  return { naam, url: bekend ? bekend.url : null, rest, doelenGenoemd };
+}
+
 // Alles wat bij één eis hoort: de tekst, de bron, 'Sluit aan op', het SOV-doel en waarom hij
 // erbij staat (of is weggelaten). Gebruikt door het zijpaneel en door de afdrukversie.
 function eisInhoud(item, data, lijstId) {
   const lijf = el('div', 'eis-inhoud');
+
+  // Wat de eis voor de inkoper betekent, in gewone taal. Komt uit de regels (veld
+  // 'betekent_voor_u'); staat het er niet, dan tonen we niets.
+  if (item.betekent_voor_u) {
+    const blok = el('div', 'betekent');
+    blok.append(el('h3', null, 'Dit betekent voor u'), el('p', null, item.betekent_voor_u));
+    lijf.append(blok);
+  }
+
   lijf.append(el('p', 'eis-tekst', item.tekst));
 
+  const delen = bronDelen(item, data);
   const bron = el('p', 'eis-bron');
   bron.append(icoon('document'));
-  bron.append(el('span', null, 'Bron: ' + (item.bron ? (item.bron.label || item.bron.id) : 'onbekend')));
+  const naam = el('span', null, 'Bron: ');
+  if (delen.url) {
+    const link = el('a', 'utrecht-link', delen.naam);
+    link.href = delen.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.append(el('span', 'sr-only', ' (opent in een nieuw venster)'));
+    naam.append(link);
+  } else {
+    naam.append(document.createTextNode(delen.naam));
+  }
+  bron.append(naam);
+  delen.rest.forEach((deel) => bron.append(el('span', 'scheiding'), el('span', null, deel)));
   const vanaf = VANAF[item.profiel_svb];
-  if (vanaf) bron.append(el('span', 'scheiding'), el('span', null, 'Geldt vanaf ' + vanaf));
-  if (item.status === 'wettelijk') bron.append(el('span', 'scheiding'), el('strong', null, 'Wettelijk'));
+  if (vanaf) bron.append(el('span', 'scheiding'), el('span', null, 'geldt vanaf ' + vanaf));
+  if (item.status === 'wettelijk') bron.append(el('span', 'scheiding'), el('strong', null, 'wettelijk'));
   lijf.append(bron);
 
   const kruis = bouwKruisverwijzing(item);
-  if (kruis) lijf.append(kruis);
+  if (kruis) {
+    // Staan de SOV-doelen al in de bronregel, dan hoeft de losse regel eronder niet.
+    if (delen.doelenGenoemd) kruis.querySelectorAll('.koppeling-sov').forEach((p) => p.remove());
+    if (kruis.childNodes.length) lijf.append(kruis);
+  }
 
   if (lijstId === 'weggelaten' && item.reden) {
     const p = el('p', 'eis-reden');
@@ -486,10 +642,14 @@ function meetPerBlad() {
 // Welke paginanummers staan er: allemaal als het er weinig zijn, anders de eerste, de laatste
 // en de buren van de huidige, met een beletselteken ertussen.
 function bladNummers(aantal, huidig) {
-  if (aantal <= 7) return Array.from({ length: aantal }, (_, i) => i + 1);
-  const set = new Set([1, aantal, huidig - 1, huidig, huidig + 1]);
-  if (huidig <= 3) [2, 3, 4].forEach((n) => set.add(n));
-  if (huidig >= aantal - 2) [aantal - 1, aantal - 2, aantal - 3].forEach((n) => set.add(n));
+  // Op een smal scherm is er plek voor vier nummers van 44 pixels breed.
+  const smal = !VAST.matches;
+  if (aantal <= (smal ? 4 : 7)) return Array.from({ length: aantal }, (_, i) => i + 1);
+  const set = smal ? new Set([1, aantal, huidig]) : new Set([1, aantal, huidig - 1, huidig, huidig + 1]);
+  if (smal && huidig === 1) set.add(2);
+  if (smal && huidig === aantal) set.add(aantal - 1);
+  if (!smal && huidig <= 3) [2, 3, 4].forEach((n) => set.add(n));
+  if (!smal && huidig >= aantal - 2) [aantal - 1, aantal - 2, aantal - 3].forEach((n) => set.add(n));
   const nrs = [...set].filter((n) => n >= 1 && n <= aantal).sort((a, b) => a - b);
   const uit = [];
   nrs.forEach((n, i) => {
@@ -520,7 +680,7 @@ function bouwPaginering(aantal) {
     b.type = 'button';
     b.dataset.sleutel = sleutel;
     if (soort === 'prev') b.append(icoon('links'));
-    b.append(document.createTextNode(tekst));
+    b.append(el('span', 'rel-tekst', tekst));
     b.append(el('span', 'sr-only', ' pagina'));
     if (soort === 'next') b.append(icoon('rechts'));
     // Niet het attribuut disabled: dan zou de focus wegvallen zodra u op de laatste pagina komt.
@@ -620,7 +780,7 @@ function toonUitkomst(data) {
 
 /* ---------- het zijpaneel ---------- */
 
-const PANEEL_DELEN = ['eis', 'niveau', 'model', 'vergelijk'];
+const PANEEL_DELEN = ['eis', 'niveau', 'schaal', 'model', 'vergelijk'];
 
 function toonPaneel(soort, label, labelKlas, titel) {
   const paneel = $('#paneel');
@@ -937,6 +1097,8 @@ async function start() {
   $('#zoek').addEventListener('input', (e) => { zoek = e.target.value; blad = 1; if (uitkomst) bouwLijst(uitkomst); });
   $('#dimensie').addEventListener('change', (e) => { dimensie = e.target.value; blad = 1; if (uitkomst) bouwLijst(uitkomst); });
   $('#knop-niveau').addEventListener('click', openNiveau);
+  $('#knop-seal').addEventListener('click', () => toonSealUitleg(!sealUitlegOpen()));
+  $('#knop-schaal').addEventListener('click', openSchaal);
   $('#knop-vergelijk').addEventListener('click', openVergelijk);
   $('#keuze-ander').addEventListener('change', toonVergelijking);
   $('#knop-uitleg-open').addEventListener('click', () =>
@@ -963,9 +1125,14 @@ async function start() {
     if (e.key !== 'Escape') return;
     sluitExportmenu();
     if (!$('#helppaneel').classList.contains('verborgen')) $('#knop-help').click();
+    if (sealUitlegOpen() && !$('#paneel').open) {
+      toonSealUitleg(false);
+      $('#knop-seal').focus();
+    }
   });
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.export-houder')) sluitExportmenu();
+    if (!e.target.closest('#seal-uitleg') && !e.target.closest('#knop-seal')) toonSealUitleg(false);
   });
   window.addEventListener('beforeprint', maakPrintversie);
   window.addEventListener('afterprint', verwijderPrintversie);

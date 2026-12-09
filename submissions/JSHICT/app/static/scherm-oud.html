@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkooptafel — eisen voor digitale autonomie</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+
+<a class="overslaan" href="#uitkomst">Direct naar de eisenset</a>
+
+<div class="strook strook-motor verborgen" id="strook-motor" role="alert"></div>
+
+<div class="strook verborgen" id="strook-voorbeeld" role="note">
+  <strong>Voorbeelddata, nog niet berekend door de motor.</strong>
+  Eis-ID's, titels, teksten en bronnen komen echt uit <code>data/svb-maatregelen.yaml</code>;
+  de selectie in dit bestand is niet door de motor gemaakt.
+</div>
+
+<header class="balk">
+  <div class="balk-titel">
+    <span class="merk">Inkooptafel</span>
+    <span class="merk-sub">Eisen voor digitale autonomie</span>
+  </div>
+  <p class="kruimel" id="kruimel">
+    <span id="kruimel-kort">—</span> ·
+    <span id="kruimel-org">—</span> ·
+    <span class="niveau" id="kruimel-niveau">—</span>
+  </p>
+  <div class="wissel">
+    <label for="keuze-case" class="wissel-label">Testaankoop</label>
+    <select id="keuze-case" class="keuzelijst"></select>
+  </div>
+  <div class="balk-acties">
+    <button type="button" id="knop-vergelijk" class="wissel-knop">Vergelijk met…</button>
+    <div class="menu">
+      <button type="button" id="knop-export" class="wissel-knop" aria-expanded="false" aria-controls="exportmenu">Exporteren</button>
+      <div class="menu-lade verborgen" id="exportmenu" role="group" aria-label="Exporteren">
+        <button type="button" id="knop-markdown" class="menu-keuze">Markdown-bestand downloaden</button>
+        <button type="button" id="knop-print" class="menu-keuze">Printversie (Ctrl+P)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="twee-kolommen" id="hoofdweergave">
+
+  <section class="kolom kolom-vragen" aria-labelledby="kop-vragen">
+    <h1 id="kop-vragen">Vragen over je inkoop</h1>
+    <p class="kolom-uitleg" id="vragen-uitleg">—</p>
+    <form id="vragen" novalidate>
+      <p class="groepkop">Over de inkoop</p>
+      <div id="vragen-inkoop"></div>
+      <p class="groepkop">Classificatietoets</p>
+      <div id="vragen-toets"></div>
+      <p class="groepkop">Over de dienst</p>
+      <div id="vragen-dienst"></div>
+      <p class="groepkop">Niveau</p>
+      <div class="blok-mens">
+        <p class="materiaal-label">Jij vult in</p>
+        <label class="vraagtekst" for="niveau-keuze">Wilt u afwijken van het indicatieve niveau?</label>
+        <select id="niveau-keuze" class="keuzelijst">
+          <option value="">Indicatief volgen</option>
+          <option value="SEAL-2">SEAL-2</option>
+          <option value="SEAL-3">SEAL-3</option>
+          <option value="SEAL-4">SEAL-4</option>
+        </select>
+        <div id="niveau-reden-blok" class="verborgen">
+          <label class="vraagtekst" for="niveau-reden">Waarom wijkt u af? (verplicht)</label>
+          <textarea id="niveau-reden" rows="3" placeholder="Bijvoorbeeld: besluit van het college van 12 november"></textarea>
+        </div>
+        <div class="eis-voet"><span class="merkje">niveau.yaml · afwijken kan alleen met een reden</span></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="kolom kolom-uitkomst" id="uitkomst" aria-labelledby="kop-uitkomst">
+
+    <div class="rekenfout verborgen" id="rekenfout" role="alert"></div>
+
+    <div class="teller blok-regel">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h2 id="kop-uitkomst"><span id="teller-tekst">—</span></h2>
+      <p class="teller-sub" id="teller-sub">—</p>
+    </div>
+
+    <div class="herkomst blok-regel-zacht">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <p id="niveau-redenering">—</p>
+      <p class="profiel-regel" id="profiel-regel">—</p>
+    </div>
+
+    <h3 class="lijst-kop">Van toepassing (<span id="aantal-eisen">0</span>)</h3>
+    <div id="eisen"></div>
+
+    <details class="inklap" id="blok-weggelaten">
+      <summary><span class="summary-tekst">Weggelaten (<span id="aantal-weggelaten">0</span>)</span></summary>
+      <div id="weggelaten"></div>
+    </details>
+
+    <details class="inklap" id="blok-controleren">
+      <summary><span class="summary-tekst">Controleren (<span id="aantal-controleren">0</span>)</span></summary>
+      <p class="inklap-uitleg">
+        Deze eisen blijven staan omdat een antwoord nog onbekend is. Zoek het uit, raad niet.
+      </p>
+      <div id="controleren"></div>
+    </details>
+
+    <details class="inklap" id="blok-actielijst">
+      <summary><span class="summary-tekst">Wat u zelf regelt (<span id="aantal-actielijst">0</span>)</span></summary>
+      <p class="inklap-uitleg">
+        Geen eis aan de leverancier: dit regelt de opdrachtgever zelf.
+      </p>
+      <div id="actielijst"></div>
+    </details>
+
+    <div class="blok-model" id="modelblok">
+      <p class="materiaal-label">Model legt uit</p>
+      <p class="model-stempel" id="model-stempel">Uitleg in gewone taal, via GreenPT</p>
+      <p class="model-uitleg">
+        Het model legt alleen uit. De eisenset hierboven komt uit de regels en verandert niet door
+        deze uitleg.
+      </p>
+      <div class="knoprij">
+        <button type="button" class="knop knop-model" id="knop-uitleg">Leg uit in gewone taal</button>
+      </div>
+      <p class="model-verstuurd" id="model-verstuurd">Er gaat pas iets naar buiten als u op de knop klikt.</p>
+      <p class="melding" id="model-melding" role="status" aria-live="polite"></p>
+      <div id="model-tekst"></div>
+    </div>
+
+  </section>
+</main>
+
+<section class="vergelijking verborgen" id="vergelijking" aria-labelledby="kop-vergelijk">
+  <div class="vergelijk-kop">
+    <div>
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h2 id="kop-vergelijk">Twee inkopen naast elkaar</h2>
+      <p class="kolom-uitleg">
+        Kies links en rechts een testaankoop. De motor rekent beide uit; dit scherm zet ze
+        naast elkaar en toont per verschil de reden uit de andere uitkomst.
+      </p>
+      <p class="melding" id="vergelijk-melding" role="status" aria-live="polite"></p>
+    </div>
+    <div class="vergelijk-keuze">
+      <label for="keuze-a">Links</label>
+      <select id="keuze-a"></select>
+      <label for="keuze-b">Rechts</label>
+      <select id="keuze-b"></select>
+      <button type="button" id="knop-terug" class="wissel-knop">Terug naar het scherm</button>
+    </div>
+  </div>
+
+  <div class="vergelijk-tellers">
+    <div class="blok-regel" id="teller-a">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h3 id="titel-a">—</h3>
+      <p class="teller-sub" id="sub-a">—</p>
+    </div>
+    <div class="blok-regel" id="teller-b">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h3 id="titel-b">—</h3>
+      <p class="teller-sub" id="sub-b">—</p>
+    </div>
+  </div>
+
+  <div class="vergelijk-kolommen">
+    <section aria-labelledby="kop-alleen-a">
+      <h3 class="lijst-kop" id="kop-alleen-a">Alleen links (<span id="aantal-alleen-a">0</span>)</h3>
+      <div id="alleen-a"></div>
+    </section>
+    <section aria-labelledby="kop-alleen-b">
+      <h3 class="lijst-kop" id="kop-alleen-b">Alleen rechts (<span id="aantal-alleen-b">0</span>)</h3>
+      <div id="alleen-b"></div>
+    </section>
+  </div>
+  <p class="vergelijk-gelijk" id="vergelijk-gelijk">—</p>
+</section>
+
+<footer class="voet">
+  <p>Uw inkoopgegevens verlaten uw computer niet.</p>
+  <p class="voet-klein">
+    Eisen uit de SVB-maatregelenbibliotheek (concept, geen vastgesteld beleid).
+    Vragen uit de classificatietoets in <code>data/toets.yaml</code>.
+    Gemaakt met regels uit <code>submissions/JSHICT/regels</code>; geen eis is door een
+    taalmodel gekozen.
+  </p>
+  <!-- Tijdelijk, tot de keuze voor één scherm gemaakt is. -->
+  <p class="andere-indelingen">Dezelfde tool in een andere indeling: <a href="variant-a.html">Indeling A: losse pagina's</a> · <a href="variant-b.html">Indeling B: één scherm</a>.</p>
+</footer>
+
+<pre id="md-dump" class="verborgen"></pre>
+
+<script src="export.js"></script>
+<script src="gedeeld.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -14,6 +14,11 @@
 #   citaat        de zin waarop de voorwaarde rust (maximaal een zin)
 #   citaat_uit    eistekst, of de bronlijn in de SVB-Handreiking Maatregelen en bewijsvoering
 #   sterkte       sterk = het citaat noemt het kenmerk letterlijk; middel = het wijst erop
+#   bij_twijfel   per blok, alleen bij sterkte middel: 'controleren'. Klopt dat blok niet (nee),
+#                 dan valt de eis niet weg maar gaat hij naar Controleren, met twijfel_reden.
+#                 Voor de delen van een voorwaarde die op een bronlijn rusten en niet op de
+#                 eistekst. Zie LEESMIJ.md.
+#   twijfel_reden wat de inkoper bij Controleren ziet als zo'n blok niet klopt
 #   toelichting   waarom een beoordeelde eis GEEN voorwaarde heeft
 #
 # Wettelijke eisen (normative_status wettelijk) krijgen nooit een applies_when: de motor
@@ -224,6 +229,15 @@ eisen:
         reden: >-
           Er zitten geen bijzondere of geheime gegevens in. Sleutelbeheer buiten de cloudaanbieder
           komt uit de ABRO, en die bron zet de SVB alleen in waar bijzondere gevoeligheid daarom vraagt.
+        # Dit deel rust op de ABRO-zin hieronder, niet op de eistekst: een twijfelgeval. Bij 'nee'
+        # valt de eis dus niet weg, maar gaat hij naar Controleren. Het cloud-deel hierboven staat
+        # letterlijk in de eistekst ("niet van de CSP zelf") en laat de eis bij 'nee' wel wegvallen.
+        bij_twijfel: controleren
+        twijfel_reden: >-
+          Er zitten geen bijzondere of geheime gegevens in. Toch valt deze eis niet zomaar weg: de ABRO
+          zegt dat deze maatregel niet voor iedere dienst nodig is, alleen waar nationale
+          veiligheidsbelangen, bijzondere opdrachten of iets vergelijkbaars daarom vragen. Ga na of uw
+          aankoop zo'n geval is.
     citaat: >-
       ABRO: "Alleen toepassen waar nationale veiligheidsbelangen, bijzondere opdrachten of
       vergelijkbare context daarom vragen; niet generiek voor iedere workload."
@@ -305,6 +319,15 @@ eisen:
         reden: >-
           Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Een analyse van
           statelijke dreigingen komt uit de ABRO, die alleen geldt waar bijzondere belangen spelen.
+        # Twijfelgeval, net als bij SVB-B-DS-02: dit deel rust op de ABRO-bronlijn, niet op de
+        # eistekst. Het cloud-deel hierboven staat letterlijk in de eistekst ("het gebruik van de
+        # clouddienst") en laat de eis bij 'nee' wel wegvallen.
+        bij_twijfel: controleren
+        twijfel_reden: >-
+          Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Toch valt deze eis niet
+          zomaar weg: de ABRO zegt dat deze maatregel niet voor iedere dienst nodig is, alleen waar
+          nationale veiligheidsbelangen, bijzondere opdrachten of iets vergelijkbaars daarom vragen.
+          Ga na of uw aankoop zo'n geval is.
     citaat: >-
       Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke
       actoren, ligt ten grondslag aan de gekozen maatregelen.

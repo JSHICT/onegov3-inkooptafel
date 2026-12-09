@@ -29,27 +29,32 @@ def _alleen_ja(een_van: dict) -> bool:
     return all((w if isinstance(w, list) else [w]) in (["ja"], [True]) for w in een_van.values())
 
 
-def leesbaar_blok(een_van: dict, feiten: dict) -> str:
+TWIJFEL = "dat is een twijfelgeval, dus hij blijft staan om te controleren"
+
+
+def leesbaar_blok(een_van: dict, feiten: dict, twijfel: bool = False) -> str:
     """Eén blok van een voorwaarde als zin voor een inkoper.
 
     Voorbeeld: "Deze eis geldt als de dienst in de cloud draait. Het antwoord is nee, dus hij valt weg."
+    twijfel: het blok heeft bij_twijfel: controleren en klopt niet; dan valt hij niet weg.
     """
     vlaggen = regels.vlaggen()["vlaggen"]
     uitkomst, _ = blok(een_van, feiten)
+    gevolg = TWIJFEL if twijfel else GEVOLG[uitkomst]
     namen = list(een_van)
     kort = [vlaggen[v]["kort"] for v in namen]
     antwoorden = [ANTWOORD[als_tekst(feiten.get(v))] for v in namen]
     if not _alleen_ja(een_van):  # komt nu niet voor; dan de technische vorm in gewone woorden
         wens = ", ".join(f"{vlaggen[v]['kort']} ({w})" for v, w in een_van.items())
-        return f"Deze eis hangt af van: {wens}. Antwoorden: {', '.join(antwoorden)}, {GEVOLG[uitkomst]}."
+        return f"Deze eis hangt af van: {wens}. Antwoorden: {', '.join(antwoorden)}, {gevolg}."
     voorwaarde_tekst = ", of als ".join(kort)
     afgeleid = all(vlaggen[v].get("soort") == "afgeleid" for v in namen)
     if len(namen) == 1:
         # "Het antwoord is", niet "U antwoordde": sommige vlaggen vult de vragenboom zelf in.
         wie = "Uit de classificatietoets volgt" if afgeleid else "Het antwoord is"
-        return f"Deze eis geldt als {voorwaarde_tekst}. {wie} {antwoorden[0]}, {GEVOLG[uitkomst]}."
+        return f"Deze eis geldt als {voorwaarde_tekst}. {wie} {antwoorden[0]}, {gevolg}."
     return (f"Deze eis geldt als {voorwaarde_tekst}. De antwoorden zijn {', '.join(antwoorden[:-1])} "
-            f"en {antwoorden[-1]}, {GEVOLG[uitkomst]}.")
+            f"en {antwoorden[-1]}, {gevolg}.")
 
 SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
 LB = "leverancier_beheert_dienst"
@@ -81,6 +86,10 @@ def _basis(req: dict) -> dict:
     kv = regels.kruisverwijzing_voor(req["id"], req.get("source_label", ""))
     if kv:
         item["kruisverwijzing"] = kv
+    # Alleen als er een zin is: wat de eis in gewone taal voor u betekent.
+    zin = regels.gewone_taal().get(req["id"])
+    if zin:
+        item["betekent_voor_u"] = zin
     return item
 
 
@@ -137,22 +146,50 @@ def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
         if wettelijk:
             stap("Wettelijke eis. Of hij geldt, volgt uit de wet zelf:",
                  "wettelijke eis; de voorwaarde is de reikwijdte van de wet zelf")
-        uitkomst, fout_blok, open_vlaggen, vspoor = voorwaarde(vw["applies_when"], feiten)
-        for b, tech in zip(vw["applies_when"], vspoor):
-            stap(leesbaar_blok(b["een_van"], feiten), tech)
+        blokken = vw["applies_when"]
+        _, _, _, vspoor = voorwaarde(blokken, feiten)
+        uitgerekend = [blok(b["een_van"], feiten) for b in blokken]
+        per_blok = [u for u, _ in uitgerekend]
+        # Zelf verzamelen: voorwaarde() geeft geen open vragen zodra een blok nee is, en een
+        # twijfelblok met nee mag de open vragen van de andere blokken niet wegpoetsen.
+        open_vlaggen = sorted({v for _, o in uitgerekend for v in o})
+        # Een blok met bij_twijfel: controleren rust op een bronlijn, niet op de eistekst. Klopt
+        # het niet, dan is dat geen harde 'nee': de eis gaat naar Controleren (besluit van het
+        # team: bij twijfel controleren, dat is transparant).
+        twijfel = [i for i, (b, u) in enumerate(zip(blokken, per_blok))
+                   if u is False and b.get("bij_twijfel") == "controleren"]
+        hard_nee = [i for i, u in enumerate(per_blok) if u is False and i not in twijfel]
+        for i, (b, tech) in enumerate(zip(blokken, vspoor)):
+            if i in twijfel:
+                stap(leesbaar_blok(b["een_van"], feiten, twijfel=True),
+                     f"{tech}; bij_twijfel: controleren")
+            else:
+                stap(leesbaar_blok(b["een_van"], feiten), tech)
         rec["grond"] = {"citaat": _tekst(vw["citaat"]), "uit": _tekst(vw["citaat_uit"]),
                         "sterkte": vw["sterkte"]}
-        if uitkomst is False:
-            fout = vw["applies_when"][fout_blok]
+        twijfel_reden = " ".join(_tekst(blokken[i]["twijfel_reden"]) for i in twijfel)
+        if hard_nee:
+            uitkomst = False
+            fout = blokken[hard_nee[0]]
             rec.update(soort="scope", reden=_tekst(fout.get("reden") or vw.get("reden")))
             return "weggelaten", rec
-        if uitkomst is None:
+        if None in per_blok:
+            uitkomst = None
             onbekend = " en ".join(vlag_kort[v] for v in open_vlaggen)
-            open_blok = next(b for b in vw["applies_when"] if blok(b["een_van"], feiten)[0] is None)
+            open_blok = next(b for b, u in zip(blokken, per_blok) if u is None)
             als_nee = _tekst(open_blok.get("reden") or vw.get("reden"))
             rec["reden"] = (f"Blijft staan omdat nog niet bekend is of {onbekend}. "
                             f"Is het antwoord nee, dan valt hij weg: {als_nee}")
+            if twijfel_reden:
+                rec["reden"] += f" Daarnaast: {twijfel_reden}"
+                rec["twijfel"] = True
             rec["open_vragen"] = open_vlaggen
+        elif twijfel:
+            uitkomst = None
+            rec["reden"] = twijfel_reden
+            rec["twijfel"] = True
+        else:
+            uitkomst = True
     elif vw and vw.get("toelichting"):
         stap("Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
              f"geen scopevoorwaarde: {_tekst(vw['toelichting'])}")

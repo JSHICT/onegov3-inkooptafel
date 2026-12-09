@@ -10,6 +10,7 @@ geen programmeur aan te pas, en er zit geen taalmodel in de beslissing.
 | `voorwaarden.yaml` | Per eis: wanneer hij geldt, de reden als hij wegvalt, het citaat waarop dat rust, en wie hem moet regelen |
 | `extra-eisen.yaml` | Eisen die wij toevoegen naast de SVB-bibliotheek (nu één: de verwerkersovereenkomst uit de AVG) |
 | `niveau.yaml` | Stap 2: van profiel naar een indicatief SEAL-niveau |
+| `eisen-in-gewone-taal.yaml` | Per beoordeelde eis één zin: wat de eis in de praktijk voor u betekent. Beslist niets |
 
 De eisen zelf (tekst, niveau, bron) staan in `data/svb-maatregelen.yaml` van de starter. Die
 passen wij niet aan.
@@ -19,7 +20,7 @@ passen wij niet aan.
 1. **Hoort de eis bij het niveau?** Nee: hij valt weg, met de reden "geldt pas vanaf SEAL-x".
 2. **Is het een wettelijke eis?** Ja: hij kan niet wegvallen door de scope. Wet gaat voor proportionaliteit.
 3. **Klopt de voorwaarde?**
-   - Nee: hij valt weg, met de reden uit `voorwaarden.yaml`.
+   - Nee: hij valt weg, met de reden uit `voorwaarden.yaml`. Behalve bij een twijfelgeval: dan controleren (zie hieronder).
    - Weet ik niet: hij blijft staan, gemarkeerd **controleren**. De tool laat niets stil wegvallen.
    - Ja, of de eis heeft geen voorwaarde: hij blijft.
 4. **Wie regelt het?** De leverancier, dan komt hij in het bestek. De opdrachtgever, dan komt hij op de actielijst.
@@ -54,6 +55,36 @@ Hier dus: de dienst draait in de cloud, **én** er zijn gevoelige gegevens **of*
   - `sterk`: het citaat noemt het kenmerk letterlijk;
   - `middel`: het citaat wijst erop, maar de vertaling naar de vraag is een keuze van ons.
 
+## Bij twijfel: controleren, niet weglaten
+
+Soms rust een deel van een voorwaarde niet op de eistekst zelf, maar op een bronlijn die zegt dat
+de maatregel "niet generiek voor iedere workload" geldt (de ABRO). Is het antwoord op dat deel
+"nee", dan weten wij niet zeker dat de eis weg mag. Zo'n deel krijgt daarom:
+
+```yaml
+      - een_van: {gevoelige_gegevens: ja}
+        reden: ...                 # de gewone reden, voor als dit deel ooit wel hard wordt
+        bij_twijfel: controleren
+        twijfel_reden: >-
+          ... Ga na of uw aankoop zo'n geval is.
+```
+
+- Klopt dat deel niet, dan valt de eis **niet** weg. Hij komt bij **Controleren**, met de `twijfel_reden`.
+- Klopt een ander deel zonder `bij_twijfel` niet, dan valt de eis gewoon weg. Voorbeeld:
+  SVB-B-DS-02 valt weg als de dienst geen clouddienst is, want "niet van de CSP zelf" staat
+  letterlijk in de eistekst.
+- `bij_twijfel` mag alleen bij `sterkte: middel`. Bij `sterk` noemt het citaat het kenmerk
+  letterlijk, en dan is er geen twijfel. De tool weigert het anders.
+- Nu gebruikt bij SVB-B-DS-02 en SVB-B-OS-01 (keuze van het team, 9 december). Gevolg: bij de
+  BAG-aankoop op SEAL-3 staan die twee nu bij Controleren in plaats van bij Weggelaten.
+
+## Eisen in gewone taal
+
+`eisen-in-gewone-taal.yaml` geeft per beoordeelde eis één zin: wat de eis in de praktijk voor u
+betekent. De tool zet die zin bij de eis in de uitkomst (veld `betekent_voor_u`). Een eis zonder
+zin krijgt het veld niet. De zin beslist niets en steunt alleen op de eistekst. Houd hem bij
+ongeveer 25 woorden; de tool weigert een zin van meer dan 30 woorden.
+
 ## Een vraag lezen
 
 ```yaml
@@ -79,7 +110,7 @@ cloud:
      - elke weglating heeft een reden;
      - wettelijke eisen vallen nooit weg;
      - een citaat uit de eistekst staat echt in de eistekst;
-     - BAG en GGD verschillen op precies de zeven verwachte eisen.
+     - BAG en GGD verschillen op precies de zeven verwachte eisen: vijf vallen bij de BAG weg, twee zijn er twijfelgevallen en staan bij controleren.
    - Verandert die laatste lijst, dan zegt de test welke eis erbij komt of eraf gaat. Pas dan de lijst `ZEVEN_VERSCHILLEN` in de test aan. Zo is elke inhoudelijke wijziging zichtbaar.
 3. **Kijk naar de uitkomst:** `python -m motor --alle` rekent alle testaankopen in `../cases/` opnieuw door.
 

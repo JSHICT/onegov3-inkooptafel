@@ -1,0 +1,174 @@
+# Per eis één zin in gewone taal: wat betekent deze eis in de praktijk voor u?
+#
+# Voor de eisen die op scope zijn beoordeeld (beoordeeld: ja in voorwaarden.yaml: 28 van
+# profiel A en 20 van profiel B) en voor de extra eis JSHICT-AVG-28. De motor zet de zin bij de
+# eis in de uitkomst, in het veld 'betekent_voor_u'. Een eis zonder zin krijgt dat veld niet.
+#
+# Regels voor een zin:
+#   - hij steunt op de eistekst zelf (data/svb-maatregelen.yaml, of extra-eisen.yaml) en voegt
+#     niets toe wat de eis niet vraagt;
+#   - gewone taal, aanspreekvorm 'u', ongeveer 25 woorden of minder;
+#   - geen afkorting zonder uitleg.
+# Wie de eis regelt (leverancier of uzelf) bepaalt voorwaarden.yaml, niet deze zin. Daarom is
+# de zin zo geschreven dat hij in beide gevallen klopt, behalve waar de eistekst het zelf zegt.
+#
+# Herkomst: geschreven door het team op 9 december 2026, eis voor eis naast de eistekst.
+# Licentie: CC BY 4.0, net als de andere regels in deze map.
+
+eisen:
+
+  # ---------------------------------------------------------------- profiel A (28)
+
+  SVB-A-DS-01: >-
+    Uw gegevens met een bijzonder belang worden apart gehouden, en alleen medewerkers die ze
+    voor hun werk nodig hebben, kunnen erbij.
+  SVB-A-DS-02: >-
+    Wat er in uw systeem gebeurt wordt vastgelegd en lang genoeg bewaard, zodat u ook een aanval
+    die lang onopgemerkt bleef kunt nagaan.
+  SVB-A-DS-03: >-
+    In contract en techniek ligt vast waar uw gegevens staan, wie ze verwerkt en wie erbij kan,
+    binnen het juridische kader dat u kiest.
+  SVB-A-DS-04: >-
+    U weet welke soorten gegevens de dienst verwerkt, ook de gegevens over gebruik en beheer die
+    iets gevoeligs kunnen verraden.
+  SVB-A-DS-05: >-
+    Het is vastgelegd, en het werkt ook, hoe u uw gegevens exporteert, hoe lang ze bewaard worden
+    en hoe ze aan het einde worden vernietigd.
+  SVB-A-DS-06: >-
+    Accounts met beheerrechten op uw gegevens zijn beperkt; wat ermee gebeurt wordt vastgelegd, en
+    wie ze heeft wordt regelmatig opnieuw bekeken.
+  SVB-A-DS-07: >-
+    Voordat u inkoopt, onderzoekt u de gevolgen voor uw werk (BIA) en voor de privacy (PIA), en
+    laat u een scan van de informatiebeveiliging maken.
+  SVB-A-DS-08: >-
+    U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u
+    bekijkt dat regelmatig opnieuw.
+  SVB-A-DS-09: >-
+    Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en
+    versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.
+  SVB-A-OS-01: >-
+    De leverancier laat elk jaar zien dat hij aan de eisen voldoet. U controleert dat ook zelf, en
+    u kunt een externe audit laten doen.
+  SVB-A-OS-02: >-
+    U heeft één plek om incidenten te melden, een vaste werkwijze, iemand die ze oplost, een
+    maandelijks verslag en een lijn naar crisisbeheersing.
+  SVB-A-OS-03: >-
+    U legt vast wie in de beheerketen waarvoor verantwoordelijk is, en bij wie een probleem
+    terechtkomt als het niet wordt opgelost.
+  SVB-A-OS-04: >-
+    U kunt laten zien dat incidenten worden afgehandeld, dat wordt vastgelegd wat er gebeurt en
+    dat de dienst wordt bewaakt, op een basisniveau.
+  SVB-A-OS-05: >-
+    U weet welk recht geldt voor de leverancier en zijn hele keten, en of overheden buiten de EU,
+    sancties of leveringsbeperkingen daar invloed op kunnen hebben.
+  SVB-A-OS-06: >-
+    U weet wie de leverancier bezit en bestuurt, van welke onderaannemers hij afhangt en wat een
+    overname betekent, en u weegt dat mee in uw keuze.
+  SVB-A-OS-07: >-
+    De manier waarop u de dienst afneemt past bij hoe u de regie organiseert, en u houdt rekening
+    met de gevolgen voor de hele overheidsketen.
+  SVB-A-OS-08: >-
+    U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van
+    hen blijft.
+  SVB-A-OS-09: >-
+    U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen,
+    vastleggen wat nodig is en de lessen opschrijven.
+  SVB-A-OS-10: >-
+    Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke
+    maatregelen u aanpast, wordt opgeschreven.
+  SVB-A-TS-01: >-
+    Voordat u tekent, beoordeelt u of u niet te afhankelijk wordt van de leverancier, en het
+    contract bevat een uitgewerkt plan om over te stappen.
+  SVB-A-TS-02: >-
+    Van uw gegevens zijn back-ups op een aparte plek, met afspraken over aanvaardbaar verlies en
+    stilstand, en minstens jaarlijks een test van het terugzetten.
+  SVB-A-TS-03: >-
+    U heeft een overzicht van de belangrijke koppelingen, van de platforms waar de dienst van
+    afhangt en van de kennis die nodig is om hem te gebruiken.
+  SVB-A-TS-04: >-
+    Er ligt een plan, al is het eenvoudig, voor hoe u de dienst afbouwt als het contract volgens
+    plan afloopt.
+  SVB-A-TS-05: >-
+    Bij ontwerp en keuze maakt u zichtbaar waar u onnodig vastzit aan één leverancier, ook als dat
+    op dit niveau nog niet wordt beperkt.
+  SVB-A-TS-06: >-
+    Bij de keuze hoe u de dienst afneemt, telt mee of hij standaarden volgt en of u hem later naar
+    een ander kunt overzetten.
+  SVB-A-TS-07: >-
+    U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse
+    liggen, en de dienst blijft beschikbaar tijdens de invoering.
+  SVB-A-TS-08: >-
+    U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken
+    over back-up en herstel, en dat wordt aantoonbaar gevolgd.
+  SVB-A-TS-09: >-
+    In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen
+    worden beheerd, en dat wordt aantoonbaar toegepast.
+
+  # ---------------------------------------------------------------- profiel B (20)
+
+  SVB-B-DS-01: >-
+    Uw gegevens, ook die over gebruik, blijven waar passend in Nederland, of na een bewust besluit
+    in de Europese Economische Ruimte; ook het beheer gebeurt daar.
+  SVB-B-DS-02: >-
+    De sleutels waarmee uw gegevens versleuteld zijn, beheert u zelf of een partij die u goedkeurt,
+    en niet de cloudaanbieder.
+  SVB-B-DS-05: >-
+    Komt de leverancier via support of beheer bij uw gegevens, dan gelden extra meldafspraken. Vraagt
+    een buitenlandse overheid erom, dan hoort u dat, waar dat mag.
+  SVB-B-DS-06: >-
+    Vraagt het risico of de gevoeligheid daarom, dan krijgen uw gegevens extra bescherming,
+    zoals apart zetten, namen vervangen door codes of strenger verwijderen.
+  SVB-B-DS-07: >-
+    Bij een AI-dienst ligt vast wat er met uw gegevens gebeurt: waar ze
+    verwerkt worden, of ze bewaard worden en of het model ervan leert.
+  SVB-B-DS-08: >-
+    Al uw gegevens, ook de back-ups, blijven binnen de EU, en de aanbieder kan aantoonbaar niet bij
+    uw onversleutelde gegevens.
+  SVB-B-DS-09: >-
+    Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken
+    op over onderaannemers, beveiliging en uw recht om te controleren.
+  SVB-B-OS-01: >-
+    U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere
+    staten, en baseert daarop uw maatregelen en beveiligingsplan.
+  SVB-B-OS-02: >-
+    De leverancier laat u met een onafhankelijk controlerapport zien dat zijn beveiliging werkt,
+    en hoe hij de erkende maatregelen voor cloudbeveiliging heeft ingevoerd.
+  SVB-B-OS-12: >-
+    De hele dienst die u afneemt, met datacenters, besturing en personeel met beheerrechten, zit
+    in Europa en wordt vanuit Europa beheerd.
+  SVB-B-OS-13: >-
+    Bij strategische inkoop neemt u eisen op over hoeveel grip u houdt op het dagelijkse beheer,
+    zodat die meetellen bij de keuze van de leverancier.
+  SVB-B-OS-15: >-
+    Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere
+    geavanceerde dreigingen, voor zover die bij deze dienst passen.
+  SVB-B-OS-16: >-
+    In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een
+    incident of een forensisch onderzoek.
+  SVB-B-OS-20: >-
+    U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de
+    leveranciersketen, de verbindingen, de toegang of het herstel.
+  SVB-B-OS-21: >-
+    Voor kritieke of gevoelige diensten heeft u uitvoerbare plannen voor herstel, escalatie en
+    communicatie, en u oefent die, bijvoorbeeld in een oefening aan tafel.
+  SVB-B-OS-22: >-
+    Met de leverancier en ketenpartners ligt vast hoe u elkaar bij een verstoring informeert, wie
+    bereikbaar is en hoe u samen herstelt.
+  SVB-B-TS-03: >-
+    U heeft beleid voor het kiezen, beoordelen, beheren en beëindigen van clouddiensten, en herziet
+    dat minstens eens per drie jaar en bij grote leverancierswijzigingen.
+  SVB-B-TS-06: >-
+    Voor de belangrijkste onderdelen heeft u een concreet alternatief klaar: een andere plek, of
+    een uitgewerkte route om daarheen te verhuizen.
+  SVB-B-TS-07: >-
+    De dienst is gebouwd op open standaarden en vooral op open-sourcesoftware, zodat u minder
+    vastzit aan één leverancier en later kunt overstappen.
+  SVB-B-TS-12: >-
+    U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na
+    een verstoring op tijd te herstellen of elders te laten draaien.
+
+  # ---------------------------------------------------------------- extra eis (1)
+
+  JSHICT-AVG-28: >-
+    U sluit met de leverancier een verwerkersovereenkomst volgens de privacywet (AVG), en hij
+    gebruikt persoonsgegevens alleen zoals u schriftelijk opdraagt.

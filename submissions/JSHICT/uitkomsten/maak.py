@@ -152,6 +152,18 @@ def leesmij(uitkomsten: dict[str, dict]) -> str:
         r.append(f"  Bij de forensische applicatie: {v['waar']}. "
                  f"Bij de BAG weggelaten ({v['soort']}): {v['reden']}")
     r.append("")
+    twijfel = [c for c in a["controleren"] if c.get("twijfel")]
+    if twijfel:
+        r.append("Bij de BAG zijn er ook twijfelgevallen. Daar klopt een deel van de voorwaarde "
+                 "niet, maar dat deel rust op een bron die zegt dat de maatregel niet voor iedere "
+                 "dienst geldt. Zulke eisen vallen niet weg; ze staan bij controleren "
+                 "(`bij_twijfel` in `regels/voorwaarden.yaml`):")
+        r.append("")
+        for c in twijfel:
+            r.append(f"- **{c['id']} — {c['titel']}**  ")
+            r.append(f"  Bij de forensische applicatie: {plaats(b).get(c['id'], 'weggelaten')}. "
+                     f"Bij de BAG controleren: {c['reden']}")
+        r.append("")
     if terug:
         r.append("Andersom, eisen die bij de BAG wel meetellen en bij de GGD wegvallen:")
         r.append("")

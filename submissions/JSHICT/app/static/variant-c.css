@@ -538,20 +538,40 @@ main:focus { outline: none; }
 }
 .variant-c .keuzes { border: 0; margin: 0; padding: 0; min-width: 0; }
 .stap-uitleg { margin: 0 0 6px; font-size: 0.9rem; color: var(--inkt-2); }
+/* De keuzes naast elkaar zolang het past, elk minstens 44 pixels hoog. */
+.keuze-rooster { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.keuze-rooster .keuze { flex: 0 0 auto; min-width: 92px; }
 .variant-c .keuze {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  min-height: 32px;
+  min-height: 44px;
   max-width: none;
 }
 .variant-c .keuze input { flex: 0 0 auto; margin: 0; cursor: pointer; }
-.variant-c .keuze label { cursor: pointer; padding: 3px 0; flex: 1 1 auto; }
+.variant-c .keuze label { cursor: pointer; padding: 10px 0; flex: 1 1 auto; line-height: 1.5; white-space: nowrap; }
 .stap-open .utrecht-form-field:not(.keuze) { margin: 0; max-width: none; display: block; }
 .stap-open .utrecht-textbox { width: 100%; }
-.stap-knoppen { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
-.stap-noot { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--inkt-2); }
+.stap-knoppen { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
+.stap-knoppen .utrecht-link-button { min-height: 44px; }
+.stap-noot { margin: 6px 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--inkt-2); }
+
+/* Links in een lopende regel blijven zo hoog als de tekst, maar het klikvlak is 44 pixels. */
+.variant-c .utrecht-link-button--inline,
+.variant-c .koppeling-link,
+.variant-c .eis-bron a { position: relative; }
+.variant-c .utrecht-link-button--inline::after,
+.variant-c .koppeling-link::after,
+.variant-c .eis-bron a::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
 
 /* ---------- model legt uit (compact, in de vragenkolom) ---------- */
 
@@ -574,6 +594,7 @@ main:focus { outline: none; }
 /* ---------- het resultaatblok ---------- */
 
 .resultaat-kop {
+  position: relative;
   flex: 0 0 auto;
   background: var(--regel-zacht);
   border-radius: 6px 6px 0 0;
@@ -602,6 +623,27 @@ main:focus { outline: none; }
 .voortgang-vulling { height: 100%; background: var(--regel); }
 .voortgang-tekst { margin-top: 4px; font-size: 0.9rem; color: var(--inkt-2); }
 .voortgang-tekst .utrecht-link-button { font-size: 0.9rem; font-weight: 700; min-height: 24px; }
+.resultaat-titel #knop-seal { margin-left: auto; font-size: 0.9rem; font-weight: 700; }
+
+/* 'Wat betekent SEAL-3?': een klein vlak dat over de lijst zweeft, zodat de pagina niet hoger
+   wordt. Geen tooltip: het opent en sluit met een knop en blijft staan tot u het sluit. */
+.seal-uitleg {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: calc(100% - 6px);
+  z-index: 6;
+  max-width: 640px;
+  background: var(--vlak);
+  border: 1px solid var(--regel);
+  border-left-width: 6px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(11, 47, 97, 0.2);
+  padding: 12px 16px;
+  display: grid;
+  gap: 6px;
+}
+.seal-uitleg .utrecht-link-button { font-weight: 700; }
 
 /* ---------- tabbladen (NLDS heeft hier nog geen vaste component voor) ---------- */
 
@@ -703,8 +745,8 @@ main:focus { outline: none; }
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 4px 10px;
   font: inherit;
   font-weight: 700;
@@ -752,18 +794,50 @@ main:focus { outline: none; }
 .paneel-plek { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 
 .eis-inhoud { display: grid; gap: 12px; }
-.eis-tekst { font-size: 1.05rem; }
-.eis-bron {
+
+/* 'Dit betekent voor u': het eerste wat u van een eis leest. Opvallend door de plek, de rand
+   en de iets grotere letter; rustig door de kleur. */
+.betekent {
+  border: 1px solid var(--regel);
+  border-left-width: 6px;
+  border-radius: 6px;
+  padding: 12px 16px;
+  background: var(--vlak);
+}
+.betekent h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--regel);
+  margin-bottom: 4px;
+}
+.betekent p { font-size: 1.1rem; line-height: 1.45; }
+
+.schaal { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.schaal li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
+  gap: 2px 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+}
+.schaal .schaal-tekst { flex: 1 1 100%; }
+.schaal .schaal-nu { border-color: var(--regel); border-left-width: 6px; background: var(--regel-zacht); }
+.variant-c .schaal .plek-merk { background: var(--vlak); }
+.eis-tekst { font-size: 1.05rem; }
+/* De bronregel is gewone lopende tekst met puntjes ertussen: dan breekt hij netjes af. */
+.eis-bron {
+  position: relative;
   background: #f1f4f8;
   border-radius: var(--radius);
-  padding: 8px 12px;
+  padding: 8px 12px 8px 42px;
   font-size: 0.95rem;
 }
-.eis-bron .scheiding { width: 1px; height: 1.2em; background: var(--rand-veld); }
+.eis-bron .icoon { position: absolute; left: 12px; top: 10px; }
+.eis-bron .scheiding::before { content: " · "; white-space: pre; color: var(--inkt-2); }
 .waarom { background: var(--regel-zacht); border-radius: var(--radius); padding: 12px 16px; }
 .waarom ul { margin: 6px 0 0; padding-left: 20px; }
 .waarom li { margin: 4px 0; }
@@ -864,7 +938,13 @@ main:focus { outline: none; }
 
 /* Op een laag scherm (zoals 1280 x 720) is elke regel hoogte nodig. */
 @media (min-width: 981px) and (min-height: 600px) and (max-height: 800px) {
-  .lijst-uitleg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lijst-uitleg, .model-zin { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .model { padding-top: 4px; padding-bottom: 4px; }
+  .stap-rij { min-height: 44px; padding-top: 2px; padding-bottom: 2px; }
+  .stappen { gap: 5px; }
+  .stap-open { padding-top: 8px; padding-bottom: 8px; }
+  .stap-open-kop { margin-bottom: 2px; }
+  .variant-c .stap-legenda { margin-bottom: 2px; }
   .kopbalk { min-height: 52px; padding-top: 2px; padding-bottom: 2px; }
   .helppaneel { top: 52px; }
   main { padding-top: 10px; padding-bottom: 10px; }
@@ -908,7 +988,10 @@ main:focus { outline: none; }
   .lijstvoet { justify-content: center; }
   .utrecht-pagination { margin: 0 auto; justify-content: center; }
   .utrecht-pagination { flex-wrap: nowrap; }
-  .utrecht-pagination button { min-width: 32px; padding: 4px; gap: 2px; }
+  .utrecht-pagination button { padding: 4px; }
+  /* Vorige en Volgende zijn hier alleen een pijl; de woorden blijven er voor schermlezers. */
+  .rel-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .seal-uitleg { left: 10px; right: 10px; }
   .paneel-kop { padding: 12px 8px 12px 16px; }
   .paneel-lijf { padding: 16px 16px 24px; }
   .verschil-tellers { grid-template-columns: 1fr; }

@@ -35,9 +35,10 @@ stijlvarianten in `static/variant.css`.
 
 ## Welke NLDS-onderdelen indeling C gebruikt
 
-`static/variant-c.html` laadt de twee bestanden hierboven en daarnaast alleen
-`static/variant-c.css` (niet `thema-nlds.css`, want dat heeft een donkere stand en indeling C is
-altijd licht). De kleuren gaan via de design tokens naar de componenten.
+Indeling C is het hoofdscherm geworden: `static/index.html`, met de opmaak in
+`static/variant-c.css` en het gedrag in `static/variant-c.js`. Het laadt de twee bestanden
+hierboven en daarnaast alleen `static/variant-c.css` (niet `thema-nlds.css`, want dat heeft een
+donkere stand en het hoofdscherm is altijd licht). De kleuren gaan via de design tokens naar de componenten.
 
 | Onderdeel op het scherm | NLDS-component (klasse uit de Utrecht-bibliotheek) |
 |---|---|
@@ -50,7 +51,7 @@ altijd licht). De kleuren gaan via de design tokens naar de componenten.
 | Het zijpaneel met een eis, de niveau-uitleg, de modeluitleg en de vergelijking | Drawer: `utrecht-drawer--inline-end` op een `dialog` |
 | Het SEAL-niveau in de contextbalk, 'Wettelijk', de lijst waar een eis in staat | Data Badge: `utrecht-data-badge` |
 | 'Naar de inhoud' voor toetsenbordgebruikers | Skip Link: `utrecht-skip-link` |
-| Links in het helppaneel | Link: `utrecht-link` |
+| Links naar een bron (in de bronregel van een eis en bij de schaal) | Link: `utrecht-link` |
 | Lettertype, tekstkleur en achtergrond van de pagina | Document: `utrecht-document` |
 
 Zelf gebouwd, omdat NLDS er geen vaste component voor heeft of omdat het bij ons ontwerp hoort
@@ -66,12 +67,13 @@ Zelf gebouwd, omdat NLDS er geen vaste component voor heeft of omdat het bij ons
 
 Gevolgde richtlijnen van nldesignsystem.nl: een zichtbaar label bij elk veld (een placeholder
 vervangt het label niet), de vraag als legenda van de groep keuzerondjes, echte `button`-elementen,
-een zichtbare focusrand, bediening van minstens 44 bij 44 pixels waar het past (de paginanummers
-zijn 40 bij 40), en niets dat alleen met kleur wordt gezegd.
+een zichtbare focusrand, klikvlakken van minstens 44 bij 44 pixels (ook de paginanummers; bij
+een link in een lopende regel is het klikvlak 44 hoog, de tekst zelf niet), en niets dat alleen
+met kleur wordt gezegd.
 
 ## Iconen
 
-Voor `static/variant-c.html` en `static/variant-c.js` geldt hetzelfde als hieronder; daar komen
+Voor `static/index.html` en `static/variant-c.js` geldt hetzelfde als hieronder; daar komen
 een kruisje (sluiten) en een pijl naar links bij.
 
 

@@ -92,7 +92,11 @@ def test_wettelijke_eisen_vallen_nooit_weg_door_de_scope(case):
 
 def test_controleren_heeft_open_vragen_en_reden(case):
     for r in case["controleren"]:
-        assert r["open_vragen"] and r["reden"].startswith("Blijft staan"), r["id"]
+        if r.get("open_vragen"):
+            assert r["reden"].startswith("Blijft staan"), r["id"]
+        else:
+            # geen open vraag: dan is het een twijfelgeval (bij_twijfel: controleren)
+            assert r.get("twijfel") and "Ga na of uw aankoop" in r["reden"], r["id"]
 
 
 def test_uitvoer_volgt_het_contract(case):
@@ -127,15 +131,21 @@ ZEVEN_VERSCHILLEN = {
     "SVB-B-TS-06",  # alternatief landingspad
     "SVB-B-TS-12",  # herstel- en doorstartcomponenten
 }
+# Van die zeven rust het deel dat bij BAG niet klopt op de ABRO-bronlijn ("niet generiek voor
+# iedere workload"), niet op de eistekst. Bij twijfel: controleren (besluit 9 december).
+TWIJFEL_BIJ_BAG = {"SVB-B-DS-02", "SVB-B-OS-01"}
 
 
 def test_bag_en_ggd_op_seal3_verschillen_precies_op_zeven_eisen():
     bag, ggd = uitkomst("bag-purmerend-seal3"), uitkomst("ggd-forensisch")
     assert bag["niveau"]["seal"] == ggd["niveau"]["seal"] == "SEAL-3"
-    assert blijft(ggd) - blijft(bag) == ZEVEN_VERSCHILLEN
+    zeker = lambda u: {r["id"] for k in ("eisen", "actielijst") for r in u[k]}  # noqa: E731
+    assert blijft(ggd) - zeker(bag) == ZEVEN_VERSCHILLEN
     assert blijft(bag) - blijft(ggd) == set()
     weg_bij_bag = {r["id"]: r["reden"] for r in bag["weggelaten"]}
-    for eid in ZEVEN_VERSCHILLEN:
+    controle_bij_bag = {r["id"]: r for r in bag["controleren"]}
+    assert set(controle_bij_bag) == TWIJFEL_BIJ_BAG
+    for eid in ZEVEN_VERSCHILLEN - TWIJFEL_BIJ_BAG:
         assert weg_bij_bag[eid].strip()
 
 
@@ -170,6 +180,9 @@ def test_onbekende_vlag_geeft_controleren_en_nooit_weggelaten(vlag):
             assert fout, f"{r['id']} viel weg terwijl '{vlag}' onbekend is"
     assert u["controleren"], "minstens een eis moet op controleren komen"
     for r in u["controleren"]:
+        if r["id"] in TWIJFEL_BIJ_BAG and not r.get("open_vragen"):
+            assert r.get("twijfel")  # staat er al om een andere reden
+            continue
         assert vlag in r["open_vragen"]
 
 
@@ -353,3 +366,68 @@ def test_geen_repopad_in_wat_een_inkoper_leest(pad):
 
 def test_cases_staan_in_eigen_map():
     assert all(Path(p).parent == CASES_DIR for p in CASES)
+
+
+# ------------------------------------------------------------------ bij twijfel: controleren
+
+def test_twijfelgeval_gaat_naar_controleren_met_abro_reden():
+    u = uitkomst("bag-purmerend-seal3")  # cloud ja, geen gevoelige gegevens, proces niet kritiek
+    weg = {r["id"] for r in u["weggelaten"]}
+    controle = {r["id"]: r for r in u["controleren"]}
+    for eid in TWIJFEL_BIJ_BAG:
+        assert eid not in weg, f"{eid} viel weg terwijl het een twijfelgeval is"
+        r = controle[eid]
+        assert r["twijfel"] is True and "open_vragen" not in r
+        assert "de ABRO zegt dat deze maatregel niet voor iedere dienst nodig is" in r["reden"]
+        assert r["reden"].endswith("Ga na of uw aankoop zo'n geval is.")
+        assert any("twijfelgeval" in s for s in r["spoor"])
+        assert any("bij_twijfel: controleren" in s for s in r["spoor_technisch"])
+
+
+def test_twijfel_geldt_niet_voor_het_harde_deel_van_de_voorwaarde():
+    # Geen cloud: dat deel staat letterlijk in de eistekst en laat de eis gewoon wegvallen.
+    invoer = laad_case(CASES_DIR / "bag-purmerend-seal3.yaml")
+    invoer["scope"]["cloud"] = False
+    u = bereken(invoer, nu=NU)
+    weg = {r["id"]: r for r in u["weggelaten"]}
+    for eid in TWIJFEL_BIJ_BAG:
+        assert weg[eid]["soort"] == "scope" and "geen clouddienst" in weg[eid]["reden"]
+
+
+def test_twijfel_met_open_vraag_noemt_beide():
+    invoer = laad_case(CASES_DIR / "bag-purmerend-seal3.yaml")
+    invoer["scope"]["cloud"] = None
+    u = bereken(invoer, nu=NU)
+    r = {x["id"]: x for x in u["controleren"]}["SVB-B-DS-02"]
+    assert r["open_vragen"] == ["cloud"] and r["twijfel"] is True
+    assert r["reden"].startswith("Blijft staan") and "Daarnaast:" in r["reden"]
+
+
+def test_bij_twijfel_alleen_bij_sterkte_middel():
+    for eid, vw in regels.voorwaarden().items():
+        for b in vw.get("applies_when", []):
+            if "bij_twijfel" in b:
+                assert vw["sterkte"] == "middel" and b["twijfel_reden"].strip(), eid
+
+
+# ------------------------------------------------------------------ eisen in gewone taal
+
+def test_betekent_voor_u_bij_beoordeelde_eisen_en_nergens_anders():
+    beoordeeld = {eid for eid, vw in regels.voorwaarden().items() if vw.get("beoordeeld") in ("ja", True)}
+    assert len(beoordeeld) == 49 and set(regels.gewone_taal()) == beoordeeld
+    u = uitkomst("menging-ggd-ai-bestuur-seal4")  # SEAL-4: alle eisen in beeld
+    gezien = set()
+    for k in LIJSTEN:
+        for r in u[k]:
+            if r["id"] in beoordeeld:
+                assert r["betekent_voor_u"].strip(), r["id"]
+                gezien.add(r["id"])
+            else:
+                assert "betekent_voor_u" not in r, r["id"]
+    assert gezien == beoordeeld
+
+
+def test_gewone_taal_is_kort_en_spreekt_u_aan():
+    for eid, zin in regels.gewone_taal().items():
+        assert len(zin.split()) <= 30, eid
+        assert re.search(r"\b[Uu]w?\b", zin), f"{eid}: spreek de lezer aan met u"
