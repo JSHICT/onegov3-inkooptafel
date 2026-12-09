@@ -280,22 +280,32 @@ function openVraag(sleutel) {
   if (doel) doel.focus();
 }
 
+// Welke vraag na deze opengaat: alleen een vraag die nog open staat, eerst de eerstvolgende na
+// deze, anders de eerste ervoor (wie door elkaar antwoordt, heeft er misschien een overgeslagen).
+// Nooit een vraag die al beantwoord is, en niet deze vraag zelf. Geen open vraag meer: null,
+// dan sluit de vraag. Getest in tests/test_volgende_vraag.py.
+function volgendeVraag(vragen, sleutel) {
+  const hier = vragen.findIndex((x) => x.sleutel === sleutel);
+  const open = (x) => !x.beantwoord && x.sleutel !== sleutel;
+  const daarna = vragen.slice(hier + 1).find(open) || vragen.slice(0, Math.max(hier, 0)).find(open);
+  return daarna ? daarna.sleutel : null;
+}
+
 function naarVolgende(v) {
-  const vragen = alleVragen();
-  const hier = vragen.findIndex((x) => x.sleutel === v.sleutel);
-  const daarna = vragen.slice(hier + 1).find((x) => !x.beantwoord) || vragen[hier + 1];
-  if (daarna) {
-    openVraag(daarna.sleutel);
-    const overnemen = document.getElementById('overnemen-' + daarna.sleutel);
+  const volgende = volgendeVraag(alleVragen(), v.sleutel);
+  if (volgende) {
+    openVraag(volgende);
+    const overnemen = document.getElementById('overnemen-' + volgende);
     if (overnemen) overnemen.focus();
     const open = document.querySelector('#stappen .stap-open');
     if (open) open.scrollIntoView({ block: overnemen ? 'center' : 'nearest' });
   } else {
-    // Alle vragen gehad: de focus gaat naar de regel van deze vraag, die nu dicht is.
+    // Geen open vraag meer: de vraag sluit. Zijn ze alle beantwoord, dan staat dat onder de
+    // lijst en gaat de focus daarheen; anders naar de regel van deze vraag.
     openStap = null;
     bouwStappen();
-    const rij = document.getElementById('rij-' + v.sleutel);
-    if (rij) rij.focus();
+    const doel = document.getElementById('alles-beantwoord') || document.getElementById('rij-' + v.sleutel);
+    if (doel) { doel.focus(); doel.scrollIntoView({ block: 'nearest' }); }
   }
 }
 
@@ -482,6 +492,15 @@ function bouwStappen() {
     if (kaart) { li.classList.add('met-voorstel'); li.append(kaart); }
     doel.append(li);
   });
+  // Alles beantwoord en geen vraag open: dat zegt de lijst zelf, onderaan.
+  if (!openStap && vragen.every((v) => v.beantwoord)) {
+    const klaar = el('li', 'stap stap-alles');
+    const tekst = el('p', 'stap-alles-tekst', 'Alle vragen zijn beantwoord. Een antwoord wijzigen kan altijd nog.');
+    tekst.id = 'alles-beantwoord';
+    tekst.tabIndex = -1;
+    klaar.append(icoon('vink'), tekst);
+    doel.append(klaar);
+  }
   doel.scrollTop = scroll;
   const open = doel.querySelector('.stap.open');
   if (open && VAST.matches) open.scrollIntoView({ block: 'nearest' });

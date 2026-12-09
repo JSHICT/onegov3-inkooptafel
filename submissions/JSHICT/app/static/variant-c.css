@@ -479,6 +479,11 @@ main:focus { outline: none; }
   gap: 6px;
 }
 .stap { flex: 0 0 auto; }
+/* Alle vragen beantwoord: één rustige regel onder de lijst, in de kleur van de vinkjes. */
+.stap-alles { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: var(--goed);
+  border: 1px solid var(--goed); border-radius: 6px; background: var(--vlak); }
+.stap-alles .icoon { stroke-width: 3; }
+.stap-alles-tekst { margin: 0; color: var(--inkt); font-weight: 600; }
 
 .stap-rij {
   display: flex;
