@@ -1,0 +1,20 @@
+# Testaankoop: standaardsoftware via een wederverkoper, GGD Hollands Noorden.
+# Bron: cases/tenderned-standaardprogrammatuur-ggd-hn.md (TenderNed TN-580905).
+# Kern: licenties, geen dienst. "The reseller supplies licences; it does not run the software."
+naam: Standaardsoftware via een wederverkoper, GGD Hollands Noorden
+aanschaf:
+  omschrijving: Raamovereenkomst met een wederverkoper voor licenties op standaardsoftware
+  organisatie: GGD Hollands Noorden
+  kort: Licenties via wederverkoper
+
+antwoorden:
+  # Proceskritikaliteit: case: "Depends on the products." Niet ingevuld = onbekend.
+  V5: weet-ik-niet            # case: "Which data ends up in the software depends on which products are bought"
+
+scope:
+  leverancier_beheert_dienst: false  # case: "The reseller supplies licences; it does not run the software."
+  persoonsgegevens: null             # case: hangt af van de producten
+  ai: null                           # hangt af van de producten
+  ketenkoppeling: false              # aanname: licenties koppelen zelf nergens aan
+  extra_eisen_bestuur: false         # aanname: geen bestuursbesluit bekend
+  # cloud wordt niet gevraagd: de wederverkoper beheert niets (vragenboom).

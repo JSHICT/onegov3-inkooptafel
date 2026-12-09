@@ -1,0 +1,32 @@
+# Testaankoop (mengvorm): hosting en beheer in een datacenter van de leverancier, zonder cloud,
+# voor een kritiek proces met gevoelige gegevens.
+# Waarom: lijkt op de HenT-case ("on-premise sovereign hosting in the supplier's data centre for
+# sensitive information"), maar voor een enkele applicatie. Laat zien dat de cloud-eisen wegvallen
+# terwijl beheer- en continuïteitseisen blijven.
+naam: Hosting zonder cloud voor een kritieke applicatie
+aanschaf:
+  omschrijving: Hosting en technisch beheer van een kritieke applicatie in het datacenter van de leverancier
+  organisatie: Gemeente (fictief, naar de HenT-case)
+  kort: Hosting zonder cloud
+
+antwoorden:
+  formeel_kritiek: true       # HenT-case: processen op de IBD-lijst van kritieke processen
+  B1: uren                    # aanname (score 5)
+  I1: 4                       # aanname
+  V1: nee
+  V2: nee
+  V3: nee
+  V4: ja                      # aanname: misbruik kan een gemeentelijke dienst verstoren
+  V5: ja
+  V6: ja
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true   # hosting en beheer door de leverancier
+  cloud: false                       # HenT: "on-premise ... in the supplier's data centre"
+  persoonsgegevens: true             # aanname
+  gevoelige_gegevens: true           # HenT: "sensitive information"
+  ai: false                          # aanname
+  ketenkoppeling: true               # aanname: koppelingen met andere gemeentelijke systemen
+  extra_eisen_bestuur: false         # HenT: "No hard sovereignty requirements yet"

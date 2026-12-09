@@ -1,0 +1,35 @@
+# Testaankoop (mengvorm): de GGD-applicatie, maar nu alles bekend en zwaar.
+# Kritiek proces, clouddienst met AI, en het bestuur vraagt extra autonomie en kiest SEAL-4.
+# Waarom: laat zien dat de EuroStack-eisen alleen met een bestuursvraag terugkomen, en hoe
+# profiel C-eisen verschijnen met "nog niet op scope beoordeeld".
+naam: Forensische applicatie GGD, zwaarste variant
+aanschaf:
+  omschrijving: Forensische applicatie als clouddienst met AI-ondersteuning bij verslaglegging
+  organisatie: GGD (fictieve variant)
+  kort: Forensische applicatie, zwaar
+
+niveau_keuze: SEAL-4
+niveau_reden: >-
+  Het bestuur merkt medische gegevens van arrestanten aan als kroonjuweel en kiest daarom
+  profiel C (fictief, voor de test).
+
+antwoorden:
+  gevolg_72u: ernstig         # aanname: arrestantenzorg kan niet drie dagen zonder
+  noodoplossing: nee          # aanname: geen bereik in celcomplexen, papier is geen echte noodoplossing
+  V1: nee
+  V2: nee
+  V3: ja                      # aanname: openbaarmaking kan onomkeerbare schade geven -> Geheim
+  V4: nee
+  V5: ja
+  V6: ja
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true
+  cloud: true
+  persoonsgegevens: true
+  gevoelige_gegevens: true
+  ai: true                           # aanname: AI-hulp bij verslaglegging
+  ketenkoppeling: false
+  extra_eisen_bestuur: true          # aanname: bestuursbesluit, zie niveau_reden

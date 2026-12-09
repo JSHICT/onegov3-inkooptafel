@@ -1,0 +1,40 @@
+# Testaankoop: dezelfde BAG-aankoop, maar de inkoper kiest zelf SEAL-3.
+# Doel: zelfde niveau als de GGD-case, zodat alleen de scope het verschil maakt (Must M1).
+# Alles behalve het niveau is gelijk aan bag-purmerend.yaml.
+naam: SaaS-BAG-applicatie, gemeente Purmerend (variant SEAL-3)
+aanschaf:
+  omschrijving: Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting
+  organisatie: Gemeente Purmerend
+  kort: BAG-applicatie (SEAL-3)
+
+niveau_keuze: SEAL-3
+niveau_reden: >-
+  De BAG is een wettelijke basisregistratie in een keten met de LV-BAG; de gemeenten kiezen daarom
+  een niveau hoger dan indicatief (variant uit docs/BEGRIJPEN-EN-BOUWEN.md par. 6).
+
+antwoorden:
+  gevolg_72u: merkbaar        # aanname, zie bag-purmerend.yaml
+  noodoplossing: deels        # aanname
+  oordeel: kern               # aanname
+  B1: week                    # aanname
+  B3: 16-werkuren             # aanname
+  B4: week                    # aanname
+  I1: 4                       # case: wettelijke basisregistratie
+  I5: 4
+  V1: nee
+  V2: nee
+  V3: nee
+  V4: nee
+  V5: ja                      # aanname: accounts en dossiers
+  V6: nee
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true   # case: "cloud hosting, support, maintenance"
+  cloud: true                        # case: SaaS
+  persoonsgegevens: true             # aanname
+  gevoelige_gegevens: false          # aanname
+  ai: false                          # aanname; navragen
+  ketenkoppeling: true               # case: LV-BAG, BGT, GIS-viewer, DDS
+  extra_eisen_bestuur: false         # aanname

@@ -1,0 +1,30 @@
+# Testaankoop (mengvorm): software die de gemeente zelf installeert en beheert, zonder
+# persoonsgegevens. Bijvoorbeeld een planningsprogramma voor onderhoud van openbare ruimte.
+# Waarom: laat de vragenboom zien. Omdat de leverancier niets beheert, verschijnt de cloudvraag
+# niet; omdat er geen persoonsgegevens zijn, verschijnt de vraag over gevoelige gegevens niet.
+# Het bestand geeft toch cloud: true op: de motor negeert dat en zegt het in de herkomst.
+naam: Zelf beheerde planningssoftware zonder persoonsgegevens
+aanschaf:
+  omschrijving: Licenties voor planningssoftware voor onderhoud openbare ruimte, eigen beheer
+  organisatie: Gemeente (fictief)
+  kort: Planningssoftware, eigen beheer
+
+antwoorden:
+  oordeel: ondersteunend      # aanname
+  B1: meer-dan-een-week       # aanname (score 2)
+  V1: nee
+  V2: nee
+  V3: nee
+  V4: nee
+  V5: nee
+  V6: nee
+  V7: nee
+  V8: ja                      # gecontroleerd dat alles gedeeld mag worden -> Openbaar
+
+scope:
+  leverancier_beheert_dienst: false  # alleen licenties
+  cloud: true                        # wordt genegeerd: de vraag verschijnt niet
+  persoonsgegevens: false
+  ai: false
+  ketenkoppeling: false
+  extra_eisen_bestuur: false

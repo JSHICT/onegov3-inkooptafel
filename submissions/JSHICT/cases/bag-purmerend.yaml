@@ -1,0 +1,35 @@
+# Testaankoop: SaaS-BAG-applicatie, gemeente Purmerend (en Oostzaan, Waterland, Wormerland).
+# Bron: cases/tenderned-bag-purmerend.md (TenderNed TN-569372).
+# Aannames staan per regel; ze komen uit docs/BEGRIJPEN-EN-BOUWEN.md par. 6 en moeten worden nagevraagd.
+naam: SaaS-BAG-applicatie, gemeente Purmerend
+aanschaf:
+  omschrijving: Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting
+  organisatie: Gemeente Purmerend
+  kort: BAG-applicatie
+
+antwoorden:
+  gevolg_72u: merkbaar        # aanname: uitval vertraagt de bijhouding, die is in te halen
+  noodoplossing: deels        # aanname
+  oordeel: kern               # aanname: kern, niet kritiek; oordeel van de proceseigenaar nodig
+  B1: week                    # aanname: een week zonder is merkbaar, uren niet dramatisch (score 3)
+  B3: 16-werkuren             # aanname (score 3)
+  B4: week                    # aanname: wettelijke termijn voor doorgeven aan de LV-BAG (score 3)
+  I1: 4                       # fouten lopen door naar het landelijke register (case: wettelijke basisregistratie)
+  I5: 4                       # idem, wettelijke verplichting
+  V1: nee
+  V2: nee
+  V3: nee
+  V4: nee
+  V5: ja                      # case: "check whether personal data is involved"; aanname: accounts en dossiers
+  V6: nee
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true   # case: "cloud hosting, support, maintenance"
+  cloud: true                        # case: "A multi-tenant SaaS application"
+  persoonsgegevens: true             # aanname, zie V5
+  gevoelige_gegevens: false          # aanname: geen bijzondere persoonsgegevens, niets geheims
+  ai: false                          # aanname: de case noemt geen AI; navragen
+  ketenkoppeling: true               # case: koppelingen met LV-BAG, BGT, GIS-viewer en DDS
+  extra_eisen_bestuur: false         # aanname: geen bestuursbesluit bekend

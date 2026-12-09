@@ -1,0 +1,29 @@
+# Testaankoop: applicatie voor forensische geneeskunde, GGD.
+# Bron: cases/ggd-forensische-geneeskunde.md (geanonimiseerd, aangeleverd door de DACC).
+# De case is bewust kort. Wat hij niet zegt, staat hier op "weet ik niet" (null): dat laat zien
+# dat de tool dan niets stil laat vallen (keuze K1).
+naam: Applicatie forensische geneeskunde, GGD
+aanschaf:
+  omschrijving: Vervanging van de forensische applicatie (lijkschouw, letselonderzoek, medische arrestantenzorg), aanschaf bij een marktpartij
+  organisatie: GGD
+  kort: Forensische applicatie
+
+antwoorden:
+  # Proceskritikaliteit: de case zegt "Not specified by the challenge owners". Niet ingevuld = onbekend.
+  V1: nee
+  V2: nee
+  V3: weet-ik-niet            # kan openbaarmaking onomkeerbare schade geven? De case zegt het niet
+  V4: nee
+  V5: ja                      # case: "Special categories of personal data are involved"
+  V6: ja                      # medische gegevens: beroepsgeheim (aanname)
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true   # case: "preference is to buy ... so that management is properly secured"
+  cloud: null                        # de case zegt het niet
+  persoonsgegevens: true             # case: medical data, people in custody
+  gevoelige_gegevens: true           # case: "Special categories of personal data are involved"
+  ai: false                          # aanname: de case noemt geen AI; navragen
+  ketenkoppeling: false              # aanname: de case noemt geen koppelingen met landelijke voorzieningen
+  extra_eisen_bestuur: false         # aanname: geen bestuursbesluit bekend

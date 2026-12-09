@@ -1,0 +1,28 @@
+# Testaankoop (mengvorm): een cloud-kantoorsuite, afgenomen onder de raamovereenkomst van GGD HN.
+# Waarom: de reseller-case vraagt zelf "How would the advice change for one specific product bought
+# under this framework, for example a cloud-based office suite?" Nu beheert de maker de dienst wel.
+naam: Cloud-kantoorsuite onder de raamovereenkomst, GGD Hollands Noorden
+aanschaf:
+  omschrijving: Een cloudgebaseerde kantoorsuite (e-mail, documenten, samenwerken) als nadere overeenkomst
+  organisatie: GGD Hollands Noorden
+  kort: Cloud-kantoorsuite
+
+antwoorden:
+  oordeel: kern               # aanname: dagelijks werk loopt erop, maar is tijdelijk op te vangen
+  V1: nee
+  V2: nee
+  V3: nee
+  V4: nee
+  V5: ja                      # e-mail en documenten bevatten persoonsgegevens
+  V6: nee
+  V7: nee
+  V8: nee
+
+scope:
+  leverancier_beheert_dienst: true   # de maker draait de suite als online dienst
+  cloud: true                        # cloudgebaseerd, volgens de vraag in de case
+  persoonsgegevens: true             # e-mail en documenten van medewerkers en cliënten
+  gevoelige_gegevens: null           # bij een GGD kunnen medische gegevens in mail belanden; uitzoeken
+  ai: true                           # aanname: moderne kantoorsuites hebben een ingebouwde assistent
+  ketenkoppeling: false              # aanname
+  extra_eisen_bestuur: false         # aanname
