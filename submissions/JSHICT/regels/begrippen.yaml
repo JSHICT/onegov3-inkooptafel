@@ -1,0 +1,263 @@
+# Begrippen en bronnen in gewone taal.
+#
+# Dit bestand beslist niets. Het legt alleen uit wat de woorden betekenen die in de
+# uitkomst staan, zodat een inkoper het eisendocument kan lezen zonder de handreikingen
+# erbij te halen. uitkomsten/maak.py zet deze uitleg achter in elk document; het scherm
+# kan hem op dezelfde manier meegeven.
+#
+# Bij elk begrip staat waar de uitleg vandaan komt: bestand en kop of paragraaf. Staat er
+# 'geen definitie in de bronnen gevonden', dan is er in de clone niets over gevonden en is
+# er met opzet niets verzonnen.
+
+begrippen:
+
+  - id: seal
+    term: SEAL-niveau
+    uitleg: >-
+      SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese
+      Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig
+      in handen van niet-EU-partijen) via SEAL-2 (EU-recht geldt en is afdwingbaar, maar er
+      blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met
+      hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig
+      onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier
+      vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.
+    bron:
+      bestand: docs/sovereignty-levels.md
+      plek: "kop 'SEAL levels'"
+
+  - id: profielen
+    term: Profiel A, B en C
+    uitleg: >-
+      De SVB verdeelt voorzieningen in drie profielen. Profiel A (basis) betekent dat reguliere
+      borging toereikend is. Profiel B (versterkt) betekent dat er meer nodig is vanwege hogere
+      gegevensgevoeligheid, continuïteitsimpact, burgerimpact, afhankelijkheid of benodigde
+      aantoonbaarheid. Profiel C (maximaal of selectief gescheiden) is bedoeld voor een kleine
+      groep voorzieningen met zeer hoge kritikaliteit, een vertrouwensfunctie of groot
+      afhankelijkheidsrisico. Het profiel bepaalt het minimaal vereiste borgingsniveau; het is
+      nadrukkelijk geen scoremodel.
+    bron:
+      bestand: resources/svb/Handreiking_Soevereiniteitsprofielen.pdf
+      plek: "hoofdstuk 1, de drie opsommingstekens over Profiel A, B en C"
+
+  - id: profiel-stapelt
+    term: Waarom een A-eis ook op SEAL-3 meetelt
+    uitleg: >-
+      De profielen stapelen: profiel B bevat de relevante A-maatregelen, profiel C die van A en
+      B. De SVB koppelt de profielen indicatief aan SEAL: A ongeveer SEAL-2, B ongeveer SEAL-3,
+      C selectief richting SEAL-4. Een eis met profiel A verdwijnt dus niet zodra u hoger gaat
+      zitten; hij blijft als basis gelden, en er komen B-eisen bovenop. Daarom staan er in een
+      SEAL-3-bestek zowel A- als B-eisen.
+    bron:
+      bestand: resources/svb/README.md
+      plek: "kop 'How it fits together', de regel over indicatieve koppeling en stapelen"
+
+  - id: status-wettelijk
+    term: "Soort eis: wettelijk"
+    uitleg: >-
+      De eis komt uit een wettelijke lijn en vormt de juridische ondergrens: een niveau waar
+      profiel A, B of C niet onder mag zakken. Zo'n eis valt daarom niet weg doordat uw aankoop
+      kleiner of eenvoudiger is.
+    bron:
+      bestand: resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+      plek: "par. 2.1, 'Wettelijke lijn', en de tabel 'Functie van bronnen'"
+
+  - id: status-baseline
+    term: "Soort eis: baseline"
+    uitleg: >-
+      De eis komt uit een normatieve baseline: een bron die een breed toepasbare basisset van
+      maatregelen concreet maakt, zoals BIO2. Die blijft ook in hogere profielen als basis
+      gelden.
+    bron:
+      bestand: resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+      plek: "par. 2.1, 'Normatieve baseline', en de tabel 'Functie van bronnen'"
+
+  - id: status-referentie
+    term: "Soort eis: referentie"
+    uitleg: >-
+      De eis komt uit een referentie- en ordeningskader, zoals het EU Cloud Sovereignty
+      Framework. Zo'n kader helpt vooral om te duiden hoeveel borging, toetsing en
+      verantwoording nodig is; het wordt niet als volledige maatregelenset overgenomen.
+    bron:
+      bestand: resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+      plek: "par. 2.1, 'Referentie- en ordeningskader', en par. 2.3"
+
+  - id: status-anticiperend
+    term: "Soort eis: anticiperend"
+    uitleg: >-
+      De eis loopt vooruit op regelgeving die nog niet (volledig) van toepassing is, of die pas
+      geldt na aanwijzing. De SVB neemt zulke eisen op om vroeg inzicht te geven in wat eraan
+      komt, niet als vaststaande verplichting. In de handreiking staan ze cursief.
+    bron:
+      bestand: resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+      plek: "par. 2.1, toepassingsduiding Cbw/Cbb en Wwke/CER (de noot over cursief = anticiperend)"
+
+  - id: status-organisatiespecifiek
+    term: "Soort eis: organisatiespecifiek"
+    uitleg: >-
+      Een eigen aanvullende normlaag: een eis die de organisatie zelf nodig vindt bovenop de
+      externe bronnen. Alleen gebruiken waar u die extra eisen bewust wilt stellen.
+    bron:
+      bestand: resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+      plek: "par. 2.1, 'Organisatiespecifieke aanscherping'"
+
+  - id: toets-bi
+    term: "B en I: beschikbaarheid en integriteit"
+    uitleg: >-
+      In de classificatietoets worden beschikbaarheid (B) en integriteit (I) per vraag gescoord
+      op een schaal van 1 tot 5. De eindscore is de hoogste score van alle vragen; er wordt
+      nooit opgeteld of gemiddeld. 'Weet ik niet' betekent: uitzoeken, niet gokken. Het
+      SEAL-niveau volgt niet automatisch uit deze scores.
+    bron:
+      bestand: data/toets.yaml
+      plek: "de kop van het bestand, 'Key rules from the questionnaire'"
+
+  - id: toets-v
+    term: "V: vertrouwelijkheid"
+    uitleg: >-
+      Vertrouwelijkheid heeft geen cijfers maar drie standen: Openbaar, Vertrouwelijk en Geheim.
+      Beslisregels in de toets bepalen welke stand geldt. B, I en V blijven losse
+      classificaties; een hoge V maakt B of I niet hoger.
+    bron:
+      bestand: data/toets.yaml
+      plek: "de kop van het bestand, 'Key rules from the questionnaire'"
+
+  - id: bestek
+    term: Bestek
+    uitleg: >-
+      De eisen die meegaan in de aanbesteding: wat u van de leverancier vraagt. In dit document
+      staan ze onder 'Eisen die van toepassing zijn'.
+    bron:
+      bestand: submissions/JSHICT/regels/
+      plek: "eigen woord van dit team; geen definitie in de externe bronnen gevonden"
+
+  - id: actielijst
+    term: Actielijst
+    uitleg: >-
+      Eisen die over uw eigen organisatie gaan en die een leverancier niet voor u kan waarmaken,
+      zoals uw eigen risicoanalyse of uw eigen incidentproces. Ze horen niet in het bestek, maar
+      op uw eigen lijst.
+    bron:
+      bestand: submissions/JSHICT/regels/voorwaarden.yaml
+      plek: "het veld doelgroep per eis; eigen woord van dit team, geen definitie in de externe bronnen gevonden"
+
+  - id: controleren
+    term: Controleren
+    uitleg: >-
+      Eisen waarvan nog niet vaststaat of ze gelden, omdat een vraag over uw aankoop nog niet
+      beantwoord is. Zolang dat zo is blijven ze staan: 'weet ik niet' betekent uitzoeken, niet
+      weglaten. Beantwoordt u de vraag, dan gaat de eis naar het bestek of valt hij weg.
+    bron:
+      bestand: data/toets.yaml
+      plek: "'Weet ik niet / onbekend means: find out, do not guess'; de indeling zelf is van dit team"
+
+  - id: weggelaten
+    term: Weggelaten
+    uitleg: >-
+      Eisen uit de bibliotheek die niet in uw bestek komen. Dat kan twee redenen hebben: ze
+      horen bij een hoger SEAL-niveau dan u gekozen hebt, of ze gaan niet over deze aankoop
+      (bijvoorbeeld cloud-eisen als u geen clouddienst koopt). Bij elke eis staat welke van de
+      twee het is.
+    bron:
+      bestand: submissions/JSHICT/regels/
+      plek: "eigen woord van dit team; geen definitie in de externe bronnen gevonden"
+
+# Eén zin boven de actielijst, afhankelijk van wat er over de aankoop bekend is.
+# De eerste regel waarvan alle voorwaarden kloppen, wordt gebruikt; de laatste heeft geen
+# voorwaarden en geldt dus altijd als vangnet.
+actielijst_zinnen:
+
+  - wanneer:
+      leverancier_beheert_dienst: false
+    zin: >-
+      U koopt alleen licenties en draait de software zelf; beheer, logging en toegangsbeheer
+      regelt u daarom zelf. Deze eisen horen niet in het bestek, maar op uw eigen lijst.
+
+  - wanneer:
+      leverancier_beheert_dienst: true
+    zin: >-
+      De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen
+      organisatie: uw risicoanalyse, uw processen, uw afspraken. Een leverancier kan ze niet
+      voor u waarmaken, dus ze horen op uw eigen lijst en niet in het bestek.
+
+  - wanneer: {}
+    zin: >-
+      Deze eisen gaan over uw eigen organisatie, niet over de leverancier. Ze horen niet in het
+      bestek, maar wel op uw actielijst.
+
+# Wat de afkortingen in de bronregels betekenen. 'bron_id' verwijst naar data/sources.yaml;
+# uitkomsten/maak.py haalt de volledige naam en de URL daar op, zodat ze hier niet dubbel
+# staan en niet uit de pas kunnen lopen. Staat er bron_id: null, dan komt het label niet in
+# data/sources.yaml voor; dat staat dan ook zo in het document.
+bronnen_legenda:
+
+  - label: BIO2
+    functie: >-
+      Normatieve baseline. Concretiseert brede basismaatregelen en blijft in hogere profielen
+      als basis gelden.
+    bron_id: bio2
+
+  - label: EU
+    functie: >-
+      Referentie- en ordeningskader: het EU Cloud Sovereignty Framework, met de
+      soevereiniteitsdoelen SOV-1 tot SOV-8 en de SEAL-niveaus. Niet zelfstandig te lezen als
+      volledige maatregelenset.
+    bron_id: ecsf
+
+  - label: Cbw/Cbb
+    functie: >-
+      Wettelijke lijn, anticiperend toegepast. De Cyberbeveiligingswet en het
+      Cyberbeveiligingsbesluit vormen, zodra van kracht, de juridische ondergrens waar geen
+      profiel onder mag zakken.
+    bron_id: cbw
+    let_op: >-
+      Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de
+      Cyberbeveiligingswet.
+
+  - label: Cbw
+    functie: >-
+      Wettelijke lijn: de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2.
+    bron_id: cbw
+
+  - label: Wwke/CER
+    functie: >-
+      Aanpalend wettelijk weerbaarheidskader, anticiperend. Selectief toepassen bij hoge
+      kritikaliteit, maatschappelijke impact of ketenafhankelijkheid; niet als generieke
+      baseline.
+    bron_id: wwke
+
+  - label: ABRO
+    functie: >-
+      Selectieve aanvullende bron: de Algemene Beveiligingseisen voor Rijksoverheidsopdrachten,
+      bedoeld voor opdrachten waarbij nationale veiligheid of te beschermen belangen spelen.
+      Alleen toepassen waar die context daarom vraagt, niet generiek.
+    bron_id: null
+
+  - label: EuroStack
+    functie: >-
+      Strategisch verzwarend referentiekader. Niet als basislijn gebruiken, maar als bron voor
+      zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd.
+    bron_id: null
+
+  - label: "Rijksbrede Handreiking IT-sourcing"
+    functie: >-
+      Uitvoerings- en sourcingreferentie: aanknopingspunten voor sourcing, exit, retransitie en
+      leveranciersafhankelijkheid.
+    bron_id: handreikingen-ict-sourcing
+
+  - label: "DigiD/change-of-control"
+    functie: >-
+      Selectieve aanvullende bron. Alleen toepassen waar eigendom, zeggenschap, ketentoegang of
+      een wisseling van zeggenschap materieel risico opleveren.
+    bron_id: null
+
+  - label: "Organisatie-specifieke aanscherping"
+    functie: >-
+      Eigen aanvullende normlaag van de SVB bovenop de externe bronnen. Alleen gebruiken waar u
+      die extra eisen bewust wilt stellen.
+    bron_id: svb-maatregelenbibliotheek
+
+  - label: AVG
+    functie: >-
+      Wettelijke lijn: de Algemene verordening gegevensbescherming. Geldt zodra er
+      persoonsgegevens worden verwerkt.
+    bron_id: avg

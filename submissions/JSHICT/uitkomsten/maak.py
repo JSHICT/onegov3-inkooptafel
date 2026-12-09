@@ -29,10 +29,14 @@ TEAM_DIR = HIER.parent  # submissions/JSHICT
 if str(TEAM_DIR) not in sys.path:
     sys.path.insert(0, str(TEAM_DIR))
 
-from motor import CASES_DIR, bereken  # noqa: E402
+import yaml  # noqa: E402
+
+from motor import BIBLIOTHEEK, CASES_DIR, REGELS_DIR, bereken  # noqa: E402
 from motor.regels import laad_case  # noqa: E402
 
 EXPORT_JS = TEAM_DIR / "app" / "static" / "export.js"
+BEGRIPPEN = REGELS_DIR / "begrippen.yaml"
+SOURCES = BIBLIOTHEEK.parent / "sources.yaml"
 VASTE_DATUM = "met uitkomsten/maak.py, zonder datum zodat hetzelfde draaien hetzelfde oplevert"
 
 # Kleine getallen schrijven we voluit, zoals in een gewone tekst.
@@ -55,9 +59,40 @@ def schrijf(pad: Path, tekst: str) -> None:
     pad.write_text(tekst, encoding="utf-8", newline="\n")
 
 
-def uitkomst_van(case: Path) -> dict:
+def naslag() -> dict:
+    """De uitleg achter in het document: begrippen uit begrippen.yaml, bronnen met de
+    volledige naam en de URL uit data/sources.yaml.
+
+    Waarom via het JSON-bestand en niet in export.js zelf: export.js draait in de browser
+    en in Node, en kan in de browser geen YAML lezen zonder een pakket erbij. De uitkomst
+    reist toch al als JSON, dus de uitleg reist mee. Zit hij er niet in, dan laat export.js
+    die twee paragrafen gewoon weg; de rest van het document blijft hetzelfde.
+    """
+    b = yaml.safe_load(BEGRIPPEN.read_text(encoding="utf-8"))
+    catalogus = {s["id"]: s for s in yaml.safe_load(SOURCES.read_text(encoding="utf-8"))["sources"]}
+    bronnen = []
+    for regel in b["bronnen_legenda"]:
+        s = catalogus.get(regel.get("bron_id")) or {}
+        bronnen.append({
+            "label": regel["label"],
+            "naam": s.get("name") or "niet in data/sources.yaml",
+            "url": s.get("url"),
+            "functie": regel["functie"].strip(),
+            "let_op": (regel.get("let_op") or "").strip() or None,
+        })
+    begrippen = [{"term": g["term"], "uitleg": g["uitleg"].strip(),
+                  "bron": f"{g['bron']['bestand']} ({g['bron']['plek']})"} for g in b["begrippen"]]
+    return {"begrippen": begrippen, "bronnen": bronnen,
+            "actielijst_zinnen": [{"wanneer": z["wanneer"], "zin": z["zin"].strip()}
+                                  for z in b["actielijst_zinnen"]]}
+
+
+def uitkomst_van(case: Path, uitleg: dict) -> dict:
     u = bereken(laad_case(case))
     u["meta"]["gegenereerd_op"] = VASTE_DATUM
+    # De hele legenda gaat mee; export.js laat alleen de bronnen zien die in dat document
+    # ook echt voorkomen. Zo staat die keuze op één plek, voor Node en voor de browser.
+    u["naslag"] = uitleg
     return u
 
 
@@ -174,8 +209,9 @@ def leesmij(uitkomsten: dict[str, dict]) -> str:
 def maak(uit_map: Path) -> int:
     uit_map.mkdir(parents=True, exist_ok=True)
     uitkomsten: dict[str, dict] = {}
+    uitleg = naslag()
     for case in sorted(CASES_DIR.glob("*.yaml")):
-        u = uitkomst_van(case)
+        u = uitkomst_van(case, uitleg)
         uitkomsten[case.stem] = u
         json_pad = uit_map / f"{case.stem}.json"
         schrijf(json_pad, json.dumps(u, ensure_ascii=False, indent=2))
@@ -184,6 +220,11 @@ def maak(uit_map: Path) -> int:
         print(f"{case.stem:46} {u['niveau']['seal']:7} bestek {t['eisen']:>3} · "
               f"actielijst {t['actielijst']:>3} · controleren {t['controleren']:>3}")
     schrijf(uit_map / "LEESMIJ.md", leesmij(uitkomsten))
+    if uit_map == HIER:
+        # Hetzelfde naslagwerk als los bestand naast export.js, zodat de knop Exporteren in
+        # het scherm dezelfde Begrippen en Bronnen meekrijgt. De server hoeft er niets voor
+        # te doen; export.js haalt het op als de uitkomst het zelf niet bij zich heeft.
+        schrijf(EXPORT_JS.parent / "naslag.json", json.dumps(uitleg, ensure_ascii=False, indent=2))
     print(f"{len(uitkomsten)} aankopen geschreven naar {uit_map}")
     return 0
 

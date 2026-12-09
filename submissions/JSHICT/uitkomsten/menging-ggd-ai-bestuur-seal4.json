@@ -125,6 +125,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIO2-basis. \"Informatie met specifiek belang\" is te vaag voor een vlag.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -148,6 +153,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIO2-basis; die \"blijft in hogere profielen als basis gelden\".",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -171,6 +181,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
       ],
@@ -198,6 +212,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst; export en vernietiging gelden ook als u zelf beheert.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -221,6 +240,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -244,6 +268,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
       ],
@@ -271,6 +299,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIO2-basis.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -294,6 +327,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst; er bestaat altijd een beheerketen.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -317,6 +355,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -340,6 +383,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: De tekst noemt uitdrukkelijk ook de \"contractuele leveringsketen\", dus hij geldt ook bij alleen licenties."
       ],
@@ -362,6 +409,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst."
       ],
@@ -384,6 +435,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "wettelijke eis: valt nooit weg door de scope",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -408,6 +464,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIO2-basis. Ook bij licenties word je afhankelijk."
       ],
@@ -430,6 +490,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIO2-basis.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -453,6 +518,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst."
       ],
@@ -475,6 +544,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "wettelijke eis: valt nooit weg door de scope",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -499,6 +573,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde cloud = ja: cloud is ja -> ja"
       ],
@@ -526,6 +604,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde cloud = ja: cloud is ja -> ja",
         "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is ja -> ja"
@@ -554,6 +637,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -578,6 +666,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -602,6 +695,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
       ],
@@ -629,6 +726,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is ja, dus hij geldt hier.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is ja -> ja",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -657,6 +759,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als er AI in de dienst zit. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde ai = ja: ai is ja -> ja"
       ],
@@ -684,6 +790,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
@@ -712,6 +823,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten, of als het proces kritiek is. De antwoorden zijn ja en ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is ja, kritiek_proces is ja -> ja"
       ],
@@ -739,6 +854,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -765,6 +886,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde cloud = ja: cloud is ja -> ja"
       ],
@@ -792,6 +917,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -816,6 +946,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -840,6 +975,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -863,6 +1002,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -887,6 +1031,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -910,6 +1058,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -933,6 +1085,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -957,6 +1114,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
@@ -985,6 +1147,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
@@ -1013,6 +1180,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1039,6 +1212,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn ja en nee, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is ja, ketenkoppeling is nee -> ja"
       ],
@@ -1066,6 +1243,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -1089,6 +1270,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -1112,6 +1297,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
@@ -1136,6 +1326,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
       ],
@@ -1163,6 +1357,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -1186,6 +1384,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1212,6 +1416,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "De leverancier beheert de dienst, dus dit vraagt u van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1238,6 +1448,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1262,6 +1477,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1286,6 +1506,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1310,6 +1535,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1334,6 +1564,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1358,6 +1593,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1382,6 +1622,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1406,6 +1651,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1430,6 +1680,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1456,6 +1712,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1480,6 +1741,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1504,6 +1770,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1528,6 +1799,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1552,6 +1828,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1576,6 +1857,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1600,6 +1886,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1624,6 +1915,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1648,6 +1944,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1672,6 +1973,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1696,6 +2002,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1720,6 +2031,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1744,6 +2060,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1768,6 +2089,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1794,6 +2121,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -1820,6 +2153,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1844,6 +2182,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1868,6 +2211,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1892,6 +2240,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1916,6 +2269,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1940,6 +2298,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1964,6 +2327,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -1988,6 +2356,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2012,6 +2385,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2036,6 +2414,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2060,6 +2443,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2084,6 +2472,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2108,6 +2501,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2132,6 +2530,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -2158,6 +2562,12 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope",
@@ -2184,6 +2594,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2208,6 +2623,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel C).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel C)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "doelgroep nog niet bepaald; voorlopig de leverancier"
@@ -2232,6 +2652,12 @@
         "concept": false
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4.",
+        "Wettelijke eis. Of hij geldt, volgt uit de wet zelf:",
+        "Deze eis geldt als de dienst persoonsgegevens verwerkt. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4",
         "wettelijke eis; de voorwaarde is de reikwijdte van de wet zelf",
         "voorwaarde persoonsgegevens = ja: persoonsgegevens is ja -> ja",
@@ -2265,6 +2691,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst. Verwerkingsregister en DPIA zijn eigen werk."
       ],
@@ -2288,6 +2718,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: BIA en PIA \"maken structureel deel uit van de voorafgaande risicoanalyse\", dus altijd."
       ],
@@ -2311,6 +2745,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
       ],
@@ -2339,6 +2777,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "wettelijke eis: valt nooit weg door de scope"
       ],
@@ -2363,6 +2805,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: De tekst zegt \"altijd\"."
       ],
@@ -2386,6 +2832,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Elk contract heeft een leverancier."
       ],
@@ -2409,6 +2859,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "wettelijke eis: valt nooit weg door de scope"
       ],
@@ -2433,6 +2887,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst."
       ],
@@ -2456,6 +2914,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Het eigen exitplan; de leverancier levert input via SVB-A-TS-01."
       ],
@@ -2479,6 +2941,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "geen scopevoorwaarde: Geen kenmerk in de tekst."
       ],
@@ -2502,6 +2968,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
       ],
@@ -2530,6 +3000,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel A).",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel A)",
         "wettelijke eis: valt nooit weg door de scope"
       ],
@@ -2554,6 +3028,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier.",
+        "Deze eis geldt als er bijzondere of geheime gegevens in zitten, of als het proces kritiek is. De antwoorden zijn ja en ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde cloud = ja: cloud is ja -> ja",
         "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is ja, kritiek_proces is ja -> ja"
@@ -2583,6 +3062,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -2607,6 +3090,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -2631,6 +3118,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
       ],
@@ -2659,6 +3150,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -2683,6 +3178,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als uw bestuur extra autonomie heeft gevraagd. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is ja -> ja"
       ],
@@ -2711,6 +3210,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope"
@@ -2737,6 +3241,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort.",
+        "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4.",
         "wettelijke eis: valt nooit weg door de scope"
@@ -2763,6 +3272,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn ja en nee, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is ja, ketenkoppeling is nee -> ja"
       ],
@@ -2791,6 +3304,11 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als het proces kritiek is, of als er bijzondere of geheime gegevens in zitten. De antwoorden zijn ja en ja, dus hij geldt hier.",
+        "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn ja en nee, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde kritiek_proces = ja of gevoelige_gegevens = ja: kritiek_proces is ja, gevoelige_gegevens is ja -> ja",
         "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is ja, ketenkoppeling is nee -> ja"
@@ -2820,6 +3338,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als de dienst in de cloud draait. Het antwoord is ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde cloud = ja: cloud is ja -> ja"
       ],
@@ -2848,6 +3370,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -2872,6 +3398,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als het proces kritiek is. Uit de classificatietoets volgt ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde kritiek_proces = ja: kritiek_proces is ja -> ja"
       ],
@@ -2900,6 +3430,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-4 hoort."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "Nog niet op scope beoordeeld; staat erin op grond van SEAL-4."
       ],
@@ -2924,6 +3458,10 @@
         "concept": true
       },
       "spoor": [
+        "Hoort bij niveau SEAL-4 (SVB-profiel B).",
+        "Deze eis geldt als het proces kritiek is. Uit de classificatietoets volgt ja, dus hij geldt hier."
+      ],
+      "spoor_technisch": [
         "hoort bij SEAL-4 (profiel B)",
         "voorwaarde kritiek_proces = ja: kritiek_proces is ja -> ja"
       ],
@@ -2955,5 +3493,176 @@
     "regels": "submissions/JSHICT/regels/",
     "gegenereerd_op": "met uitkomsten/maak.py, zonder datum zodat hetzelfde draaien hetzelfde oplevert",
     "let_op": "Advies, geen juridische conclusie. De SVB-maatregelen zijn concept."
+  },
+  "naslag": {
+    "begrippen": [
+      {
+        "term": "SEAL-niveau",
+        "uitleg": "SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig in handen van niet-EU-partijen) via SEAL-2 (EU-recht geldt en is afdwingbaar, maar er blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.",
+        "bron": "docs/sovereignty-levels.md (kop 'SEAL levels')"
+      },
+      {
+        "term": "Profiel A, B en C",
+        "uitleg": "De SVB verdeelt voorzieningen in drie profielen. Profiel A (basis) betekent dat reguliere borging toereikend is. Profiel B (versterkt) betekent dat er meer nodig is vanwege hogere gegevensgevoeligheid, continuïteitsimpact, burgerimpact, afhankelijkheid of benodigde aantoonbaarheid. Profiel C (maximaal of selectief gescheiden) is bedoeld voor een kleine groep voorzieningen met zeer hoge kritikaliteit, een vertrouwensfunctie of groot afhankelijkheidsrisico. Het profiel bepaalt het minimaal vereiste borgingsniveau; het is nadrukkelijk geen scoremodel.",
+        "bron": "resources/svb/Handreiking_Soevereiniteitsprofielen.pdf (hoofdstuk 1, de drie opsommingstekens over Profiel A, B en C)"
+      },
+      {
+        "term": "Waarom een A-eis ook op SEAL-3 meetelt",
+        "uitleg": "De profielen stapelen: profiel B bevat de relevante A-maatregelen, profiel C die van A en B. De SVB koppelt de profielen indicatief aan SEAL: A ongeveer SEAL-2, B ongeveer SEAL-3, C selectief richting SEAL-4. Een eis met profiel A verdwijnt dus niet zodra u hoger gaat zitten; hij blijft als basis gelden, en er komen B-eisen bovenop. Daarom staan er in een SEAL-3-bestek zowel A- als B-eisen.",
+        "bron": "resources/svb/README.md (kop 'How it fits together', de regel over indicatieve koppeling en stapelen)"
+      },
+      {
+        "term": "Soort eis: wettelijk",
+        "uitleg": "De eis komt uit een wettelijke lijn en vormt de juridische ondergrens: een niveau waar profiel A, B of C niet onder mag zakken. Zo'n eis valt daarom niet weg doordat uw aankoop kleiner of eenvoudiger is.",
+        "bron": "resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf (par. 2.1, 'Wettelijke lijn', en de tabel 'Functie van bronnen')"
+      },
+      {
+        "term": "Soort eis: baseline",
+        "uitleg": "De eis komt uit een normatieve baseline: een bron die een breed toepasbare basisset van maatregelen concreet maakt, zoals BIO2. Die blijft ook in hogere profielen als basis gelden.",
+        "bron": "resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf (par. 2.1, 'Normatieve baseline', en de tabel 'Functie van bronnen')"
+      },
+      {
+        "term": "Soort eis: referentie",
+        "uitleg": "De eis komt uit een referentie- en ordeningskader, zoals het EU Cloud Sovereignty Framework. Zo'n kader helpt vooral om te duiden hoeveel borging, toetsing en verantwoording nodig is; het wordt niet als volledige maatregelenset overgenomen.",
+        "bron": "resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf (par. 2.1, 'Referentie- en ordeningskader', en par. 2.3)"
+      },
+      {
+        "term": "Soort eis: anticiperend",
+        "uitleg": "De eis loopt vooruit op regelgeving die nog niet (volledig) van toepassing is, of die pas geldt na aanwijzing. De SVB neemt zulke eisen op om vroeg inzicht te geven in wat eraan komt, niet als vaststaande verplichting. In de handreiking staan ze cursief.",
+        "bron": "resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf (par. 2.1, toepassingsduiding Cbw/Cbb en Wwke/CER (de noot over cursief = anticiperend))"
+      },
+      {
+        "term": "Soort eis: organisatiespecifiek",
+        "uitleg": "Een eigen aanvullende normlaag: een eis die de organisatie zelf nodig vindt bovenop de externe bronnen. Alleen gebruiken waar u die extra eisen bewust wilt stellen.",
+        "bron": "resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf (par. 2.1, 'Organisatiespecifieke aanscherping')"
+      },
+      {
+        "term": "B en I: beschikbaarheid en integriteit",
+        "uitleg": "In de classificatietoets worden beschikbaarheid (B) en integriteit (I) per vraag gescoord op een schaal van 1 tot 5. De eindscore is de hoogste score van alle vragen; er wordt nooit opgeteld of gemiddeld. 'Weet ik niet' betekent: uitzoeken, niet gokken. Het SEAL-niveau volgt niet automatisch uit deze scores.",
+        "bron": "data/toets.yaml (de kop van het bestand, 'Key rules from the questionnaire')"
+      },
+      {
+        "term": "V: vertrouwelijkheid",
+        "uitleg": "Vertrouwelijkheid heeft geen cijfers maar drie standen: Openbaar, Vertrouwelijk en Geheim. Beslisregels in de toets bepalen welke stand geldt. B, I en V blijven losse classificaties; een hoge V maakt B of I niet hoger.",
+        "bron": "data/toets.yaml (de kop van het bestand, 'Key rules from the questionnaire')"
+      },
+      {
+        "term": "Bestek",
+        "uitleg": "De eisen die meegaan in de aanbesteding: wat u van de leverancier vraagt. In dit document staan ze onder 'Eisen die van toepassing zijn'.",
+        "bron": "submissions/JSHICT/regels/ (eigen woord van dit team; geen definitie in de externe bronnen gevonden)"
+      },
+      {
+        "term": "Actielijst",
+        "uitleg": "Eisen die over uw eigen organisatie gaan en die een leverancier niet voor u kan waarmaken, zoals uw eigen risicoanalyse of uw eigen incidentproces. Ze horen niet in het bestek, maar op uw eigen lijst.",
+        "bron": "submissions/JSHICT/regels/voorwaarden.yaml (het veld doelgroep per eis; eigen woord van dit team, geen definitie in de externe bronnen gevonden)"
+      },
+      {
+        "term": "Controleren",
+        "uitleg": "Eisen waarvan nog niet vaststaat of ze gelden, omdat een vraag over uw aankoop nog niet beantwoord is. Zolang dat zo is blijven ze staan: 'weet ik niet' betekent uitzoeken, niet weglaten. Beantwoordt u de vraag, dan gaat de eis naar het bestek of valt hij weg.",
+        "bron": "data/toets.yaml ('Weet ik niet / onbekend means: find out, do not guess'; de indeling zelf is van dit team)"
+      },
+      {
+        "term": "Weggelaten",
+        "uitleg": "Eisen uit de bibliotheek die niet in uw bestek komen. Dat kan twee redenen hebben: ze horen bij een hoger SEAL-niveau dan u gekozen hebt, of ze gaan niet over deze aankoop (bijvoorbeeld cloud-eisen als u geen clouddienst koopt). Bij elke eis staat welke van de twee het is.",
+        "bron": "submissions/JSHICT/regels/ (eigen woord van dit team; geen definitie in de externe bronnen gevonden)"
+      }
+    ],
+    "bronnen": [
+      {
+        "label": "BIO2",
+        "naam": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
+        "url": "https://www.bio-overheid.nl",
+        "functie": "Normatieve baseline. Concretiseert brede basismaatregelen en blijft in hogere profielen als basis gelden.",
+        "let_op": null
+      },
+      {
+        "label": "EU",
+        "naam": "European Cloud Sovereignty Framework (SEAL levels)",
+        "url": "https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf",
+        "functie": "Referentie- en ordeningskader: het EU Cloud Sovereignty Framework, met de soevereiniteitsdoelen SOV-1 tot SOV-8 en de SEAL-niveaus. Niet zelfstandig te lezen als volledige maatregelenset.",
+        "let_op": null
+      },
+      {
+        "label": "Cbw/Cbb",
+        "naam": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)",
+        "url": "https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet",
+        "functie": "Wettelijke lijn, anticiperend toegepast. De Cyberbeveiligingswet en het Cyberbeveiligingsbesluit vormen, zodra van kracht, de juridische ondergrens waar geen profiel onder mag zakken.",
+        "let_op": "Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de Cyberbeveiligingswet."
+      },
+      {
+        "label": "Cbw",
+        "naam": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)",
+        "url": "https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet",
+        "functie": "Wettelijke lijn: de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2.",
+        "let_op": null
+      },
+      {
+        "label": "Wwke/CER",
+        "naam": "Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)",
+        "url": "https://zoek.officielebekendmakingen.nl/kst-36765-3.html",
+        "functie": "Aanpalend wettelijk weerbaarheidskader, anticiperend. Selectief toepassen bij hoge kritikaliteit, maatschappelijke impact of ketenafhankelijkheid; niet als generieke baseline.",
+        "let_op": null
+      },
+      {
+        "label": "ABRO",
+        "naam": "niet in data/sources.yaml",
+        "url": null,
+        "functie": "Selectieve aanvullende bron: de Algemene Beveiligingseisen voor Rijksoverheidsopdrachten, bedoeld voor opdrachten waarbij nationale veiligheid of te beschermen belangen spelen. Alleen toepassen waar die context daarom vraagt, niet generiek.",
+        "let_op": null
+      },
+      {
+        "label": "EuroStack",
+        "naam": "niet in data/sources.yaml",
+        "url": null,
+        "functie": "Strategisch verzwarend referentiekader. Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd.",
+        "let_op": null
+      },
+      {
+        "label": "Rijksbrede Handreiking IT-sourcing",
+        "naam": "Rijksbrede handreiking IT-sourcing (BZK)",
+        "url": "https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf",
+        "functie": "Uitvoerings- en sourcingreferentie: aanknopingspunten voor sourcing, exit, retransitie en leveranciersafhankelijkheid.",
+        "let_op": null
+      },
+      {
+        "label": "DigiD/change-of-control",
+        "naam": "niet in data/sources.yaml",
+        "url": null,
+        "functie": "Selectieve aanvullende bron. Alleen toepassen waar eigendom, zeggenschap, ketentoegang of een wisseling van zeggenschap materieel risico opleveren.",
+        "let_op": null
+      },
+      {
+        "label": "Organisatie-specifieke aanscherping",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "functie": "Eigen aanvullende normlaag van de SVB bovenop de externe bronnen. Alleen gebruiken waar u die extra eisen bewust wilt stellen.",
+        "let_op": null
+      },
+      {
+        "label": "AVG",
+        "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "functie": "Wettelijke lijn: de Algemene verordening gegevensbescherming. Geldt zodra er persoonsgegevens worden verwerkt.",
+        "let_op": null
+      }
+    ],
+    "actielijst_zinnen": [
+      {
+        "wanneer": {
+          "leverancier_beheert_dienst": false
+        },
+        "zin": "U koopt alleen licenties en draait de software zelf; beheer, logging en toegangsbeheer regelt u daarom zelf. Deze eisen horen niet in het bestek, maar op uw eigen lijst."
+      },
+      {
+        "wanneer": {
+          "leverancier_beheert_dienst": true
+        },
+        "zin": "De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen organisatie: uw risicoanalyse, uw processen, uw afspraken. Een leverancier kan ze niet voor u waarmaken, dus ze horen op uw eigen lijst en niet in het bestek."
+      },
+      {
+        "wanneer": {},
+        "zin": "Deze eisen gaan over uw eigen organisatie, niet over de leverancier. Ze horen niet in het bestek, maar wel op uw actielijst."
+      }
+    ]
   }
 }

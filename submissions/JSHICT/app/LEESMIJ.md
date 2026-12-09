@@ -8,6 +8,12 @@ python app/server.py
 
 Open daarna <http://127.0.0.1:8000/>. Is poort 8000 bezet: `python app/server.py --port 8010`.
 
+**Liever eerst lezen dan klikken?** De acht testaankopen zijn al een keer doorgerekend en als
+eisendocument opgeschreven in [`../uitkomsten/`](../uitkomsten/LEESMIJ.md): per aankoop een `.md`
+om te lezen en een `.json` om na te rekenen, met een overzichtstabel en de verschillen tussen twee
+bijna gelijke aankopen. Die documenten worden gemaakt met `python uitkomsten/maak.py`, door
+dezelfde `export.js` als achter de knop Exporteren hieronder.
+
 De server gebruikt alleen de standaardbibliotheek van Python (plus PyYAML en jsonschema, die de
 motor al nodig heeft). Hij luistert alleen op 127.0.0.1; niets is van buiten deze computer
 bereikbaar en er gaat niets naar internet.
@@ -58,7 +64,7 @@ scherm haalt de data op met `fetch`, en dat werkt alleen via een server.
 | `static/index.html` | De pagina |
 | `static/stijl.css` | De vormgeving: oker = jij vult in, blauw = regel bepaalt, paars = model stelt voor. Onderaan het printblok |
 | `static/app.js` | Bouwt de vragen, laadt een voorbeeldbestand, toont het, en vergelijkt twee uitkomsten |
-| `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node |
+| `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node; `uitkomsten/maak.py` gebruikt hem voor de acht documenten in `../uitkomsten/` |
 | `voorbeeld/uitkomst-klein.json` | Voorbeeld 1: roosterpakket, gemeente Purmerend, SEAL-3 |
 | `voorbeeld/uitkomst-gevoelig.json` | Voorbeeld 2: forensische applicatie, GGD, SEAL-4 |
 | `voorbeeld/maak-voorbeelden.py` | Maakt die twee bestanden uit `data/svb-maatregelen.yaml` |
