@@ -1,0 +1,95 @@
+# EIGEN VOORSTEL van team JSHICT, niet afgestemd met het DACC.
+#
+# Een DACC-indicatie: kritikaliteit (K1-K4) x dataclassificatie (D1-D4) -> een SEAL-niveau.
+# De echte DACC-definities en de echte matrix kennen we niet: ze zitten in de demo van de
+# DACC-inkoopeisen-tool, achter een inlog (onderzoek: docs/C4-ONDERZOEK.md buiten de repo).
+# Alles hieronder is door ons bedacht. Het is INFORMATIEF: het niveau van de tool blijft komen uit
+# de SVB-profielen (regels/niveau.yaml). Wijkt deze indicatie af, dan zegt de uitkomst dat, en
+# kiest de inkoper zelf.
+#
+# Waarom we het zelf invullen. De mentor van de hackathon zei op 9 december tegen het team dat de
+# DACC-definities niet beschikbaar zijn en dat teams K1-K4, D1-D4 en de matrix zelf moeten
+# bedenken. Een zin die dat letterlijk zegt, hebben we in de challenge-map NIET gevonden. Het
+# dichtst erbij komen:
+#   CHALLENGE.md, Could: "A translation from the classificatietoets (process criticality, BIV) to
+#     the axes of the DACC matrix (criticality K1-K4, data classification D1-D4). They do not map
+#     one to one."
+#   docs/judging-criteria.md, C4: "Process criticality and BIV mapped to criticality K1-K4 and data
+#     classification D1-D4, with the choices made explicit (they do not map one to one)"
+# En er staat ook (CHALLENGE.md, stap 02): "The indicative SEAL level comes from the DACC matrix.
+# [...] You do not have to invent this step." Daarom beslist deze matrix niets.
+#
+# Besluiten (control tower, 9 december; Josh kan ze wijzigen): K volgens variant K-a, D volgens
+# het voorstel in hoofdstuk 3 van C4-ONDERZOEK.md, en de matrix hieronder.
+
+status: eigen voorstel, niet afgestemd met het DACC
+bron:
+  - "CHALLENGE.md (Could): A translation from the classificatietoets (process criticality, BIV) to the axes of the DACC matrix (criticality K1-K4, data classification D1-D4). They do not map one to one."
+  - "docs/judging-criteria.md (C4): Process criticality and BIV mapped to criticality K1-K4 and data classification D1-D4, with the choices made explicit (they do not map one to one)"
+  - "Mondeling, mentor van de hackathon, 9 december 2026: de DACC-definities zijn niet beschikbaar; teams bedenken K1-K4, D1-D4 en de matrix zelf."
+
+# K: kritikaliteit. Variant K-a: de proceskritikaliteit uit de toets eerst, de B-score
+# (beschikbaarheid, 1-5, de hoogste van B1-B7) als verzwaring. De eerste regel die klopt, telt.
+# Een regel met 'b_min' of 'b_max' heeft de B-score nodig; ontbreekt die, dan is K niet te bepalen.
+k:
+  variant: K-a
+  regels:
+    - klasse: K4
+      proceskritikaliteit: [kritiek]
+      omschrijving: Kritiek proces. Valt het uit, dan zijn de gevolgen ernstig en is er geen goede noodoplossing.
+    - klasse: K3
+      proceskritikaliteit: [kern]
+      b_min: 4
+      omschrijving: Kernproces dat snel weer moet werken.
+    - klasse: K2
+      proceskritikaliteit: [kern]
+      b_max: 3
+      omschrijving: Kernproces dat een tijdje stil mag liggen.
+    - klasse: K2
+      proceskritikaliteit: [ondersteunend]
+      b_min: 4
+      omschrijving: Ondersteunend proces dat toch snel weer moet werken.
+    - klasse: K1
+      proceskritikaliteit: [ondersteunend]
+      b_max: 3
+      omschrijving: Ondersteunend proces dat een tijdje stil mag liggen.
+
+# D: dataclassificatie. V uit de toets (openbaar, vertrouwelijk, geheim). Vertrouwelijk wordt
+# gesplitst op bijzondere persoonsgegevens (onze vraag gevoelige_gegevens), net als de oudere
+# VNG-matrix in docs/classification-model.md doet. Integriteit telt niet mee: dat is geen
+# dataclassificatie. Een regel met 'gevoelige_gegevens' heeft dat antwoord nodig.
+d:
+  regels:
+    - klasse: D1
+      v: [openbaar]
+      omschrijving: Openbare informatie. Die mag iedereen zien.
+    - klasse: D2
+      v: [vertrouwelijk]
+      gevoelige_gegevens: nee
+      omschrijving: Vertrouwelijke informatie, zoals gewone persoonsgegevens, maar geen bijzondere.
+    - klasse: D3
+      v: [vertrouwelijk]
+      gevoelige_gegevens: ja
+      omschrijving: Vertrouwelijke informatie met bijzondere persoonsgegevens, zoals medische of strafrechtelijke gegevens.
+    - klasse: D4
+      v: [geheim]
+      omschrijving: Geheime informatie. Uitlekken kan levens in gevaar brengen of grote schade doen.
+
+# De matrix: per D een rij, per K een SEAL-niveau. Elk niveau is minstens zo hoog als links en
+# boven het (een zwaardere klasse geeft nooit een lager niveau); een test controleert dat.
+# SEAL-1 bestaat (docs/sovereignty-levels.md; regels/niveau.yaml staat het toe).
+matrix:
+  D1: {K1: SEAL-1, K2: SEAL-2, K3: SEAL-2, K4: SEAL-3}
+  D2: {K1: SEAL-2, K2: SEAL-2, K3: SEAL-3, K4: SEAL-3}
+  D3: {K1: SEAL-2, K2: SEAL-3, K3: SEAL-3, K4: SEAL-4}
+  D4: {K1: SEAL-3, K2: SEAL-3, K3: SEAL-4, K4: SEAL-4}
+
+# De zinnen in de uitkomst. {dacc} en {regels} zijn SEAL-niveaus.
+zinnen:
+  hoger: >-
+    De DACC-indicatie (eigen voorstel) komt uit op {dacc}; de regels uit de SVB-profielen op
+    {regels}. U kunt zelf een hoger niveau kiezen, met een reden.
+  lager: >-
+    De DACC-indicatie (eigen voorstel) komt uit op {dacc}; de regels uit de SVB-profielen op
+    {regels}. De tool houdt {regels} aan. Een lager niveau kiezen mag, met een reden, maar dan
+    waarschuwt de tool.

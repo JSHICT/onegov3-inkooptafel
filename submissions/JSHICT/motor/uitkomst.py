@@ -12,6 +12,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from . import regels
+from .dacc import indicatie as dacc_indicatie
 from .naslag import naslag
 from .niveau import bepaal
 from .selectie import selecteer
@@ -52,6 +53,9 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
         "aanschaf": invoer.get("aanschaf"),
         "profiel": {k: prof[k] for k in ("proceskritikaliteit", "B", "I", "V", "redenen", "redenen_technisch")},
         "niveau": niv,
+        # EIGEN VOORSTEL, informatief: K x D -> SEAL naast het niveau uit de SVB-profielen.
+        # Wordt pas na de selectie berekend en verandert niets (regels/dacc.yaml, motor/dacc.py).
+        "dacc": dacc_indicatie(prof, feiten, niv["indicatief"]),
         "scope": feiten,
         "scope_herkomst": herkomst,
         "vragen": getoond,

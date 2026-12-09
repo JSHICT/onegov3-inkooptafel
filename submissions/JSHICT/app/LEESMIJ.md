@@ -26,7 +26,7 @@ een GREENPT-sleutel is ingesteld (zie hieronder).
 | `GET /api/testaankopen/<naam>` | De invoer van die testaankoop |
 | `GET /api/uitleg` | Wat er naar GreenPT gaat, en of het nepmodel aan staat |
 | `POST /api/uitleg` | Een uitkomst → de uitleg in gewone taal, of een melding (geen sleutel, controle mislukt). Verandert de uitkomst niet |
-| `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, en of het nepmodel aan staat |
+| `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, of het nepmodel aan staat, en `vragen`: de vragen waar een voorstel voor kan komen |
 | `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst` |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
 
@@ -72,6 +72,33 @@ zelf niets; het stuurt de antwoorden naar de motor en toont wat terugkomt.
   zet de motor een waarschuwing in `niveau.waarschuwing` (anders `null`; de tekst staat in
   `regels/niveau.yaml`); toon die bovenaan, en in Weggelaten heeft een eis die alleen daardoor
   wegvalt `door_lager_niveau: true`.
+- **De DACC-indicatie** (`dacc` in de uitkomst, voor de export en het scherm): een EIGEN
+  VOORSTEL van het team, niet afgestemd met het DACC. Zie hieronder.
+
+## Het veld `dacc` in de uitkomst (eigen voorstel, informatief)
+
+Naast het niveau uit de SVB-profielen rekent de motor een DACC-indicatie uit: kritikaliteit K1-K4
+maal dataclassificatie D1-D4, naar een SEAL-niveau. De klassen en de matrix zijn door het team
+bedacht (`regels/dacc.yaml`), want de echte DACC-definities zijn niet beschikbaar. Het veld
+verandert niets aan het niveau of de selectie.
+
+```json
+"dacc": {"k": "K4", "d": "D3", "seal": "SEAL-4", "eigen_voorstel": true,
+         "verschil": "De DACC-indicatie (eigen voorstel) komt uit op SEAL-4; de regels uit de SVB-profielen op SEAL-3. U kunt zelf een hoger niveau kiezen, met een reden.",
+         "uitleg_k": "K4: Kritiek proces. ... (toets: kritiek)",
+         "uitleg_d": "D3: Vertrouwelijke informatie met bijzondere persoonsgegevens, ... (toets: vertrouwelijk)",
+         "status": "eigen voorstel, niet afgestemd met het DACC"}
+```
+
+- `k`, `d`, `seal`: de klassen en het niveau, of `null` als het niet te bepalen is. `uitleg_k` en
+  `uitleg_d` beginnen dan met "Niet te bepalen:" en zeggen waarom (bijvoorbeeld: de toets komt uit
+  op onbekend, of de B-vragen zijn niet ingevuld). Is `k` of `d` `null`, dan is `seal` `null`.
+- `verschil`: `null` als de indicatie gelijk is aan het niveau uit de regels (of niet te bepalen),
+  anders één zin voor de inkoper. Toon die als melding bij het niveau.
+- `eigen_voorstel` is altijd `true`. Zet bij elke weergave dat dit een eigen voorstel is, niet de
+  DACC-uitkomst.
+- Het niveau waarmee vergeleken wordt, is `niveau.indicatief` (uit de regels), niet een eigen keuze
+  van de inkoper.
 
 Adressen voor controle: `?case=ggd-forensisch`, `?stap=3` (die vraag open), `?lijst=actielijst`
 (dat tabblad), `?blad=2` (die pagina van de lijst), `?eis=SVB-B-DS-01` (die eis in het
@@ -127,7 +154,9 @@ Voorbeeld van een antwoord (nepmodel):
             "energie_wh": 0.00072, "co2_gram": 0.000058, "bron": "nepmodel: voorbeeldwaarden, geen meting"}}
 ```
 
-`vraag` is `V1` tot en met `V8` of de naam van een vraag uit de vragenboom (`cloud`, `ai`, ...).
+`vraag` is `V3` of `V5`, of een vraag uit de vragenboom (`cloud`, `ai`, ...). Welke precies,
+staat in het veld `vragen` van `GET /api/voorstel` (`[{id, soort, vraag, waarden}]`): dezelfde lijst
+die de controle gebruikt (`motor/voorstel/vragen.py`).
 `waarde` is altijd `"ja"` of `"nee"`; voor de vragenboom zet het scherm dat om naar `true` of
 `false` in de scope. In `al_beantwoord` telt `null`, `"weet ik niet"` of `"onbekend"` als nog open:
 daar mag een voorstel komen.

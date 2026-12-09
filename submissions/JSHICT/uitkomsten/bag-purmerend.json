@@ -35,6 +35,16 @@
     "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md.",
     "waarschuwing": null
   },
+  "dacc": {
+    "k": "K2",
+    "d": "D2",
+    "seal": "SEAL-2",
+    "eigen_voorstel": true,
+    "verschil": null,
+    "uitleg_k": "K2: Kernproces dat een tijdje stil mag liggen. (toets: kern, beschikbaarheid 3)",
+    "uitleg_d": "D2: Vertrouwelijke informatie, zoals gewone persoonsgegevens, maar geen bijzondere. (toets: vertrouwelijk)",
+    "status": "eigen voorstel, niet afgestemd met het DACC"
+  },
   "scope": {
     "leverancier_beheert_dienst": true,
     "cloud": true,
