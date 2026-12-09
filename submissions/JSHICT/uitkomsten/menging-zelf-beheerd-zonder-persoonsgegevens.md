@@ -34,6 +34,8 @@ Deze eisen gaan mee in het bestek: ze vragen iets van de leverancier. Per eis st
 
 #### SVB-A-OS-05 — Jurisdictionele context beoordeeld
 
+**Dit betekent voor u:** U weet welk recht geldt voor de leverancier en zijn hele keten, en of overheden buiten de EU, sancties of leveringsbeperkingen daar invloed op kunnen hebben.
+
 Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.
 
 - Soort eis: referentie
@@ -47,6 +49,8 @@ Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contra
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-A-OS-06 — Eigendom en zeggenschap leverancier inzichtelijk
+
+**Dit betekent voor u:** U weet wie de leverancier bezit en bestuurt, van welke onderaannemers hij afhangt en wat een overname betekent, en u weegt dat mee in uw keuze.
 
 Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel en relevante change-of-control-risico's zijn op basisniveau inzichtelijk en worden betrokken bij de plaatsings- en risicoafweging.
 
@@ -69,6 +73,8 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 
 #### SVB-A-TS-01 — Exit-strategie vastgelegd in contract
 
+**Dit betekent voor u:** Voordat u tekent, beoordeelt u of u niet te afhankelijk wordt van de leverancier, en het contract bevat een uitgewerkt plan om over te stappen.
+
 Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid beheersbaar is; een expliciet uitgewerkte exit-strategie is vast onderdeel van het contract.
 
 - Soort eis: baseline
@@ -86,6 +92,8 @@ Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid be
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-A-TS-06 — Gebruik van standaarden en interoperabiliteit geborgd
+
+**Dit betekent voor u:** Bij de keuze hoe u de dienst afneemt, telt mee of hij standaarden volgt en of u hem later naar een ander kunt overzetten.
 
 Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate van overdraagbaarheid van diensten wordt expliciet meegenomen in de keuze van de sourcing-leveringsvorm.
 
@@ -112,36 +120,45 @@ Deze eisen staan wel in de bibliotheek, maar niet in uw bestek. Dat heeft twee v
 Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niveau, dan komen ze alsnog in beeld.
 
 - **SVB-B-DS-01 — Data inclusief metadata binnen EER — contractueel en technisch**  
+  Dit betekent voor u: Uw gegevens, ook die over gebruik, blijven waar passend in Nederland, of na een bewust besluit in de Europese Economische Ruimte; ook het beheer gebeurt daar.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige bescherming.”
 - **SVB-B-DS-02 — Sleutelbeheer onder regie organisatie of goedgekeurde derde**  
+  Dit betekent voor u: De sleutels waarmee uw gegevens versleuteld zijn, beheert u zelf of een partij die u goedkeurt, en niet de cloudaanbieder.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-03 — Logintegriteit geborgd**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-04 — Cryptografiebeleid met sleutelbeheerverantwoordelijkheid**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-05 — Aanvullende transparantie bij support- en beheerdata-toegang**  
+  Dit betekent voor u: Komt de leverancier via support of beheer bij uw gegevens, dan gelden extra meldafspraken. Vraagt een buitenlandse overheid erom, dan hoort u dat, waar dat mag.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G14 (Verplichting tot juridisch betwisten van datavorderingen) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Leverancier betwist externe toegangsvorderingen en informeert de gemeente.”
 - **SVB-B-DS-06 — Aanvullende datacontroles waar risico dat vereist**  
+  Dit betekent voor u: Vraagt het risico of de gevoeligheid daarom, dan krijgen uw gegevens extra bescherming, zoals apart zetten, namen vervangen door codes of strenger verwijderen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   SOV-doel: SOV-3 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-B-DS-07 — AI-diensten: datagebruik contractueel en technisch beheerst**  
+  Dit betekent voor u: Bij een AI-dienst ligt vast wat er met uw gegevens gebeurt: waar ze verwerkt worden, of ze bewaard worden en of het model ervan leert.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 14.6 (AI-systemen) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Leverancier waarborgt dat het AI-systeem capaciteiten heeft die de automatische registratie van gebeurtenissen tijdens de werking van het AI-systeem (‘logging’) mogelijk maken.”  
   SOV-doel: SOV-3 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-B-DS-08 — Klantdata exclusief binnen EU — technisch verifieerbaar**  
+  Dit betekent voor u: Al uw gegevens, ook de back-ups, blijven binnen de EU, en de aanbieder kan aantoonbaar niet bij uw onversleutelde gegevens.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-09 — Aanvullende contracteisen bij vitale diensten of bijzondere gegevens**  
+  Dit betekent voor u: Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken op over onderaannemers, beveiliging en uw recht om te controleren.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-01 — Risicoanalyse inclusief statelijke dreigingen**  
+  Dit betekent voor u: U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere staten, en baseert daarop uw maatregelen en beveiligingsplan.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-02 — SOC 2 Type II of gelijkwaardig, plus CSA CCM-implementatie**  
+  Dit betekent voor u: De leverancier laat u met een onafhankelijk controlerapport zien dat zijn beveiliging werkt, en hoe hij de erkende maatregelen voor cloudbeveiliging heeft ingevoerd.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 38.1 (Periodieke derdenverklaring) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Leverancier zal bij generieke Dienstverlening op Afstand die door Leverancier aan meerdere klanten wordt aangeboden beschikken over een jaarlijks hernieuwde derdenverklaring (TPM) of geldige (ISO) certificering of beschrijving van een vergelijkbaar kwaliteitssysteem van een register EDP-auditor of andere ter zake onafhankelijke geaccrediteerde deskundige ter zake van de kwaliteit van de informatiebeveiligingsprocessen bij Leverancier.”
@@ -164,16 +181,20 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
 - **SVB-B-OS-11 — Security operations onder voldoende organisatie/EU-regie**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-12 — Volledige service delivery chain vanuit Europees grondgebied**  
+  Dit betekent voor u: De hele dienst die u afneemt, met datacenters, besturing en personeel met beheerrechten, zit in Europa en wordt vanuit Europa beheerd.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE P03 (Control-plane binnen EU; alleen PaaS/IaaS) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Control-plane valt onder EU-jurisdictie.”
 - **SVB-B-OS-13 — Operationele soevereiniteitseisen in inkoopcriteria**  
+  Dit betekent voor u: Bij strategische inkoop neemt u eisen op over hoeveel grip u houdt op het dagelijkse beheer, zodat die meetellen bij de keuze van de leverancier.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-14 — Leveranciersconcentratie en financiële gezondheid bewaakt**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-15 — Dreigingsanalyse statelijke actoren expliciet betrokken**  
+  Dit betekent voor u: Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere geavanceerde dreigingen, voor zover die bij deze dienst passen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-16 — Forensische ondersteuning contractueel geregeld**  
+  Dit betekent voor u: In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een incident of een forensisch onderzoek.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
@@ -182,12 +203,15 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-20 — Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen**  
+  Dit betekent voor u: U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de leveranciersketen, de verbindingen, de toegang of het herstel.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-21 — Verstoringsscenario's vertaald naar herstel- en escalatieprocedures**  
+  Dit betekent voor u: Voor kritieke of gevoelige diensten heeft u uitvoerbare plannen voor herstel, escalatie en communicatie, en u oefent die, bijvoorbeeld in een oefening aan tafel.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G27 (Periodieke tests van herstel- en uitwijkscenario’s) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Herstel- en uitwijkprocedures worden periodiek getest en gevalideerd.”
 - **SVB-B-OS-22 — Ketenafspraken over escalatie en herstelondersteuning**  
+  Dit betekent voor u: Met de leverancier en ketenpartners ligt vast hoe u elkaar bij een verstoring informeert, wie bereikbaar is en hoe u samen herstelt.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G28 (Verplichte informatievoorziening bij verstoringen) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Gemeente wordt tijdig geïnformeerd bij incidenten en verstoringen.”
@@ -196,17 +220,20 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
 - **SVB-B-TS-02 — Leverancier ondersteunt exit- en retransitiestrategie**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-03 — CSP-beleid voor clouddienstenselectie en -beëindiging**  
+  Dit betekent voor u: U heeft beleid voor het kiezen, beoordelen, beheren en beëindigen van clouddiensten, en herziet dat minstens eens per drie jaar en bij grote leverancierswijzigingen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-04 — Hoog-risico kwetsbaarheden versneld gemitigeerd**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-05 — Aanvullende governance bij change of control**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-06 — Concreet alternatief landingpad voor kritieke onderdelen**  
+  Dit betekent voor u: Voor de belangrijkste onderdelen heeft u een concreet alternatief klaar: een andere plek, of een uitgewerkte route om daarheen te verhuizen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G20 (Verplicht migratieplan) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Er is een toetsbaar en uitvoerbaar migratieplan beschikbaar.”  
   SOV-doel: SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-B-TS-07 — Open standaarden en open-source ter beperking lock-in**  
+  Dit betekent voor u: De dienst is gebouwd op open standaarden en vooral op open-sourcesoftware, zodat u minder vastzit aan één leverancier en later kunt overstappen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G06 (Gebruik van open standaarden) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit mogelijk blijven.”
@@ -219,6 +246,7 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
 - **SVB-B-TS-11 — Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd**  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-12 — Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen**  
+  Dit betekent voor u: U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na een verstoring op tijd te herstellen of elders te laten draaien.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-01 — Nederland als voorkeurslocatie voor kroonjuweel-data**  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
@@ -308,19 +336,24 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
 Deze 5 eisen gaan niet over wat u koopt: ze gaan bijvoorbeeld over cloud, AI of bijzondere gegevens die hier niet aan de orde zijn. Per eis staat welk antwoord hem laat wegvallen.
 
 - **SVB-A-DS-03 — Verwerking en datalocatie contractueel herleidbaar**  
+  Dit betekent voor u: In contract en techniek ligt vast waar uw gegevens staan, wie ze verwerkt en wie erbij kan, binnen het juridische kader dat u kiest.  
   U koopt alleen licenties. Uw gegevens staan niet bij de leverancier, dus er zijn geen opslag en datalocatie om contractueel vast te leggen.  
   SOV-doel: SOV-3 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-DS-08 — Monitoring opslag overheidsdata door externe leveranciers**  
+  Dit betekent voor u: U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u bekijkt dat regelmatig opnieuw.  
   Geen leverancier slaat uw gegevens op, dus er valt niets te monitoren.
 - **SVB-A-OS-01 — Jaarlijkse leverancierscontrole en auditrecht**  
+  Dit betekent voor u: De leverancier laat elk jaar zien dat hij aan de eisen voldoet. U controleert dat ook zelf, en u kunt een externe audit laten doen.  
   De leverancier beheert niets voor u. Een jaarlijkse beveiligingsaudit (ISO 27001, SOC 2) bij een wederverkoper van licenties toetst niets wat u raakt.  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 28.1 (Controlerecht) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Opdrachtgever is gerechtigd de naleving door Leverancier van de wezenlijke verplichtingen uit hoofde van de Overeenkomst, de Inkoopvoorwaarden en de daarmee samenhangende overeenkomsten (SLA, Verwerkersovereenkomst, etc.), alsmede de juistheid van toegezonden facturen, binnen een redelijke termijn door een onafhankelijke ter zake deskundige aan geheimhouding gebonden derde te laten controleren.”  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G22 (Onafhankelijk audit- en toezichtrecht) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Gemeente kan audits laten uitvoeren door onafhankelijke partijen op dienstverlening en beveiliging.”
 - **SVB-A-TS-07 — Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding**  
+  Dit betekent voor u: U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse liggen, en de dienst blijft beschikbaar tijdens de invoering.  
   U besteedt geen dienst uit maar koopt licenties, dus deze voorwaarde voor uitbesteding is niet aan de orde. Het gewone exitplan (SVB-A-TS-04) blijft wel staan.
 - **JSHICT-AVG-28 — Verwerkersovereenkomst volgens artikel 28 AVG**  
+  Dit betekent voor u: U sluit met de leverancier een verwerkersovereenkomst volgens de privacywet (AVG), en hij gebruikt persoonsgegevens alleen zoals u schriftelijk opdraagt.  
   De dienst verwerkt geen persoonsgegevens. Artikel 28 AVG geldt alleen voor de verwerking van persoonsgegevens, dus een verwerkersovereenkomst is niet nodig.  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 31.1 (Verwerkersrelatie) — volledig (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Voor zover Leverancier in het kader van de uitvoering van de Overeenkomst persoonsgegevens voor Opdrachtgever in de hoedanigheid van verwerker in de zin van de Algemene Verordening Gegevensbescherming verwerkt, is op die verwerking de Verwerkersovereenkomst van toepassing.”
@@ -336,13 +369,17 @@ Geen.
 U koopt alleen licenties en draait de software zelf; beheer, logging en toegangsbeheer regelt u daarom zelf. Deze eisen horen niet in het bestek, maar op uw eigen lijst.
 
 - **SVB-A-DS-01 — Informatiebeveiliging en toegangsbeperking**  
+  Dit betekent voor u: Uw gegevens met een bijzonder belang worden apart gehouden, en alleen medewerkers die ze voor hun werk nodig hebben, kunnen erbij.  
   U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-02 — Basislogging ingericht**  
+  Dit betekent voor u: Wat er in uw systeem gebeurt wordt vastgelegd en lang genoeg bewaard, zodat u ook een aanval die lang onopgemerkt bleef kunt nagaan.  
   U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-04 — Inzicht in verwerkte gegevenscategorieën**  
+  Dit betekent voor u: U weet welke soorten gegevens de dienst verwerkt, ook de gegevens over gebruik en beheer die iets gevoeligs kunnen verraden.  
   Dit is iets wat u als organisatie zelf inricht.  
   SOV-doel: SOV-3 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-DS-05 — Lifecycle-controls voor data**  
+  Dit betekent voor u: Het is vastgelegd, en het werkt ook, hoe u uw gegevens exporteert, hoe lang ze bewaard worden en hoe ze aan het einde worden vernietigd.  
   U beheert de dienst zelf, dus u regelt dit zelf.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G07 (Volledige data-export inclusief metadata) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Data inclusief structuur en metadata is volledig exporteerbaar in open formaat zodat migratie mogelijk blijft.”  
@@ -350,46 +387,59 @@ U koopt alleen licenties en draait de software zelf; beheer, logging en toegangs
   Citaat: “het door Leverancier vernietigen van de Data waarvoor Opdrachtgever verantwoordelijk is (tegen afgifte van een verklaring van vernietiging);”  
   SOV-doel: SOV-3, SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-DS-06 — Privileged access op data beperkt en gelogd**  
+  Dit betekent voor u: Accounts met beheerrechten op uw gegevens zijn beperkt; wat ermee gebeurt wordt vastgelegd, en wie ze heeft wordt regelmatig opnieuw bekeken.  
   U beheert de dienst zelf, dus u regelt dit zelf.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE S04 (Toegangsbeperking leverancier; alleen SaaS) — volledig (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Toegang tot data is beperkt, gecontroleerd en gelogd.”  
   SOV-doel: SOV-3, SOV-4 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-DS-07 — BIA en PIA als onderdeel risicoanalyse**  
+  Dit betekent voor u: Voordat u inkoopt, onderzoekt u de gevolgen voor uw werk (BIA) en voor de privacy (PIA), en laat u een scan van de informatiebeveiliging maken.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-09 — Risicoanalyse, classificatie en cryptografie vastgesteld**  
+  Dit betekent voor u: Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-02 — Incidentafhandelingsproces ingericht**  
+  Dit betekent voor u: U heeft één plek om incidenten te melden, een vaste werkwijze, iemand die ze oplost, een maandelijks verslag en een lijn naar crisisbeheersing.  
   U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-OS-03 — Rollen, verantwoordelijkheden en escalatiepaden vastgelegd**  
+  Dit betekent voor u: U legt vast wie in de beheerketen waarvoor verantwoordelijk is, en bij wie een probleem terechtkomt als het niet wordt opgelost.  
   U beheert de dienst zelf, dus u regelt dit zelf.  
   SOV-doel: SOV-4 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-OS-04 — Incidentafhandeling, logging en monitoring basisniveau**  
+  Dit betekent voor u: U kunt laten zien dat incidenten worden afgehandeld, dat wordt vastgelegd wat er gebeurt en dat de dienst wordt bewaakt, op een basisniveau.  
   U beheert de dienst zelf, dus u regelt dit zelf.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G23 (Transparantie in logging en processen) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Logging en processen zijn volledig inzichtelijk voor toezicht en controle.”  
   SOV-doel: SOV-4, SOV-7 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-OS-07 — Sourcing-leveringsvorm sluit aan op regieorganisatie**  
+  Dit betekent voor u: De manier waarop u de dienst afneemt past bij hoe u de regie organiseert, en u houdt rekening met de gevolgen voor de hele overheidsketen.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-08 — Financiële status leveranciers periodiek gecontroleerd**  
+  Dit betekent voor u: U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van hen blijft.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-09 — Incidentbehandeling schriftelijk vastgelegd**  
+  Dit betekent voor u: U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 32.6 (Informatiebeveiliging) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Leverancier zal rapporteren over incidenten in verband met informatiebeveiliging.”
 - **SVB-A-OS-10 — Dreigingsinformatie beoordeeld en gedocumenteerd**  
+  Dit betekent voor u: Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-02 — Back-up en herstelbeleid ingericht**  
+  Dit betekent voor u: Van uw gegevens zijn back-ups op een aparte plek, met afspraken over aanvaardbaar verlies en stilstand, en minstens jaarlijks een test van het terugzetten.  
   U beheert de dienst zelf, dus u regelt dit zelf.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G34 (Scheiding van back-up- en productieomgeving) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Back-upomgeving is gescheiden van productieomgeving.”  
   Sluit aan op: GIBIT 2025, Artikelen · artikel 32.5 (Informatiebeveiliging) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Indien Partijen overeenkomen dat Leverancier periodieke back-ups maakt, zal hij deze back-ups zodanig maken dat de Data bij een calamiteit met minimaal dataverlies kunnen worden hersteld.”
 - **SVB-A-TS-03 — Kritieke koppelingen en platformafhankelijkheden in kaart**  
+  Dit betekent voor u: U heeft een overzicht van de belangrijke koppelingen, van de platforms waar de dienst van afhangt en van de kennis die nodig is om hem te gebruiken.  
   Dit is iets wat u als organisatie zelf inricht.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G03 (Inzicht in ketenafhankelijkheden) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Leverancier verschaft volledig inzicht in onderliggende infrastructuur, subverwerkers en afhankelijkheden.”  
   SOV-doel: SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-TS-04 — Minimaal exitplan aanwezig**  
+  Dit betekent voor u: Er ligt een plan, al is het eenvoudig, voor hoe u de dienst afbouwt als het contract volgens plan afloopt.  
   Dit is iets wat u als organisatie zelf inricht.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G09 (Contractueel vastgelegde exit- en migratievoorwaarden) — volledig (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Exit en migratie zijn vooraf contractueel geregeld inclusief ondersteuning door leverancier.”  
@@ -397,13 +447,16 @@ U koopt alleen licenties en draait de software zelf; beheer, logging en toegangs
   Citaat: “Op eerste verzoek van een van de Partijen zullen Partijen een Exit-plan opstellen, dan wel een bestaand Exit-plan bijwerken.”  
   SOV-doel: SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-TS-05 — Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt**  
+  Dit betekent voor u: Bij ontwerp en keuze maakt u zichtbaar waar u onnodig vastzit aan één leverancier, ook als dat op dit niveau nog niet wordt beperkt.  
   Dit is iets wat u als organisatie zelf inricht.  
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G10 (Vendor-agnostische architectuur) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Oplossing is ontworpen zonder afhankelijkheid van specifieke leverancierscomponenten.”  
   SOV-doel: SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - **SVB-A-TS-08 — Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld**  
+  Dit betekent voor u: U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken over back-up en herstel, en dat wordt aantoonbaar gevolgd.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-09 — Toegangsbeleid en assetbeheer vastgelegd**  
+  Dit betekent voor u: In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd, en dat wordt aantoonbaar toegepast.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 
 ## Begrippen
