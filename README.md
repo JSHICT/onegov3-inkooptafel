@@ -14,12 +14,13 @@ Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechn
 
 ## What it does
 
-1. The buyer answers a few questions from the "classificatietoets" and seven yes/no/don't-know questions about the service.
+1. The buyer describes the purchase and answers seven questions from the "classificatietoets" (three on how critical the process is, two on availability, two on confidentiality) and seven yes/no/don't-know questions about the service.
 2. The engine derives an SVB profile and an indicative SEAL level. The buyer may choose another level, only with a reason; a lower level also gets a warning to have the choice checked by the CISO and the privacy officer (FG), on the screen and in the export.
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
-4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. Every requirement in the library (all 114, including our own GDPR requirement) also gets one plain sentence, "Dit betekent voor u" (what it means for you in practice); for legal requirements that sentence starts with "Verplicht volgens de Cyberbeveiligingswet". From [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
+4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. Every requirement in the library (all 114, including our own GDPR requirement) also gets one plain sentence, "Dit betekent voor u" (what it means for you in practice); for the 16 requirements from the Dutch Cybersecurity Act (Cbw) that sentence starts with "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt" (a legal floor if your organisation falls under that act). From [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
 5. No decision is made by a language model. Optionally, a model (DeepSeek via GreenPT) suggests answers from the buyer's own description, each with a literal quote; the buyer accepts or changes each one, and the screen shows the energy and CO₂ of the call. Afterwards a model can explain the result.
 6. Next to the level, every outcome carries a DACC indication (criticality K1-K4 × data classification D1-D4 → SEAL). This is **our own proposal, informative only**: it never changes the level or the selection, and it is not the official DACC matrix (see *Status*).
+7. From the requirements in the tender, the tool makes a questionnaire for suppliers (pdf, and a CSV file to fill in). Each supplier answers per requirement: complies (yes, partly, no), an explanation and the evidence. The buyer uploads the answers and sees the suppliers side by side, or only the differences. **No final score and no ranking:** the tool counts according to fixed rules in a rules file ([`vergelijken.yaml`](submissions/JSHICT/regels/vergelijken.yaml)): "yes" only counts as demonstrated with evidence, and a legal requirement that is not demonstrated gets a separate warning. The buyer weighs. No language model is involved.
 
 ## Run it
 
@@ -68,7 +69,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 429 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 449 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -197,8 +198,9 @@ no suggestion ("rather nothing than a guess").
 | Local web screen: questions, the set grouped per dimension with "Dit betekent voor u" for every requirement, compare two purchases, export to Markdown or print | Questions per requirement (place C in our design) are not built |
 | Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; on the screen: the buyer confirms what is sent, then accepts each suggestion; energy and CO₂ of the call on hover. Measured on the eight purchases: 17 of 18 suggestions equal to the answer in our worked purchase, 1 wrong, 54 questions without a suggestion | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
 | C4, translation to the DACC matrix: **own proposal, informative.** Every outcome has a field `dacc` with criticality K1-K4, data classification D1-D4 and a SEAL level from our own matrix ([`regels/dacc.yaml`](submissions/JSHICT/regels/dacc.yaml)); it never changes the level or the selection, and it says so in plain words when it differs from the level from the SVB profiles | The real DACC definitions of K1-K4 and D1-D4 and the DACC matrix: not available to teams, so ours are not aligned with the DACC. The mentor said teams must devise them; the challenge text itself says the matrix comes from the DACC, which is why ours only informs. Shown small next to the level on the screen ("DACC-indicatie: K2 · D2 → SEAL-2", marked "eigen voorstel") and in the export |
+| Supplier questionnaire and comparison: questionnaire from the tender requirements, upload of the filled-in files, a count per supplier by fixed rules and a view of only the differences; no score, no ranking. Shown with two invented suppliers (`tools/demo_vergelijken.py`) | Suppliers answer in our CSV file only; a free-form offer (pdf) cannot be read yet. Not tried with real suppliers |
 | Choosing a lower level than the toets: only with a reason, and with a warning (record who decided, have it checked by the CISO and the FG) on the screen and in the export | Not tested with a real CISO or FG |
-| 429 tests (192 for the engine, server and explanation, 12 for choosing a lower level than the toets, 23 for the local log database, 16 that keep technical names out of sentences for the buyer, 20 for the supplier part (being built), 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| 449 tests (192 for the engine, server and explanation, 12 for choosing a lower level than the toets, 23 for the local log database, 16 that keep technical names out of sentences for the buyer, 20 for the Cybersecurity Act sentences, 20 for the supplier questionnaire and comparison, 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 
