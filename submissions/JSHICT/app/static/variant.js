@@ -633,7 +633,7 @@ function toonUitleg(u) {
   }
   m.textContent = u.nepmodel
     ? 'Let op: dit komt van een NEPMODEL (vaste zinnen, geen GreenPT). Alleen om de vorm te laten zien.'
-    : `Uitleg door ${u.model}. Gecontroleerd: elk genoemd eis-ID staat in de uitkomst.`;
+    : `Uitleg door ${u.model}. Gecontroleerd: elk genoemd eis-ID en elk aantal komt uit de regels.`;
   doel.append(el('p', null, u.samenvatting));
   (u.alineas || []).forEach((a) => {
     const blok = el('div', 'uitleg-alinea');

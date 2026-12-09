@@ -5,6 +5,8 @@ and gets the digital-sovereignty requirements that fit that purchase: each with 
 source, each placed in the tender or on the buyer's own action list, and a reason for every
 requirement that was left out.** Readable rules decide; no language model does.
 
+![Screenshot of the tool: questions on the left, the requirement set on the right](submissions/JSHICT/app/schermafdruk.png)
+
 Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
 Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechnl/onegov3-inkooptafel).
 
