@@ -18,7 +18,8 @@
   "niveau": {
     "seal": "SEAL-3",
     "herkomst": "indicatief, voorzichtig",
-    "redenering": "Profiel B -> SEAL-3. Nog niet bekend: gevoelige_gegevens. Regel 'gevoelige gegevens' kan dan kloppen, dus de motor kiest voorzichtig profiel B. Zoek het uit; daarna kan het niveau lager uitkomen.",
+    "redenering": "Uw aankoop komt uit op SVB-profiel B en daarmee indicatief op SEAL-3. Dat komt doordat nog niet bekend is of er bijzondere of geheime gegevens in zitten. Is het antwoord ja, dan geldt profiel B; zolang het open staat houdt de tool het zwaardere niveau aan. Zoekt u het uit en is het antwoord nee, dan kan het niveau lager uitkomen.",
+    "redenering_technisch": "profiel B -> SEAL-3; onbekend: gevoelige_gegevens; regel 'gevoelige gegevens' kan kloppen; bij_onbekend uit niveau.yaml",
     "profiel_svb": "B",
     "indicatief": "SEAL-3",
     "regel": "gevoelige gegevens",
@@ -2729,7 +2730,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-DS-07",
@@ -2756,7 +2757,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-DS-08",
@@ -2788,7 +2789,7 @@
         "sterkte": "sterk"
       },
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-DS-09",
@@ -2816,7 +2817,7 @@
       "scope_beoordeeld": true,
       "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen."
     },
     {
       "id": "SVB-A-OS-07",
@@ -2843,7 +2844,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-OS-08",
@@ -2870,7 +2871,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-OS-10",
@@ -2898,7 +2899,7 @@
       "scope_beoordeeld": true,
       "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen."
     },
     {
       "id": "SVB-A-TS-03",
@@ -2925,7 +2926,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-TS-04",
@@ -2952,7 +2953,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-TS-05",
@@ -2979,7 +2980,7 @@
       ],
       "scope_beoordeeld": true,
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-TS-07",
@@ -3011,7 +3012,7 @@
         "sterkte": "sterk"
       },
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-A-TS-08",
@@ -3039,7 +3040,7 @@
       "scope_beoordeeld": true,
       "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen."
     },
     {
       "id": "SVB-B-OS-06",
@@ -3067,7 +3068,7 @@
       "scope_beoordeeld": false,
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-B-OS-07",
@@ -3095,7 +3096,7 @@
       "scope_beoordeeld": false,
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-B-OS-14",
@@ -3123,7 +3124,7 @@
       "scope_beoordeeld": false,
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-B-OS-17",
@@ -3154,7 +3155,7 @@
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen."
     },
     {
       "id": "SVB-B-OS-19",
@@ -3185,7 +3186,7 @@
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen."
     },
     {
       "id": "SVB-B-TS-03",
@@ -3217,7 +3218,7 @@
         "sterkte": "middel"
       },
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-B-TS-05",
@@ -3245,7 +3246,7 @@
       "scope_beoordeeld": false,
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     },
     {
       "id": "SVB-B-TS-08",
@@ -3273,7 +3274,7 @@
       "scope_beoordeeld": false,
       "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
       "doelgroep": "opdrachtgever",
-      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+      "reden": "Dit is iets wat u als organisatie zelf inricht."
     }
   ],
   "tellers": {
@@ -3286,14 +3287,6 @@
     "extra_eisen": 1,
     "weggelaten_niveau": 41,
     "weggelaten_scope": 11
-  },
-  "voorstellen": [],
-  "meta": {
-    "voorbeeld": false,
-    "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",
-    "regels": "submissions/JSHICT/regels/",
-    "gegenereerd_op": "met uitkomsten/maak.py, zonder datum zodat hetzelfde draaien hetzelfde oplevert",
-    "let_op": "Advies, geen juridische conclusie. De SVB-maatregelen zijn concept."
   },
   "naslag": {
     "begrippen": [
@@ -3388,7 +3381,7 @@
         "naam": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)",
         "url": "https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet",
         "functie": "Wettelijke lijn, anticiperend toegepast. De Cyberbeveiligingswet en het Cyberbeveiligingsbesluit vormen, zodra van kracht, de juridische ondergrens waar geen profiel onder mag zakken.",
-        "let_op": "Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de Cyberbeveiligingswet."
+        "let_op": "Van het Cyberbeveiligingsbesluit (Cbb) is geen aparte link vastgelegd; de link hiernaast gaat over de Cyberbeveiligingswet."
       },
       {
         "label": "Cbw",
@@ -3406,14 +3399,14 @@
       },
       {
         "label": "ABRO",
-        "naam": "niet in data/sources.yaml",
+        "naam": "geen volledige naam vastgelegd",
         "url": null,
         "functie": "Selectieve aanvullende bron: de Algemene Beveiligingseisen voor Rijksoverheidsopdrachten, bedoeld voor opdrachten waarbij nationale veiligheid of te beschermen belangen spelen. Alleen toepassen waar die context daarom vraagt, niet generiek.",
         "let_op": null
       },
       {
         "label": "EuroStack",
-        "naam": "niet in data/sources.yaml",
+        "naam": "geen volledige naam vastgelegd",
         "url": null,
         "functie": "Strategisch verzwarend referentiekader. Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd.",
         "let_op": null
@@ -3427,7 +3420,7 @@
       },
       {
         "label": "DigiD/change-of-control",
-        "naam": "niet in data/sources.yaml",
+        "naam": "geen volledige naam vastgelegd",
         "url": null,
         "functie": "Selectieve aanvullende bron. Alleen toepassen waar eigendom, zeggenschap, ketentoegang of een wisseling van zeggenschap materieel risico opleveren.",
         "let_op": null
@@ -3465,5 +3458,13 @@
         "zin": "Deze eisen gaan over uw eigen organisatie, niet over de leverancier. Ze horen niet in het bestek, maar wel op uw actielijst."
       }
     ]
+  },
+  "voorstellen": [],
+  "meta": {
+    "voorbeeld": false,
+    "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",
+    "regels": "submissions/JSHICT/regels/",
+    "gegenereerd_op": "met uitkomsten/maak.py, zonder datum zodat hetzelfde draaien hetzelfde oplevert",
+    "let_op": "Advies, geen juridische conclusie. De SVB-maatregelen zijn concept."
   }
 }

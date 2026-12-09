@@ -17,21 +17,13 @@
   ];
 
   /* De uitleg achterin (begrippen, bronnen, de zinnen boven de actielijst) staat in
-   * regels/begrippen.yaml. uitkomsten/maak.py zet hem in het JSON-bestand, dus daar reist
-   * hij mee. Het scherm krijgt zijn uitkomst van de server en heeft hem dan niet; daarom
-   * haalt deze code hem in de browser één keer op uit static/naslag.json, dat maak.py
-   * ernaast schrijft. Lukt dat niet, dan blijven de twee paragrafen gewoon weg en is de
-   * rest van het document ongewijzigd. In Node gebeurt dit niet: daar zit hij in de data. */
-  let naslagVooraf = null;
-  if (typeof window !== 'undefined' && typeof window.fetch === 'function') {
-    window.fetch('naslag.json')
-      .then((a) => (a.ok ? a.json() : null))
-      .then((j) => { naslagVooraf = j; })
-      .catch(() => { naslagVooraf = null; });
-  }
-
+   * regels/begrippen.yaml en reist mee in de uitkomst zelf, onder 'naslag'. Dat geldt voor
+   * de uitkomst uit de server en voor de JSON-bestanden in uitkomsten/, dus het scherm en
+   * de documenten laten hetzelfde zien. Werkt het scherm zonder server, dan is er geen
+   * naslag en blijven die twee paragrafen gewoon weg; de rest van het document is dan
+   * ongewijzigd. */
   function naslagVan(data) {
-    return data.naslag || naslagVooraf || {};
+    return data.naslag || {};
   }
 
   function dimensiesVan(eisen) {
@@ -123,9 +115,9 @@
       scores.push('vertrouwelijkheid ' + (gegeven(profiel.V) ? profiel.V : 'nog niet bepaald'));
       r.push('Profiel: proceskritikaliteit ' + profiel.proceskritikaliteit + ', ' +
         scores.join(', ') + '.');
-      r.push('Beschikbaarheid en integriteit komen uit de classificatietoets ' +
-        '(data/toets.yaml); de hoogste score van alle vragen telt. Vertrouwelijkheid heeft ' +
-        'drie standen: openbaar, vertrouwelijk of geheim.');
+      r.push('Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste ' +
+        'score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, ' +
+        'vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.');
       (profiel.redenen || []).forEach((reden) => r.push('- ' + leesbareReden(reden)));
     }
     r.push('');
@@ -303,7 +295,7 @@
         r.push('- **' + b.label + '** — ' + (b.naam || 'onbekend') + '  ');
         r.push('  ' + (b.functie || '') + '  ');
         if (b.url) r.push('  <' + b.url + '>' + (b.let_op ? '  ' : ''));
-        else r.push('  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.' +
+        else r.push('  Van deze bron is in dit project geen vaste link vastgelegd.' +
           (b.let_op ? '  ' : ''));
         if (b.let_op) r.push('  Let op: ' + b.let_op);
       });

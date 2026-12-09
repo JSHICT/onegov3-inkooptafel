@@ -6,10 +6,10 @@
 
 ## Hoe het niveau tot stand kwam
 
-Profiel B -> SEAL-3. Nog niet bekend: kritiek_proces. Regel 'kritiek proces' kan dan kloppen, dus de motor kiest voorzichtig profiel B. Zoek het uit; daarna kan het niveau lager uitkomen.
+Uw aankoop komt uit op SVB-profiel B en daarmee indicatief op SEAL-3. Dat komt doordat nog niet bekend is of het proces kritiek is. Is het antwoord ja, dan geldt profiel B; zolang het open staat houdt de tool het zwaardere niveau aan. Zoekt u het uit en is het antwoord nee, dan kan het niveau lager uitkomen.
 
 Profiel: proceskritikaliteit onbekend, beschikbaarheid nog niet bepaald, integriteit nog niet bepaald, vertrouwelijkheid onbekend.
-Beschikbaarheid en integriteit komen uit de classificatietoets (data/toets.yaml); de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim.
+Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
 - proceskritikaliteit onbekend: gevolg of noodoplossing onbekend: laten uitzoeken
 - Vertrouwelijkheid onbekend: bepaald door vraag V5 in de classificatietoets
 
@@ -278,81 +278,81 @@ Het gaat om 2 vragen, samen goed voor 8 eisen:
 U koopt alleen licenties en draait de software zelf; beheer, logging en toegangsbeheer regelt u daarom zelf. Deze eisen horen niet in het bestek, maar op uw eigen lijst.
 
 - **SVB-A-DS-01 — Informatiebeveiliging en toegangsbeperking**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-02 — Basislogging ingericht**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-04 — Inzicht in verwerkte gegevenscategorieën**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-05 — Lifecycle-controls voor data**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-06 — Privileged access op data beperkt en gelogd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-DS-07 — BIA en PIA als onderdeel risicoanalyse**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-09 — Risicoanalyse, classificatie en cryptografie vastgesteld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-02 — Incidentafhandelingsproces ingericht**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-OS-03 — Rollen, verantwoordelijkheden en escalatiepaden vastgelegd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-OS-04 — Incidentafhandeling, logging en monitoring basisniveau**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-OS-07 — Sourcing-leveringsvorm sluit aan op regieorganisatie**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-08 — Financiële status leveranciers periodiek gecontroleerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-09 — Incidentbehandeling schriftelijk vastgelegd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-10 — Dreigingsinformatie beoordeeld en gedocumenteerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-02 — Back-up en herstelbeleid ingericht**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-A-TS-03 — Kritieke koppelingen en platformafhankelijkheden in kaart**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-04 — Minimaal exitplan aanwezig**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-05 — Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-08 — Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-09 — Toegangsbeleid en assetbeheer vastgelegd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-DS-03 — Logintegriteit geborgd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-DS-04 — Cryptografiebeleid met sleutelbeheerverantwoordelijkheid**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-03 — Privileged access via PAM, herleidbaar naar individuen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-OS-04 — Verzwaarde monitoring en logging met herleidbare detectie**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-OS-06 — Jaarlijkse leveranciersbeoordeling op IB-eisen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-07 — Netwerktoegang externe leveranciers risicogestuurd en tijdelijk**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-08 — Extra governance op changes, incidenten en noodwijzigingen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-OS-11 — Security operations onder voldoende organisatie/EU-regie**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-OS-14 — Leveranciersconcentratie en financiële gezondheid bewaakt**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-18 — Beveiligingseisen toegepast bij verwerving en onderhoud**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-TS-04 — Hoog-risico kwetsbaarheden versneld gemitigeerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  U beheert de dienst zelf, dus u regelt dit zelf.
 - **SVB-B-TS-05 — Aanvullende governance bij change of control**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-08 — Modulaire sourcing en multi-leverancier-aanpak**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-10 — MFA en beveiligde communicatie op beheer- en supportkanalen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-TS-11 — Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 
 ## Begrippen
 
@@ -414,25 +414,25 @@ Bij elke eis staat een bronregel, zoals `BIO2 | 8.03.01 / 8.03.02 | basis`. Het 
 - **Cbw/Cbb** — Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)  
   Wettelijke lijn, anticiperend toegepast. De Cyberbeveiligingswet en het Cyberbeveiligingsbesluit vormen, zodra van kracht, de juridische ondergrens waar geen profiel onder mag zakken.  
   <https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet>  
-  Let op: Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de Cyberbeveiligingswet.
+  Let op: Van het Cyberbeveiligingsbesluit (Cbb) is geen aparte link vastgelegd; de link hiernaast gaat over de Cyberbeveiligingswet.
 - **Cbw** — Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)  
   Wettelijke lijn: de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2.  
   <https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet>
 - **Wwke/CER** — Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)  
   Aanpalend wettelijk weerbaarheidskader, anticiperend. Selectief toepassen bij hoge kritikaliteit, maatschappelijke impact of ketenafhankelijkheid; niet als generieke baseline.  
   <https://zoek.officielebekendmakingen.nl/kst-36765-3.html>
-- **ABRO** — niet in data/sources.yaml  
+- **ABRO** — geen volledige naam vastgelegd  
   Selectieve aanvullende bron: de Algemene Beveiligingseisen voor Rijksoverheidsopdrachten, bedoeld voor opdrachten waarbij nationale veiligheid of te beschermen belangen spelen. Alleen toepassen waar die context daarom vraagt, niet generiek.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
-- **EuroStack** — niet in data/sources.yaml  
+  Van deze bron is in dit project geen vaste link vastgelegd.
+- **EuroStack** — geen volledige naam vastgelegd  
   Strategisch verzwarend referentiekader. Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
+  Van deze bron is in dit project geen vaste link vastgelegd.
 - **Rijksbrede Handreiking IT-sourcing** — Rijksbrede handreiking IT-sourcing (BZK)  
   Uitvoerings- en sourcingreferentie: aanknopingspunten voor sourcing, exit, retransitie en leveranciersafhankelijkheid.  
   <https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf>
-- **DigiD/change-of-control** — niet in data/sources.yaml  
+- **DigiD/change-of-control** — geen volledige naam vastgelegd  
   Selectieve aanvullende bron. Alleen toepassen waar eigendom, zeggenschap, ketentoegang of een wisseling van zeggenschap materieel risico opleveren.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
+  Van deze bron is in dit project geen vaste link vastgelegd.
 - **Organisatie-specifieke aanscherping** — Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)  
   Eigen aanvullende normlaag van de SVB bovenop de externe bronnen. Alleen gebruiken waar u die extra eisen bewust wilt stellen.  
   <https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf>

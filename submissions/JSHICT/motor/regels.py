@@ -128,9 +128,32 @@ def bronnen() -> dict:
     return {s["id"]: s for s in catalog.load("sources")["sources"]}
 
 
+@lru_cache(maxsize=1)
+def begrippen() -> dict:
+    """De uitleg voor de lezer: begrippen, bronlabels en de zinnen op de actielijst.
+
+    Hier staat geen enkele beslissing in; alleen hoe de uitkomst wordt opgeschreven.
+    """
+    doc = catalog.load_yaml(REGELS_DIR / "begrippen.yaml")
+    for veld in ("begrippen", "bronnen_legenda", "actielijst_zinnen", "actielijst_redenen"):
+        if not doc.get(veld):
+            raise RegelFout(f"begrippen.yaml: '{veld}' ontbreekt of is leeg")
+    for g in doc["begrippen"]:
+        if not g.get("term") or not g.get("uitleg") or not (g.get("bron") or {}).get("bestand"):
+            raise RegelFout(f"begrippen.yaml: begrip {g.get('term') or g} mist term, uitleg of bron")
+    return doc
+
+
+def actielijst_reden(geval: str) -> str:
+    for r in begrippen()["actielijst_redenen"]:
+        if r["geval"] == geval:
+            return " ".join(r["zin"].split())
+    raise RegelFout(f"begrippen.yaml: geen actielijst_reden voor '{geval}'")
+
+
 def vergeet() -> None:
     """Lees de regelbestanden bij de volgende aanroep opnieuw in (na een wijziging in de YAML)."""
-    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen):
+    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen, begrippen):
         f.cache_clear()
 
 

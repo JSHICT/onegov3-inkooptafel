@@ -157,10 +157,12 @@ def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
     if not vw:
         stap("Nog niet vastgelegd wie dit regelt; voorlopig vraagt u het van de leverancier.",
              "doelgroep nog niet bepaald; voorlopig de leverancier")
+    geval = "opdrachtgever"
     if doelgroep == "beheerder":
         lb = feiten.get(LB)
         if lb is False:
             doelgroep = "opdrachtgever"
+            geval = "beheert_zelf"
             stap("U beheert de dienst zelf, dus dit regelt u zelf.",
                  "beheerder: u beheert zelf, dus dit regelt u zelf")
         elif lb is True:
@@ -176,7 +178,8 @@ def beslis(req: dict, seal: str, feiten: dict) -> tuple[str, dict]:
     if uitkomst is None:
         return "controleren", rec
     if doelgroep == "opdrachtgever":
-        rec["reden"] = "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+        # De zinnen staan in regels/begrippen.yaml, niet hier: het is tekst voor de lezer.
+        rec["reden"] = regels.actielijst_reden("wettelijk" if wettelijk else geval)
         return "actielijst", rec
     return "eisen", rec
 

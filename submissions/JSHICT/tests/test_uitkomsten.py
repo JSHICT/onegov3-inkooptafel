@@ -8,6 +8,7 @@ bestanden meecommitten.
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -55,6 +56,58 @@ def test_inhoud_is_bij(vers: Path, naam: str) -> None:
     oud = (UITKOMSTEN / naam).read_text(encoding="utf-8")
     nieuw = (vers / naam).read_text(encoding="utf-8")
     assert oud == nieuw, f"{naam} hoort niet meer bij de regels en de motor: {OPNIEUW}"
+
+
+def test_scherm_en_documenten_hebben_dezelfde_naslag() -> None:
+    """Wat het scherm toont en wat in de documenten staat, komt uit hetzelfde bestand.
+
+    Het scherm krijgt zijn uitkomst van de server; die roept motor.bereken aan, net als
+    uitkomsten/maak.py. Gaat iemand de naslag op twee plekken bouwen, dan loopt die uit de
+    pas en valt deze test om.
+    """
+    from motor.naslag import naslag
+
+    van_de_server = naslag()
+    for pad in sorted(UITKOMSTEN.glob("*.json")):
+        in_document = json.loads(pad.read_text(encoding="utf-8"))["naslag"]
+        assert in_document == van_de_server, (
+            f"de naslag in {pad.name} is anders dan die het scherm toont: {OPNIEUW}"
+        )
+    assert {b["term"] for b in van_de_server["begrippen"]}, "geen begrippen in de naslag"
+    assert {b["label"] for b in van_de_server["bronnen"]}, "geen bronnen in de naslag"
+
+
+def test_server_geeft_dezelfde_naslag() -> None:
+    """Zowel GET /api/naslag als de uitkomst uit de server geven precies dezelfde uitleg."""
+    import importlib.util
+    import threading
+    import urllib.request
+
+    from motor.naslag import naslag
+
+    server_py = TEAM_DIR / "app" / "server.py"
+    spec = importlib.util.spec_from_file_location("inkooptafel_server_naslag", server_py)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.Afhandelaar.log_message = lambda *a, **k: None
+    server = mod.maak_server(0)
+    draad = threading.Thread(target=server.serve_forever, daemon=True)
+    draad.start()
+    adres = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urllib.request.urlopen(f"{adres}/api/naslag", timeout=10) as r:
+            los = json.loads(r.read())
+        verzoek = urllib.request.Request(
+            f"{adres}/api/uitkomst",
+            data=json.dumps({"naam": "proef", "antwoorden": {}, "scope": {}}).encode("utf-8"),
+            method="POST", headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(verzoek, timeout=30) as r:
+            uit_de_uitkomst = json.loads(r.read())["naslag"]
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert los == naslag()
+    assert uit_de_uitkomst == naslag()
 
 
 def test_twee_keer_draaien_geeft_hetzelfde(vers: Path, tmp_path: Path) -> None:

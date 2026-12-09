@@ -482,8 +482,10 @@ function toonUitkomst(data) {
   const n = data.niveau || {};
   $('#niveau-redenering').textContent = n.redenering ? `${n.seal} (${n.herkomst}). ${n.redenering}` : '';
   const p = data.profiel || {};
+  // Dezelfde woorden als in het geëxporteerde document: geen kale letters B en I.
   $('#profiel-regel').textContent =
-    `proceskritikaliteit: ${p.proceskritikaliteit} · B ${getal(p.B)} · I ${getal(p.I)} · vertrouwelijkheid: ${p.V}`;
+    `proceskritikaliteit: ${p.proceskritikaliteit} · beschikbaarheid ${getal(p.B)} · ` +
+    `integriteit ${getal(p.I)} · vertrouwelijkheid: ${p.V}`;
 
   $('#aantal-eisen').textContent = t.eisen;
   $('#aantal-weggelaten').textContent = t.weggelaten;
@@ -491,7 +493,8 @@ function toonUitkomst(data) {
   $('#aantal-actielijst').textContent = t.actielijst;
 
   vulEisenPerDimensie(data);
-  vulLijst('weggelaten', data.weggelaten || [], (i) => bouwRij(i, (i.soort === 'niveau' ? 'niveau: ' : 'scope: ')));
+  vulLijst('weggelaten', data.weggelaten || [],
+    (i) => bouwRij(i, i.soort === 'niveau' ? 'door het niveau: ' : 'gaat niet over deze aankoop: '));
   vulLijst('controleren', data.controleren || [], (i) => bouwRij(i, ''));
   vulLijst('actielijst', data.actielijst || [], (i) => bouwRij(i, ''));
 

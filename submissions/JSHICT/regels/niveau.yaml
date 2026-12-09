@@ -14,12 +14,16 @@ koppeling:
   C: SEAL-4
 
 # Profielregels, van boven naar beneden. De eerste regel die klopt, beslist.
+# 'zin' is hoe de regel in de uitleg voor de inkoper komt te staan, in de vorm
+# "... omdat <zin>." Zelfde gedachte als 'kort' in vlaggen.yaml: de motor plakt er zinnen
+# van, er staat nergens een veldnaam of een regelnaam in de tekst voor de lezer.
 # 'als' gebruikt dezelfde blokvorm als applies_when (elk blok moet kloppen; binnen een blok is
 # een van de genoemde waarden genoeg). Naast de vlaggen kent 'als' ook:
 #   B_score   de hoogste B-score uit de toets (1-5)
 profielregels:
   - profiel: B
     naam: kritiek proces
+    zin: het proces kritiek is
     als:
       - een_van: {kritiek_proces: ja}
     citaat: >-
@@ -27,6 +31,7 @@ profielregels:
       in belangrijke processen." (SVB-Handreiking Soevereiniteitsprofielen, par. 4.2)
   - profiel: B
     naam: gevoelige gegevens
+    zin: er bijzondere of geheime gegevens in zitten
     als:
       - een_van: {gevoelige_gegevens: ja}
     citaat: >-
@@ -34,6 +39,9 @@ profielregels:
       maatschappelijk gevoelige persoonsgegevens." (SVB-Handreiking Soevereiniteitsprofielen, par. 4.2)
   - profiel: B
     naam: hoge beschikbaarheid
+    zin: >-
+      de dienst snel weer moet draaien na uitval (beschikbaarheid 4 of 5 in de
+      classificatietoets)
     als:
       - een_van: {B_score: [4, 5]}
     citaat: >-
@@ -41,6 +49,10 @@ profielregels:
       (uitval mag hooguit een dagdeel duren) daaronder valt, is onze eigen vertaling.
   - profiel: A
     naam: geen verzwarende factor
+    zin: >-
+      geen van de zwaardere kenmerken op uw aankoop van toepassing is: het proces is niet
+      kritiek, er zitten geen bijzondere gegevens in en de dienst hoeft na uitval niet meteen
+      weer te draaien
     als: []
     citaat: >-
       "Profiel A ligt in de rede wanneer de meeste stelknoppen op niveau 1 of 2 blijven en de stelknop

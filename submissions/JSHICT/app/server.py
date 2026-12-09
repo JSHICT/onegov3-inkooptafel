@@ -12,6 +12,7 @@ Adressen:
     GET  /                          -> doorsturen naar /static/
     GET  /static/..., /voorbeeld/..., /vendor/...   bestanden uit app/
     POST /api/uitkomst              invoer (antwoorden, scope, niveau_keuze, niveau_reden) -> uitkomst
+    GET  /api/naslag                begrippen en bronnen in gewone taal (zitten ook in elke uitkomst)
     GET  /api/testaankopen          lijst van de testaankopen in cases/
     GET  /api/testaankopen/<naam>   de invoer van een testaankoop
 
@@ -38,6 +39,7 @@ if str(TEAM_DIR) not in sys.path:
     sys.path.insert(0, str(TEAM_DIR))
 
 from motor import CASES_DIR, bereken, regels  # noqa: E402
+from motor.naslag import naslag  # noqa: E402
 from motor.regels import RegelFout, laad_case  # noqa: E402
 from motor.stap1 import InvoerFout  # noqa: E402
 from motor.uitleg import NEPMODEL_VARIABELE, VERSTUURD_IN_EEN_ZIN, leg_uit  # noqa: E402
@@ -103,6 +105,11 @@ class Afhandelaar(BaseHTTPRequestHandler):
             if pad == "/api/uitleg":
                 # Alleen wat het scherm vóór de klik moet weten. Geen sleutel, geen netwerk.
                 self._json(200, {"verstuurd": VERSTUURD_IN_EEN_ZIN, "nepmodel": nepmodel_aan()})
+                return
+            if pad == "/api/naslag":
+                # De begrippen en bronnen los op te vragen. Ze zitten ook in elke uitkomst;
+                # dit adres is er voor wie ze zonder berekening wil bekijken.
+                self._json(200, naslag())
                 return
             if pad == "/api/testaankopen":
                 self._json(200, testaankopen())

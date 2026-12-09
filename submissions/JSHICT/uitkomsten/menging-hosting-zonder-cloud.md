@@ -6,10 +6,10 @@
 
 ## Hoe het niveau tot stand kwam
 
-Profiel B -> SEAL-3, op grond van: kritiek proces.
+Uw aankoop komt uit op SVB-profiel B en daarmee indicatief op SEAL-3, omdat het proces kritiek is.
 
 Profiel: proceskritikaliteit kritiek, beschikbaarheid 5, integriteit 4, vertrouwelijkheid vertrouwelijk.
-Beschikbaarheid en integriteit komen uit de classificatietoets (data/toets.yaml); de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim.
+Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
 - proceskritikaliteit kritiek: formeel als kritiek aangewezen
 - Beschikbaarheid 5 op een schaal van 1 tot 5: bepaald door vraag B1 in de classificatietoets
 - Integriteit 4 op een schaal van 1 tot 5: bepaald door vraag I1 in de classificatietoets
@@ -470,51 +470,51 @@ Geen.
 De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen organisatie: uw risicoanalyse, uw processen, uw afspraken. Een leverancier kan ze niet voor u waarmaken, dus ze horen op uw eigen lijst en niet in het bestek.
 
 - **SVB-A-DS-04 — Inzicht in verwerkte gegevenscategorieën**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-07 — BIA en PIA als onderdeel risicoanalyse**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-08 — Monitoring opslag overheidsdata door externe leveranciers**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-09 — Risicoanalyse, classificatie en cryptografie vastgesteld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-07 — Sourcing-leveringsvorm sluit aan op regieorganisatie**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-08 — Financiële status leveranciers periodiek gecontroleerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-10 — Dreigingsinformatie beoordeeld en gedocumenteerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-03 — Kritieke koppelingen en platformafhankelijkheden in kaart**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-04 — Minimaal exitplan aanwezig**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-05 — Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-07 — Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-08 — Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-06 — Jaarlijkse leveranciersbeoordeling op IB-eisen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-07 — Netwerktoegang externe leveranciers risicogestuurd en tijdelijk**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-14 — Leveranciersconcentratie en financiële gezondheid bewaakt**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-20 — Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-21 — Verstoringsscenario's vertaald naar herstel- en escalatieprocedures**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-05 — Aanvullende governance bij change of control**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-06 — Concreet alternatief landingpad voor kritieke onderdelen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-08 — Modulaire sourcing en multi-leverancier-aanpak**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-TS-12 — Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen**  
-  Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek.
+  Dit is iets wat u als organisatie zelf inricht.
 
 ## Begrippen
 
@@ -576,25 +576,25 @@ Bij elke eis staat een bronregel, zoals `BIO2 | 8.03.01 / 8.03.02 | basis`. Het 
 - **Cbw/Cbb** — Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)  
   Wettelijke lijn, anticiperend toegepast. De Cyberbeveiligingswet en het Cyberbeveiligingsbesluit vormen, zodra van kracht, de juridische ondergrens waar geen profiel onder mag zakken.  
   <https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet>  
-  Let op: Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de Cyberbeveiligingswet.
+  Let op: Van het Cyberbeveiligingsbesluit (Cbb) is geen aparte link vastgelegd; de link hiernaast gaat over de Cyberbeveiligingswet.
 - **Cbw** — Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)  
   Wettelijke lijn: de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2.  
   <https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet>
 - **Wwke/CER** — Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)  
   Aanpalend wettelijk weerbaarheidskader, anticiperend. Selectief toepassen bij hoge kritikaliteit, maatschappelijke impact of ketenafhankelijkheid; niet als generieke baseline.  
   <https://zoek.officielebekendmakingen.nl/kst-36765-3.html>
-- **ABRO** — niet in data/sources.yaml  
+- **ABRO** — geen volledige naam vastgelegd  
   Selectieve aanvullende bron: de Algemene Beveiligingseisen voor Rijksoverheidsopdrachten, bedoeld voor opdrachten waarbij nationale veiligheid of te beschermen belangen spelen. Alleen toepassen waar die context daarom vraagt, niet generiek.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
-- **EuroStack** — niet in data/sources.yaml  
+  Van deze bron is in dit project geen vaste link vastgelegd.
+- **EuroStack** — geen volledige naam vastgelegd  
   Strategisch verzwarend referentiekader. Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
+  Van deze bron is in dit project geen vaste link vastgelegd.
 - **Rijksbrede Handreiking IT-sourcing** — Rijksbrede handreiking IT-sourcing (BZK)  
   Uitvoerings- en sourcingreferentie: aanknopingspunten voor sourcing, exit, retransitie en leveranciersafhankelijkheid.  
   <https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf>
-- **DigiD/change-of-control** — niet in data/sources.yaml  
+- **DigiD/change-of-control** — geen volledige naam vastgelegd  
   Selectieve aanvullende bron. Alleen toepassen waar eigendom, zeggenschap, ketentoegang of een wisseling van zeggenschap materieel risico opleveren.  
-  Dit label staat niet in `data/sources.yaml`; er is dus geen vaste link.
+  Van deze bron is in dit project geen vaste link vastgelegd.
 - **Organisatie-specifieke aanscherping** — Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)  
   Eigen aanvullende normlaag van de SVB bovenop de externe bronnen. Alleen gebruiken waar u die extra eisen bewust wilt stellen.  
   <https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf>

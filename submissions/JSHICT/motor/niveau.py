@@ -1,4 +1,10 @@
-"""Stap 2: een indicatief SEAL-niveau uit regels/niveau.yaml, of een eigen keuze met reden."""
+"""Stap 2: een indicatief SEAL-niveau uit regels/niveau.yaml, of een eigen keuze met reden.
+
+De uitleg komt er twee keer uit, net als het spoor in selectie.py:
+  redenering            een zin voor de inkoper, gemaakt met 'zin' uit niveau.yaml en
+                        'kort' uit vlaggen.yaml. Geen veldnamen, geen pijlen, geen repo-paden.
+  redenering_technisch  dezelfde stap kort en technisch, voor de jury en de tests.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +13,19 @@ from .stap1 import InvoerFout
 from .voorwaarde import voorwaarde
 
 SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
+
+
+def _zin(regel: dict) -> str:
+    return " ".join((regel.get("zin") or regel["naam"]).split())
+
+
+def _kort(vlaggen_namen: list[str]) -> str:
+    """De open vragen als gewone woorden: 'het proces kritiek is en er AI in de dienst zit'."""
+    vl = regels.vlaggen()["vlaggen"]
+    kort = [vl[v]["kort"] if v in vl else v for v in vlaggen_namen]
+    if len(kort) <= 1:
+        return kort[0] if kort else "iets over de dienst"
+    return ", ".join(kort[:-1]) + " en " + kort[-1]
 
 
 def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: str | None = None) -> dict:
@@ -25,16 +44,27 @@ def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: s
         r, open_vlaggen = twijfel[0]
         gekozen, regel = doc["bij_onbekend"], r
         herkomst = "indicatief, voorzichtig"
-        redenering = (f"Profiel {gekozen} -> {doc['koppeling'][gekozen]}. Nog niet bekend: "
-                      f"{', '.join(open_vlaggen)}. Regel '{r['naam']}' kan dan kloppen, dus de motor kiest "
-                      f"voorzichtig profiel {gekozen}. Zoek het uit; daarna kan het niveau lager uitkomen.")
+        seal = doc["koppeling"][gekozen]
+        redenering = (
+            f"Uw aankoop komt uit op SVB-profiel {gekozen} en daarmee indicatief op {seal}. "
+            f"Dat komt doordat nog niet bekend is of {_kort(open_vlaggen)}. Is het antwoord ja, "
+            f"dan geldt profiel {gekozen}; zolang het open staat houdt de tool het zwaardere "
+            "niveau aan. Zoekt u het uit en is het antwoord nee, dan kan het niveau lager "
+            "uitkomen."
+        )
+        technisch = (f"profiel {gekozen} -> {seal}; onbekend: {', '.join(open_vlaggen)}; "
+                     f"regel '{r['naam']}' kan kloppen; bij_onbekend uit niveau.yaml")
     else:
-        redenering = f"Profiel {gekozen} -> {doc['koppeling'][gekozen]}, op grond van: {regel['naam']}."
+        seal = doc["koppeling"][gekozen]
+        redenering = (f"Uw aankoop komt uit op SVB-profiel {gekozen} en daarmee indicatief op "
+                      f"{seal}, omdat {_zin(regel)}.")
+        technisch = f"profiel {gekozen} -> {seal}; regel '{regel['naam']}'"
     indicatief = doc["koppeling"][gekozen]
     uit = {
         "seal": indicatief,
         "herkomst": herkomst,
         "redenering": redenering,
+        "redenering_technisch": technisch,
         "profiel_svb": gekozen,
         "indicatief": indicatief,
         "regel": regel["naam"],
@@ -48,6 +78,17 @@ def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: s
             raise InvoerFout(f"u kiest {keuze} in plaats van het indicatieve niveau {indicatief}, maar geeft geen reden "
                              "(niveau_reden). Afwijken mag alleen met een reden die later na te lezen "
                              "is, bijvoorbeeld een besluit van het bestuur")
-        uit.update(seal=keuze, herkomst="eigen keuze",
-                   redenering=f"Eigen keuze {keuze} (indicatief was {indicatief}). Reden: {reden.strip()}")
+        verschil = SEALS.index(keuze) - SEALS.index(indicatief)
+        vergelijk = ("hetzelfde niveau als" if verschil == 0 else
+                     ("hoger dan" if verschil > 0 else "lager dan"))
+        uit.update(
+            seal=keuze,
+            herkomst="eigen keuze",
+            redenering=(
+                f"U kiest zelf {keuze}. Dat is {vergelijk} {indicatief}, waar de tool op "
+                f"uitkomt: {redenering[0].lower() + redenering[1:]} "
+                f"De reden die u opgaf: {reden.strip()}"
+            ),
+            redenering_technisch=f"eigen keuze {keuze} (indicatief {indicatief}); {technisch}",
+        )
     return uit

@@ -161,6 +161,24 @@ begrippen:
       bestand: submissions/JSHICT/regels/
       plek: "eigen woord van dit team; geen definitie in de externe bronnen gevonden"
 
+# De reden per eis op de actielijst. De motor kiest de regel die bij die eis hoort; ze
+# stonden eerst alle 38 op dezelfde zin. 'geval' komt uit motor/selectie.py:
+#   opdrachtgever   de eis is in voorwaarden.yaml aan de opdrachtgever toegewezen
+#   beheert_zelf    de eis hoort bij de beheerder, en u beheert de dienst zelf
+#   wettelijk       de eis komt uit een wettelijke lijn en gaat over uw eigen organisatie
+actielijst_redenen:
+
+  - geval: opdrachtgever
+    zin: Dit is iets wat u als organisatie zelf inricht.
+
+  - geval: beheert_zelf
+    zin: U beheert de dienst zelf, dus u regelt dit zelf.
+
+  - geval: wettelijk
+    zin: >-
+      Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de
+      leverancier neerleggen.
+
 # Eén zin boven de actielijst, afhankelijk van wat er over de aankoop bekend is.
 # De eerste regel waarvan alle voorwaarden kloppen, wordt gebruikt; de laatste heeft geen
 # voorwaarden en geldt dus altijd als vangnet.
@@ -210,8 +228,8 @@ bronnen_legenda:
       profiel onder mag zakken.
     bron_id: cbw
     let_op: >-
-      Het Cyberbeveiligingsbesluit (Cbb) staat niet apart in data/sources.yaml; alleen de
-      Cyberbeveiligingswet.
+      Van het Cyberbeveiligingsbesluit (Cbb) is geen aparte link vastgelegd; de link hiernaast
+      gaat over de Cyberbeveiligingswet.
 
   - label: Cbw
     functie: >-

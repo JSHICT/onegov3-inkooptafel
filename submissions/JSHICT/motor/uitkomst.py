@@ -12,6 +12,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from . import regels
+from .naslag import naslag
 from .niveau import bepaal
 from .selectie import selecteer
 from .stap1 import InvoerFout, profiel
@@ -60,6 +61,9 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
         "controleren": sel["controleren"],
         "actielijst": sel["actielijst"],
         "tellers": tellers,
+        # De uitleg voor de lezer reist mee, zodat het scherm en de documenten in uitkomsten/
+        # dezelfde begrippen en bronnen tonen. Zie motor/naslag.py.
+        "naslag": naslag(),
         "voorstellen": [],
         "meta": {
             "voorbeeld": False,
