@@ -21,6 +21,7 @@ let overgenomen = new Set();   // sleutels van vragen waarvan het antwoord uit e
 let voorstelFase = null;       // null, 'bevestig' of 'bezig'
 let voorstelMelding = '';      // rustige melding: fout, of 'geen voorstellen'
 let voorstelVerstuurd = '';    // de zin van de server over wat er naar buiten gaat
+let voorstelVragen = null;     // de vragen waarvoor de server voorstellen kan doen (GET /api/voorstel)
 let voorstelNep = false;       // de server draait met het nepmodel: er gaat dan niets naar buiten
 
 const VOORSTEL_WAARSCHUWING = 'Zet geen namen, persoonsgegevens of vertrouwelijke informatie in de omschrijving.';
@@ -37,7 +38,10 @@ const OVERGENOMEN_LABEL = 'voorgesteld door het model, overgenomen door u';
 
 // Een voorstel noemt een toetsvraag (zoals V5) of een vlag uit de vragenboom (zoals cloud).
 function sleutelVanVoorstel(id) {
-  return (VRAGEN_TOETS.some((v) => v.id === id) ? 'toets-' : 'scope-') + id;
+  // De server zegt per vraag of het een toetsvraag of een vlag is; anders kijken we zelf.
+  const bekend = (voorstelVragen || []).find((v) => v.id === id);
+  const toets = bekend ? bekend.soort === 'toets' : VRAGEN_TOETS.some((v) => v.id === id);
+  return (toets ? 'toets-' : 'scope-') + id;
 }
 
 // De keuze die bij de voorgestelde waarde hoort. Geen keuze met die waarde: geen voorstel.
@@ -110,6 +114,7 @@ async function startVoorstel() {
       const info = await api('/api/voorstel');
       voorstelVerstuurd = zonderWaarschuwing(info.verstuurd) || VOORSTEL_VERSTUURD_TERUGVAL;
       voorstelNep = !!info.nepmodel;
+      voorstelVragen = Array.isArray(info.vragen) ? info.vragen : null;
     } catch (fout) {
       voorstelVerstuurd = VOORSTEL_VERSTUURD_TERUGVAL;
     }
@@ -164,8 +169,11 @@ async function verstuurVoorstel() {
     nieuw.set(sleutelVanVoorstel(p.vraag), { waarde: p.waarde, reden: p.reden || '', citaat: p.citaat || '' });
   });
   voorstellen = nieuw;
+  // Voorstellen voor een vraag die niet op het scherm staat: niet stil weglaten, maar tellen.
+  const opScherm = new Set(alleVragen().map((v) => v.sleutel));
+  const buitenScherm = [...nieuw.keys()].filter((k) => !opScherm.has(k)).length;
   voorstelBron = { model: u.model, aanbieder: u.aanbieder, impact: u.impact || null, aantal: nieuw.size,
-    nepmodel: !!u.nepmodel, afgekeurd: (u.weggegooid || []).length };
+    nepmodel: !!u.nepmodel, afgekeurd: (u.weggegooid || []).length, buitenScherm };
   // Een voorstel dat zegt wat er al staat, of een waarde die de vraag niet kent, hoeft niet.
   alleVragen().forEach((v) => {
     const p = voorstellen.get(v.sleutel);
@@ -346,7 +354,9 @@ function impactTekst() {
   // de omschrijving): de inkoper ziet ze niet, maar het aantal staat er eerlijk bij.
   const af = b.afgekeurd
     ? ` ${b.afgekeurd} ${b.afgekeurd === 1 ? 'voorstel' : 'voorstellen'} afgekeurd door de controle.` : '';
-  return kop + (impact ? ' · ' + impact : '') + '.' + af + ' Model: ' + (b.model || 'onbekend') + '.';
+  const buiten = b.buitenScherm
+    ? ` ${b.buitenScherm} ${b.buitenScherm === 1 ? 'voorstel hoort' : 'voorstellen horen'} bij een vraag die niet op het scherm staat en ${b.buitenScherm === 1 ? 'is' : 'zijn'} niet getoond.` : '';
+  return kop + (impact ? ' · ' + impact : '') + '.' + af + buiten + ' Model: ' + (b.model || 'onbekend') + '.';
 }
 
 function toonImpact(knopBron) {

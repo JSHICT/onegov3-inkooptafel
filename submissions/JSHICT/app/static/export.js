@@ -232,6 +232,12 @@
     r.push('- Niveau: ' + (niveau.seal || 'nog in te vullen') +
       ' (' + (niveau.herkomst || 'herkomst onbekend') + ')');
     r.push('');
+    // Koos de inkoper zelf een lager niveau dan de toets aangeeft, dan staat de waarschuwing
+    // van de motor bovenaan, vóór al het andere. De tekst komt uit regels/niveau.yaml.
+    if (niveau.waarschuwing) {
+      r.push('> **Let op:** ' + niveau.waarschuwing);
+      r.push('');
+    }
     r.push('## Hoe het niveau tot stand kwam');
     r.push('');
     r.push(niveau.redenering || 'Nog in te vullen.');

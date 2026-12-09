@@ -102,9 +102,6 @@ def _markdown(u: dict, tmp_path: Path) -> str:
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node is nodig voor export.js")
-@pytest.mark.xfail(strict=True, reason=(
-    "export.js (app/static, worker 4) zet niveau.waarschuwing nog niet bovenaan. Is dat gebouwd, "
-    "dan slaagt deze test en meldt pytest XPASS als fout: haal dan deze xfail-regel weg."))
 def test_export_zet_de_waarschuwing_bovenaan(tmp_path):
     u = ggd("SEAL-2")
     md = _markdown(u, tmp_path)

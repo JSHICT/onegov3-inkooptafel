@@ -389,7 +389,7 @@ main:focus { outline: none; }
 .context-wat .punt { color: var(--inkt-2); font-weight: 400; }
 .context-acties { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
 .context-keuze { font-size: 0.95rem; color: var(--inkt); }
-#keuze-case { width: 240px; }
+#keuze-case { width: 280px; }
 .export-houder { position: relative; }
 .exportmenu {
   position: absolute;
@@ -909,7 +909,7 @@ main:focus { outline: none; }
   .context-wat > span { flex: 0 0 auto; }
   .context-wat > #ctx-kort { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .context-acties { flex: 0 0 auto; }
-  #keuze-case { width: 210px; }
+  #keuze-case { width: 270px; }
 
   .c-links { padding-right: 20px; border-right: 1px solid var(--rand); min-height: 0; }
   .c-rechts { padding-left: 24px; min-height: 0; }
@@ -1296,3 +1296,39 @@ p.stap-herkomst { margin: 2px 0 0; }
   .model-knoppen { flex-wrap: wrap; }
   .variant-c .model-zin { white-space: normal; }
 }
+
+/* ---------- een lager niveau dan de regels: waarschuwing ---------- */
+
+/* 'U koos zelf …' is één korte regel met een link naar de hele reden. Koos u lager dan de
+   regels aangeven, dan is het een waarschuwing: rood, met een driehoek. Donkerrood op het
+   lichte vlak: 7,4:1. */
+.eigen-niveau { overflow: visible; text-overflow: clip; }
+.eigen-niveau .utrecht-link-button { font-size: 0.9rem; font-weight: 700; min-height: 24px; }
+.eigen-niveau.lager { border-left-color: #b3261e; background: #fdecea; color: #7a1712; }
+.eigen-niveau .icoon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.eigen-niveau.lager .utrecht-link-button { color: #7a1712; }
+
+.let-op {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 6px solid #b3261e;
+  border-radius: 0 6px 6px 0;
+  background: #fdecea;
+  color: #5c110d;
+}
+.let-op .icoon { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; color: #b3261e; }
+.niveau-vooraf:empty { display: none; }
+
+.variant-c .merk-lager {
+  flex: 0 0 auto;
+  background: #fdecea;
+  color: #7a1712;
+  border: 1px solid #b3261e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Een eis met een merkje erachter blijft binnen de lijst: de titel krimpt, het merkje niet. */
+.eisen > li { min-width: 0; max-width: 100%; }
+.eisen .eis-rij { max-width: 100%; }

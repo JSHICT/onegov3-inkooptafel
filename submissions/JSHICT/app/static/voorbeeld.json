@@ -1,0 +1,7 @@
+{
+  "_uitleg": "De lege aankoop achter 'Begin met een voorbeeld' in het scherm. Geen antwoorden, alleen een omschrijving in gewone woorden. De tekst is zo geschreven dat hij iets zegt over de vragen van het scherm (wie de dienst beheert, cloud, persoonsgegevens, gevoelige gegevens, AI, koppelingen), zodat het model er antwoorden uit kan voorstellen. Verzonnen voorbeeld, geen echte organisatie.",
+  "naam": "voorbeeld",
+  "kort": "Roosterpakket",
+  "organisatie": "Voorbeeldgemeente",
+  "omschrijving": "Wij willen een online roosterpakket aanschaffen voor 300 medewerkers. Het is een SaaS-dienst: de leverancier beheert het pakket voor ons en host het in een Europese cloud. Er staan persoonsgegevens in: namen, e-mailadressen en diensttijden. Er staan geen medische of andere bijzondere persoonsgegevens in. Er zit geen AI in en het is niet gekoppeld aan landelijke voorzieningen. Het bestuur heeft geen extra eisen gesteld."
+}

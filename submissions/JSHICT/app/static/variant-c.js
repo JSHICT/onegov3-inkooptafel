@@ -70,7 +70,8 @@ const ICONEN = {
   vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   potlood: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.2"/>',
-  model: '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'
+  model: '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+  'let-op': '<path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><path d="M12 17.2v.2"/>'
 };
 
 function icoon(naam, klas) {
@@ -381,19 +382,25 @@ const WIJZIGING_WOORD = {
   weggelaten: 'weggelaten'
 };
 
+// Kort, voor de regel onder de balk: die moet op één regel passen, ook op een laptopscherm.
+// Het niveau zelf staat groot in beeld en licht op; de regel noemt de lijsten.
+const WIJZIGING_KORT = { eisen: 'bestek', actielijst: 'zelf regelen', controleren: 'controleren', weggelaten: 'weggelaten' };
+
 function verschilMet(oud, nieuw) {
   const delen = [];
+  const voluit = [];
   const licht = new Set();
   const sealOud = oud.niveau && oud.niveau.seal;
   const sealNieuw = nieuw.niveau && nieuw.niveau.seal;
   if (sealOud !== sealNieuw) {
-    delen.push(`niveau van ${sealOud} naar ${sealNieuw}`);
+    voluit.push(`niveau van ${sealOud} naar ${sealNieuw}`);
     licht.add('seal');
   }
   LIJSTEN.forEach((l) => {
     const d = (nieuw[l.id] || []).length - (oud[l.id] || []).length;
     if (!d) return;
-    delen.push(`${Math.abs(d)} ${d > 0 ? 'erbij' : 'minder'} ${WIJZIGING_WOORD[l.id]}`);
+    delen.push(`${WIJZIGING_KORT[l.id]} ${d > 0 ? '+' : '−'}${Math.abs(d)}`);
+    voluit.push(`${Math.abs(d)} ${d > 0 ? 'erbij' : 'minder'} ${WIJZIGING_WOORD[l.id]}`);
     licht.add(l.id);
   });
   if (!delen.length) {
@@ -402,9 +409,15 @@ function verschilMet(oud, nieuw) {
     LIJSTEN.forEach((l) => (oud[l.id] || []).forEach((i) => plek.set(i.id, l.id)));
     let verschoven = 0;
     LIJSTEN.forEach((l) => (nieuw[l.id] || []).forEach((i) => { if (plek.get(i.id) !== l.id) verschoven++; }));
-    if (verschoven) delen.push(`${verschoven} ${verschoven === 1 ? 'eis' : 'eisen'} naar een andere lijst`);
+    if (verschoven) {
+      delen.push(`${verschoven} ${verschoven === 1 ? 'eis' : 'eisen'} naar een andere lijst`);
+      voluit.push(delen[0]);
+    }
   }
-  return { zin: delen.length ? 'Veranderd: ' + delen.join(' · ') + '.' : '', licht };
+  // Wisselt alleen het niveau en blijft elke lijst even lang, dan staat dat er.
+  if (!delen.length && voluit.length) delen.push(voluit[0]);
+  return { zin: delen.length ? 'Veranderd: ' + delen.join(' · ') : '',
+    voluit: voluit.length ? voluit.join(', ') + '.' : '', licht };
 }
 
 function bouwGetallen(data) {
@@ -443,10 +456,19 @@ function bouwGetallen(data) {
   eigenRegel.classList.toggle('verborgen', !eigen);
   eigenRegel.textContent = '';
   if (eigen) {
-    const reden = (invoer && invoer.niveau_reden) || '';
-    eigenRegel.append(el('strong', null, `U koos zelf ${n.seal}`),
-      document.createTextNode(` (de regels komen uit op ${n.indicatief}). Reden: ${reden}`));
-    eigenRegel.title = reden;
+    // Eén korte regel. De hele reden, en bij een lager niveau de waarschuwing, staan in het
+    // paneel; de link opent het. Lager dan de regels: de regel wordt een waarschuwing.
+    const lager = !!n.waarschuwing;
+    eigenRegel.classList.toggle('lager', lager);
+    if (lager) {
+      eigenRegel.append(icoon('let-op'), el('strong', null, `Let op: u koos zelf ${n.seal}, lager dan de regels (${n.indicatief}).`));
+    } else {
+      eigenRegel.append(el('strong', null, `U koos zelf ${n.seal}`), document.createTextNode(` (de regels: ${n.indicatief}).`));
+    }
+    const meer = knop('utrecht-link-button utrecht-link-button--html-button utrecht-link-button--inline',
+      lager ? 'Waarschuwing en reden bekijken' : 'Reden bekijken', openNiveau);
+    meer.setAttribute('aria-haspopup', 'dialog');
+    eigenRegel.append(document.createTextNode(' '), meer);
   }
 
   // 'Wat betekent SEAL-3?': alleen als de naslag het begrip kent.
@@ -668,6 +690,8 @@ function bouwEisRij(item) {
   rij.append(icoon('document', 'eis-icoon'), el('span', 'eis-id', item.id), el('span', 'eis-streep'),
     el('span', 'eis-titel', item.titel));
   if (item.status === 'wettelijk') rij.append(el('span', 'utrecht-data-badge merk-wet', 'Wettelijk'));
+  // Valt alleen weg doordat u zelf een lager niveau koos dan de regels aangeven.
+  if (item.door_lager_niveau) rij.append(el('span', 'utrecht-data-badge merk-lager', 'Door lager niveau'));
   rij.append(icoon('rechts', 'eis-pijl'));
   rij.title = item.titel;
   rij.addEventListener('click', () => openEis(item.id));
@@ -931,6 +955,7 @@ function openNiveau() {
   const regels = n.indicatief || n.seal;
   const doel = $('#paneel-niveau');
   doel.textContent = '';
+  if (n.waarschuwing) doel.append(bouwLetOp(n.waarschuwing));
   doel.append(el('p', null, n.redenering || ''));
 
   const form = el('form', 'niveau-form');
@@ -984,9 +1009,30 @@ function openNiveau() {
 
   // Zolang het niveau van de regels gekozen is, hoeft er geen reden bij.
   const gekozenSeal = () => (form.querySelector('input[name="niveau-keuze"]:checked') || {}).value;
+  // De waarschuwing bij een lager niveau staat er vóór het toepassen. De tekst komt uit de
+  // regels: het scherm vraagt de motor wat hij bij deze keuze zou zeggen, zonder iets te wijzigen.
+  const vooraf = el('div', 'niveau-vooraf');
+  vooraf.setAttribute('role', 'alert');
+  groep.after(vooraf);
+  let voorafTeller = 0;
+  const toonVooraf = async (seal) => {
+    const mijn = ++voorafTeller;
+    vooraf.textContent = '';
+    if (SEAL_KEUZES.indexOf(seal) >= SEAL_KEUZES.indexOf(regels)) return;
+    try {
+      const proef = await bereken(Object.assign({}, invoer, { niveau_keuze: seal, niveau_reden: 'proef, nog niet toegepast' }));
+      if (mijn !== voorafTeller) return;
+      if (proef.niveau && proef.niveau.waarschuwing) {
+        const weg = (proef.weggelaten || []).filter((w) => w.door_lager_niveau).length;
+        vooraf.append(bouwLetOp(proef.niveau.waarschuwing +
+          (weg ? ` Het gaat om ${weg} ${weg === 1 ? 'eis' : 'eisen'}.` : '')));
+      }
+    } catch (e) { /* geen waarschuwing te tonen; bij het toepassen meldt de motor zelf een fout */ }
+  };
   const werkBij = () => {
     const afwijkend = gekozenSeal() !== regels;
     redenVeld.hidden = !afwijkend;
+    toonVooraf(gekozenSeal());
     toepassen.textContent = afwijkend ? 'Niveau toepassen'
       : (eigen ? 'Terug naar het niveau van de regels' : 'Niveau toepassen');
     toepassen.disabled = !afwijkend && !eigen;
@@ -1001,6 +1047,12 @@ function openNiveau() {
   werkBij();
   doel.append(form);
   toonPaneel('niveau', 'Regel bepaalt', 'label-regel', 'Waarom ' + (n.seal || 'dit niveau') + '?');
+}
+
+function bouwLetOp(tekst) {
+  const blok = el('p', 'let-op');
+  blok.append(icoon('let-op'), el('strong', null, 'Let op: '), document.createTextNode(tekst));
+  return blok;
 }
 
 async function pasNiveauToe(seal, regels, reden, fout, knopToepassen) {
@@ -1044,14 +1096,14 @@ const GEEN_MOTOR = 'Er is geen verbinding met de motor. Start hem met: python ap
 
 // Toont de nieuwe uitkomst en zegt erbij wat er veranderde ten opzichte van de vorige.
 function neemOver(nieuw, aanleiding) {
-  const v = uitkomst ? verschilMet(uitkomst, nieuw) : { zin: '', licht: new Set() };
+  const v = uitkomst ? verschilMet(uitkomst, nieuw) : { zin: '', voluit: '', licht: new Set() };
   wijziging = v.zin;
   veranderd = v.licht;
   uitkomst = nieuw;
   melding(null);
   toonUitkomst(nieuw);
   // Voor schermlezers: alleen de verandering wordt voorgelezen, en alleen als er een is.
-  $('#wijziging-live').textContent = wijziging.replace('Veranderd', aanleiding || 'Door uw antwoord');
+  $('#wijziging-live').textContent = v.voluit ? (aanleiding || 'Door uw antwoord') + ': ' + v.voluit : '';
   veranderd = new Set();   // het oplichten hoort bij deze ene keer tekenen
 }
 
@@ -1091,16 +1143,28 @@ async function uitkomstVan(naam) {
   return cache[naam];
 }
 
+// 'Begin met een voorbeeld': een lege aankoop met alleen een omschrijving. De tekst staat in
+// voorbeeld.json, niet hier. Er zijn dan nog geen antwoorden; het model kan ze voorstellen.
+const VOORBEELD = 'voorbeeld';
+
+async function laadInvoer(naam) {
+  if (naam !== VOORBEELD) return api('/api/testaankopen/' + encodeURIComponent(naam));
+  const vb = await api('voorbeeld.json');
+  return { naam: vb.naam, aanschaf: { kort: vb.kort, organisatie: vb.organisatie, omschrijving: vb.omschrijving },
+    antwoorden: {}, scope: {} };
+}
+
 async function kies(naam) {
   gekozen = naam;
   $('#keuze-case').value = naam;
   try {
-    invoer = await api('/api/testaankopen/' + encodeURIComponent(naam));
+    invoer = await laadInvoer(naam);
     invoer.antwoorden = invoer.antwoorden || {};
     invoer.scope = invoer.scope || {};
     uitkomst = await bereken(invoer);
     cache[naam] = uitkomst;
-    openStap = undefined;
+    // Bij het voorbeeld staat de omschrijving open: daar begint u, en daar staat de knop.
+    openStap = naam === VOORBEELD ? 'aanschaf' : undefined;
     blad = 1;
     nootOpen = false;
     wisVoorstellen();
@@ -1116,11 +1180,19 @@ async function kies(naam) {
 
 function vulKeuzelijst(keuze) {
   keuze.textContent = '';
+  const nieuw = el('optgroup');
+  nieuw.label = 'Zelf beginnen';
+  const vb = el('option', null, 'Begin met een voorbeeld');
+  vb.value = VOORBEELD;
+  nieuw.append(vb);
+  const groep = el('optgroup');
+  groep.label = 'Testaankopen';
   testaankopen.forEach((t) => {
     const o = el('option', null, t.kort || t.titel || t.naam);
     o.value = t.naam;
-    keuze.append(o);
+    groep.append(o);
   });
+  keuze.append(nieuw, groep);
 }
 
 /* ---------- model legt uit ---------- */
@@ -1299,6 +1371,7 @@ function maakPrintversie() {
   if (n.redenering) {
     blok.append(el('h3', null, 'Waarom dit niveau?'));
     blok.append(el('p', null, n.redenering));
+    if (n.waarschuwing) blok.append(bouwLetOp(n.waarschuwing));
   }
   LIJSTEN.forEach((l) => {
     const items = data[l.id] || [];
@@ -1413,7 +1486,7 @@ async function start() {
 
   const params = new URLSearchParams(location.search);
   const casus = params.get('case');
-  const eerste = casus && testaankopen.some((t) => t.naam === casus) ? casus
+  const eerste = casus === VOORBEELD || (casus && testaankopen.some((t) => t.naam === casus)) ? casus
     : (testaankopen.some((t) => t.naam === 'bag-purmerend-seal3') ? 'bag-purmerend-seal3' : testaankopen[0].naam);
   const l = params.get('lijst');
   if (LIJSTEN.some((x) => x.id === l)) lijst = l;
