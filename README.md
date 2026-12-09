@@ -1,4 +1,6 @@
-# onegov3-inkooptafel — team JSHICT
+# SOVRA
+
+**Van beleid naar inkooptafel.** Team JSHICT, repository `onegov3-inkooptafel`.
 
 **A buyer at a municipality or other government body answers a few questions about one purchase
 and gets the digital-sovereignty requirements that fit that purchase: each with its public
@@ -293,6 +295,12 @@ come from the SVB and are not automatically covered by these licences (see
 Second exception: [`regels/ibd-kritieke-processen.yaml`](submissions/JSHICT/regels/ibd-kritieke-processen.yaml)
 is adapted from the IBD's list of critical processes and is under CC BY-NC-SA 4.0, as its source
 requires ("Vereniging van Nederlandse Gemeenten / Informatiebeveiligingsdienst voor gemeenten").
+
+Third exception: the name SOVRA and the SOVRA logo are not covered by Apache-2.0 or CC BY 4.0.
+All rights reserved. This covers the files in
+[`app/static/merk/`](submissions/JSHICT/app/static/merk/) (see its
+[LEESMIJ](submissions/JSHICT/app/static/merk/LEESMIJ.md)). If you reuse or adapt the tool, replace
+the name and those files with your own.
 
 `submissions/JSHICT/app/vendor/` contains NL Design System CSS under EUPL-1.2, copied unchanged
 with its licence files (see [app/vendor/HERKOMST.md](submissions/JSHICT/app/vendor/HERKOMST.md)).
