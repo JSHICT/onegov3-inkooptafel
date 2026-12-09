@@ -232,6 +232,16 @@ toetsredenen:
     Niet gevraagd, maar afgeleid uit de classificatietoets. Die is nog niet ingevuld, dus dit is
     nog onbekend.
 
+# Interne namen in gewone woorden: de tabel voor elke naam die de motor in een zin voor de inkoper
+# kan zetten en die geen vlag is. Vlaggen hebben hun woorden al ('kort' in vlaggen.yaml).
+# motor/regels.py (in_woorden) zoekt eerst bij de vlaggen, daarna hier; een naam die op geen van
+# beide plekken staat, komt nooit in een zin: dan weigert de motor (RegelFout).
+# Vorm: een stukje zin dat past achter "nog niet bekend is of ...".
+namen_in_zinnen:
+  B_score: >-
+    de dienst na uitval snel weer moet werken (beschikbaarheid: de B-vragen van de
+    classificatietoets)
+
 # Eén zin boven de actielijst, afhankelijk van wat er over de aankoop bekend is.
 # De eerste regel waarvan alle voorwaarden kloppen, wordt gebruikt; de laatste heeft geen
 # voorwaarden en geldt dus altijd als vangnet.

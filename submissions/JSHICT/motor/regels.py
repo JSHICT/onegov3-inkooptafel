@@ -123,6 +123,25 @@ def voorwaarden() -> dict:
     return vw
 
 
+# Namen die niveau.yaml in 'als' mag gebruiken naast de vlaggen (de motor vult ze zelf in).
+NIVEAU_EXTRA = {"B_score"}
+
+
+def in_woorden(naam: str) -> str:
+    """Een interne naam (vlag of B_score) als stukje zin voor de inkoper.
+
+    Eén tabel: 'kort' in vlaggen.yaml voor de vlaggen, 'namen_in_zinnen' in begrippen.yaml voor
+    de rest. Staat een naam nergens, dan liever een fout dan een technische naam in de uitkomst.
+    """
+    vl = vlaggen()["vlaggen"]
+    if naam in vl:
+        return " ".join(vl[naam]["kort"].split())
+    tabel = begrippen().get("namen_in_zinnen") or {}
+    if naam in tabel:
+        return " ".join(str(tabel[naam]).split())
+    raise RegelFout(f"geen gewone woorden voor '{naam}': zet hem in begrippen.yaml, namen_in_zinnen")
+
+
 @lru_cache(maxsize=1)
 def niveau() -> dict:
     doc = catalog.load_yaml(REGELS_DIR / "niveau.yaml")
@@ -131,7 +150,10 @@ def niveau() -> dict:
         if r["profiel"] not in doc["koppeling"]:
             raise RegelFout(f"niveau.yaml: onbekend profiel {r['profiel']}")
         if r["als"]:
-            _check_blokken(r["als"], namen, f"niveau.yaml: regel {r['naam']}", extra={"B_score"})
+            _check_blokken(r["als"], namen, f"niveau.yaml: regel {r['naam']}", extra=NIVEAU_EXTRA)
+            for blok in r["als"]:
+                for naam in blok.get("een_van", {}):
+                    in_woorden(naam)          # elke naam moet in gewone woorden kunnen
     af = doc.get("afwijken") or {}
     for veld in ("waarschuwing_lager", "weggelaten_door_lager"):
         tekst = af.get(veld) or ""
@@ -152,7 +174,8 @@ def begrippen() -> dict:
     Hier staat geen enkele beslissing in; alleen hoe de uitkomst wordt opgeschreven.
     """
     doc = catalog.load_yaml(REGELS_DIR / "begrippen.yaml")
-    for veld in ("begrippen", "bronnen_legenda", "actielijst_zinnen", "actielijst_redenen", "toetsredenen"):
+    for veld in ("begrippen", "bronnen_legenda", "actielijst_zinnen", "actielijst_redenen", "toetsredenen",
+                 "namen_in_zinnen"):
         if not doc.get(veld):
             raise RegelFout(f"begrippen.yaml: '{veld}' ontbreekt of is leeg")
     for g in doc["begrippen"]:

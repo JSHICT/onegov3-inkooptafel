@@ -204,6 +204,73 @@ omschrijving.
 - Gaat er iets mis met de database, dan werkt de aanroep gewoon door. De fout staat dan in het
   terminalvenster, en het JSONL-logboek is wel geschreven.
 
+## Twee vragen die erbij moeten: beschikbaarheid (voor worker 4)
+
+Zonder vraag over beschikbaarheid komt elke nieuwe aankoop uit op SEAL-3 ("voorzichtig"), en blijft de
+DACC-indicatie "niet te bepalen". De motor gebruikt de B-score uit de classificatietoets (de hoogste
+van de beantwoorde B-vragen) voor de niveauregel "hoge beschikbaarheid" en voor DACC-kritikaliteit K.
+Het scherm vraagt nu geen enkele B-vraag. Onderzoek en metingen: `docs/VRAGEN-GAT.md` (buiten de repo).
+
+Twee vragen zijn genoeg, in de vorm die de motor al kent: plat in `antwoorden`, met de waarden uit
+`data/toets.yaml` van de starter.
+
+| id | Vraag op het scherm | Waarden (score) | Uitleg onder de vraag |
+|---|---|---|---|
+| `B3` | Hoe lang mag de dienst uitvallen voordat inwoners, bedrijven of ketenpartners er last van hebben? | `max-4-werkuren` (5), `8-werkuren` (4), `16-werkuren` (3), `40-werkuren` (2), `meer-dan-40-werkuren` (1) | Tel in werkuren. Hoe korter, hoe zwaarder de eisen aan de leverancier. |
+| `B7` | Hoe snel moet de dienst na een storing weer werken, en hoeveel gegevens mogen er dan verloren zijn? | `minder-dan-4-uur` (5), `tot-8-uur` (4), `8-tot-24-uur` (3), `meer-dan-24-uur` (2), `meer-dan-een-week` (1) | Dit komt in het contract terug als hersteltijd en als het moment van de laatste reservekopie. |
+
+- **Geen "weet ik niet"-knop.** De toets kent die bij B niet; `toets.py` weigert een andere waarde (400).
+  Niet beantwoord = niet meesturen (dat doet `variant-c.js` al: alleen beantwoorde vragen gaan mee).
+  Dan blijft het voorzichtig SEAL-3, en de redenering zegt nu in gewone woorden waarom.
+- **Volgorde:** na `oordeel`, vóór `V5`: eerst het proces, dan de gegevens.
+- **Eén zin erbij** (bij de B-vragen): "Heeft u de hele classificatietoets ingevuld? Neem dan de
+  hoogste B-score over." Met twee van de zeven B-vragen kan de score lager uitkomen dan met de hele toets.
+
+De regels voor `VRAGEN_TOETS` in `static/gedeeld.js`, na het blok van `oordeel` (worker 2 heeft
+`gedeeld.js` niet aangepast). Het veld `uitleg` is nieuw; laat het weg als het scherm het niet toont.
+
+```js
+  {
+    id: 'B3',
+    vraag: 'Hoe lang mag de dienst uitvallen voordat inwoners, bedrijven of ketenpartners er last van hebben?',
+    uitleg: 'Tel in werkuren. Hoe korter, hoe zwaarder de eisen aan de leverancier.',
+    herkomst: 'toets.yaml · B3 (beschikbaarheid)',
+    opties: [
+      { waarde: 'max-4-werkuren', label: 'Hooguit 4 werkuren' },
+      { waarde: '8-werkuren', label: '8 werkuren (een werkdag)' },
+      { waarde: '16-werkuren', label: '16 werkuren (twee werkdagen)' },
+      { waarde: '40-werkuren', label: '40 werkuren (een werkweek)' },
+      { waarde: 'meer-dan-40-werkuren', label: 'Langer dan een werkweek' }
+    ]
+  },
+  {
+    id: 'B7',
+    vraag: 'Hoe snel moet de dienst na een storing weer werken, en hoeveel gegevens mogen er dan verloren zijn?',
+    uitleg: 'Dit komt in het contract terug als hersteltijd en als het moment van de laatste reservekopie.',
+    herkomst: 'toets.yaml · B7 (beschikbaarheid)',
+    opties: [
+      { waarde: 'minder-dan-4-uur', label: 'Binnen 4 uur' },
+      { waarde: 'tot-8-uur', label: 'Binnen 8 uur' },
+      { waarde: '8-tot-24-uur', label: 'Binnen een dag' },
+      { waarde: 'meer-dan-24-uur', label: 'Langer dan een dag' },
+      { waarde: 'meer-dan-een-week', label: 'Langer dan een week' }
+    ]
+  },
+```
+
+**Samen met de achterkant, in één ronde.** `tests/test_voorstel.py` vergelijkt `VRAGEN_TOETS` met
+`motor/voorstel/vragen.py`: elke toetsvraag op het scherm die geen V-vraag is, moet in
+`NIET_VOORGESTELD` staan (het model doet daar geen voorstel: het is een oordeel, geen ja/nee). Wie B3
+en B7 aan `gedeeld.js` toevoegt, zet in dezelfde commit:
+
+```python
+NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel", "B3", "B7")
+```
+
+`TOETSVRAGEN_OP_HET_SCHERM` blijft `("V3", "V5")`. Bewust niet toegevoegd: de andere V-vragen (alleen
+nodig om "openbaar" vast te stellen voor DACC, zes vragen), I1-I7 (veranderen niets) en
+`formeel_kritiek` (het oordeel van de proceseigenaar wint al).
+
 ## Wat hier staat
 
 | Pad | Wat |

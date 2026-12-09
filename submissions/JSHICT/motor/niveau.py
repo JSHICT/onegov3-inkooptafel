@@ -20,9 +20,11 @@ def _zin(regel: dict) -> str:
 
 
 def _kort(vlaggen_namen: list[str]) -> str:
-    """De open vragen als gewone woorden: 'het proces kritiek is en er AI in de dienst zit'."""
-    vl = regels.vlaggen()["vlaggen"]
-    kort = [vl[v]["kort"] if v in vl else v for v in vlaggen_namen]
+    """De open vragen als gewone woorden: 'het proces kritiek is en er AI in de dienst zit'.
+
+    Ook B_score krijgt woorden (regels.in_woorden); een technische naam komt nooit in de zin.
+    """
+    kort = [regels.in_woorden(v) for v in vlaggen_namen]
     if len(kort) <= 1:
         return kort[0] if kort else "iets over de dienst"
     return ", ".join(kort[:-1]) + " en " + kort[-1]

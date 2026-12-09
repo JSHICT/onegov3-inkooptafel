@@ -85,6 +85,15 @@ betekent. De tool zet die zin bij de eis in de uitkomst (veld `betekent_voor_u`)
 zin krijgt het veld niet. De zin beslist niets en steunt alleen op de eistekst. Houd hem bij
 ongeveer 25 woorden; de tool weigert een zin van meer dan 30 woorden.
 
+## Geen technische namen in een zin
+
+Een zin voor de inkoper bevat nooit een interne naam zoals `B_score` of `gevoelige_gegevens`. De
+motor zet een naam om met één functie (`in_woorden` in `motor/regels.py`): een vlag krijgt haar
+`kort` uit `vlaggen.yaml`, een andere naam de woorden uit `namen_in_zinnen` in `begrippen.yaml`.
+Gebruikt u in `niveau.yaml` een nieuwe naam, zet hem dan ook in die tabel; anders weigert de motor
+te laden. Een test (`tests/test_gewone_woorden.py`) controleert alle zinnen van de acht testaankopen,
+van een lege aankoop en van een aankoop zoals het scherm hem stuurt.
+
 ## Een vraag lezen
 
 ```yaml
