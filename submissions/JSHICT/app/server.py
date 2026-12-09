@@ -40,6 +40,8 @@ if str(TEAM_DIR) not in sys.path:
 from motor import CASES_DIR, bereken, regels  # noqa: E402
 from motor.regels import RegelFout, laad_case  # noqa: E402
 from motor.stap1 import InvoerFout  # noqa: E402
+from motor.uitleg import NEPMODEL_VARIABELE, VERSTUURD_IN_EEN_ZIN, leg_uit  # noqa: E402
+from motor.uitleg.uitleg import OngeldigeUitkomst, nepmodel_aan  # noqa: E402
 
 GEDEELD = ("static", "voorbeeld", "vendor")
 MAX_INVOER = 1_000_000  # bytes
@@ -98,6 +100,10 @@ class Afhandelaar(BaseHTTPRequestHandler):
                 self.send_header("Location", "/static/")
                 self.end_headers()
                 return
+            if pad == "/api/uitleg":
+                # Alleen wat het scherm vóór de klik moet weten. Geen sleutel, geen netwerk.
+                self._json(200, {"verstuurd": VERSTUURD_IN_EEN_ZIN, "nepmodel": nepmodel_aan()})
+                return
             if pad == "/api/testaankopen":
                 self._json(200, testaankopen())
                 return
@@ -131,8 +137,42 @@ class Afhandelaar(BaseHTTPRequestHandler):
             return
         self._bestand(doel)
 
+    def _lees_json(self):
+        """Lees de JSON uit het verzoek, of stuur zelf een 400 en geef None terug."""
+        lengte = int(self.headers.get("Content-Length") or 0)
+        if lengte <= 0:
+            self._fout(400, "De invoer is leeg.")
+            return None
+        if lengte > MAX_INVOER:
+            self._fout(400, "De invoer is te groot.")
+            return None
+        try:
+            invoer = json.loads(self.rfile.read(lengte).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._fout(400, "De invoer is geen geldige JSON.")
+            return None
+        if not isinstance(invoer, dict):
+            self._fout(400, "De invoer moet een JSON-object zijn.")
+            return None
+        return invoer
+
+    def _uitleg(self) -> None:
+        try:
+            uitkomst = self._lees_json()
+            if uitkomst is None:
+                return
+            self._json(200, leg_uit(uitkomst))
+        except OngeldigeUitkomst as fout:
+            self._fout(400, zin(fout))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis bij het maken van de uitleg. Kijk in het terminalvenster.")
+
     def do_POST(self) -> None:  # noqa: N802
         pad = urlsplit(self.path).path
+        if pad == "/api/uitleg":
+            self._uitleg()
+            return
         if pad != "/api/uitkomst":
             self._fout(404, "Dit adres bestaat niet.")
             return
@@ -187,6 +227,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Poort {args.port} is bezet. Kies een andere, bijvoorbeeld: python app/server.py --port 8010")
         return 1
     print(f"Inkooptafel draait op http://127.0.0.1:{args.port}/  (stoppen: Ctrl+C)")
+    if nepmodel_aan():
+        print(f"LET OP: {NEPMODEL_VARIABELE}=1. De uitleg komt van een nepmodel, niet van GreenPT.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

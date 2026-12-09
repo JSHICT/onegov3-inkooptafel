@@ -116,14 +116,18 @@
     </details>
 
     <div class="blok-model" id="modelblok">
-      <p class="materiaal-label">Model stelt voor</p>
-      <p class="model-stempel">Nog niet aangesloten</p>
-      <p id="model-tekst">—</p>
+      <p class="materiaal-label">Model legt uit</p>
+      <p class="model-stempel" id="model-stempel">Uitleg in gewone taal, via GreenPT</p>
+      <p class="model-uitleg">
+        Het model legt alleen uit. De eisenset hierboven komt uit de regels en verandert niet door
+        deze uitleg.
+      </p>
       <div class="knoprij">
-        <button type="button" class="knop knop-model" id="knop-overnemen">Overnemen</button>
-        <button type="button" class="knop knop-model-licht" id="knop-aanpassen">Aanpassen</button>
+        <button type="button" class="knop knop-model" id="knop-uitleg">Leg uit in gewone taal</button>
       </div>
+      <p class="model-verstuurd" id="model-verstuurd">Er gaat pas iets naar buiten als u op de knop klikt.</p>
       <p class="melding" id="model-melding" role="status" aria-live="polite"></p>
+      <div id="model-tekst"></div>
     </div>
 
   </section>

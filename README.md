@@ -48,12 +48,33 @@ Planned: at least two cases of different scope (M1), taken from the starter's
 Planned use: a plain-language explanation of the outcome for the buyer. Not for the SEAL
 level, not for the classification, not for the selection.
 
-- Model (pinned name and version): nog in te vullen
-- Called from: nog in te vullen
-- Prompts and responses logged in: nog in te vullen
+- Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
+  DeepSeek V4.1 Flash on GreenPT, temperature 0.1, max 3000 tokens. Pinned in
+  [`submissions/JSHICT/regels/ai.yaml`](submissions/JSHICT/regels/ai.yaml). Chosen because it is
+  the only chat model in GreenPT's catalogue with a fixed snapshot date in its name.
+- Called from: `roep_aan()` in
+  [`submissions/JSHICT/motor/uitleg/greenpt.py`](submissions/JSHICT/motor/uitleg/greenpt.py)
+  (standard-library `urllib`, `POST https://api.greenpt.ai/v1/chat/completions`), only via
+  `leg_uit()` in `motor/uitleg/uitleg.py`, and only after the user clicks "Leg uit in gewone taal"
+  (`POST /api/uitleg` in `submissions/JSHICT/app/server.py`).
+- Prompts: [`submissions/JSHICT/regels/prompts/`](submissions/JSHICT/regels/prompts/) (`uitleg.md`).
+- Prompts and responses logged in: `submissions/JSHICT/logboek/greenpt-YYYYMMDD.jsonl`, one JSON
+  line per call with time, model, prompt hash, the input sent, the raw answer and the result of the
+  check; never the key. These files stay local (`.gitignore`); `logboek/VOORBEELD.jsonl` shows the
+  format with a fake-model line.
+- What is sent: only the SEAL level with its origin, the counters, and per requirement its ID,
+  title, list (bestek, actielijst, controleren, weggelaten) and reason or trace. Not sent: the
+  free-text "wat ga je aanschaffen", the organisation, the name of the purchase or case, the
+  questionnaire answers, the user's own reason for a level, or full requirement texts. One
+  function decides this: `schone_invoer()` in `motor/uitleg/invoer.py`, also used by the tests.
+- Check after the call (plain code, no AI): strict JSON, every paragraph names at least one ID,
+  every named ID exists in the outcome. If the check fails, the answer is discarded and the screen
+  says "De uitleg kwam niet door de controle" with the reason. The selection never changes.
 
-At the time of this commit there is no GreenPT integration in this repository and no key has
-been added. Any key will live only in `.env`, which is ignored by git.
+The key is read from the environment or from `submissions/JSHICT/.env` (`GREENPT_API_KEY`),
+which is ignored by git. Without a key the tool works fully and shows "Geen GreenPT-sleutel
+ingesteld". For a demo without a key, start the server with `INKOOPTAFEL_NEPMODEL=1`: the screen
+then says clearly that the explanation comes from a fake model.
 
 ## Assumptions and limitations
 

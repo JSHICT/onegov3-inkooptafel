@@ -374,6 +374,7 @@ function bouwFormulier(u) {
 
 function bouwEiskaart(eis) {
   const kaart = el('article', 'eis');
+  kaart.id = 'eis-' + eis.id;
   kaart.append(el('p', 'materiaal-label', 'Regel bepaalt'));
 
   const titel = el('h4', 'eis-titel');
@@ -398,6 +399,7 @@ function bouwEiskaart(eis) {
 
 function bouwRij(item, redenVoorvoegsel) {
   const rij = el('div', 'regel-rij');
+  rij.id = 'eis-' + item.id;
   const titel = el('p', 'rij-titel');
   titel.append(el('span', 'eis-id', item.id), document.createTextNode(' — ' + item.titel));
   rij.append(titel);
@@ -482,11 +484,88 @@ function toonUitkomst(data) {
   vulLijst('controleren', data.controleren || [], (i) => bouwRij(i, ''));
   vulLijst('actielijst', data.actielijst || [], (i) => bouwRij(i, ''));
 
-  const voorstel = (data.voorstellen || [])[0];
-  $('#model-tekst').textContent = voorstel
-    ? voorstel.tekst
-    : 'Nog geen modelvoorstel: de uitleg door een taalmodel is nog niet aangesloten. De selectie hierboven komt volledig uit de regels.';
+  wisUitleg();
+}
+
+/* ---------- uitleg in gewone taal (plek B, GreenPT) ---------- */
+
+// De uitleg hoort bij één uitkomst. Verandert de uitkomst, dan verdwijnt de oude uitleg.
+function wisUitleg() {
+  $('#model-tekst').textContent = '';
   $('#model-melding').textContent = '';
+  $('#model-melding').classList.remove('melding-fout');
+  const knop = $('#knop-uitleg');
+  knop.disabled = alleenLezen();
+  knop.title = alleenLezen() ? 'Alleen bij een uitkomst van de motor, niet bij een voorbeeldbestand.' : '';
+}
+
+function naarEis(id) {
+  const doel = document.getElementById('eis-' + id);
+  if (!doel) return;
+  let ouder = doel.parentElement;
+  while (ouder) {
+    if (ouder.tagName === 'DETAILS') ouder.open = true;
+    ouder = ouder.parentElement;
+  }
+  doel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  doel.classList.remove('opgelicht');
+  void doel.offsetWidth;  // de animatie opnieuw starten
+  doel.classList.add('opgelicht');
+}
+
+function toonUitleg(u) {
+  const doel = $('#model-tekst');
+  doel.textContent = '';
+  const melding = $('#model-melding');
+  melding.classList.toggle('melding-fout', u.status !== 'ok');
+  if (u.status !== 'ok') {
+    melding.textContent = u.melding || 'Uitleg niet beschikbaar.';
+    return;
+  }
+  melding.textContent = u.nepmodel
+    ? 'Let op: dit komt van een NEPMODEL (vaste zinnen, geen GreenPT). Alleen om de vorm te laten zien.'
+    : `Uitleg door ${u.model}. Gecontroleerd: elk genoemd eis-ID staat in de uitkomst.`;
+  doel.append(el('p', 'uitleg-samenvatting', u.samenvatting));
+  (u.alineas || []).forEach((a) => {
+    const blok = el('div', 'uitleg-alinea');
+    blok.append(el('p', null, a.tekst));
+    const verwijzingen = el('p', 'uitleg-ids');
+    verwijzingen.append(el('span', 'uitleg-ids-label', 'gaat over: '));
+    a.eis_ids.forEach((id, i) => {
+      if (i) verwijzingen.append(document.createTextNode(' · '));
+      const link = el('a', 'eis-id', id);
+      link.href = '#eis-' + id;
+      link.addEventListener('click', (e) => { e.preventDefault(); naarEis(id); });
+      verwijzingen.append(link);
+    });
+    blok.append(verwijzingen);
+    doel.append(blok);
+  });
+}
+
+async function vraagUitleg() {
+  if (!uitkomst || alleenLezen()) return;
+  const knop = $('#knop-uitleg');
+  const gevraagdVoor = uitkomst;
+  knop.disabled = true;
+  $('#model-tekst').textContent = '';
+  $('#model-melding').classList.remove('melding-fout');
+  $('#model-melding').textContent = 'Bezig met de uitleg…';
+  try {
+    const u = await api('/api/uitleg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(gevraagdVoor)
+    });
+    if (gevraagdVoor !== uitkomst) return;  // intussen opnieuw gerekend: deze uitleg hoort er niet meer bij
+    toonUitleg(u);
+  } catch (fout) {
+    toonUitleg({ status: 'fout', melding: fout instanceof MotorWeg
+      ? 'Uitleg niet beschikbaar: er is geen verbinding met de server.'
+      : 'Uitleg niet beschikbaar: ' + fout.message });
+  } finally {
+    knop.disabled = alleenLezen();
+  }
 }
 
 /* ---------- rekenen ---------- */
@@ -741,14 +820,18 @@ async function start() {
   $('#knop-print').addEventListener('click', () => { wisselExportmenu(false); window.print(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wisselExportmenu(false); });
 
-  $('#knop-overnemen').addEventListener('click', () => {
-    $('#model-melding').textContent =
-      'Nog niet aangesloten. Straks neemt dit het voorstel over in de antwoorden, pas na jouw bevestiging.';
-  });
-  $('#knop-aanpassen').addEventListener('click', () => {
-    $('#model-melding').textContent =
-      'Nog niet aangesloten. Straks open je hier het voorstel om het per veld aan te passen.';
-  });
+  $('#knop-uitleg').addEventListener('click', vraagUitleg);
+  if (motorAan) {
+    // Alleen de vaste zin over wat er verstuurd wordt; er gaat nog niets naar buiten.
+    try {
+      const info = await api('/api/uitleg');
+      $('#model-verstuurd').textContent = info.verstuurd + ' Er gaat pas iets naar buiten als u klikt.';
+      if (info.nepmodel) {
+        $('#model-stempel').textContent = 'NEPMODEL AAN: geen GreenPT, vaste zinnen';
+        $('#modelblok').classList.add('nepmodel');
+      }
+    } catch (fout) { /* de knop meldt het zelf als er iets mis is */ }
+  }
 
   // Adressen voor schermafdrukken en controle:
   //   ?case=ggd-forensisch            opent die testaankoop

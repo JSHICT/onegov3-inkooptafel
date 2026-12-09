@@ -1,0 +1,26 @@
+# Instellingen voor de enige plek waar een taalmodel meedoet: plek B, de uitleg ná de motor
+# (docs/MOTOR-EN-AI.md, par. 5). Het model legt uit; het kiest geen eisen, geen niveau en geen
+# profiel. De selectie is al klaar voordat het model iets ziet, en verandert daarna niet.
+#
+# Bronnen (gelezen op 9 december 2026):
+#   https://docs.greenpt.ai/get-started      "OpenAI-compatible API at https://api.greenpt.ai/v1"
+#   https://docs.greenpt.ai/chat-completion  POST /v1/chat/completions, Authorization: Bearer <sleutel>,
+#                                            velden model, messages, temperature, max_tokens
+#   https://docs.greenpt.ai/model-cards      modellen en prijzen
+#
+# Waarom dit model: het is het enige chatmodel in de catalogus met een vaste datum in de naam
+# ("The 17 October 2026 snapshot of DeepSeek V4.1 Flash"). Een naam als glm-5.3 kan
+# onder dezelfde naam veranderen; een snapshot niet. Dat maakt de uitleg herhaalbaar. Het is ook
+# goedkoop (EUR 0,36 / 1,45 per miljoen tokens in / uit).
+
+uitleg:
+  aanbieder: GreenPT
+  adres: https://api.greenpt.ai/v1/chat/completions
+  model: deepseek-v4.1-flash-1017
+  model_versie: snapshot van 17 oktober 2026
+  temperatuur: 0.1        # laag: zo weinig mogelijk variatie tussen twee aanroepen
+  max_tokens: 3000        # ruim, omdat het model eerst 'nadenkt' en die tokens meetellen
+  wachttijd_seconden: 60
+  prompt: prompts/uitleg.md
+  samenvatting_max_woorden: 150   # de prompt vraagt ongeveer 120; de controle staat 150 toe
+  sleutel_variabele: GREENPT_API_KEY

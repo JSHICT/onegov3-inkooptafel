@@ -20,6 +20,9 @@ def adres():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.Afhandelaar.log_message = lambda *a, **k: None
+    # Nooit een echte sleutel lezen of iets versturen in de tests: altijd 'geen sleutel'.
+    echte = mod.leg_uit
+    mod.leg_uit = lambda uitkomst: echte(uitkomst, sleutel=lambda: None, nep=False)
     server = mod.maak_server(0)  # poort 0: het systeem kiest een vrije poort
     draad = threading.Thread(target=server.serve_forever, daemon=True)
     draad.start()
@@ -94,6 +97,22 @@ def test_onbekende_testaankoop_en_pad_buiten_de_map(adres):
     with pytest.raises(urllib.error.HTTPError) as fout:
         _get(adres + "/static/../server.py")
     assert fout.value.code == 404
+
+
+def test_uitleg_zonder_sleutel_geeft_nette_melding(adres):
+    _, _, body = _get(adres + "/api/testaankopen/ggd-forensisch")
+    _, u = _post(adres + "/api/uitkomst", json.loads(body))
+    status, uitleg = _post(adres + "/api/uitleg", u)
+    assert status == 200
+    assert uitleg["status"] == "geen_sleutel"
+    assert uitleg["melding"].startswith("Geen GreenPT-sleutel ingesteld")
+    status, info = _get(adres + "/api/uitleg")[0], json.loads(_get(adres + "/api/uitleg")[2])
+    assert status == 200 and "niet wat u aanschaft" in info["verstuurd"]
+
+
+def test_uitleg_van_iets_anders_dan_een_uitkomst_geeft_400(adres):
+    status, u = _post(adres + "/api/uitleg", {"eisen": []})
+    assert status == 400 and "uitkomst" in u["fout"]
 
 
 def test_scherm_wordt_geserveerd(adres):

@@ -514,6 +514,38 @@ a { color: var(--regel); }
 
 #uitkomst[aria-busy="true"] .teller { opacity: 0.6; }
 
+/* ---------- uitleg in gewone taal (paars) ---------- */
+
+.model-uitleg { margin: 0 0 12px; font-size: 14px; color: var(--inkt-2); }
+.model-verstuurd { margin: 10px 0 0; font-size: 13px; color: var(--inkt-3); }
+.melding-fout {
+  color: var(--inkt);
+  background: var(--kaart);
+  border: 1px solid var(--model);
+  border-left: 4px solid var(--model);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+#model-tekst:empty { display: none; }
+#model-tekst { margin-top: 12px; }
+.uitleg-samenvatting { font-weight: 600; margin: 0 0 12px; }
+.uitleg-alinea {
+  background: var(--kaart);
+  border: 1px solid var(--haarlijn);
+  border-left: 3px solid var(--model);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+.uitleg-alinea p { margin: 0 0 6px; }
+.uitleg-ids { font-size: 13px; color: var(--inkt-3); }
+.uitleg-ids a { color: var(--model); }
+.knop:disabled { opacity: 0.5; cursor: not-allowed; }
+.blok-model.nepmodel { border-style: dashed; }
+.blok-model.nepmodel .model-stempel { color: var(--mens); font-weight: 700; }
+@keyframes oplichten { from { box-shadow: 0 0 0 4px var(--model); } to { box-shadow: 0 0 0 0 transparent; } }
+.opgelicht { animation: oplichten 1.6s ease-out; }
+
 @media print {
   .strook-motor, .rekenfout { display: none !important; }
 }

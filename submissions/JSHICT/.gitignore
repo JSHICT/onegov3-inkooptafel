@@ -1,0 +1,7 @@
+# De GreenPT-sleutel staat alleen hier, nooit in git.
+.env
+.env.*
+
+# Het logboek van echte aanroepen blijft lokaal. Alleen de nep-voorbeeldregel gaat mee.
+logboek/*.jsonl
+!logboek/VOORBEELD.jsonl
