@@ -66,8 +66,14 @@
     const profiel = data.profiel || {};
     if (profiel.proceskritikaliteit) {
       r.push('');
-      r.push('Profiel: proceskritikaliteit ' + profiel.proceskritikaliteit +
-        ', B' + profiel.B + ' I' + profiel.I + ', vertrouwelijkheid ' + profiel.V + '.');
+      // B en I zijn niet altijd bepaald; dan hoort er geen 'Bnull' te staan.
+      const gegeven = (x) => x !== null && x !== undefined && x !== '';
+      const scores = [];
+      scores.push('beschikbaarheid ' + (gegeven(profiel.B) ? profiel.B : 'nog niet bepaald'));
+      scores.push('integriteit ' + (gegeven(profiel.I) ? profiel.I : 'nog niet bepaald'));
+      scores.push('vertrouwelijkheid ' + (gegeven(profiel.V) ? profiel.V : 'nog niet bepaald'));
+      r.push('Profiel: proceskritikaliteit ' + profiel.proceskritikaliteit + ', ' +
+        scores.join(', ') + '.');
       (profiel.redenen || []).forEach((reden) => r.push('- ' + reden));
     }
     r.push('');
@@ -85,6 +91,9 @@
     const eisen = data.eisen || [];
     r.push('## Eisen die van toepassing zijn');
     r.push('');
+    r.push('Deze eisen gaan mee in het bestek: ze vragen iets van de leverancier. ' +
+      'Per eis staat eronder waar hij vandaan komt en waarom hij op uw aankoop past.');
+    r.push('');
     if (!eisen.length) {
       r.push('Geen.');
       r.push('');
@@ -99,7 +108,9 @@
         r.push('');
         r.push(eis.tekst || '');
         r.push('');
-        r.push('- Type: ' + (eis.status || 'onbekend') +
+        // 'Type' was verwarrend: in de bibliotheek is het veld type bij elke eis 'eis'.
+        // Dit is de normatieve status, dus wat voor soort eis het is.
+        r.push('- Soort eis: ' + (eis.status || 'onbekend') +
           (eis.status === 'wettelijk' ? ' (wettelijke eis, valt niet weg door scope)' : ''));
         r.push('- ' + bronRegel(eis));
         if (eis.spoor && eis.spoor.length) r.push('- Spoor: ' + eis.spoor.join(' · '));
@@ -109,15 +120,26 @@
 
     r.push('## Weggelaten, en waarom');
     r.push('');
+    r.push('Deze eisen staan wel in de bibliotheek, maar niet in uw bestek. Achter elke reden ' +
+      'staat waardoor hij wegvalt: door het SEAL-niveau, of doordat hij niet over deze ' +
+      'aankoop gaat.');
+    r.push('');
+    const SOORT = {
+      niveau: 'valt weg door het niveau',
+      scope: 'gaat niet over deze aankoop'
+    };
     const weggelaten = data.weggelaten || [];
     if (!weggelaten.length) r.push('Geen.');
     weggelaten.forEach((w) => {
       r.push('- **' + w.id + ' — ' + w.titel + '**  ');
-      r.push('  ' + (w.reden || '') + (w.soort ? ' _(' + w.soort + ')_' : ''));
+      r.push('  ' + (w.reden || '') + (w.soort ? ' _(' + (SOORT[w.soort] || w.soort) + ')_' : ''));
     });
     r.push('');
 
     r.push('## Controleren');
+    r.push('');
+    r.push('Hier is een vraag nog niet beantwoord. Zolang dat zo is, blijft de eis staan. ' +
+      'Beantwoord de vraag en reken opnieuw; dan gaat hij naar het bestek of valt hij weg.');
     r.push('');
     const controleren = data.controleren || [];
     if (!controleren.length) r.push('Geen.');
@@ -128,6 +150,9 @@
     r.push('');
 
     r.push('## Wat u zelf regelt');
+    r.push('');
+    r.push('Deze eisen gaan over uw eigen organisatie, niet over de leverancier. Ze horen ' +
+      'niet in het bestek, maar wel op uw actielijst.');
     r.push('');
     const actielijst = data.actielijst || [];
     if (!actielijst.length) r.push('Geen.');
@@ -140,7 +165,12 @@
     r.push('---');
     r.push('');
     r.push('Bibliotheek: ' + (meta.bibliotheek || 'onbekend') + '.');
-    r.push('Gegenereerd op: ' + (meta.gegenereerd_op || 'onbekend') + '.');
+    // Meestal een datum, maar een script kan er ook iets anders in zetten; dan leest
+    // 'Gegenereerd op: gegenereerd met maak.py' krom.
+    const wanneer = meta.gegenereerd_op || 'onbekend';
+    r.push(/^\d{4}-\d{2}-\d{2}/.test(wanneer)
+      ? 'Gegenereerd op: ' + wanneer + '.'
+      : 'Gegenereerd: ' + wanneer + '.');
     r.push('Gemaakt met regels uit submissions/JSHICT/regels; geen eis is door een taalmodel gekozen.');
     r.push('');
 

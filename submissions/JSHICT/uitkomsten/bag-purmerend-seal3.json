@@ -1,0 +1,2842 @@
+{
+  "naam": "SaaS-BAG-applicatie, gemeente Purmerend (variant SEAL-3)",
+  "aanschaf": {
+    "omschrijving": "Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting",
+    "organisatie": "Gemeente Purmerend",
+    "kort": "BAG-applicatie (SEAL-3)"
+  },
+  "profiel": {
+    "proceskritikaliteit": "kern",
+    "B": 3,
+    "I": 4,
+    "V": "vertrouwelijk",
+    "redenen": [
+      "proceskritikaliteit kern: oordeel proceseigenaar",
+      "B 3: bepaald door B1, B3, B4",
+      "I 4: bepaald door I1, I5",
+      "V vertrouwelijk: bepaald door V5"
+    ]
+  },
+  "niveau": {
+    "seal": "SEAL-3",
+    "herkomst": "eigen keuze",
+    "redenering": "Eigen keuze SEAL-3 (indicatief was SEAL-2). Reden: De BAG is een wettelijke basisregistratie in een keten met de LV-BAG; de gemeenten kiezen daarom een niveau hoger dan indicatief (variant uit docs/BEGRIJPEN-EN-BOUWEN.md par. 6).",
+    "profiel_svb": "A",
+    "indicatief": "SEAL-2",
+    "regel": "geen verzwarende factor",
+    "citaat": "\"Profiel A ligt in de rede wanneer de meeste stelknoppen op niveau 1 of 2 blijven en de stelknop bedrijfskritikaliteit en onderscheidend vermogen laag blijft.\" (SVB-Handreiking Soevereiniteitsprofielen, par. 2.4)",
+    "bron_koppeling": "CHALLENGE.md, stap 02: \"With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4.\" Zelfde koppeling in resources/svb/README.md en in de SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md."
+  },
+  "scope": {
+    "leverancier_beheert_dienst": true,
+    "cloud": true,
+    "persoonsgegevens": true,
+    "gevoelige_gegevens": false,
+    "ai": false,
+    "ketenkoppeling": true,
+    "extra_eisen_bestuur": false,
+    "kritiek_proces": false
+  },
+  "scope_herkomst": {
+    "leverancier_beheert_dienst": "antwoord",
+    "cloud": "antwoord",
+    "persoonsgegevens": "antwoord",
+    "gevoelige_gegevens": "antwoord",
+    "ai": "antwoord",
+    "ketenkoppeling": "antwoord",
+    "extra_eisen_bestuur": "antwoord",
+    "kritiek_proces": "afgeleid uit stap 1: proceskritikaliteit kern"
+  },
+  "vragen": [
+    {
+      "vlag": "leverancier_beheert_dienst",
+      "soort": "basis",
+      "vraag": "Laat u de leverancier de software voor u draaien of beheren, bijvoorbeeld als online dienst of als hosting?",
+      "uitleg": "Kies \"nee\" als u alleen licenties koopt en de software zelf installeert en beheert. Dit is de belangrijkste vraag: ze bepaalt welke eisen bij de leverancier horen en welke bij uzelf.",
+      "antwoord": "ja"
+    },
+    {
+      "vlag": "cloud",
+      "soort": "vervolg",
+      "vraag": "Draait de dienst in de cloud, bij een cloudaanbieder?",
+      "uitleg": "Bijvoorbeeld een online dienst (SaaS) of opslag bij een cloudaanbieder. Kies \"nee\" als de leverancier de dienst draait op eigen servers in een eigen datacenter (hosting zonder cloud).",
+      "antwoord": "ja"
+    },
+    {
+      "vlag": "persoonsgegevens",
+      "soort": "basis",
+      "vraag": "Verwerkt de dienst persoonsgegevens?",
+      "uitleg": "Ook namen en e-mailadressen van gebruikers tellen mee. Twijfelt u, kies dan \"weet ik niet\".",
+      "antwoord": "ja"
+    },
+    {
+      "vlag": "gevoelige_gegevens",
+      "soort": "vervolg",
+      "vraag": "Zitten er bijzondere persoonsgegevens in, zoals medische of strafrechtelijke gegevens? Of informatie die volgens de toets Geheim is?",
+      "uitleg": "Bijzondere persoonsgegevens zijn onder meer gegevens over gezondheid, strafrecht, religie of etniciteit. Komt de toets uit op Geheim, dan zet de motor dit zelf op \"ja\", ook zonder persoonsgegevens.",
+      "antwoord": "nee"
+    },
+    {
+      "vlag": "ai",
+      "soort": "basis",
+      "vraag": "Zit er AI in de dienst, zoals een taalmodel of automatische beoordeling?",
+      "uitleg": "Bijvoorbeeld een ingebouwde assistent, automatische samenvattingen of een algoritme dat beslissingen voorbereidt.",
+      "antwoord": "nee"
+    },
+    {
+      "vlag": "ketenkoppeling",
+      "soort": "basis",
+      "vraag": "Is de dienst gekoppeld aan landelijke voorzieningen, basisregistraties of systemen van ketenpartners?",
+      "uitleg": "Denk aan de BAG, de BRP of systemen van andere overheden. Het gaat erom of een storing ook bij anderen doorwerkt.",
+      "antwoord": "ja"
+    },
+    {
+      "vlag": "extra_eisen_bestuur",
+      "soort": "basis",
+      "vraag": "Heeft uw bestuur voor deze aankoop uitdrukkelijk gevraagd om extra digitale autonomie, bovenop wat het niveau vraagt?",
+      "uitleg": "Kies alleen \"ja\" als daar een besluit of opdracht van het bestuur over ligt. Een \"ja\" zet zware eisen aan, zoals een volledig Europese leveringsketen. Die sluiten veel aanbieders uit.",
+      "antwoord": "nee"
+    }
+  ],
+  "antwoorden": {
+    "gevolg_72u": "merkbaar",
+    "noodoplossing": "deels",
+    "oordeel": "kern",
+    "B1": "week",
+    "B3": "16-werkuren",
+    "B4": "week",
+    "I1": 4,
+    "I5": 4,
+    "V1": "nee",
+    "V2": "nee",
+    "V3": "nee",
+    "V4": "nee",
+    "V5": "ja",
+    "V6": "nee",
+    "V7": "nee",
+    "V8": "nee"
+  },
+  "eisen": [
+    {
+      "id": "SVB-A-DS-01",
+      "titel": "Informatiebeveiliging en toegangsbeperking",
+      "tekst": "Informatie met specifiek belang wordt fysiek en/of logisch gescheiden; toegang blijft beperkt tot gebruikers die die informatie voor hun taak nodig hebben.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.03.01 / 8.03.02 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIO2-basis. \"Informatie met specifiek belang\" is te vaag voor een vlag.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-DS-02",
+      "titel": "Basislogging ingericht",
+      "tekst": "Logging wordt minimaal en herleidbaar ingericht, inclusief verplichte logelementen, overzicht van logbestanden en risicogedreven bewaartermijnen, mede afgestemd op langdurige aanwezigheid van aanvallers.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.15.01 t/m 8.15.04 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIO2-basis; die \"blijft in hogere profielen als basis gelden\".",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-DS-03",
+      "titel": "Verwerking en datalocatie contractueel herleidbaar",
+      "tekst": "Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingericht binnen het gekozen juridische kader, inclusief expliciete vastlegging van datalocatie waar relevant.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingericht binnen het gekozen juridische kader, inclusief expliciete vastlegging van datalocatie waar relevant.",
+        "uit": "eistekst",
+        "sterkte": "middel"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-DS-05",
+      "titel": "Lifecycle-controls voor data",
+      "tekst": "Lifecycle-controls voor export, bewaartermijnen, vernietiging en beëindiging zijn vastgelegd en uitvoerbaar.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 / SOV-6 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst; export en vernietiging gelden ook als u zelf beheert.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-DS-06",
+      "titel": "Privileged access op data beperkt en gelogd",
+      "tekst": "Privileged access op data en beheerfuncties is beperkt, gelogd en periodiek herbeoordeeld.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 / SOV-4 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-01",
+      "titel": "Jaarlijkse leverancierscontrole en auditrecht",
+      "tekst": "Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de gestelde eisen voldoen; de entiteit voert daarnaast zelfstandig validatieonderzoek uit en borgt de mogelijkheid tot externe audit.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.20.03 / 5.20.04 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de gestelde eisen voldoen.",
+        "uit": "eistekst",
+        "sterkte": "middel"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-02",
+      "titel": "Incidentafhandelingsproces ingericht",
+      "tekst": "Er is een toegankelijk meldloket, een formele meldprocedure, expliciete proceseigenaarschap voor incidentoplossing, maandelijkse rapportage en koppeling met crisisbeheersing.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.24.01 t/m 5.24.05 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIO2-basis.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-03",
+      "titel": "Rollen, verantwoordelijkheden en escalatiepaden vastgelegd",
+      "tekst": "Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet vastgelegd.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-4 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst; er bestaat altijd een beheerketen.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-04",
+      "titel": "Incidentafhandeling, logging en monitoring basisniveau",
+      "tekst": "Incidentafhandeling, logging en monitoring zijn aantoonbaar ingericht op basisniveau.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-4 / SOV-7 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-05",
+      "titel": "Jurisdictionele context beoordeeld",
+      "tekst": "Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-2 | SEAL-1/2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: De tekst noemt uitdrukkelijk ook de \"contractuele leveringsketen\", dus hij geldt ook bij alleen licenties."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-06",
+      "titel": "Eigendom en zeggenschap leverancier inzichtelijk",
+      "tekst": "Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel en relevante change-of-control-risico's zijn op basisniveau inzichtelijk en worden betrokken bij de plaatsings- en risicoafweging.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-1 / SOV-5 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-OS-09",
+      "titel": "Incidentbehandeling schriftelijk vastgelegd",
+      "tekst": "Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie, opvolging, proportionele logging en vastlegging van leerpunten.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | Incidentenbehandeling (Cbw art. 21 lid 3b; Cbb art. 8) | wettelijke ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-TS-01",
+      "titel": "Exit-strategie vastgelegd in contract",
+      "tekst": "Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid beheersbaar is; een expliciet uitgewerkte exit-strategie is vast onderdeel van het contract.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.20.06 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIO2-basis. Ook bij licenties word je afhankelijk."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-TS-02",
+      "titel": "Back-up en herstelbeleid ingericht",
+      "tekst": "Back-upbeleid, expliciete RPO/RTO-afweging, gescheiden back-uplocatie en minimaal jaarlijkse hersteltest zijn verplicht ingericht.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.13.01 t/m 8.13.04 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIO2-basis.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-TS-06",
+      "titel": "Gebruik van standaarden en interoperabiliteit geborgd",
+      "tekst": "Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate van overdraagbaarheid van diensten wordt expliciet meegenomen in de keuze van de sourcing-leveringsvorm.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-A-TS-09",
+      "titel": "Toegangsbeleid en assetbeheer vastgelegd",
+      "tekst": "Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig vastgelegd en aantoonbaar toegepast.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | Toegangsbeleid en assetbeheer (Cbw art. 21 lid 3i; Cbb art. 15 en 16) | wettelijke ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": true,
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-DS-01",
+      "titel": "Data inclusief metadata binnen EER — contractueel en technisch",
+      "tekst": "Data van de opdrachtgever, inclusief metadata en telemetrie, worden waar passend contractueel en technisch binnen Nederland of — na expliciete besluitvorming — de EER gehouden; beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.1.4 / 5.1.5",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-DS-03",
+      "titel": "Logintegriteit geborgd",
+      "tekst": "Oneigenlijke wijziging of verwijdering van loggegevens wordt als informatiebeveiligingsincident behandeld; de entiteit bepaalt risicogedreven periodieke integriteitstoetsing door een onafhankelijke functionaris.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.15.05 / 8.15.06 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-DS-04",
+      "titel": "Cryptografiebeleid met sleutelbeheerverantwoordelijkheid",
+      "tekst": "Cryptografiebeleid legt vast wanneer cryptografie wordt toegepast, wie sleutelbeheer uitvoert en op welke normen en sterkte het beschermingsniveau is gebaseerd.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.24.01 / 8.24.04 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-DS-05",
+      "titel": "Aanvullende transparantie bij support- en beheerdata-toegang",
+      "tekst": "Voor toegang tot gegevens via support- of beheersituaties gelden aanvullende transparantie- en meldafspraken, inclusief informatieplicht waar juridisch mogelijk bij informatieverzoeken van buitenlandse overheden.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "DigiD/change-of-control | aanvullend",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor toegang tot gegevens via support- of beheersituaties gelden aanvullende transparantie- en meldafspraken.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-DS-10",
+      "titel": "Classificatie en cryptografie gekoppeld aan workload-risicoanalyse",
+      "tekst": "Voor gevoelige datasets zijn classificatie, cryptografie en beveiligingseisen expliciet gekoppeld aan de workload-risicoanalyse; wijzigingen hierin zijn beheerst en herleidbaar.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | classificatie, cryptografie en workloadspecifieke beveiligingseisen (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-02",
+      "titel": "SOC 2 Type II of gelijkwaardig, plus CSA CCM-implementatie",
+      "tekst": "De leverancier beschikt gedurende de contractperiode over een SOC 2 type 2-rapport of een door NBIV als gelijkwaardig beoordeelde verklaring voor de relevante scope, en maakt aantoonbaar hoe de meest recente CSA Cloud Controls Matrix (CSA CCM) is geïmplementeerd, inclusief opzet, bestaan en werking, afwijkingen en wijzigingen die voorafgaande beoordeling vereisen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.2.2 / 5.2.3 / 5.2.4 / 5.2.5",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "[De leverancier ...] maakt aantoonbaar hoe de meest recente CSA Cloud Controls Matrix (CSA CCM) is geïmplementeerd.",
+        "uit": "eistekst",
+        "sterkte": "middel"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-03",
+      "titel": "Privileged access via PAM, herleidbaar naar individuen",
+      "tekst": "Privileged access wordt beperkt via PAM, periodiek herbeoordeeld en gelogd; activiteiten vanaf beheerdersaccounts zijn herleidbaar naar individuen. Serviceaccounts zijn geregistreerd, periodiek beoordeeld en aan voorwaarden gebonden; break-glass-toegang is procedureel en aantoonbaar afgeschermd.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 4.3.9 / 4.3.16 / 4.3.18 / 4.3.20",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-04",
+      "titel": "Verzwaarde monitoring en logging met herleidbare detectie",
+      "tekst": "Monitoring en logging zijn verzwaard ingericht; systeem- en gebruikersactiviteiten zijn herleidbaar en relevante detectie- en alarmeringsmaatregelen zijn aanwezig.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.3.3 + H4 logging-eisen",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-05",
+      "titel": "Ketentransparantie toeleveranciers verplicht",
+      "tekst": "Voorafgaand aan en tijdens de looptijd is ketentransparantie over toeleveranciers verplicht; beveiligingseisen werken door in de supply chain en de beveiliging van toeleveringsketens is expliciet onderdeel van de risicoanalyse.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.21.02 t/m 5.21.05 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-08",
+      "titel": "Extra governance op changes, incidenten en noodwijzigingen",
+      "tekst": "Extra governance op changes, incidenten, noodwijzigingen en beheersing van operationele afhankelijkheden is ingericht.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-4 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-09",
+      "titel": "Service delivery chain aantoonbaar inzichtelijk",
+      "tekst": "Voor kritieke leveranciers, onderaannemers, supportpartijen, softwareleveranciers en beheerketenpartijen is de service delivery chain aantoonbaar inzichtelijk, inclusief locatie, jurisdictie, toegangspaden, afhankelijkheden, auditrechten en meldplichten bij materiële wijzigingen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-5 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-10",
+      "titel": "Wijzigingen eigendom, zeggenschap en control plane gemeld",
+      "tekst": "Wijzigingen in eigendom, zeggenschap, financiering, onderaanneming, supportmodel, control plane, sanctiepositie of toepasselijk recht worden vooraf of onverwijld gemeld en beoordeeld op soevereiniteitsimpact.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-1 / SOV-2 / SOV-5 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-11",
+      "titel": "Security operations onder voldoende organisatie/EU-regie",
+      "tekst": "Security operations, logging, monitoring, kwetsbaarhedenbeheer, patching, incidentonderzoek en compliancebewijs zijn aantoonbaar ingericht onder voldoende organisatie- of EU-regie, inclusief toegang tot relevante logdata, detecties, auditsporen, kwetsbaarheidsinformatie en verantwoordingsinformatie.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-7 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-18",
+      "titel": "Beveiligingseisen toegepast bij verwerving en onderhoud",
+      "tekst": "Beveiligingseisen uit de risicoanalyse worden toegepast bij verwerving, ontwikkeling, wijziging en onderhoud van netwerk- en informatiesystemen, inclusief omgang met kwetsbaarheden.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | secure acquisition, development en maintenance (Cbw art. 21 lid 3e; Cbb art. 11) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-OS-22",
+      "titel": "Ketenafspraken over escalatie en herstelondersteuning",
+      "tekst": "Met leveranciers en relevante ketenpartijen zijn afspraken vastgelegd over escalatie, informatievoorziening, meldroutes, beschikbaarheid van sleutelrollen, ondersteuning bij verstoring en samenwerking bij herstel.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | ketenafhankelijkheid",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is nee, ketenkoppeling is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Wwke/CER: \"Selectief toepassen bij hoge (bedrijfs)kritikaliteit, maatschappelijke impact, ketenafhankelijkheid of essentiële dienstverlening.\"",
+        "uit": "bronlijn Wwke/CER (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "middel"
+      },
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-01",
+      "titel": "Opdrachtspecifieke architectuur beschikbaar",
+      "tekst": "Voor Profiel B-voorzieningen met verhoogde afhankelijkheid, gegevensgevoeligheid of continuïteitsimpact is een actuele opdrachtspecifieke architectuur beschikbaar. Deze bevat ten minste de relevante locaties van verwerking, opslag, transport, beheeractiviteiten, gebruikte infrastructuur- en systeemcomponenten, toegewezen IT-functies, beheerketens en materiële subverwerkers.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.3.1 | referentiepunt / versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-02",
+      "titel": "Leverancier ondersteunt exit- en retransitiestrategie",
+      "tekst": "Voor Profiel B-voorzieningen ondersteunt de leverancier de exit- en retransitiestrategie van de organisatie met actuele documentatie, overdraagbare configuratie- en datainformatie, redelijke medewerking, testbare overdrachtsafspraken en inzicht in afhankelijkheden die exit kunnen belemmeren.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.5.3 | referentiepunt / versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-04",
+      "titel": "Hoog-risico kwetsbaarheden versneld gemitigeerd",
+      "tekst": "Hoog-risico kwetsbaarheden worden versneld gemitigeerd; internetfacing systemen worden periodiek en release-gebonden getest, en bij niet-mitigeerbare high-risk bevindingen mag geen productiegang plaatsvinden.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.08.01 t/m 8.08.05 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-09",
+      "titel": "Lock-in actief beperkt via portabiliteit en overdraagbaarheid",
+      "tekst": "Lock-in wordt actief beperkt via interoperabiliteit, overdraagbaarheid, beheersing van huidige en toekomstige retransitierisico's en maatregelen om continuïteit tijdens overdracht te waarborgen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 / 4.2 / 4.3 / 5.2 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-10",
+      "titel": "MFA en beveiligde communicatie op beheer- en supportkanalen",
+      "tekst": "Waar passend worden multifactorauthenticatie, continue authenticatie en beveiligde communicatie toegepast op beheer-, support- en crisiscommunicatiekanalen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | MFA en beveiligde communicatie waar passend (Cbw art. 21 lid 3j) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "SVB-B-TS-11",
+      "titel": "Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd",
+      "tekst": "Voor kritieke diensten zijn herstel- en continuïteitsmaatregelen zodanig ingericht dat verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheersbaar zijn.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | continuïteit en herstel voor kritieke diensten (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope",
+        "beheerder: de leverancier beheert de dienst, dus dit vraagt u van hem"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "leverancier"
+    },
+    {
+      "id": "JSHICT-AVG-28",
+      "titel": "Verwerkersovereenkomst volgens artikel 28 AVG",
+      "tekst": "De opdrachtnemer sluit met de opdrachtgever een verwerkersovereenkomst die voldoet aan artikel 28 AVG, en verwerkt persoonsgegevens alleen op schriftelijke instructie van de opdrachtgever.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": null,
+      "status": "wettelijk",
+      "bron": {
+        "id": "avg",
+        "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)",
+        "label": "AVG | art. 28 lid 3",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "concept": false
+      },
+      "spoor": [
+        "hoort bij SEAL-3",
+        "wettelijke eis; de voorwaarde is de reikwijdte van de wet zelf",
+        "voorwaarde persoonsgegevens = ja: persoonsgegevens is ja -> ja",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling krachtens het Unierecht of het lidstatelijke recht die de verwerker ten aanzien van de verwerkingsverantwoordelijke bindt.",
+        "uit": "AVG artikel 28 lid 3. NIET GECONTROLEERD: EUR-Lex (CELEX 32016R0679) gaf op 9 december geen tekst terug aan een automatische aanvraag. Een mens moet dit citaat letterlijk naast de Nederlandse tekst leggen.",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "leverancier"
+    }
+  ],
+  "weggelaten": [
+    {
+      "id": "SVB-B-DS-02",
+      "titel": "Sleutelbeheer onder regie organisatie of goedgekeurde derde",
+      "tekst": "Sleutelbeheer staat aantoonbaar onder regie van de opdrachtgever of van een expliciet goedgekeurde derde partij, niet van de CSP zelf.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.4.1",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja",
+        "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "ABRO: \"Alleen toepassen waar nationale veiligheidsbelangen, bijzondere opdrachten of vergelijkbare context daarom vragen; niet generiek voor iedere workload.\"",
+        "uit": "bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1) en eistekst (\"niet van de CSP zelf\")",
+        "sterkte": "middel"
+      },
+      "soort": "scope",
+      "reden": "Er zitten geen bijzondere of geheime gegevens in. Sleutelbeheer buiten de cloudaanbieder komt uit de ABRO, en die bron zet de SVB alleen in waar bijzondere gevoeligheid daarom vraagt."
+    },
+    {
+      "id": "SVB-B-DS-06",
+      "titel": "Aanvullende datacontroles waar risico dat vereist",
+      "tekst": "Aanvullende datacontroles worden toegepast waar risico of gevoeligheid dat vereist, zoals segmentatie, pseudonimisering, scheiding van datasets of verscherpte export- en verwijdermechanismen.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde gevoelige_gegevens = ja: gevoelige_gegevens is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Aanvullende datacontroles worden toegepast waar risico of gevoeligheid dat vereist.",
+        "uit": "eistekst",
+        "sterkte": "middel"
+      },
+      "soort": "scope",
+      "reden": "Er zitten geen bijzondere of geheime gegevens in. Deze extra controles, zoals pseudonimisering en het scheiden van datasets, zijn bedoeld voor gevoelige gegevens."
+    },
+    {
+      "id": "SVB-B-DS-07",
+      "titel": "AI-diensten: datagebruik contractueel en technisch beheerst",
+      "tekst": "Voor AI-diensten zijn datagebruik, no-training/no-retention, inferentielocatie, logging, modeltelemetrie, embeddings, fine-tuning, verwijderbaarheid en gebruik voor modelverbetering contractueel, technisch en bewijsbaar beheerst.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde ai = ja: ai is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor AI-diensten zijn datagebruik, no-training/no-retention, inferentielocatie [...] contractueel, technisch en bewijsbaar beheerst.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Er zit geen AI in deze dienst."
+    },
+    {
+      "id": "SVB-B-DS-08",
+      "titel": "Klantdata exclusief binnen EU — technisch verifieerbaar",
+      "tekst": "Alle klantdata, inclusief metadata en back-ups, verblijven exclusief binnen de EU; er zijn verifieerbare technische maatregelen die toegang van de provider tot onversleutelde klantdata cryptografisch onmogelijk maken.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §2 IV | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "EuroStack: \"Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd, met name in verzwaarde profielen.\"",
+        "uit": "bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Uw bestuur heeft voor deze aankoop geen extra autonomie gevraagd. Deze eis komt uit EuroStack, en de SVB gebruikt die bron alleen als het bestuur daar uitdrukkelijk om vraagt. Hij sluit bovendien veel aanbieders uit."
+    },
+    {
+      "id": "SVB-B-DS-09",
+      "titel": "Aanvullende contracteisen bij vitale diensten of bijzondere gegevens",
+      "tekst": "Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contractuele voorwaarden opgenomen rond onderaannemers, informatiebeveiliging en auditrechten.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 3.5 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is nee, kritiek_proces is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contractuele voorwaarden opgenomen rond onderaannemers, informatiebeveiliging en auditrechten.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Er zitten geen bijzondere gegevens in en het proces is niet kritiek."
+    },
+    {
+      "id": "SVB-B-OS-01",
+      "titel": "Risicoanalyse inclusief statelijke dreigingen",
+      "tekst": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen en is verwerkt in het beveiligingsplan.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.2.1",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja",
+        "voorwaarde gevoelige_gegevens = ja of kritiek_proces = ja: gevoelige_gegevens is nee, kritiek_proces is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen.",
+        "uit": "eistekst en bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "middel"
+      },
+      "soort": "scope",
+      "reden": "Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Een analyse van statelijke dreigingen komt uit de ABRO, die alleen geldt waar bijzondere belangen spelen."
+    },
+    {
+      "id": "SVB-B-OS-12",
+      "titel": "Volledige service delivery chain vanuit Europees grondgebied",
+      "tekst": "De volledige service delivery chain, inclusief datacenters, operational control plane en privileged personnel, is gelokaliseerd en wordt beheerd vanuit Europees grondgebied.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §2 III | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "EuroStack: \"Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd, met name in verzwaarde profielen.\"",
+        "uit": "bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis vraagt dat datacenters, beheer en personeel volledig in Europa zitten. Dat sluit veel aanbieders uit en past alleen bij een uitdrukkelijk bestuurlijk besluit."
+    },
+    {
+      "id": "SVB-B-OS-13",
+      "titel": "Operationele soevereiniteitseisen in inkoopcriteria",
+      "tekst": "Voor strategische inkoop worden operationele soevereiniteitseisen expliciet opgenomen als technische specificaties en/of gunningscriteria, zodat de mate van feitelijke operationele beheersing meeweegt in de selectie.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §2 / §5 step 2 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "EuroStack: \"Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd, met name in verzwaarde profielen.\"",
+        "uit": "bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis is bedoeld voor strategische inkoop."
+    },
+    {
+      "id": "SVB-B-OS-15",
+      "titel": "Dreigingsanalyse statelijke actoren expliciet betrokken",
+      "tekst": "De risicoanalyse betrekt expliciet het dreigingsbeeld van statelijke actoren en andere geavanceerde dreigingen, voor zover relevant voor de aard van de voorziening en de maatschappelijke impact bij verstoring.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "organisatiespecifiek",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Organisatie-specifieke aanscherping",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Organisatiespecifieke aanscherping: \"Alleen gebruiken waar de organisatie boven op externe bronlijnen extra eisen nodig acht.\"",
+        "uit": "bronlijn organisatiespecifiek (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Dit is een eigen aanscherping van de SVB bovenop de externe bronnen. Die gebruikt u alleen als uw organisatie zelf extra eisen wil."
+    },
+    {
+      "id": "SVB-B-OS-16",
+      "titel": "Forensische ondersteuning contractueel geregeld",
+      "tekst": "Bij incidenten, security-events en forensisch onderzoek is contractueel en operationeel geborgd welke loggegevens, ondersteuning en onderzoeksmogelijkheden beschikbaar zijn voor de opdrachtgever.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "organisatiespecifiek",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Organisatie-specifieke aanscherping",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Organisatiespecifieke aanscherping: \"Alleen gebruiken waar de organisatie boven op externe bronlijnen extra eisen nodig acht.\"",
+        "uit": "bronlijn organisatiespecifiek (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Dit is een eigen aanscherping van de SVB bovenop de externe bronnen. Die gebruikt u alleen als uw organisatie zelf extra eisen wil."
+    },
+    {
+      "id": "SVB-B-OS-21",
+      "titel": "Verstoringsscenario's vertaald naar herstel- en escalatieprocedures",
+      "tekst": "Voor kritieke of gevoelige voorzieningen zijn verstoringsscenario's vertaald naar uitvoerbare herstel-, escalatie- en communicatieprocedures; de werking daarvan wordt proportioneel aangetoond via bijvoorbeeld een tabletop, ketenoefening of beperkte technische hersteltest.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | crisisbestendigheid",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde kritiek_proces = ja of gevoelige_gegevens = ja: kritiek_proces is nee, gevoelige_gegevens is nee -> nee",
+        "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is nee, ketenkoppeling is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor kritieke of gevoelige voorzieningen zijn verstoringsscenario's vertaald naar uitvoerbare herstel-, escalatie- en communicatieprocedures.",
+        "uit": "eistekst en bronlijn Wwke/CER (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "middel"
+      },
+      "soort": "scope",
+      "reden": "Het proces is niet kritiek en de gegevens zijn niet bijzonder gevoelig."
+    },
+    {
+      "id": "SVB-B-TS-06",
+      "titel": "Concreet alternatief landingpad voor kritieke onderdelen",
+      "tekst": "Voor kritieke onderdelen bestaat een concreet alternatief landingpad of migratiespoor.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-3 versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde kritiek_proces = ja: kritiek_proces is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor kritieke onderdelen bestaat een concreet alternatief landingpad of migratiespoor.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Het proces is niet kritiek. Een tweede, uitgewerkte uitwijkroute is alleen voor kritieke onderdelen bedoeld."
+    },
+    {
+      "id": "SVB-B-TS-07",
+      "titel": "Open standaarden en open-source ter beperking lock-in",
+      "tekst": "Diensten worden gebouwd op open standaarden en overwegend open-source software om vendor lock-in te beperken, interoperabiliteit te borgen en operationele reversibility mogelijk te maken.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §2 II | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde extra_eisen_bestuur = ja: extra_eisen_bestuur is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "EuroStack: \"Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk extra autonomie wordt verlangd, met name in verzwaarde profielen.\"",
+        "uit": "bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis vraagt \"overwegend open-source software\"; als harde eis sluit dat veel aanbieders uit. Open standaarden blijven geborgd via SVB-A-TS-06."
+    },
+    {
+      "id": "SVB-B-TS-12",
+      "titel": "Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen",
+      "tekst": "Voor voorzieningen met verhoogde continuïteitsimpact is aantoonbaar gemaakt welke componenten, data, configuratie, documentatie en beheerinformatie nodig zijn om herstel, uitwijk of gecontroleerde doorstart binnen de vereiste continuïteitsdoelen mogelijk te maken.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | herstel/uitwijk/doorstart",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde kritiek_proces = ja: kritiek_proces is nee -> nee"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor voorzieningen met verhoogde continuïteitsimpact is aantoonbaar gemaakt welke componenten, data, configuratie, documentatie en beheerinformatie nodig zijn [...].",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "soort": "scope",
+      "reden": "Het proces is niet kritiek. Deze Wwke-eis is bedoeld voor voorzieningen met verhoogde continuïteitsimpact."
+    },
+    {
+      "id": "SVB-C-DS-01",
+      "titel": "Nederland als voorkeurslocatie voor kroonjuweel-data",
+      "tekst": "Voor Profiel C-componenten geldt Nederland als voorkeurslocatie voor data van de organisatie, inclusief metadata, telemetrie, logging-, beheer- en supportdata. Verwerking binnen de EER kan bestuurlijk acceptabel zijn wanneer aantoonbaar wordt voldaan aan eisen voor gegevenslocatie, toegang, beheer, logging, support, subverwerkers, sleutelbeheer, exit en toetsing en verantwoording. Afwijkingen buiten de EER vragen expliciete besluitvorming, mitigerende maatregelen en restrisicoacceptatie. Indien ABRO formeel van toepassing wordt verklaard, gelden de ABRO-eisen als contractuele ondergrens.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.1.4 | referentiepunt / mogelijke contractuele ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-02",
+      "titel": "Sleutelbeheer bij organisatie — BYOK/HYOK/HSM/dual control",
+      "tekst": "Voor Profiel C-componenten ligt de regie op sleutelbeheer bij de organisatie of bij een expliciet goedgekeurde derde partij met contractuele, technische en organisatorische waarborgen. De cloud- of hostingprovider is niet de enige sleutelhouder en mag niet zelfstandig kunnen beschikken over sleutelmateriaal, herstelmogelijkheden of kritieke decryptiebevoegdheden. Waar passend worden BYOK, HYOK, HSM, gescheiden sleutelbeheer, dual control, break-glass-procedures en periodieke sleutelbeheer-assurance toegepast.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.4.1 | referentiepunt / Profiel C",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-03",
+      "titel": "Cryptografie en cryptografische continuïteit verzwaard",
+      "tekst": "Voor kritieke gegevensverwerking worden cryptografiebeleid, sleutelbeheer en cryptografische continuïteit verzwaard ingericht; waar nodig zijn afspraken over reservecertificaten van een alternatieve leverancier onderdeel van BCM-gereedheid.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.24.01 / 8.24.04 / 8.24.05 | selectieve verzwaring",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-04",
+      "titel": "Bestuurlijke governance bij informatieverzoeken en eigendomswijzigingen",
+      "tekst": "Voor informatieverzoeken van overheidsinstanties, data-toegang en eigendomswijzigingen gelden aanvullende governance-eisen, inclusief escalatie, bestuurlijke betrokkenheid en waar passend contractuele verzet- en meldplichten.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "DigiD/change-of-control | aanvullend",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-05",
+      "titel": "Maximale regie op toegang en verwerking kroonjuwelen",
+      "tekst": "Voor de betreffende kroonjuwelen wordt maximale regie op toegang en verwerking verlangd; kritieke data, metadata en beheerinformatie worden zwaarder gescheiden of beperkt behandeld.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-06",
+      "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
+      "tekst": "Voor kritieke AI-toepassingen of AI-verwerking binnen Profiel C worden datagebruik, promptdata, embeddings, modeltelemetrie, inferentie, modelhosting, sleutelbeheer, logging, verwijderbaarheid en beheerketen maximaal of selectief gescheiden beheerst. Gebruik voor training, modelverbetering of niet-SVB-doeleinden is uitgesloten tenzij expliciet en bestuurlijk gemotiveerd afgeweken wordt.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-07",
+      "titel": "Sovereignty washing voorkomen — volledige datacontrole inclusief metadata",
+      "tekst": "Voor kroonjuwelen is louter EU-datalocatie onvoldoende; datacontrole inclusief metadata, back-ups en onversleutelde provider-toegang moet zodanig zijn ingericht dat 'sovereignty washing' en schijnbescherming worden voorkomen.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §1 / §2 IV | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-08",
+      "titel": "Verzwaarde contracteisen onderaannemers als harde voorwaarde",
+      "tekst": "Voor vitale diensten of diensten met bijzondere gegevens worden verzwaarde contracteisen rondom onderaannemers, informatiebeveiliging en auditrechten niet als nice-to-have maar als harde voorwaarde gehanteerd.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 3.5 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-DS-09",
+      "titel": "Cryptografische behendigheid voor trust anchors",
+      "tekst": "Voor trust anchors en kroonjuwelen is cryptografiebeleid uitgewerkt op zodanig niveau dat sleutel- en encryptiekeuzes snel en beheerst kunnen worden aangepast aan veranderende dreiging, kwetsbaarheden of normering.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "C",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | cryptografie en cryptografische behendigheid (Cbw art. 21 lid 3h; Cbb art. 13) | wettelijke ondergrens/maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-01",
+      "titel": "Public cloud Profiel C: aantoonbaar of alternatieve plaatsing",
+      "tekst": "Voor Profiel C-componenten wordt public cloud alleen passend geacht wanneer de vereiste mate van scheiding, operationele regie, toegangsbeheersing, logging, sleutelregie, exit-vermogen, continuïteit en beperking van externe afhankelijkheden aantoonbaar kan worden gerealiseerd. Waar dat niet aantoonbaar kan worden gemaakt, is alternatieve plaatsing nodig: gescheiden hosting, colocatie, managed private cloud, soevereine cloudvariant of hybride patroon.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.1.1 | referentiepunt / mogelijke contractuele ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-02",
+      "titel": "Beheer op afstand maximaal beperkt en volledig herleidbaar",
+      "tekst": "Beheer op afstand, onderhoud en toegang door leveranciers of toeleveranciers zijn maximaal beperkt, alleen procedureel toegestaan en volledig herleidbaar.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | samenstel van eisen",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-03",
+      "titel": "Leveranciers en afhankelijkheden volledig zichtbaar per te beschermen belang",
+      "tekst": "Leveranciers, onderaannemers en operationele afhankelijkheden zijn volledig zichtbaar; per betrokken partij is inzichtelijk tot welke te beschermen belangen toegang bestaat en welke eisen contractueel zijn doorgelegd.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | samenstel van eisen",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-04",
+      "titel": "Eigendom en zeggenschap meldplichtig bij wijzigingen",
+      "tekst": "Eigendom, zeggenschap, bestuursstructuur en voorgenomen wijzigingen daarin worden expliciet gemeld en beoordeeld; samenwerking met buitenlandse bedrijven of overheden is meldplichtig.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | samenstel van eisen",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-05",
+      "titel": "Speciale bevoegdheden kwartaalbeoordeling, externe toegang strikt tijdelijk",
+      "tekst": "Speciale bevoegdheden worden minimaal ieder kwartaal beoordeeld; externe leveranciers krijgen alleen strikt risicogestuurd, tijdelijk en voorwaardelijk netwerktoegang.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.02.01 / 8.05.01 | selectieve verzwaring",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-06",
+      "titel": "Wettelijke CSIRT-meldingen en CVD-procedure ingericht",
+      "tekst": "Voor kritieke voorzieningen omvat de incidentprocedure expliciet wettelijke CSIRT-meldingen, verwerking van meldingen in risicobehandeling en een ingerichte CVD-procedure (Coordinated Vulnerability Disclosure).",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.24.07 / 5.24.08 | selectieve verzwaring",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-07",
+      "titel": "Bestuurlijke besluitplicht bij change of control kritieke categorie",
+      "tekst": "Voor change of control, fusies, verkoop of significante wijzigingen in eigendom, zeggenschap of operationele afhankelijkheden geldt bestuurlijke besluitplicht. Daarbij wordt expliciet beoordeeld of aanvullende maatregelen volstaan of dat herplaatsing of exit nodig is.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "DigiD/change-of-control | aanvullend",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-08",
+      "titel": "Kritieke beheer- en supporttaken onder zwaardere organisatie/EU-regie",
+      "tekst": "Kritieke beheer- en supporttaken staan aantoonbaar onder zwaardere organisatie- of EU-regie en worden periodiek getoetst op uitvoerbaarheid bij verstoring.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-4 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-09",
+      "titel": "Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie",
+      "tekst": "Voor kritieke Profiel C-componenten staan security operations, logging, monitoring, kwetsbaarhedenbeheer, patching, incidentonderzoek, forensische toegang en compliancebewijs onder maximale of selectief gescheiden organisatie- of EU-regie. De de organisatie beschikt, of kan via een geaccepteerde partij beschikken, over zelfstandige toegang tot relevante logdata, detecties, auditsporen, kwetsbaarheidsinformatie en verantwoordingsinformatie.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-7 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-10",
+      "titel": "Jurisdiction & Governance als knock-outcriterium",
+      "tekst": "Jurisdiction & Governance wordt als knock-outcriterium toegepast: ultimate parent in EU/EEA/EFTA, juridisch gevestigd in Europa en vrij van decisive non-EU control; wie hier niet aan voldoet, valt uit de tender.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §2 I / §5 step 1 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-11",
+      "titel": "Vitale dienstverlening alleen onder strikte voorwaarden uitbesteed",
+      "tekst": "Vitale dienstverlening kan alleen onder voorwaarden worden uitbesteed; resultaatverantwoordelijkheid voor vitale diensten blijft binnen de overheid.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 2.1 / 2.2 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-12",
+      "titel": "Geschiktheidstest en risicoanalyse bij overname leverancier",
+      "tekst": "Bij beëindiging wordt continuïteit expliciet geborgd; bij overnames van gecontracteerde leveranciers volgt opnieuw een geschiktheidstest en risicoanalyse.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 6.1 / 6.2 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-13",
+      "titel": "Forensische toegang onafhankelijk van leveranciersmedewerking geborgd",
+      "tekst": "Voor kritieke voorzieningen is aantoonbaar geborgd dat incidentonderzoek, forensische analyse en toegang tot relevante logging niet uitsluitend afhankelijk zijn van de bereidheid of standaardprocessen van de leverancier.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "organisatiespecifiek",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Organisatie-specifieke aanscherping",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-14",
+      "titel": "Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming",
+      "tekst": "Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie voor kroonjuwelen en trust anchors leiden tot versnelde beoordeling, expliciete besluitvorming en aantoonbare aanpassing van maatregelen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | gerichte dreigingsinformatie en versnelde opvolging (Cbb art. 17) | wettelijke ondergrens/maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-15",
+      "titel": "Expliciete beoordeling leveranciers met onaanvaardbare risico's",
+      "tekst": "Voor kritieke componenten wordt expliciet beoordeeld of producten of diensten van specifieke leveranciers onaanvaardbare risico's meebrengen; waar nodig wordt toegewerkt naar vervanging, uitsluiting of een alternatief pad.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | leveranciers met nationale-veiligheidsrisico's (Cbb art. 18) | selectieve verzwaring",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-16",
+      "titel": "Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen",
+      "tekst": "Voor kroonjuwelen, vertrouwensvoorzieningen en voorzieningen met disproportionele maatschappelijke of continuïteitsimpact zijn scenario's uitgewerkt voor langdurige onbeschikbaarheid, sabotage, ketenuitval, verlies van beheercontrole, verstoring van identity/toegang, datatoegang of uitval van kritieke leveranciers.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | crisisbestendigheid",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-17",
+      "titel": "Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij",
+      "tekst": "Kritieke operationele afhankelijkheden in beheerketen, support, monitoring, logging, identity, privileged access en herstelprocessen mogen niet zonder expliciet besluit volledig samenvallen bij één onbeheersbare leverancier, jurisdictie, platform of beheerketen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | ketenafhankelijkheid",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-18",
+      "titel": "Crisisbestendige regie- en escalatieafspraken voor geselecteerde voorzieningen",
+      "tekst": "Voor geselecteerde voorzieningen zijn crisisbestendige regie- en escalatieafspraken ingericht, inclusief prioritaire ondersteuning, toegang tot configuratie- en herstelinformatie, bestuurlijke escalatie, noodwijzigingen, overdracht en melding waar dat juridisch of bestuurlijk vereist is.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | escalatie en melding",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-OS-19",
+      "titel": "Periodieke rapportage crisisbestendigheid Profiel C",
+      "tekst": "Voor Profiel C-voorzieningen wordt periodiek gerapporteerd over de actuele staat van crisisbestendigheid, openstaande afhankelijkheden, testresultaten, restrisico's, uitzonderingen en verbetermaatregelen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | aantoonbaarheid",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-01",
+      "titel": "Aantoonbare leveranciersondersteuning exit, architectuurtransparantie en toetsing",
+      "tekst": "Voor Profiel C-componenten levert de leverancier aantoonbare ondersteuning voor exit, compliance-onderzoeken, architectuurtransparantie en toetsing van relevante wijzigingen. De de organisatie beschikt over actuele en toetsbare informatie over architectuur, beheerketen, locaties, subverwerkers, kritieke systeemcomponenten, control-plane-afhankelijkheden, logging, sleutelbeheer, continuïteitsvoorzieningen en exit-afhankelijkheden. Wijzigingen worden vooraf beoordeeld op soevereiniteitsimpact en restrisico.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "ABRO | 5.5.3 / 5.3.1 / 5.5.1 | referentiepunt / Profiel C",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-02",
+      "titel": "Exit kroonjuwelen verbonden met hersteldoelen en getoetst herstelvermogen",
+      "tekst": "Voor kroonjuwelen is exit niet alleen contractueel benoemd, maar verbonden met expliciete hersteldoelen, gescheiden back-upopslag en periodiek getoetst herstelvermogen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.20.06 / 8.13.02 t/m 8.13.04 | selectieve verzwaring",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-03",
+      "titel": "Portabiliteit-by-design; leveranciersafhankelijkheden op expliciet besluit",
+      "tekst": "Portabiliteit-by-design is uitgangspunt voor de betreffende component; leveranciersspecifieke afhankelijkheden zijn alleen toegestaan op basis van expliciet besluit.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-04",
+      "titel": "Aantoonbaar alternatief landingpad, second source of gescheiden voorziening",
+      "tekst": "Er bestaat een aantoonbaar alternatief landingpad, second source, fallback of gescheiden/hybride voorziening waar dat nodig is om handelingsvermogen bij verstoring te borgen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-4 maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-05",
+      "titel": "Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen",
+      "tekst": "Voor kritieke digitale voorzieningen wordt een 'sovereign prison' niet geaccepteerd: EU-opslag op gesloten, propriëtaire buitenlandse kerntechnologie zonder reversibility is expliciet een onwenselijk risicopatroon.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §1 / §2 II | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-06",
+      "titel": "Minimumniveaus soevereiniteit als technische specificaties in aanbesteding",
+      "tekst": "Voor strategische aanbestedingen worden minimumniveaus voor technische, operationele en data-soevereiniteit rechtstreeks in de uitvraag gezet als technische specificaties en scoringscriteria.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EuroStack | Buy European Framework §5 step 2 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-07",
+      "titel": "Exit-plannen periodiek getest",
+      "tekst": "Exit-plannen worden periodiek getest; bevindingen leiden tot een bijgewerkte versie van het exit-plan.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 6.3 | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-08",
+      "titel": "Dubbele dijkbewaking bij overdracht dienstverlening",
+      "tekst": "Bij overdracht van dienstverlening wordt 'dubbele dijkbewaking' geborgd, zodat kennis en kundigheid niet direct wegvallen na decharge van de latende partij.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | fase 6, activiteit 2 / dubbele dijkbewaking | maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-09",
+      "titel": "Aanvullende organisatie-eisen bij hoge bestuurlijke impactanalyse",
+      "tekst": "Waar de bestuurlijke impactanalyse daartoe aanleiding geeft, kunnen binnen Profiel C aanvullende organisatie-specifieke eisen worden gesteld, zoals zwaardere logische of fysieke scheiding, separate vertrouwensvoorzieningen, een nationaal alternatief pad of aanvullende crisisdoordraai-eisen. Deze aanscherpingen zijn het gevolg van expliciete bestuurlijke keuzes en vormen geen 'SEAL-5', maar extra SVB-eisen binnen het maximale profiel.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "organisatiespecifiek",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Organisatie-specifieke aanscherping",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-10",
+      "titel": "Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht",
+      "tekst": "Voor trust anchors en kroonjuwelen zijn noodvoorzieningen, crisiscommunicatie en herstelvoorzieningen expliciet ingericht voor doordraai bij verstoring van primaire beheer- of leverancierskanalen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | continuïteit, noodvoorzieningen en crisiscommunicatie (Cbw art. 21 lid 3c en j; Cbb art. 9) | wettelijke ondergrens/maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-11",
+      "titel": "Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord",
+      "tekst": "Kritieke beheerrollen, privileged access en noodtoegang zijn expliciet aangewezen, zoveel mogelijk gescheiden en zwaarder gemonitord; waar volledige scheiding niet mogelijk is, wordt dit onderbouwd en voorzien van compenserende maatregelen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | scheiding van kritieke rollen en toegangen (Cbw art. 21 lid 3i en j; Cbb art. 6, 14 en 15) | wettelijke ondergrens/maximaal",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-12",
+      "titel": "Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten",
+      "tekst": "Voor kritieke componenten volstaat een papieren exitplan niet; er is een aantoonbaar uitvoerbaar uitwijk-, doorstart- of alternatief handelingspad waarmee de de organisatie de dienstverlening kan herstellen, tijdelijk gecontroleerd kan voortzetten of naar een alternatief kan overbrengen wanneer de reguliere keten niet beschikbaar is.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | herstel/uitwijk/doorstart",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    },
+    {
+      "id": "SVB-C-TS-13",
+      "titel": "Hersteldata kroonjuwelen niet volledig afhankelijk van één leverancier",
+      "tekst": "Voor kroonjuwelen en vertrouwensvoorzieningen zijn hersteldata, configuratie, documentatie, exportmogelijkheden, sleutelmaterialen en beheerinformatie zodanig geborgd dat herstel of doorstart niet volledig afhankelijk is van de beschikbaarheid of medewerking van één kritieke leverancier of beheerketen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "C",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | herstel/uitwijk/doorstart",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort niet bij SEAL-3"
+      ],
+      "soort": "niveau",
+      "reden": "Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-3."
+    }
+  ],
+  "controleren": [],
+  "actielijst": [
+    {
+      "id": "SVB-A-DS-04",
+      "titel": "Inzicht in verwerkte gegevenscategorieën",
+      "tekst": "Er is inzicht in welke gegevenscategorieën worden verwerkt, inclusief metadata, logging en beheerinformatie voor zover die gevoeligheden blootleggen.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-3 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst. Verwerkingsregister en DPIA zijn eigen werk."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-DS-07",
+      "titel": "BIA en PIA als onderdeel risicoanalyse",
+      "tekst": "Een BIA en PIA maken structureel deel uit van de voorafgaande risicoanalyse bij behoeftestelling; de behoeftefase levert daarnaast expliciet BIA, PIA en IB-scan op.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | randvoorwaarde 1.3 / resultaten fase 1 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: BIA en PIA \"maken structureel deel uit van de voorafgaande risicoanalyse\", dus altijd."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-DS-08",
+      "titel": "Monitoring opslag overheidsdata door externe leveranciers",
+      "tekst": "Opslag en verwerking van overheidsdata door externe leveranciers worden gemonitord en periodiek geëvalueerd.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | randvoorwaarde 5.2 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Opslag en verwerking van overheidsdata door externe leveranciers worden gemonitord en periodiek geëvalueerd.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-DS-09",
+      "titel": "Risicoanalyse, classificatie en cryptografie vastgesteld",
+      "tekst": "Op basis van een schriftelijk vastgelegde risicoanalyse zijn beveiligingseisen voor gegevensverwerking, classificatie van assets en inzet van cryptografie vastgesteld en aantoonbaar toegepast.",
+      "type": "eis",
+      "dimensie": "data",
+      "profiel_svb": "A",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | Risicoanalyse, classificatie en cryptografie (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "wettelijke eis: valt nooit weg door de scope"
+      ],
+      "scope_beoordeeld": true,
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-OS-07",
+      "titel": "Sourcing-leveringsvorm sluit aan op regieorganisatie",
+      "tekst": "De gekozen sourcing-leveringsvorm sluit aan op de regieorganisatie van de organisatie; overheidsbrede ketenverantwoordelijkheid wordt altijd meegenomen in sourcingbeslissingen.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 2.4 / 2.5 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: De tekst zegt \"altijd\"."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-OS-08",
+      "titel": "Financiële status leveranciers periodiek gecontroleerd",
+      "tekst": "Financiële status en digitale soevereiniteit van gecontracteerde leveranciers worden periodiek gecontroleerd en geëvalueerd.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 5.1 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Elk contract heeft een leverancier."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-OS-10",
+      "titel": "Dreigingsinformatie beoordeeld en gedocumenteerd",
+      "tekst": "Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie worden beoordeeld; uitkomsten en eventuele aanpassingen van maatregelen worden schriftelijk vastgelegd.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "A",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | Dreigingsinformatie en beveiligingsadviezen (Cbb art. 17) | wettelijke ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "wettelijke eis: valt nooit weg door de scope"
+      ],
+      "scope_beoordeeld": true,
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-TS-03",
+      "titel": "Kritieke koppelingen en platformafhankelijkheden in kaart",
+      "tekst": "Er is een expliciet overzicht van kritieke koppelingen, platformafhankelijkheden en benodigde skills.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-TS-04",
+      "titel": "Minimaal exitplan aanwezig",
+      "tekst": "Een exitplan voor geplande beëindiging bestaat en is minimaal uitgewerkt.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Het eigen exitplan; de leverancier levert input via SVB-A-TS-01."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-TS-05",
+      "titel": "Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt",
+      "tekst": "Onnodige leveranciersspecifieke afhankelijkheden worden in ontwerp en selectie zichtbaar gemaakt, ook als zij in dit profiel nog niet zwaar worden beperkt.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "EU | SOV-6 | SEAL-2 basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "geen scopevoorwaarde: Geen kenmerk in de tekst."
+      ],
+      "scope_beoordeeld": true,
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-TS-07",
+      "titel": "Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding",
+      "tekst": "Uitbesteding vindt alleen plaats als er een formeel exit-plan, uitwijkmogelijkheden en risicoanalyses zijn ontwikkeld; beschikbaarheid en continuïteit worden tijdens implementatie geborgd.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 | basis",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "voorwaarde leverancier_beheert_dienst = ja: leverancier_beheert_dienst is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Uitbesteding vindt alleen plaats als er een formeel exit-plan, uitwijkmogelijkheden en risicoanalyses zijn ontwikkeld.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-A-TS-08",
+      "titel": "Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld",
+      "tekst": "Bedrijfscontinuïteitsbeleid, back-up- en herstelafspraken zijn vastgesteld, schriftelijk vastgelegd en aantoonbaar toegepast.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "A",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | Bedrijfscontinuïteit en crisisbeheer (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel A)",
+        "wettelijke eis: valt nooit weg door de scope"
+      ],
+      "scope_beoordeeld": true,
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-06",
+      "titel": "Jaarlijkse leveranciersbeoordeling op IB-eisen",
+      "tekst": "De proceseigenaar beoordeelt jaarlijks of leveranciers aan de informatiebeveiligingseisen voldoen, stelt risico's vast, laat mitigerende maatregelen nemen en houdt een actueel register van leveranciers en contracten bij.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.22.01 / 5.22.02 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-07",
+      "titel": "Netwerktoegang externe leveranciers risicogestuurd en tijdelijk",
+      "tekst": "Netwerktoegang voor externe leveranciers is uitsluitend toegestaan na voorafgaande risicoafweging, onder expliciete voorwaarden en voor een afgebakende duur, met registratie van toegekende rechten.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 8.05.01 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-14",
+      "titel": "Leveranciersconcentratie en financiële gezondheid bewaakt",
+      "tekst": "Leveranciersconcentratie, financiële gezondheid van leveranciers en passende herbeoordeling bij onvoorziene of aanzienlijke veranderingen bij de dienstverlener maken expliciet deel uit van het beheersregime.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 3.3 / 5.3 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-17",
+      "titel": "Toeleveranciersbeveiliging aantoonbaar beoordeeld",
+      "tekst": "Voor rechtstreekse leveranciers en dienstverleners is aantoonbaar beoordeeld hoe afhankelijkheden, toegang, kwetsbaarheden en contractuele mitigerende maatregelen doorwerken op de beveiliging van de workload.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw/Cbb | beveiliging van de toeleveringsketen (Cbw art. 21 lid 3d; Cbb art. 10) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-19",
+      "titel": "Doeltreffendheid maatregelen periodiek geëvalueerd",
+      "tekst": "De doeltreffendheid van getroffen maatregelen wordt periodiek geëvalueerd en waar nodig aangepast op basis van risico's, incidenten en praktijkervaring.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "wettelijk",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Cbw | evaluatie van effectiviteit (Cbb art. 19) | wettelijke ondergrens/versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+        "wettelijke eis: valt nooit weg door de scope"
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "wettelijk": "Deze eis komt uit de Cyberbeveiligingswet (Cbw/Cbb). Valt uw organisatie onder die wet, dan is dit de wettelijke ondergrens. Weet u dat niet zeker, laat hem dan staan.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-OS-20",
+      "titel": "Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen",
+      "tekst": "Voor voorzieningen met verhoogde continuïteitsimpact, burgerimpact of ketenafhankelijkheid wordt expliciet beoordeeld welke ernstige verstoringen de dienstverlening materieel kunnen raken; daarbij worden in ieder geval leveranciersketen, beheerketen, connectiviteit, identity/toegang, data-uitwisseling en herstelafhankelijkheden betrokken.",
+      "type": "eis",
+      "dimensie": "operationeel",
+      "profiel_svb": "B",
+      "status": "anticiperend",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Wwke/CER | risicobeoordeling",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde kritiek_proces = ja of ketenkoppeling = ja: kritiek_proces is nee, ketenkoppeling is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Voor voorzieningen met verhoogde continuïteitsimpact, burgerimpact of ketenafhankelijkheid wordt expliciet beoordeeld welke ernstige verstoringen de dienstverlening materieel kunnen raken.",
+        "uit": "eistekst",
+        "sterkte": "sterk"
+      },
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-TS-03",
+      "titel": "CSP-beleid voor clouddienstenselectie en -beëindiging",
+      "tekst": "Er is specifiek CSP-beleid (Cloud Service Providers) voor inventariseren, classificeren, selecteren, beoordelen, managen én beëindigen van cloud-dienstverlening; het beleid wordt minimaal eens per drie jaar herzien en herbeoordeling is verplicht bij belangrijke leverancierswijzigingen.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "baseline",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "BIO2 | 5.23.01 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "voorwaarde cloud = ja: cloud is ja -> ja"
+      ],
+      "scope_beoordeeld": true,
+      "grond": {
+        "citaat": "Er is specifiek CSP-beleid (Cloud Service Providers).",
+        "uit": "eistekst",
+        "sterkte": "middel"
+      },
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-TS-05",
+      "titel": "Aanvullende governance bij change of control",
+      "tekst": "In contractering en governance worden aanvullende maatregelen overwogen of toegepast rond change of control, significante wijzigingen in eigendom of zeggenschap en de gevolgen daarvan voor vertrouwelijkheid, veiligheid en AVG-naleving.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "DigiD/change-of-control | aanvullend",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    },
+    {
+      "id": "SVB-B-TS-08",
+      "titel": "Modulaire sourcing en multi-leverancier-aanpak",
+      "tekst": "Sourcing wordt waar mogelijk modulair toegepast en gericht op een multi-leverancier/multi-technologie-aanpak, zodat afhankelijkheden worden gespreid en leveringsvormen per kavel kunnen wijzigen zonder grote impact.",
+      "type": "eis",
+      "dimensie": "technologisch",
+      "profiel_svb": "B",
+      "status": "referentie",
+      "bron": {
+        "id": "svb-maatregelenbibliotheek",
+        "naam": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
+        "label": "Rijksbrede Handreiking IT-sourcing | 2.9 / 2.13 | versterkt",
+        "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+        "concept": true
+      },
+      "spoor": [
+        "hoort bij SEAL-3 (profiel B)",
+        "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3."
+      ],
+      "scope_beoordeeld": false,
+      "opmerking": "Nog niet op scope beoordeeld; staat erin op grond van SEAL-3.",
+      "doelgroep": "opdrachtgever",
+      "reden": "Dit regelt de opdrachtgever zelf; het hoort niet als eis in het bestek."
+    }
+  ],
+  "tellers": {
+    "eisen": 38,
+    "weggelaten": 55,
+    "controleren": 0,
+    "actielijst": 21,
+    "bibliotheek": 114,
+    "bibliotheek_svb": 113,
+    "extra_eisen": 1,
+    "weggelaten_niveau": 41,
+    "weggelaten_scope": 14
+  },
+  "voorstellen": [],
+  "meta": {
+    "voorbeeld": false,
+    "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",
+    "regels": "submissions/JSHICT/regels/",
+    "gegenereerd_op": "met uitkomsten/maak.py, zonder datum zodat hetzelfde draaien hetzelfde oplevert",
+    "let_op": "Advies, geen juridische conclusie. De SVB-maatregelen zijn concept."
+  }
+}
