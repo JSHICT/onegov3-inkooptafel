@@ -2646,8 +2646,8 @@
       ],
       "scope_beoordeeld": true,
       "grond": {
-        "citaat": "De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling krachtens het Unierecht of het lidstatelijke recht die de verwerker ten aanzien van de verwerkingsverantwoordelijke bindt.",
-        "uit": "AVG artikel 28 lid 3. NIET GECONTROLEERD: EUR-Lex (CELEX 32016R0679) gaf op 9 december geen tekst terug aan een automatische aanvraag. Een mens moet dit citaat letterlijk naast de Nederlandse tekst leggen.",
+        "citaat": "De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling krachtens het Unierecht of het lidstatelijke recht die de verwerker ten aanzien van de verwerkingsverantwoordelijke bindt, en waarin het onderwerp en de duur van de verwerking, de aard en het doel van de verwerking, het soort persoonsgegevens en de categorieën van betrokkenen, en de rechten en verplichtingen van de verwerkingsverantwoordelijke worden omschreven.",
+        "uit": "AVG artikel 28 lid 3, eerste zin. Gecontroleerd op 9 december 2026 tegen privacy-regulation.eu/nl/28.htm (een tweede bron); EUR-Lex (CELEX 32016R0679) was niet bereikbaar voor een automatische controle.",
         "sterkte": "sterk"
       },
       "soort": "scope",

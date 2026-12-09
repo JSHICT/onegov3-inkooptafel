@@ -16,13 +16,16 @@ dezelfde `export.js` als achter de knop Exporteren hieronder.
 
 De server gebruikt alleen de standaardbibliotheek van Python (plus PyYAML en jsonschema, die de
 motor al nodig heeft). Hij luistert alleen op 127.0.0.1; niets is van buiten deze computer
-bereikbaar en er gaat niets naar internet.
+bereikbaar. Er gaat alleen iets naar internet als u om een uitleg vraagt en er een
+GREENPT-sleutel is ingesteld (zie hieronder, het paarse blok).
 
 | Adres | Wat |
 |---|---|
 | `POST /api/uitkomst` | Invoer als JSON (zie hieronder) → de uitkomst van de motor. Foute invoer geeft 400 met een Nederlandse zin in `fout` |
 | `GET /api/testaankopen` | De acht testaankopen uit `cases/` (naam, titel, bestand) |
 | `GET /api/testaankopen/<naam>` | De invoer van die testaankoop |
+| `GET /api/uitleg` | Wat er naar GreenPT gaat, en of het nepmodel aan staat |
+| `POST /api/uitleg` | Een uitkomst → de uitleg in gewone taal, of een melding (geen sleutel, controle mislukt). Verandert de uitkomst niet |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
 
 **Invoer van `POST /api/uitkomst`**: één JSON-object, dezelfde vorm als een bestand in `cases/`
@@ -58,94 +61,43 @@ Alle velden mogen ontbreken: wat niet beantwoord is, telt als onbekend en komt i
 Adressen voor controle: `?case=ggd-forensisch`, `?open=controleren`,
 `?weergave=vergelijk&a=bag-purmerend-seal3&b=ggd-forensisch`, `?export=md`.
 
-*Wat hieronder staat, beschrijft de eerste versie met voorbeelddata. Het geldt nog voor de
-voorbeeldbestanden in `voorbeeld/`.*
+## De uitleg in gewone taal (het paarse blok)
 
-## Alleen de voorbeeldbestanden bekijken
+Onder de eisenset staat het blok *Uitleg in gewone taal, via GreenPT*. Na een klik op de knop
+gaat een beperkte samenvatting van de uitkomst naar GreenPT (`POST /api/uitleg`); het blok zegt
+vooraf wat er wel en niet wordt verstuurd. Het model legt alleen uit: de eisenset komt uit de
+regels en verandert niet door de uitleg. Gewone code controleert het antwoord; klopt het niet,
+dan verschijnt de reden in plaats van de uitleg.
 
-```bash
-cd submissions/JSHICT/app
-python -m http.server 8000
-```
+- **Zonder sleutel** wordt er niets verstuurd en zegt het blok dat er geen GreenPT-sleutel is.
+- **Met `INKOOPTAFEL_NEPMODEL=1`** komt de uitleg uit vaste zinnen, en het blok zegt duidelijk
+  dat het een nepmodel is.
 
-Open daarna <http://localhost:8000/static/>. Niet rechtstreeks het HTML-bestand openen: het
-scherm haalt de data op met `fetch`, en dat werkt alleen via een server.
+Hoe de sleutel wordt gelezen en wat er gelogd wordt: zie de hoofd-README, sectie *GreenPT*.
 
 ## Wat hier staat
 
 | Pad | Wat |
 |---|---|
-| `static/index.html` | De pagina |
-| `static/stijl.css` | De vormgeving: oker = jij vult in, blauw = regel bepaalt, paars = model stelt voor. Onderaan het printblok |
-| `static/app.js` | Bouwt de vragen, laadt een voorbeeldbestand, toont het, en vergelijkt twee uitkomsten |
+| `server.py` | De lokale server: het scherm en de API hierboven |
+| `static/index.html`, `static/app.js`, `static/stijl.css` | Het scherm |
+| `static/variant-a.html`, `static/variant-b.html`, `static/variant.js`, `static/variant.css`, `static/thema-nlds.css` | Dezelfde tool in twee andere indelingen, in de stijl van NL Design System (onderaan het scherm gelinkt) |
+| `static/gedeeld.js` | Code die het scherm en de twee indelingen delen |
 | `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node; `uitkomsten/maak.py` gebruikt hem voor de acht documenten in `../uitkomsten/` |
-| `voorbeeld/uitkomst-klein.json` | Voorbeeld 1: roosterpakket, gemeente Purmerend, SEAL-3 |
-| `voorbeeld/uitkomst-gevoelig.json` | Voorbeeld 2: forensische applicatie, GGD, SEAL-4 |
+| `voorbeeld/uitkomst-klein.json`, `voorbeeld/uitkomst-gevoelig.json` | Twee vaste voorbeeldbestanden, alleen voor als de server niet draait (met de strook 'Voorbeelddata') |
 | `voorbeeld/maak-voorbeelden.py` | Maakt die twee bestanden uit `data/svb-maatregelen.yaml` |
+| `vendor/` | NL Design System-CSS onder EUPL-1.2, ongewijzigd; zie `vendor/HERKOMST.md` |
 
-Geen bouwstap, geen framework, geen CDN. Lettertypen worden lokaal gezocht (Fraunces, Inter,
-JetBrains Mono) en vallen anders terug op systeemletters; er gaat niets naar internet.
-
-## Wat je ermee kunt
-
-- **De eisenset lezen.** De lijst 'Van toepassing' staat per dimensie (Data, Operationeel,
-  Technologisch) in een inklapbaar blok met een teller, en per blok de regel hoeveel eisen naar
-  het bestek gaan en hoeveel naar de actielijst. Daaronder Weggelaten, Controleren en
-  'Wat u zelf regelt', elk met de reden per eis.
-- **Twee inkopen vergelijken.** Knop *Vergelijk met…*. Bovenaan de tellers van allebei,
-  daaronder alleen de verschillen: wat links wel en rechts niet staat, en omgekeerd, met de
-  reden die in het andere bestand staat.
-- **Exporteren.** Knop *Exporteren*: een Markdown-bestand downloaden, of de printversie
-  (Ctrl+P) voor een pdf. De printversie laat de knoppen, de vragenkolom en het paarse blok weg
-  en klapt alles open.
-
-## Wat het scherm wel en niet doet
-
-Het **rekent niets uit**. Het toont een voorbeeldbestand, en de knop bovenin wisselt tussen de
-twee voorbeelden. Ook het vergelijkscherm rekent niets: het zet twee lijsten met eis-ID's naast
-elkaar en toont de redenen die al in de bestanden staan.
-
-De eis-ID's, titels, teksten en bronlabels komen echt uit `data/svb-maatregelen.yaml`. De
-vragen komen uit `data/toets.yaml` en de vijf scopevlaggen uit
-`tooling/examples/scope-example.yaml`.
-
-Wat nog **voorlopig** is, en daarom ook in `meta.waarschuwing` van beide JSON-bestanden staat:
-
-- welke scopevlag welke eis raakt (plaatshouders in `voorbeeld/maak-voorbeelden.py`;
-  de echte regels staan in `submissions/JSHICT/regels`);
-- welke eisen de opdrachtgever zelf regelt (de actielijst), want dat staat niet in de bibliotheek.
-
-Het paarse blok is een nepvoorbeeld. `Overnemen` en `Aanpassen` doen niets behalve een melding
-tonen. Er wordt geen taalmodel aangeroepen en er staat geen sleutel in deze map.
-
-## Handige adressen
-
-| Adres | Wat het doet |
-|---|---|
-| `?voorbeeld=gevoelig` | Opent meteen het tweede voorbeeld |
-| `?open=weggelaten` | Klapt die lijst meteen uit (ook `controleren`, `actielijst`) |
-| `?weergave=vergelijk` | Opent het vergelijkscherm |
-| `?export=md` | Zet de Markdown-uitvoer zichtbaar in de pagina, om te controleren |
-
-## De voorbeelden opnieuw maken
-
-```bash
-cd submissions/JSHICT/app/voorbeeld
-python maak-voorbeelden.py
-```
-
-Vereist PyYAML (zit in de omgeving van `tooling/`).
+Geen bouwstap, geen framework, geen CDN. Lettertypen worden lokaal gezocht en vallen anders
+terug op systeemletters.
 
 ## De export buiten de browser controleren
+
+Vanuit `submissions/JSHICT/app`:
 
 ```bash
 node -e "const a=require('./static/export.js');const d=require('./voorbeeld/uitkomst-klein.json');process.stdout.write(a.maakMarkdown(d))"
 ```
 
-Dezelfde functie als achter de knop, zodat je de tekst kunt nakijken zonder te downloaden.
-
-## De motor is aangesloten
-
-Zie bovenaan. `SCOPEVLAGGEN` is uit `static/app.js` verdwenen: die vragen komen nu uit de
-motor. `VRAGEN_TOETS` bevat alleen nog de toetsvragen die het scherm toont; andere antwoorden
-uit een testaankoop (B1, I1 en dergelijke) gaan ongewijzigd mee naar de motor.
+Dezelfde functie als achter de knop *Exporteren*, zodat je de tekst kunt nakijken zonder te
+downloaden.

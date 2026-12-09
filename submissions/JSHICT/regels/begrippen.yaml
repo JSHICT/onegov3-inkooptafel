@@ -219,7 +219,7 @@ toetsredenen:
       classificatietoets is nog onbekend. Laat dit uitzoeken.
     onvolledig: >-
       Hoe vertrouwelijk de gegevens zijn, is nog niet bekend: niet alle vragen zijn beantwoord,
-      of de openbaarheid is niet gecontroleerd. Laat dit uitzoeken.
+      of nog niet is nagegaan of de gegevens openbaar mogen. Laat dit uitzoeken.
   # Bij een vraag die de motor zelf invult (kritiek_proces), in scope_herkomst.
   # {zin} is de zin over proceskritikaliteit hierboven.
   afgeleid: 'Niet gevraagd, maar afgeleid uit de classificatietoets. {zin}'

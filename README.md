@@ -135,7 +135,7 @@ then says clearly that the explanation comes from a fake model.
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
-| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
+| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
 | 205 tests (145 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
@@ -152,8 +152,9 @@ then says clearly that the explanation comes from a fake model.
   continuïteitseisen"; the SVB gives no number. Written out with its quote in
   [`niveau.yaml`](submissions/JSHICT/regels/niveau.yaml).
 - The quote of AVG article 28(3) in [`extra-eisen.yaml`](submissions/JSHICT/regels/extra-eisen.yaml)
-  has not been checked against the Dutch text on EUR-Lex (the site gave no text to an automated
-  request). The file says so; a person must check it.
+  (the full first sentence) was checked word for word on 9 December 2026 against a second source,
+  [privacy-regulation.eu/nl/28.htm](https://www.privacy-regulation.eu/nl/28.htm). EUR-Lex itself
+  (CELEX 32016R0679) gave no text to an automated request, so it was not checked there.
 - The GGD case ([`cases/ggd-forensisch.yaml`](submissions/JSHICT/cases/ggd-forensisch.yaml)) is
   short. What it does not say is set to "don't know" (cloud, process criticality) and some
   answers are assumptions (no AI, no chain links, no board decision), marked per line in the file.
