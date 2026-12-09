@@ -17,6 +17,15 @@ Wat de classificatietoets over uw aankoop zegt:
 
 Bij beschikbaarheid en integriteit telt de hoogste score van alle vragen; er wordt niet opgeteld of gemiddeld. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
 
+## DACC-indicatie (eigen voorstel, informatief)
+
+- K (kritikaliteit van het proces): K4: Kritiek proces. Valt het uit, dan zijn de gevolgen ernstig en is er geen goede noodoplossing. (toets: kritiek)
+- D (classificatie van de gegevens): D3: Vertrouwelijke informatie met bijzondere persoonsgegevens, zoals medische of strafrechtelijke gegevens. (toets: vertrouwelijk)
+- Indicatie: K4 en D3 geven SEAL-4. Het niveau uit de regels is SEAL-3.
+- Verschil: De DACC-indicatie (eigen voorstel) komt uit op SEAL-4; de regels uit de SVB-profielen op SEAL-3. U kunt zelf een hoger niveau kiezen, met een reden.
+
+Dit is een eigen voorstel, niet afgestemd met het DACC. Het team heeft de klassen en de tabel zelf bedacht, omdat de definities van het DACC niet beschikbaar zijn. De indicatie beslist niets: het niveau komt uit de SVB-profielen.
+
 ## Samenvatting
 
 | | Aantal |

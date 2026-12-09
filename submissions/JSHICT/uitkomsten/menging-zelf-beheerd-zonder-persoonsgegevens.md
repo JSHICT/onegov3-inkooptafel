@@ -16,6 +16,15 @@ Wat de classificatietoets over uw aankoop zegt:
 
 Bij beschikbaarheid en integriteit telt de hoogste score van alle vragen; er wordt niet opgeteld of gemiddeld. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
 
+## DACC-indicatie (eigen voorstel, informatief)
+
+- K (kritikaliteit van het proces): K1: Ondersteunend proces dat een tijdje stil mag liggen. (toets: ondersteunend, beschikbaarheid 2)
+- D (classificatie van de gegevens): D1: Openbare informatie. Die mag iedereen zien. (toets: openbaar)
+- Indicatie: K1 en D1 geven SEAL-1. Het niveau uit de regels is SEAL-2.
+- Verschil: De DACC-indicatie (eigen voorstel) komt uit op SEAL-1; de regels uit de SVB-profielen op SEAL-2. De tool houdt SEAL-2 aan. Een lager niveau kiezen mag, met een reden, maar dan waarschuwt de tool.
+
+Dit is een eigen voorstel, niet afgestemd met het DACC. Het team heeft de klassen en de tabel zelf bedacht, omdat de definities van het DACC niet beschikbaar zijn. De indicatie beslist niets: het niveau komt uit de SVB-profielen.
+
 ## Samenvatting
 
 | | Aantal |

@@ -1332,3 +1332,45 @@ p.stap-herkomst { margin: 2px 0 0; }
 /* Een eis met een merkje erachter blijft binnen de lijst: de titel krimpt, het merkje niet. */
 .eisen > li { min-width: 0; max-width: 100%; }
 .eisen .eis-rij { max-width: 100%; }
+
+/* ---------- de DACC-indicatie: eigen voorstel, informatief ---------- */
+
+/* Klein en in de gewone tekstkleur: het mag niet ogen als het echte niveau. Geen eigen kleur. */
+.dacc-regel {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--inkt);
+}
+.dacc-regel .utrecht-link-button { font-size: 0.85rem; min-height: 24px; }
+.variant-c .dacc-merk {
+  background: transparent;
+  color: var(--inkt);
+  border: 1px solid var(--rand-veld);
+  font-size: 0.75rem;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+@media (min-width: 981px) and (min-height: 600px) {
+  .dacc-regel { white-space: nowrap; }
+}
+.dacc-uitleg { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rand); font-size: 0.95rem; }
+.dacc-uitleg h3 { margin: 0 0 6px; font-size: 1rem; }
+.dacc-uitleg p { margin: 0 0 6px; }
+.dacc-uitleg ul { margin: 0 0 6px; padding-left: 20px; }
+.dacc-uitleg li { margin-bottom: 4px; }
+.dacc-uitleg:focus { outline: none; }
+
+/* De DACC-regel mag geen eis in de lijst kosten: op het vaste scherm is hij laag, en op een
+   laag scherm (laptop) staat het resultaatblok iets compacter. Gemeten op 1280x720 en 1440x900. */
+@media (min-width: 981px) and (min-height: 600px) {
+  .dacc-regel { margin-top: 2px; line-height: 20px; height: 20px; }
+  .dacc-regel .utrecht-link-button { min-height: 20px; line-height: 20px; }
+  .dacc-merk { line-height: 16px; }
+}
+@media (min-width: 981px) and (min-height: 600px) {
+  .resultaat-kop { padding-top: 6px; padding-bottom: 6px; }
+  .getallen { margin-top: 4px; }
+  .voortgang { margin-top: 6px; }
+  .eigen-niveau { margin-top: 3px; }
+}

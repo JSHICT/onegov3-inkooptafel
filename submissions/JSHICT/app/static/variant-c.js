@@ -420,6 +420,77 @@ function verschilMet(oud, nieuw) {
     voluit: voluit.length ? voluit.join(', ') + '.' : '', licht };
 }
 
+/* De DACC-indicatie is een EIGEN VOORSTEL van het team (kritikaliteit K maal dataclassificatie D,
+ * naar een SEAL-niveau). Het beslist niets: het niveau komt uit de SVB-profielen. Daarom staat
+ * het er klein en in de gewone tekstkleur bij, altijd met het label 'eigen voorstel'. */
+function daccLabel(d) {
+  // De korte vorm van de status ('eigen voorstel, niet afgestemd met het DACC').
+  return String(d.status || 'eigen voorstel').split(',')[0];
+}
+
+function daccUitkomst(d) {
+  return d.seal ? `${d.k} · ${d.d} → ${d.seal}` : 'niet te bepalen';
+}
+
+// Hoger of lager dan het niveau uit de regels. Alleen als de motor zelf een verschil meldt.
+function daccRichting(d, n) {
+  if (!d.verschil || !d.seal) return '';
+  const regels = n.indicatief || n.seal;
+  const verschil = SEAL_KEUZES.indexOf(d.seal) - SEAL_KEUZES.indexOf(regels);
+  return `${verschil > 0 ? 'Hoger' : 'Lager'} dan de regels (${regels}).`;
+}
+
+function bouwDaccRegel(data) {
+  const d = data.dacc;
+  const regel = $('#dacc-regel');
+  regel.classList.toggle('verborgen', !d);
+  regel.textContent = '';
+  regel.removeAttribute('title');
+  if (!d) return;
+  const n = data.niveau || {};
+  const merk = el('span', 'utrecht-data-badge dacc-merk', daccLabel(d));
+  merk.title = d.status || '';
+  regel.append(document.createTextNode('DACC-indicatie: ' + daccUitkomst(d) + ' '), merk);
+  const richting = daccRichting(d, n);
+  if (richting) regel.append(document.createTextNode(' '), el('strong', null, richting));
+  // Niet te bepalen: de reden staat in de tooltip en in het paneel.
+  if (!d.seal) regel.title = [d.uitleg_k, d.uitleg_d].filter(Boolean).join(' ');
+  else if (d.verschil) regel.title = d.verschil;
+  const meer = knop('utrecht-link-button utrecht-link-button--html-button utrecht-link-button--inline',
+    d.seal ? 'meer' : 'waarom?', () => openNiveau('dacc'));
+  meer.setAttribute('aria-haspopup', 'dialog');
+  meer.setAttribute('aria-label', d.seal ? 'Meer over de DACC-indicatie' : 'Waarom is de DACC-indicatie niet te bepalen?');
+  regel.append(document.createTextNode(' '), meer);
+}
+
+// Het stukje in het paneel 'Waarom dit niveau?' en in de afdrukversie.
+function bouwDaccUitleg(data) {
+  const d = data.dacc;
+  const n = data.niveau || {};
+  const blok = el('section', 'dacc-uitleg');
+  blok.id = 'dacc-uitleg';
+  blok.tabIndex = -1;
+  blok.append(el('h3', null, `DACC-indicatie (${daccLabel(d)})`));
+  const kop = el('p');
+  kop.append(el('strong', null, d.seal ? daccUitkomst(d) : 'Niet te bepalen.'));
+  if (d.seal) kop.append(document.createTextNode(` Het niveau uit de regels is ${n.indicatief || n.seal}.`));
+  blok.append(kop);
+  if (d.verschil) blok.append(el('p', 'dacc-verschil', d.verschil));
+  const lijst = el('ul', 'dacc-kd');
+  [['K, kritikaliteit van het proces', d.uitleg_k], ['D, classificatie van de gegevens', d.uitleg_d]].forEach(([naam, uitleg]) => {
+    if (!uitleg) return;
+    const li = el('li');
+    li.append(el('strong', null, naam + ': '), document.createTextNode(uitleg));
+    lijst.append(li);
+  });
+  blok.append(lijst);
+  const status = String(d.status || 'eigen voorstel');
+  blok.append(el('p', 'klein', `Dit is een ${status}. Het team heeft de klassen K1 tot K4 en D1 tot D4 ` +
+    'en de tabel naar een niveau zelf bedacht, omdat de definities van het DACC niet beschikbaar zijn. ' +
+    'De indicatie beslist niets: uw niveau komt uit de SVB-profielen.'));
+  return blok;
+}
+
 function bouwGetallen(data) {
   const t = data.tellers || {};
   const n = data.niveau || {};
@@ -470,6 +541,8 @@ function bouwGetallen(data) {
     meer.setAttribute('aria-haspopup', 'dialog');
     eigenRegel.append(document.createTextNode(' '), meer);
   }
+
+  bouwDaccRegel(data);
 
   // 'Wat betekent SEAL-3?': alleen als de naslag het begrip kent.
   const kort = sealKort(data);
@@ -949,7 +1022,7 @@ function bladerEis(stap) {
  * regels/niveau.yaml, niet hier. Alle vier de niveaus mogen, hoger of lager. */
 const SEAL_KEUZES = ['SEAL-1', 'SEAL-2', 'SEAL-3', 'SEAL-4'];
 
-function openNiveau() {
+function openNiveau(naar) {
   const n = (uitkomst && uitkomst.niveau) || {};
   const eigen = n.herkomst === 'eigen keuze';
   const regels = n.indicatief || n.seal;
@@ -957,6 +1030,7 @@ function openNiveau() {
   doel.textContent = '';
   if (n.waarschuwing) doel.append(bouwLetOp(n.waarschuwing));
   doel.append(el('p', null, n.redenering || ''));
+  if (uitkomst && uitkomst.dacc) doel.append(bouwDaccUitleg(uitkomst));
 
   const form = el('form', 'niveau-form');
   form.noValidate = true;
@@ -1047,6 +1121,9 @@ function openNiveau() {
   werkBij();
   doel.append(form);
   toonPaneel('niveau', 'Regel bepaalt', 'label-regel', 'Waarom ' + (n.seal || 'dit niveau') + '?');
+  // Via 'meer' bij de DACC-indicatie: dat stukje in beeld.
+  const stuk = naar === 'dacc' && $('#dacc-uitleg');
+  if (stuk) setTimeout(() => { stuk.scrollIntoView({ block: 'nearest' }); }, 60);
 }
 
 function bouwLetOp(tekst) {
@@ -1373,6 +1450,7 @@ function maakPrintversie() {
     blok.append(el('p', null, n.redenering));
     if (n.waarschuwing) blok.append(bouwLetOp(n.waarschuwing));
   }
+  if (data.dacc) blok.append(bouwDaccUitleg(data));
   LIJSTEN.forEach((l) => {
     const items = data[l.id] || [];
     blok.append(el('h3', null, l.label + ' (' + items.length + ')'));

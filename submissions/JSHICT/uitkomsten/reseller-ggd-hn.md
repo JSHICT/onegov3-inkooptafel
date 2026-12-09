@@ -15,6 +15,15 @@ Wat de classificatietoets over uw aankoop zegt:
 
 Bij beschikbaarheid en integriteit telt de hoogste score van alle vragen; er wordt niet opgeteld of gemiddeld. Vertrouwelijkheid heeft drie standen: openbaar, vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.
 
+## DACC-indicatie (eigen voorstel, informatief)
+
+- K (kritikaliteit van het proces): Niet te bepalen: de toets komt voor de proceskritikaliteit uit op 'onbekend'.
+- D (classificatie van de gegevens): Niet te bepalen: de toets komt voor de vertrouwelijkheid uit op 'onbekend'.
+- Indicatie: niet te bepalen. Het niveau uit de regels is SEAL-3.
+- Verschil: niet te bepalen.
+
+Dit is een eigen voorstel, niet afgestemd met het DACC. Het team heeft de klassen en de tabel zelf bedacht, omdat de definities van het DACC niet beschikbaar zijn. De indicatie beslist niets: het niveau komt uit de SVB-profielen.
+
 ## Samenvatting
 
 | | Aantal |

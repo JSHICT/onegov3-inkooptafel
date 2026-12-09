@@ -257,6 +257,25 @@
         'vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.');
     }
     r.push('');
+    // De DACC-indicatie: een eigen voorstel van het team, informatief. Het niveau hierboven
+    // komt uit de SVB-profielen en verandert er niet door.
+    const dacc = data.dacc;
+    if (dacc) {
+      const regelsNiveau = niveau.indicatief || niveau.seal || 'onbekend';
+      r.push('## DACC-indicatie (eigen voorstel, informatief)');
+      r.push('');
+      r.push('- K (kritikaliteit van het proces): ' + (dacc.uitleg_k || dacc.k || 'niet te bepalen'));
+      r.push('- D (classificatie van de gegevens): ' + (dacc.uitleg_d || dacc.d || 'niet te bepalen'));
+      r.push('- Indicatie: ' + (dacc.seal
+        ? dacc.k + ' en ' + dacc.d + ' geven ' + dacc.seal + '. Het niveau uit de regels is ' + regelsNiveau + '.'
+        : 'niet te bepalen. Het niveau uit de regels is ' + regelsNiveau + '.'));
+      r.push('- Verschil: ' + (dacc.verschil || (dacc.seal ? 'geen.' : 'niet te bepalen.')));
+      r.push('');
+      r.push('Dit is een ' + (dacc.status || 'eigen voorstel') + '. Het team heeft de klassen en de tabel ' +
+        'zelf bedacht, omdat de definities van het DACC niet beschikbaar zijn. De indicatie beslist niets: ' +
+        'het niveau komt uit de SVB-profielen.');
+      r.push('');
+    }
     r.push('## Samenvatting');
     r.push('');
     r.push('| | Aantal |');
