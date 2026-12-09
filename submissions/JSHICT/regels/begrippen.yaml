@@ -16,12 +16,17 @@ begrippen:
     uitleg: >-
       SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese
       Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig
-      in handen van niet-EU-partijen) via SEAL-2 (EU-recht geldt en is afdwingbaar, maar er
+      in handen van niet-EU-partijen) via SEAL-1 (EU-recht geldt formeel, maar is in de praktijk
+      maar beperkt af te dwingen), SEAL-2 (EU-recht geldt en is afdwingbaar, maar er
       blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met
       hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig
       onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier
       vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.
     bron:
+      # naam: wat de lezer ziet. bron_id: de link komt uit data/sources.yaml.
+      # bestand en plek: waar de vertaling in de starter na te lezen is.
+      naam: EU Cloud Sovereignty Framework, versie 1.2.1 (oktober 2025)
+      bron_id: ecsf
       bestand: docs/sovereignty-levels.md
       plek: "kop 'SEAL levels'"
 

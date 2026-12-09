@@ -44,22 +44,36 @@ Alle velden mogen ontbreken: wat niet beantwoord is, telt als onbekend en komt i
 
 ## Hoe het scherm nu werkt
 
-- **Testaankoop** (keuzelijst bovenin): kies een van de acht aankopen; het scherm laadt de
-  invoer en laat de motor rekenen.
-- **Elke wijziging** van een antwoord gaat meteen naar `POST /api/uitkomst`. De vragen onder
-  'Over de dienst' komen uit het veld `vragen` van de uitkomst, dus uit de vragenboom in
-  `regels/vlaggen.yaml`. Het scherm beslist zelf niet welke vraag zichtbaar is.
-- **Niveau**: kiest u een ander SEAL-niveau, dan is een reden verplicht. Zonder reden rekent de
-  motor niet en toont het scherm zijn foutzin.
-- **Vergelijk met…**: links en rechts een testaankoop (of 'wat nu op het scherm staat'). Een
-  verschil is een eis die links blijft staan (bestek, actielijst of controleren) en rechts is
-  weggelaten, met de reden uit de rechter uitkomst.
-- **Draait de server niet**, dan toont het scherm bovenin hoe u hem start, en laat het de twee
-  voorbeeldbestanden zien (alleen lezen). De strook 'Voorbeelddata' verschijnt alleen als
-  `meta.voorbeeld` true is, dus nooit bij een echte uitkomst.
+Het scherm is `static/index.html` (met `variant-c.css` en `variant-c.js`). Alles staat op één
+scherm, zonder dat de pagina scrolt: links de vragen, rechts het resultaat. Het scherm beslist
+zelf niets; het stuurt de antwoorden naar de motor en toont wat terugkomt.
 
-Adressen voor controle: `?case=ggd-forensisch`, `?open=controleren`,
-`?weergave=vergelijk&a=bag-purmerend-seal3&b=ggd-forensisch`, `?export=md`.
+- **Testaankoop** (keuzelijst bovenin): kies een van de acht aankopen. Het scherm laadt de
+  invoer en laat de motor rekenen.
+- **Vragen** (links): één vraag tegelijk staat open en groot; beantwoorde vragen worden korte
+  regels die u opnieuw kunt openen. Elk antwoord gaat meteen naar `POST /api/uitkomst`. Welke
+  vragen over de dienst er zijn, komt uit het veld `vragen` van de uitkomst, dus uit de
+  vragenboom in `regels/vlaggen.yaml`.
+- **Resultaat** (rechts): het niveau met *Wat betekent dit niveau?* (de schaal uit
+  `regels/begrippen.yaml`) en *Waarom dit niveau?*, de tellers, en vier tabbladen: eisen voor het
+  bestek, actielijst, controleren en weggelaten. Zoeken, filteren op dimensie en bladeren
+  gebeurt alleen in de lijst van de motor; de tellers blijven die van de motor.
+- **Een eis** opent in een zijpaneel: de tekst, 'Dit betekent voor u', waarom hij er staat (het
+  spoor), de bron en de aansluiting op GIBIT of de VNG-handreiking.
+- **Vergelijk met…**: kies een andere testaankoop. Het zijpaneel toont welke eisen in de ene
+  wel meetellen en in de andere zijn weggelaten, met de reden.
+- **Exporteren**: download als Markdown (`export.js`), of afdrukken en bewaren als pdf.
+- **Uitleg in gewone taal…**: het blok met GreenPT, zie hieronder.
+- **Draait de server niet**, dan zegt het scherm hoe u hem start (`python app/server.py`).
+- **Een eigen niveau kiezen** (`niveau_keuze` met verplichte reden) kan via de API en in het
+  vorige scherm, nog niet in dit scherm.
+
+Adressen voor controle: `?case=ggd-forensisch`, `?stap=3` (die vraag open), `?lijst=actielijst`
+(dat tabblad), `?blad=2` (die pagina van de lijst), `?eis=SVB-B-DS-01` (die eis in het
+zijpaneel).
+
+**Het vorige scherm** staat nog in `static/scherm-oud.html` (met `app.js` en `stijl.css`), ter
+vergelijking. Daar zitten ook de vaste voorbeeldbestanden voor als de server niet draait.
 
 ## De uitleg in gewone taal (het paarse blok)
 
@@ -80,9 +94,11 @@ Hoe de sleutel wordt gelezen en wat er gelogd wordt: zie de hoofd-README, sectie
 | Pad | Wat |
 |---|---|
 | `server.py` | De lokale server: het scherm en de API hierboven |
-| `static/index.html`, `static/app.js`, `static/stijl.css` | Het scherm |
-| `static/variant-a.html`, `static/variant-b.html`, `static/variant.js`, `static/variant.css`, `static/thema-nlds.css` | Dezelfde tool in twee andere indelingen, in de stijl van NL Design System (onderaan het scherm gelinkt) |
-| `static/gedeeld.js` | Code die het scherm en de twee indelingen delen |
+| `static/index.html`, `static/variant-c.js`, `static/variant-c.css` | Het scherm, in de stijl van NL Design System |
+| `static/variant-c.html` | Stuurt alleen door naar `index.html`, zodat oude links blijven werken |
+| `static/scherm-oud.html`, `static/app.js`, `static/stijl.css` | Het vorige scherm, ter vergelijking |
+| `static/variant-a.html`, `static/variant-b.html`, `static/variant.js`, `static/variant.css`, `static/thema-nlds.css` | Twee proefversies van een indeling (A en B). Ze werken nog, maar worden nergens meer gelinkt |
+| `static/gedeeld.js` | Code die alle schermen delen: toetsvragen, de aanroep van de motor, hulpjes |
 | `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node; `uitkomsten/maak.py` gebruikt hem voor de acht documenten in `../uitkomsten/` |
 | `voorbeeld/uitkomst-klein.json`, `voorbeeld/uitkomst-gevoelig.json` | Twee vaste voorbeeldbestanden, alleen voor als de server niet draait (met de strook 'Voorbeelddata') |
 | `voorbeeld/maak-voorbeelden.py` | Maakt die twee bestanden uit `data/svb-maatregelen.yaml` |

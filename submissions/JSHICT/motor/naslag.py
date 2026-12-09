@@ -29,11 +29,21 @@ def naslag() -> dict:
             "let_op": " ".join((regel.get("let_op") or "").split()) or None,
         })
 
-    begrippen = [{
-        "term": g["term"],
-        "uitleg": " ".join(g["uitleg"].split()),
-        "bron": f"{g['bron']['bestand']} ({g['bron']['plek']})",
-    } for g in doc["begrippen"]]
+    def begrip(g: dict) -> dict:
+        b = g["bron"]
+        uit = {"term": g["term"], "uitleg": " ".join(g["uitleg"].split())}
+        if b.get("naam"):
+            # Een leesbare bronnaam; het pad in de starter blijft in een eigen veld.
+            uit["bron"] = b["naam"]
+            url = (catalogus.get(b.get("bron_id")) or {}).get("url")
+            if url:
+                uit["bron_url"] = url
+            uit["bron_bestand"] = f"{b['bestand']} ({b['plek']})"
+        else:
+            uit["bron"] = f"{b['bestand']} ({b['plek']})"
+        return uit
+
+    begrippen = [begrip(g) for g in doc["begrippen"]]
 
     zinnen = [{"wanneer": z["wanneer"], "zin": " ".join(z["zin"].split())}
               for z in doc["actielijst_zinnen"]]

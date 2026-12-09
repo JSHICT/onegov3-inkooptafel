@@ -153,6 +153,9 @@ def begrippen() -> dict:
     for g in doc["begrippen"]:
         if not g.get("term") or not g.get("uitleg") or not (g.get("bron") or {}).get("bestand"):
             raise RegelFout(f"begrippen.yaml: begrip {g.get('term') or g} mist term, uitleg of bron")
+        bron_id = g["bron"].get("bron_id")
+        if bron_id and bron_id not in bronnen():
+            raise RegelFout(f"begrippen.yaml: begrip {g['term']}: bron_id '{bron_id}' staat niet in data/sources.yaml")
     return doc
 
 
