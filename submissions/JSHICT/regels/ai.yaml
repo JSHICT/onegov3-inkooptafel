@@ -35,7 +35,11 @@ uitleg:
   # ruim twee keer die ruimte, en houdt een uitlopend antwoord toch kort en goedkoop. Raakt de
   # ruimte op, dan zegt het scherm dat ("het model liep uit zijn ruimte") en toont het niets.
   max_tokens: 2000
-  wachttijd_seconden: 60
+  # Hoe lang we op een antwoord wachten. DeepSeek deed er in de echte tests gemiddeld 4 seconden
+  # over (de langste 6,5 s). In een live demo wil je niet langer dan 20 seconden naar een leeg blok
+  # kijken. Duurt het langer, dan zegt het scherm "GreenPT niet bereikbaar" en blijft de eisenset
+  # volledig staan. (Eerder 60: bij een storing op 9 december wachtte het scherm een hele minuut.)
+  wachttijd_seconden: 20
   prompt: prompts/uitleg.md
   samenvatting_max_woorden: 150   # de prompt vraagt ongeveer 120; de controle staat 150 toe
   sleutel_variabele: GREENPT_API_KEY

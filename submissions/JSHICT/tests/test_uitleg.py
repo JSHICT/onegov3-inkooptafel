@@ -228,6 +228,29 @@ def test_body_zet_denken_uit_en_vraagt_json():
     assert "sleutel" not in json.dumps(body).lower()
 
 
+def test_wachttijd_is_20_seconden_voor_een_live_demo():
+    from motor.uitleg.uitleg import instellingen
+    assert instellingen()["wachttijd_seconden"] == 20
+
+
+def test_time_out_geeft_niet_bereikbaar_op_het_scherm(uitkomst, tmp_path, monkeypatch):
+    """Nep-urlopen die een time-out gooit, via de echte roep_aan: er gaat niets over het netwerk."""
+    from motor.uitleg import greenpt
+    gezien = {}
+
+    def te_traag(verzoek, timeout):
+        gezien["timeout"] = timeout
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(greenpt.urllib.request, "urlopen", te_traag)
+    u = leg_uit(uitkomst, roep=greenpt.roep_aan, sleutel=lambda: "nep-sleutel-voor-de-test",
+                nep=False, logmap=tmp_path, nu=NU)
+    assert gezien["timeout"] == 20
+    assert u["status"] == "niet_bereikbaar"
+    assert u["melding"].startswith("GreenPT niet bereikbaar (geen verbinding (TimeoutError))")
+    assert "De eisenset hierboven is volledig" in u["melding"]
+
+
 def test_roep_aan_stuurt_de_body_en_leest_finish_reason_en_usage(monkeypatch):
     """Nep-urlopen: er gaat niets over het netwerk."""
     from motor.uitleg import greenpt
@@ -345,6 +368,57 @@ def test_een_verkeerd_getal_wordt_afgekeurd(case, zin, fout):
 def test_een_goed_getal_en_getallen_uit_de_eistitels_komen_erdoor(case, zin):
     invoer = _invoer_van(case)
     controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+@pytest.mark.parametrize("zin", [
+    "Er staan geen eisen op de lijst controleren.",
+    "Er is niets weggelaten door het niveau of door de scope.",
+    "Er zijn 0 eisen in de lijst controleren.",          # mag nog steeds: 0 is een teller
+])
+def test_geen_en_niets_bij_een_lege_lijst_komen_door_de_controle(zin):
+    invoer = _invoer_van("menging-ggd-ai-bestuur-seal4")   # controleren = 0, weggelaten = 0
+    assert invoer["tellers"]["controleren"] == 0 and invoer["tellers"]["weggelaten"] == 0
+    controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+# Echte foute zinnen uit ronde 3 (9 december) en vormen die erop lijken: 'geen' of 'niets' bij een
+# lijst die niet leeg is.
+@pytest.mark.parametrize("case, zin, lijst", [
+    ("menging-kantoorsuite-cloud", "Er is niets weggelaten: 41 eisen vielen af door het niveau en 11 door "
+     "de scope.", "weggelaten"),
+    ("menging-zelf-beheerd-zonder-persoonsgegevens", "Er is niets weggelaten: 85 eisen vervielen door het "
+     "niveau en 5 door de scope van deze aankoop.", "weggelaten"),
+    ("menging-kantoorsuite-cloud", "Er staan geen eisen op de lijst 'controleren'.", "controleren"),
+    ("ggd-forensisch", "Op de lijst controleren staan geen eisen.", "controleren"),
+    ("bag-purmerend", "Er staan geen eisen op de actielijst.", "actielijst"),
+    ("bag-purmerend", "Het bestek bevat geen eisen.", "bestek"),
+])
+def test_geen_bij_een_lijst_die_niet_leeg_is_wordt_afgekeurd(case, zin, lijst):
+    invoer = _invoer_van(case)
+    assert invoer["tellers"][lijst] > 0
+    with pytest.raises(Afgekeurd, match=f"maar er staan {invoer['tellers'][lijst]} eisen bij {lijst}"):
+        controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+@pytest.mark.parametrize("zin", [   # echte goede zinnen uit ronde 3: 'geen' slaat niet op een lijst
+    "Ook zijn eisen weggelaten omdat uw bestuur geen extra autonomie heeft gevraagd.",
+    "Een ander deel valt weg door de scope: er zit geen AI in de dienst en het proces is niet kritiek.",
+    "Er is geen verzwarende factor, dus het blijft bij SEAL-3.",
+    "U hoeft dus niets meer uit te zoeken voordat de selectie rond is.",
+])
+def test_geen_dat_niet_over_een_lijst_gaat_komt_erdoor(zin):
+    invoer = _invoer_van("menging-kantoorsuite-cloud")     # alle lijsten niet leeg
+    controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+def test_prompt_vraagt_geen_in_plaats_van_0_en_geen_herhaling():
+    from motor import REGELS_DIR
+    from motor.uitleg.uitleg import instellingen
+    prompt = (REGELS_DIR / instellingen()["prompt"]).read_text(encoding="utf-8")
+    assert '"geen eisen"' in prompt and 'niet "0 eisen"' in prompt
+    assert 'nooit "geen" of "niets"' in prompt
+    assert "Er is niets weggelaten" not in prompt, "dit voorbeeld nam het model letterlijk over (ronde 3)"
+    assert "noem elk aantal één keer" in prompt
 
 
 def test_uitgeschreven_aantal_wordt_ook_getoetst():

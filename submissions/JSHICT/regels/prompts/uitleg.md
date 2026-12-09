@@ -23,6 +23,10 @@ Getallen:
   het aantal eisen in het bestek, niet het totaal. "totaal_in_de_set" is bestek, actielijst en
   controleren samen. "weggelaten_door_niveau" en "weggelaten_door_scope" samen zijn "weggelaten";
 - reken niet zelf: niet optellen, niet aftrekken. Staat een getal niet in "tellers", noem het dan niet;
+- is een teller precies 0, schrijf dan "geen eisen", niet "0 eisen". Is een teller groter dan 0,
+  schrijf dan nooit "geen" of "niets" bij die lijst: noem dan het aantal;
+- noem elk aantal één keer. Staan de tellers al in de samenvatting, herhaal ze dan niet in de
+  alineas; leg daar uit wát er in de lijst staat.
 - een getal dat niet uit "tellers" komt, keurt de controle af.
 - bij "controleren" zeggen welk antwoord de inkoper nog moet uitzoeken.
 

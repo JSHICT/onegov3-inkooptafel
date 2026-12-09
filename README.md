@@ -63,7 +63,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 225 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 241 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -90,14 +90,15 @@ way. Numbers from `python -m motor --alle`; a test (`tests/test_motor.py`) check
 
 Used for: a plain-language explanation of the outcome for the buyer. Not for the SEAL
 level, not for the classification, not for the selection. Tested with real calls on
-9 December 2026: all eight worked purchases with two models, twice (32 calls, all passed the
-check, 3 to 15 seconds each, under one euro cent per explanation). In the first round the
+9 December 2026: all eight worked purchases with two models, then twice more with the chosen
+model only (48 calls, 3 to 15 seconds each, under one euro cent per explanation). In the first round the
 models named a wrong count for the "bestek" list in half of the explanations; after the fix below,
 every count in the second round was right. The automated tests use a fake model
 and never go over the network.
 
 - Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
-  DeepSeek V4.1 Flash on GreenPT, temperature 0.1, max 2000 tokens, thinking switched off
+  DeepSeek V4.1 Flash on GreenPT, temperature 0.1, max 2000 tokens, wait at most 20 seconds
+  (then the screen says "GreenPT niet bereikbaar" and the requirement set stays complete), thinking switched off
   (`reasoning_effort: "none"`) and JSON output (`response_format: json_object`). Without
   switching thinking off, both models we tried spent all their tokens on thinking and gave no answer;
   the screen then says "Het model liep uit zijn ruimte". Pinned in
@@ -132,7 +133,8 @@ and never go over the network.
 - Check after the call (plain code, no AI): strict JSON, every paragraph names at least one ID,
   every named ID exists in the outcome, and every number is one of the counters that were sent
   (numbers inside requirement IDs, "SEAL-3" or a requirement title such as "artikel 28" are
-  allowed). If the check fails, the answer is discarded and the screen
+  allowed); "geen" or "niets" next to a list is only accepted when that list is empty. If the
+  check fails, the answer is discarded and the screen
   says "De uitleg kwam niet door de controle" with the reason. The selection never changes.
 
 The key is read from the environment or from `submissions/JSHICT/.env` (`GREENPT_API_KEY`),
@@ -148,7 +150,7 @@ then says clearly that the explanation comes from a fake model.
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
 | Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| 225 tests (165 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| 241 tests (181 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 

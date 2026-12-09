@@ -20,6 +20,43 @@ TELWOORDEN = {w: n for n, w in enumerate(
 TELWOORD = re.compile(r"\b(" + "|".join(TELWOORDEN) + r")\s+(?:eis|eisen)\b", re.I)
 
 
+# "Geen" of "niets" bij een lijst is ook een aantal: 0. Gezien in een echte aanroep (9 december,
+# ronde 3): "Er is niets weggelaten: 41 eisen vielen af door het niveau ...", terwijl er 52 waren
+# weggelaten. Deze patronen vangen de gewone zinsvormen; ze lezen geen vrije taal.
+_LIJST = {
+    "weggelaten": r"weggelaten",
+    "controleren": r"(?:de\s+)?(?:lijst\s+)?['\"‘“]?controleren['\"’”]?(?:-lijst)?",
+    "actielijst": r"(?:de\s+)?actielijst",
+    "bestek": r"(?:het\s+)?bestek",
+}
+_NUL_BIJ_LIJST = {
+    "weggelaten": [r"\bniets\s+(?:is\s+|zijn\s+)?weggelaten\b",
+                   r"\bgeen\s+(?:enkele\s+)?eisen?\s+(?:is\s+|zijn\s+)?weggelaten\b",
+                   r"\bweggelaten\s+(?:is|zijn|wordt|worden)\s+(?:niets|geen\s+eisen?)\b"],
+}
+for _naam in ("controleren", "actielijst", "bestek"):
+    _l = _LIJST[_naam]
+    _NUL_BIJ_LIJST[_naam] = [
+        rf"\bgeen\s+(?:enkele\s+)?eisen?\s+(?:staan\s+|staat\s+)?(?:op|in|bij)\s+{_l}\b",
+        rf"\b(?:op|in|bij)\s+{_l}\s+(?:staan|staat|komen|komt|zijn|is)\s+(?:dus\s+)?(?:geen|niets)\b",
+        rf"\b{_l}\s+(?:bevat|telt|heeft)\s+(?:dus\s+)?(?:geen|niets)\b",
+    ]
+NUL_BIJ_LIJST = {k: [re.compile(p, re.I) for p in v] for k, v in _NUL_BIJ_LIJST.items()}
+
+
+def controleer_geen(tekst: str, invoer: dict) -> None:
+    """'Geen' of 'niets' bij een lijst mag alleen als die teller 0 is."""
+    tellers = invoer.get("tellers") or {}
+    for lijst, patronen in NUL_BIJ_LIJST.items():
+        waarde = tellers.get(lijst)
+        if not isinstance(waarde, int) or waarde == 0:
+            continue
+        for p in patronen:
+            m = p.search(tekst)
+            if m:
+                raise Afgekeurd(f"de uitleg zegt '{m.group(0)}', maar er staan {waarde} eisen bij {lijst}")
+
+
 def _woord(w: str) -> str:
     w = w.lower().strip(".,;:()'\"")
     return "artikel" if w == "art" else w
@@ -132,5 +169,6 @@ def controleer(ruw: str, toegestaan: set[str], max_woorden: int = 150, invoer: d
         raise Afgekeurd(f"de tekst noemt eis-ID's die niet in de uitkomst staan: {', '.join(verzonnen)}")
     if invoer is not None:
         controleer_getallen(alle_tekst, invoer)
+        controleer_geen(alle_tekst, invoer)
 
     return {"samenvatting": samenvatting.strip(), "alineas": schoon}
