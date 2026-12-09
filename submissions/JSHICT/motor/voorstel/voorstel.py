@@ -19,10 +19,14 @@ from . import nepmodel
 from .controle import Afgekeurd, controleer
 from .vragen import alle_vragen, is_beantwoord, verborgen_vlaggen
 
+# Wat er echt verstuurd wordt; berichten_voor() hieronder doet precies dit, en een test kijkt het na.
 VERSTUURD_IN_EEN_ZIN = (
-    "Naar GreenPT gaat alleen de omschrijving die u hier typt, met de vragen die nog open staan en "
-    "hun mogelijke antwoorden. Niet uw antwoorden, niet uw organisatie, niet de eisen. Typ dus geen "
-    "namen of andere persoonsgegevens in de omschrijving.")
+    "Naar GreenPT gaat alleen de omschrijving die u hier typt, met de vragen van dit scherm die nog "
+    "open staan (ook als u 'weet ik niet' koos) en hun mogelijke antwoorden: ja of nee. Vragen die u "
+    "al beantwoordde, gaan niet mee, en uw antwoorden ook niet. De vragen over de gevolgen van "
+    "uitval, de noodoplossing en het soort proces gaan nooit mee: die beantwoordt u altijd zelf. Uw "
+    "organisatie en de eisen gaan niet mee. Typ dus geen namen of andere persoonsgegevens in de "
+    "omschrijving.")
 
 
 class OngeldigeInvoer(ValueError):

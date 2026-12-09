@@ -42,11 +42,53 @@ def _vraag(**kw):
 # ---------- de vragen
 
 
-def test_de_vragen_zijn_v1_tot_v8_en_de_vragenboom_zonder_afgeleid():
+def test_de_vragen_zijn_die_van_het_scherm_zonder_afgeleid():
     ids = [v["id"] for v in alle_vragen()]
-    assert ids[:8] == [f"V{i}" for i in range(1, 9)]
+    assert ids[:2] == ["V3", "V5"] and not {"V1", "V2", "V4", "V6", "V7", "V8"} & set(ids)
     assert "cloud" in ids and "leverancier_beheert_dienst" in ids and "kritiek_proces" not in ids
+    assert not {"gevolg_72u", "noodoplossing", "oordeel"} & set(ids)
     assert all(v["waarden"] == ["ja", "nee"] for v in alle_vragen())
+
+
+def test_toetsvragen_gelijk_aan_wat_het_scherm_toont():
+    """VRAGEN_TOETS in gedeeld.js: de V-vragen daar zijn precies onze lijst, en 'ja' en 'nee' zijn
+    daar keuzes. Zo raken scherm en achterkant niet opnieuw uit de pas."""
+    import re
+    from motor.voorstel.vragen import NIET_VOORGESTELD, TOETSVRAGEN_OP_HET_SCHERM
+    js = (Path(__file__).resolve().parents[1] / "app" / "static" / "gedeeld.js").read_text(encoding="utf-8")
+    blok = js.split("const VRAGEN_TOETS", 1)[1].split("];", 1)[0]
+    delen = re.split(r"\bid: '", blok)[1:]
+    per_id = {d.split("'", 1)[0]: re.findall(r"waarde: '([^']+)'", d) for d in delen}
+    assert sorted(i for i in per_id if re.fullmatch(r"V\d", i)) == sorted(TOETSVRAGEN_OP_HET_SCHERM)
+    assert set(per_id) - set(TOETSVRAGEN_OP_HET_SCHERM) == set(NIET_VOORGESTELD)
+    for i in TOETSVRAGEN_OP_HET_SCHERM:
+        assert {"ja", "nee"} <= set(per_id[i])
+
+
+def test_voorstel_voor_een_vraag_die_het_scherm_niet_toont_gaat_weg():
+    goed, weg = controleer(_antwoord(_v(vraag="V1"), _v(vraag="gevolg_72u", waarde="ja")),
+                           OMSCHRIJVING, alle_vragen())
+    assert goed == [] and [w["reden"] for w in weg] == ["onbekende vraag 'V1'", "onbekende vraag 'gevolg_72u'"]
+
+
+def test_verstuurd_zin_klopt_met_wat_er_naar_het_model_gaat(tmp_path):
+    from motor.voorstel import VERSTUURD_IN_EEN_ZIN as zin
+    gezien = {}
+
+    def roep(inst, sleutel, berichten):
+        gezien["invoer"] = json.loads(berichten[-1]["content"])
+        return Antwoord(tekst=_antwoord())
+
+    _vraag(al={"cloud": True, "ai": "weet ik niet", "gevolg_72u": "ernstig"}, roep=roep, logmap=tmp_path)
+    inv = gezien["invoer"]
+    assert set(inv) == {"omschrijving", "vragen"}  # alleen de omschrijving en de vragen
+    ids = [v["id"] for v in inv["vragen"]]
+    assert "cloud" not in ids and "ai" in ids  # al beantwoord: niet mee; 'weet ik niet': wel
+    assert all(v["waarden"] == ["ja", "nee"] for v in inv["vragen"])
+    assert "ernstig" not in json.dumps(inv) and "gevolg_72u" not in json.dumps(inv)
+    for stuk in ("omschrijving", "weet ik niet", "ja of nee", "al beantwoordde, gaan niet mee",
+                 "gevolgen van uitval", "noodoplossing", "soort proces"):
+        assert stuk in zin
 
 
 # ---------- de controle
@@ -259,6 +301,8 @@ def test_get_voorstel_zegt_wat_er_verstuurd_wordt(adres):
     with urllib.request.urlopen(adres + "/api/voorstel", timeout=10) as r:
         info = json.loads(r.read())
     assert "omschrijving" in info["verstuurd"] and "nepmodel" in info
+    assert [v["id"] for v in info["vragen"]] == [v["id"] for v in alle_vragen()]
+    assert all(set(v) == {"id", "soort", "vraag", "waarden"} for v in info["vragen"])
 
 
 def test_endpoint_te_lange_omschrijving_geeft_400(adres):

@@ -1,10 +1,15 @@
 """Welke vragen het model een antwoord mag voorstellen, met welke waarden.
 
-- de toetsvragen V1 tot en met V8 (vertrouwelijkheid) uit data/toets.yaml van de starter;
+Alleen vragen die het scherm toont en waar het een voorstel kan neerzetten:
+- van de toets: TOETSVRAGEN_OP_HET_SCHERM (V3 en V5), met de tekst uit data/toets.yaml van de starter.
+  Het scherm toont geen andere V-vragen (VRAGEN_TOETS in app/static/gedeeld.js); een voorstel voor
+  V1 zou daar stil verdwijnen. Een test houdt deze lijst en gedeeld.js gelijk;
 - de vragen uit de vragenboom (regels/vlaggen.yaml), behalve 'afgeleid': die worden niet gesteld.
 
 Niet: de vragen over proceskritikaliteit (gevolg_72u, noodoplossing, oordeel) en B/I. Die vragen een
 oordeel van de proceseigenaar, en dat staat niet in een omschrijving van wat u koopt.
+
+Het scherm kan deze lijst opvragen met GET /api/voorstel (veld 'vragen').
 
 Waarden: alleen "ja" en "nee". "Weet ik niet" is geen voorstel: dan doet het model geen voorstel.
 """
@@ -16,12 +21,14 @@ from inkooptafel import catalog
 from .. import regels
 
 WAARDEN = ["ja", "nee"]
+TOETSVRAGEN_OP_HET_SCHERM = ("V3", "V5")
+NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel")  # staan op het scherm, de mens beslist
 
 
 def toetsvragen() -> list[dict]:
     v = catalog.load("toets")["biv"]["vertrouwelijkheid"]
     return [{"id": q["id"], "vraag": q["text"], "soort": "toets", "waarden": list(WAARDEN)}
-            for q in v["questions"]]
+            for q in v["questions"] if q["id"] in TOETSVRAGEN_OP_HET_SCHERM]
 
 
 def vlagvragen() -> list[dict]:

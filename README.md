@@ -65,7 +65,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 294 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 308 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -164,19 +164,23 @@ no suggestion ("rather nothing than a guess").
   `regels/prompts/voorstel.md`, settings in the `voorstel` block of `regels/ai.yaml` (same pinned
   DeepSeek model, temperature 0, thinking off, JSON, wait at most 20 seconds).
 - What is sent: only the description the buyer typed (at most 2000 characters) and the questions
-  that are still open, with their allowed answers (V1 to V8 of the classificatietoets and the
-  questions about the service). Not sent: answers already given, the organisation, the
-  requirements. The screen says this before the click (`GET /api/voorstel`).
+  on the screen that are still open ("weet ik niet" counts as open), with their allowed answers
+  "ja" or "nee": V3 and V5 of the classificatietoets and the questions about the service. Not
+  sent: questions already answered and their answers, the three questions about how critical the
+  process is (the buyer always answers those), the organisation, the requirements. The screen
+  says this before the click; `GET /api/voorstel` also gives the list of questions, the same list
+  the check uses (`motor/voorstel/vragen.py`), so screen and back end stay in step.
 - Check (plain code): only known question IDs, only "ja" or "nee", the quote must appear
   literally in the description (whitespace aside), no suggestion for a question already answered
   or not shown. A suggestion that fails is dropped with its reason; if all fail, nothing is shown.
 - Logged in `logboek/voorstel-YYYYMMDD.jsonl` (local only), including the description.
 - Impact: GreenPT returns an `impact` block with every answer. We convert it to Wh and grams of
   CO₂ and show it with the suggestions. Measured on the eight worked purchases (9 December 2026):
-  the model suggested 16 answers from the one-line purchase description, all 16 equal to the
-  answers in the case; for the other 104 questions it said nothing. All 8 calls together:
-  0.38 Wh, 0.031 g CO₂, under one euro cent. `glm-5.3` scored the same (15 of 15) but used about
-  five times the energy; three of its suggestions were dropped by the check.
+  the model suggested 18 answers from the one-line purchase description, 17 equal to the answers
+  in the case; for the other 54 questions it said nothing. One was wrong ("no" because something
+  was not mentioned), which is why the buyer decides. All 8 calls together: 0.41 Wh, 0.033 g CO₂,
+  under one euro cent. In an earlier run `glm-5.3` was as accurate but used about five times the
+  energy, and the check dropped three of its suggestions.
 
 ## Status at submission (10 December 2026)
 
@@ -185,8 +189,8 @@ no suggestion ("rather nothing than a guess").
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
 | Local web screen: questions, the set grouped per dimension with "Dit betekent voor u" per assessed requirement, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
-| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; tested on the eight purchases with energy and CO₂ per call (backend; the screen part is being built) | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| 294 tests (192 for the engine, server and explanation, 42 for the suggested answers, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; tested on the eight purchases with energy and CO₂ per call (screen coupled in commit 2b76852) | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
+| 308 tests, plus one marked as an expected failure until the export shows the warning for a lower level (192 for the engine, server and explanation, 11 for choosing a lower level than the toets, 45 for the suggested answers, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 

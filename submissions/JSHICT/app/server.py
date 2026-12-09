@@ -17,7 +17,8 @@ Adressen:
     GET  /api/testaankopen/<naam>   de invoer van een testaankoop
     GET  /api/uitleg                wat er naar GreenPT gaat, en of het nepmodel aan staat
     POST /api/uitleg                een uitkomst -> uitleg in gewone taal (plek B)
-    GET  /api/voorstel              wat er naar GreenPT gaat, en of het nepmodel aan staat
+    GET  /api/voorstel              wat er naar GreenPT gaat, of het nepmodel aan staat, en de vragen
+                                    waar een voorstel voor kan komen
     POST /api/voorstel              {omschrijving, al_beantwoord} -> voorstellen voor antwoorden (plek A).
                                     Verandert niets: alleen wat de inkoper overneemt gaat naar /api/uitkomst.
 
@@ -51,6 +52,7 @@ from motor.uitleg import NEPMODEL_VARIABELE, VERSTUURD_IN_EEN_ZIN, leg_uit  # no
 from motor.uitleg.uitleg import OngeldigeUitkomst, nepmodel_aan  # noqa: E402
 from motor.voorstel import VERSTUURD_IN_EEN_ZIN as VOORSTEL_VERSTUURD  # noqa: E402
 from motor.voorstel import OngeldigeInvoer, stel_voor  # noqa: E402
+from motor.voorstel.vragen import alle_vragen as voorstel_vragen  # noqa: E402
 
 GEDEELD = ("static", "voorbeeld", "vendor")
 MAX_INVOER = 1_000_000  # bytes
@@ -115,7 +117,10 @@ class Afhandelaar(BaseHTTPRequestHandler):
                 return
             if pad == "/api/voorstel":
                 # Alleen wat het scherm vóór de klik moet weten. Geen sleutel, geen netwerk.
-                self._json(200, {"verstuurd": VOORSTEL_VERSTUURD, "nepmodel": nepmodel_aan()})
+                # 'vragen': de vragen waar een voorstel voor kan komen (dezelfde lijst als de controle).
+                self._json(200, {"verstuurd": VOORSTEL_VERSTUURD, "nepmodel": nepmodel_aan(),
+                                 "vragen": [{k: v[k] for k in ("id", "soort", "vraag", "waarden")}
+                                            for v in voorstel_vragen()]})
                 return
             if pad == "/api/naslag":
                 # De begrippen en bronnen los op te vragen. Ze zitten ook in elke uitkomst;
