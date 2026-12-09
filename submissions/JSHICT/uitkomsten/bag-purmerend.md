@@ -216,7 +216,7 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 
 #### SVB-A-OS-09 — Incidentbehandeling schriftelijk vastgelegd
 
-**Dit betekent voor u:** U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.
 
 Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie, opvolging, proportionele logging en vastlegging van leerpunten.
 
@@ -293,7 +293,7 @@ Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate
 
 #### SVB-A-TS-09 — Toegangsbeleid en assetbeheer vastgelegd
 
-**Dit betekent voor u:** In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd, en dat wordt aantoonbaar toegepast.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uw beleid regelt wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd; dat wordt aantoonbaar toegepast.
 
 Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig vastgelegd en aantoonbaar toegepast.
 
@@ -345,7 +345,7 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken op over onderaannemers, beveiliging en uw recht om te controleren.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze dienst; wijzigingen daarin zijn beheerst en na te gaan.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan de risicoanalyse van deze dienst; wijzigingen zijn na te gaan.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-01 — Risicoanalyse inclusief statelijke dreigingen**  
   Dit betekent voor u: U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere staten, en baseert daarop uw maatregelen en beveiligingsplan.  
@@ -400,13 +400,13 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een incident of een forensisch onderzoek.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-18 — Beveiligingseisen toegepast bij verwerving en onderhoud**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-20 — Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen**  
   Dit betekent voor u: U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de leveranciersketen, de verbindingen, de toegang of het herstel.  
@@ -454,10 +454,10 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: U beperkt actief dat u vastzit aan één leverancier: de dienst werkt samen met andere systemen en is over te dragen, en een overstap is beheerst.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-10 — MFA en beveiligde communicatie op beheer- en supportkanalen**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en crisiskanalen.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waar passend inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is en beveiligde communicatie op beheer-, support- en crisiskanalen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-11 — Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de hand heeft.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheerst.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-12 — Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen**  
   Dit betekent voor u: U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na een verstoring op tijd te herstellen of elders te laten draaien.  
@@ -487,7 +487,7 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Bij een vitale dienst of bijzondere gegevens zijn zware contracteisen over onderaannemers, beveiliging en uw recht om te controleren een harde voorwaarde, geen wens.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-09 — Cryptografische behendigheid voor trust anchors**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-01 — Public cloud Profiel C: aantoonbaar of alternatieve plaatsing**  
   Dit betekent voor u: Public cloud past alleen als u aantoonbaar genoeg scheiding, regie, toegangsbeheer, logging, sleutelregie, exit en continuïteit krijgt. Anders kiest u een andere plek, zoals aparte hosting.  
@@ -529,10 +529,10 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Bij kritieke voorzieningen kunt u aantoonbaar incidenten en logbestanden onderzoeken, ook forensisch, zonder alleen af te hangen van de bereidheid of standaardwerkwijze van de leverancier.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-14 — Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-15 — Expliciete beoordeling leveranciers met onaanvaardbare risico's**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u zo nodig naar vervanging, uitsluiting of alternatief.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-16 — Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen**  
   Dit betekent voor u: Voor uw kroonjuwelen heeft u scenario's uitgewerkt voor langdurige uitval, sabotage, uitval van de keten of leveranciers, verlies van beheer en verstoring van inloggen of toegang tot gegevens.  
@@ -574,10 +574,10 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Vraagt de bestuurlijke impactanalyse erom, dan kan uw organisatie extra eisen stellen, zoals zwaardere scheiding of een nationaal alternatief. Dat is een bestuurlijke keuze, geen hoger niveau.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-10 — Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-11 — Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt en bewaakt ze strenger; kan scheiden niet, dan onderbouwt en compenseert u.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-12 — Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten**  
   Dit betekent voor u: Een vertrekplan op papier is niet genoeg: valt de gewone keten uit, dan kunt u aantoonbaar uitwijken of doorstarten, om de dienst te herstellen of over te brengen.  
@@ -611,7 +611,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u bekijkt dat regelmatig opnieuw.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-09 — Risicoanalyse, classificatie en cryptografie vastgesteld**  
-  Dit betekent voor u: Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-07 — Sourcing-leveringsvorm sluit aan op regieorganisatie**  
   Dit betekent voor u: De manier waarop u de dienst afneemt past bij hoe u de regie organiseert, en u houdt rekening met de gevolgen voor de hele overheidsketen.  
@@ -620,7 +620,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van hen blijft.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-10 — Dreigingsinformatie beoordeeld en gedocumenteerd**  
-  Dit betekent voor u: Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-03 — Kritieke koppelingen en platformafhankelijkheden in kaart**  
   Dit betekent voor u: U heeft een overzicht van de belangrijke koppelingen, van de platforms waar de dienst van afhangt en van de kennis die nodig is om hem te gebruiken.  
@@ -646,7 +646,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse liggen, en de dienst blijft beschikbaar tijdens de invoering.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-08 — Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld**  
-  Dit betekent voor u: U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken over back-up en herstel, en dat wordt aantoonbaar gevolgd.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een vastgesteld, opgeschreven beleid voor doorwerken bij uitval, met afspraken over back-up en herstel, en volgt het aantoonbaar.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 
 ## Begrippen

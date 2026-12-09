@@ -212,7 +212,7 @@ Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contr
 
 #### SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze dienst; wijzigingen daarin zijn beheerst en na te gaan.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan de risicoanalyse van deze dienst; wijzigingen zijn na te gaan.
 
 Voor gevoelige datasets zijn classificatie, cryptografie en beveiligingseisen expliciet gekoppeld aan de workload-risicoanalyse; wijzigingen hierin zijn beheerst en herleidbaar.
 
@@ -302,7 +302,7 @@ Voor vitale diensten of diensten met bijzondere gegevens worden verzwaarde contr
 
 #### SVB-C-DS-09 — Cryptografische behendigheid voor trust anchors
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.
 
 Voor trust anchors en kroonjuwelen is cryptografiebeleid uitgewerkt op zodanig niveau dat sleutel- en encryptiekeuzes snel en beheerst kunnen worden aangepast aan veranderende dreiging, kwetsbaarheden of normering.
 
@@ -419,7 +419,7 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 
 #### SVB-A-OS-09 — Incidentbehandeling schriftelijk vastgelegd
 
-**Dit betekent voor u:** U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.
 
 Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie, opvolging, proportionele logging en vastlegging van leerpunten.
 
@@ -544,7 +544,7 @@ Bij incidenten, security-events en forensisch onderzoek is contractueel en opera
 
 #### SVB-B-OS-18 — Beveiligingseisen toegepast bij verwerving en onderhoud
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.
 
 Beveiligingseisen uit de risicoanalyse worden toegepast bij verwerving, ontwikkeling, wijziging en onderhoud van netwerk- en informatiesystemen, inclusief omgang met kwetsbaarheden.
 
@@ -699,7 +699,7 @@ Voor kritieke voorzieningen is aantoonbaar geborgd dat incidentonderzoek, forens
 
 #### SVB-C-OS-14 — Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.
 
 Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie voor kroonjuwelen en trust anchors leiden tot versnelde beoordeling, expliciete besluitvorming en aantoonbare aanpassing van maatregelen.
 
@@ -709,7 +709,7 @@ Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie voor kroonju
 
 #### SVB-C-OS-15 — Expliciete beoordeling leveranciers met onaanvaardbare risico's
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u zo nodig naar vervanging, uitsluiting of alternatief.
 
 Voor kritieke componenten wordt expliciet beoordeeld of producten of diensten van specifieke leveranciers onaanvaardbare risico's meebrengen; waar nodig wordt toegewerkt naar vervanging, uitsluiting of een alternatief pad.
 
@@ -821,7 +821,7 @@ Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate
 
 #### SVB-A-TS-09 — Toegangsbeleid en assetbeheer vastgelegd
 
-**Dit betekent voor u:** In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd, en dat wordt aantoonbaar toegepast.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uw beleid regelt wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd; dat wordt aantoonbaar toegepast.
 
 Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig vastgelegd en aantoonbaar toegepast.
 
@@ -886,7 +886,7 @@ Lock-in wordt actief beperkt via interoperabiliteit, overdraagbaarheid, beheersi
 
 #### SVB-B-TS-10 — MFA en beveiligde communicatie op beheer- en supportkanalen
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en crisiskanalen.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waar passend inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is en beveiligde communicatie op beheer-, support- en crisiskanalen.
 
 Waar passend worden multifactorauthenticatie, continue authenticatie en beveiligde communicatie toegepast op beheer-, support- en crisiscommunicatiekanalen.
 
@@ -896,7 +896,7 @@ Waar passend worden multifactorauthenticatie, continue authenticatie en beveilig
 
 #### SVB-B-TS-11 — Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de hand heeft.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheerst.
 
 Voor kritieke diensten zijn herstel- en continuïteitsmaatregelen zodanig ingericht dat verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheersbaar zijn.
 
@@ -996,7 +996,7 @@ Waar de bestuurlijke impactanalyse daartoe aanleiding geeft, kunnen binnen Profi
 
 #### SVB-C-TS-10 — Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.
 
 Voor trust anchors en kroonjuwelen zijn noodvoorzieningen, crisiscommunicatie en herstelvoorzieningen expliciet ingericht voor doordraai bij verstoring van primaire beheer- of leverancierskanalen.
 
@@ -1006,7 +1006,7 @@ Voor trust anchors en kroonjuwelen zijn noodvoorzieningen, crisiscommunicatie en
 
 #### SVB-C-TS-11 — Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.
+**Dit betekent voor u:** Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt en bewaakt ze strenger; kan scheiden niet, dan onderbouwt en compenseert u.
 
 Kritieke beheerrollen, privileged access en noodtoegang zijn expliciet aangewezen, zoveel mogelijk gescheiden en zwaarder gemonitord; waar volledige scheiding niet mogelijk is, wordt dit onderbouwd en voorzien van compenserende maatregelen.
 
@@ -1067,7 +1067,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u bekijkt dat regelmatig opnieuw.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-DS-09 — Risicoanalyse, classificatie en cryptografie vastgesteld**  
-  Dit betekent voor u: Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-OS-07 — Sourcing-leveringsvorm sluit aan op regieorganisatie**  
   Dit betekent voor u: De manier waarop u de dienst afneemt past bij hoe u de regie organiseert, en u houdt rekening met de gevolgen voor de hele overheidsketen.  
@@ -1076,7 +1076,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van hen blijft.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-OS-10 — Dreigingsinformatie beoordeeld en gedocumenteerd**  
-  Dit betekent voor u: Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-A-TS-03 — Kritieke koppelingen en platformafhankelijkheden in kaart**  
   Dit betekent voor u: U heeft een overzicht van de belangrijke koppelingen, van de platforms waar de dienst van afhangt en van de kennis die nodig is om hem te gebruiken.  
@@ -1102,7 +1102,7 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse liggen, en de dienst blijft beschikbaar tijdens de invoering.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-A-TS-08 — Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld**  
-  Dit betekent voor u: U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken over back-up en herstel, en dat wordt aantoonbaar gevolgd.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een vastgesteld, opgeschreven beleid voor doorwerken bij uitval, met afspraken over back-up en herstel, en volgt het aantoonbaar.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-01 — Risicoanalyse inclusief statelijke dreigingen**  
   Dit betekent voor u: U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere staten, en baseert daarop uw maatregelen en beveiligingsplan.  
@@ -1123,10 +1123,10 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
   Dit betekent voor u: Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere geavanceerde dreigingen, voor zover die bij deze dienst passen.  
   Dit is iets wat u als organisatie zelf inricht.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
-  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.  
+  Dit betekent voor u: Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.  
   Dit is een wettelijke eis die over uw eigen organisatie gaat; u kunt hem niet bij de leverancier neerleggen.
 - **SVB-B-OS-20 — Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen**  
   Dit betekent voor u: U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de leveranciersketen, de verbindingen, de toegang of het herstel.  

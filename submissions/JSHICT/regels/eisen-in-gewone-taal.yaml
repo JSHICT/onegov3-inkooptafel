@@ -14,9 +14,14 @@
 #
 # Herkomst: geschreven door het team op 9 december 2026, eis voor eis naast de eistekst.
 # Eerst de 48 eisen die op scope zijn beoordeeld (plus de AVG-eis). Op 9 december 2026 (opdracht
-# 57) kwamen de andere 65 erbij: 24 van profiel B en alle 41 van C. Bij een wettelijke
-# eis (Cbw/Cbb) begint de zin met 'Verplicht volgens de Cyberbeveiligingswet'. Een steekproef van 10 staat in docs/GEWONE-TAAL-STEEKPROEF.md (buiten de
-# repo), voor de nalezer.
+# 57) kwamen de andere 65 erbij: 24 van profiel B en alle 41 van C. Een steekproef staat in
+# docs/GEWONE-TAAL-STEEKPROEF.md (buiten de repo), nagelezen in opdracht 63.
+#
+# Een eis met een Cbw/Cbb-label (in data/svb-maatregelen.yaml; 16 eisen, profiel A, B en C)
+# begint ALTIJD met 'Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet
+# valt: ...'. Zo zegt de zin eerlijk dat de wet alleen geldt voor wie eronder valt. Geen andere
+# eis begint zo; de AVG-eis noemt de AVG. Besluit van de control tower, 9 december 2026
+# (opdracht 66). De test tests/test_cbw_begin.py bewaakt dit.
 # Licentie: CC BY 4.0, net als de andere regels in deze map.
 
 eisen:
@@ -48,7 +53,8 @@ eisen:
     U houdt in de gaten hoe externe leveranciers overheidsgegevens opslaan en verwerken, en u
     bekijkt dat regelmatig opnieuw.
   SVB-A-DS-09: >-
-    Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uit een
+    schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en
     versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.
   SVB-A-OS-01: >-
     De leverancier laat elk jaar zien dat hij aan de eisen voldoet. U controleert dat ook zelf, en
@@ -75,11 +81,13 @@ eisen:
     U controleert regelmatig of uw leveranciers financieel gezond zijn en hoe onafhankelijk u van
     hen blijft.
   SVB-A-OS-09: >-
-    U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen,
-    vastleggen wat nodig is en de lessen opschrijven.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een
+    schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat
+    nodig is en de lessen opschrijven.
   SVB-A-OS-10: >-
-    Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke
-    maatregelen u aanpast, wordt opgeschreven.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waarschuwingen
+    en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u
+    aanpast, wordt opgeschreven.
   SVB-A-TS-01: >-
     Voordat u tekent, beoordeelt u of u niet te afhankelijk wordt van de leverancier, en het
     contract bevat een uitgewerkt plan om over te stappen.
@@ -102,11 +110,13 @@ eisen:
     U besteedt pas uit als er een formeel vertrekplan, een uitwijkmogelijkheid en een risicoanalyse
     liggen, en de dienst blijft beschikbaar tijdens de invoering.
   SVB-A-TS-08: >-
-    U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken
-    over back-up en herstel, en dat wordt aantoonbaar gevolgd.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een
+    vastgesteld, opgeschreven beleid voor doorwerken bij uitval, met afspraken over back-up en
+    herstel, en volgt het aantoonbaar.
   SVB-A-TS-09: >-
-    In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen
-    worden beheerd, en dat wordt aantoonbaar toegepast.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uw beleid
+    regelt wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden
+    beheerd; dat wordt aantoonbaar toegepast.
 
   # ---------------------------------------------------------------- profiel B (44)
 
@@ -138,9 +148,9 @@ eisen:
     Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken
     op over onderaannemers, beveiliging en uw recht om te controleren.
   SVB-B-DS-10: >-
-    Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling,
-    versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze
-    dienst; wijzigingen daarin zijn beheerst en na te gaan.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: bij gevoelige
+    gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan de
+    risicoanalyse van deze dienst; wijzigingen zijn na te gaan.
   SVB-B-OS-01: >-
     U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere
     staten, en baseert daarop uw maatregelen en beveiligingsplan.
@@ -191,14 +201,17 @@ eisen:
     In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een
     incident of een forensisch onderzoek.
   SVB-B-OS-17: >-
-    Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid,
-    toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft
+    aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van
+    uw directe leveranciers uw beveiliging raken.
   SVB-B-OS-18: >-
-    Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij
-    aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: de
+    beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en
+    onderhoud van uw systemen, ook bij kwetsbaarheden.
   SVB-B-OS-19: >-
-    Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen
-    werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u bekijkt
+    regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of
+    ervaring daarom vragen.
   SVB-B-OS-20: >-
     U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de
     leveranciersketen, de verbindingen, de toegang of het herstel.
@@ -237,13 +250,13 @@ eisen:
     U beperkt actief dat u vastzit aan één leverancier: de dienst werkt samen met andere systemen en
     is over te dragen, en een overstap is beheerst.
   SVB-B-TS-10: >-
-    Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA),
-    doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en
-    crisiskanalen.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waar passend
+    inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is en beveiligde
+    communicatie op beheer-, support- en crisiskanalen.
   SVB-B-TS-11: >-
-    Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo
-    geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de
-    hand heeft.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke
+    diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid
+    van leveranciers aantoonbaar beter beheerst.
   SVB-B-TS-12: >-
     U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na
     een verstoring op tijd te herstellen of elders te laten draaien.
@@ -276,9 +289,9 @@ eisen:
     Bij een vitale dienst of bijzondere gegevens zijn zware contracteisen over onderaannemers,
     beveiliging en uw recht om te controleren een harde voorwaarde, geen wens.
   SVB-C-DS-09: >-
-    Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en
-    kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen
-    veranderen.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor
+    vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling
+    snel en beheerst aanpassen als dreiging of normen veranderen.
   SVB-C-OS-01: >-
     Public cloud past alleen als u aantoonbaar genoeg scheiding, regie, toegangsbeheer, logging,
     sleutelregie, exit en continuïteit krijgt. Anders kiest u een andere plek, zoals aparte hosting.
@@ -320,11 +333,13 @@ eisen:
     Bij kritieke voorzieningen kunt u aantoonbaar incidenten en logbestanden onderzoeken, ook
     forensisch, zonder alleen af te hangen van de bereidheid of standaardwerkwijze van de leverancier.
   SVB-C-OS-14: >-
-    Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of
-    vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: krijgt u
+    gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en
+    besluit u versneld, en past u maatregelen aantoonbaar aan.
   SVB-C-OS-15: >-
-    Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier
-    onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke
+    onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u zo
+    nodig naar vervanging, uitsluiting of alternatief.
   SVB-C-OS-16: >-
     Voor uw kroonjuwelen heeft u scenario's uitgewerkt voor langdurige uitval, sabotage, uitval van de
     keten of leveranciers, verlies van beheer en verstoring van inloggen of toegang tot gegevens.
@@ -366,13 +381,13 @@ eisen:
     Vraagt de bestuurlijke impactanalyse erom, dan kan uw organisatie extra eisen stellen, zoals
     zwaardere scheiding of een nationaal alternatief. Dat is een bestuurlijke keuze, geen hoger niveau.
   SVB-C-TS-10: >-
-    Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u
-    noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de
-    leverancier uitvalt.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor
+    vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en
+    herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.
   SVB-C-TS-11: >-
-    Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en
-    noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan
-    onderbouwt en compenseert u.
+    Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u wijst
+    kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt en bewaakt ze strenger; kan
+    scheiden niet, dan onderbouwt en compenseert u.
   SVB-C-TS-12: >-
     Een vertrekplan op papier is niet genoeg: valt de gewone keten uit, dan kunt u aantoonbaar
     uitwijken of doorstarten, om de dienst te herstellen of over te brengen.

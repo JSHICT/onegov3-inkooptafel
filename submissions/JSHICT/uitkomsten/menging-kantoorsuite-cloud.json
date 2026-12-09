@@ -604,7 +604,7 @@
           }
         ]
       },
-      "betekent_voor_u": "U heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een schriftelijke werkwijze voor incidenten: opmerken, registreren, opvolgen, vastleggen wat nodig is en de lessen opschrijven.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
@@ -777,7 +777,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd, en dat wordt aantoonbaar toegepast.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uw beleid regelt wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen worden beheerd; dat wordt aantoonbaar toegepast.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
@@ -1003,7 +1003,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze dienst; wijzigingen daarin zijn beheerst en na te gaan.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan de risicoanalyse van deze dienst; wijzigingen zijn na te gaan.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1284,7 +1284,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1431,7 +1431,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en crisiskanalen.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waar passend inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is en beveiligde communicatie op beheer-, support- en crisiskanalen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1464,7 +1464,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de hand heeft.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheerst.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -2182,7 +2182,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2532,7 +2532,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2557,7 +2557,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u zo nodig naar vervanging, uitsluiting of alternatief.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2907,7 +2907,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2932,7 +2932,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt en bewaakt ze strenger; kan scheiden niet, dan onderbouwt en compenseert u.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -3262,7 +3262,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: uit een schriftelijke risicoanalyse volgt welke beveiliging, indeling naar gevoeligheid en versleuteling uw gegevens nodig hebben, en dat wordt aantoonbaar toegepast.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3347,7 +3347,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: waarschuwingen en beveiligingsadviezen worden beoordeeld, en wat u daarmee doet en welke maatregelen u aanpast, wordt opgeschreven.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3549,7 +3549,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "U heeft een vastgesteld, opgeschreven beleid om door te werken bij uitval, met afspraken over back-up en herstel, en dat wordt aantoonbaar gevolgd.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft een vastgesteld, opgeschreven beleid voor doorwerken bij uitval, met afspraken over back-up en herstel, en volgt het aantoonbaar.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst."
@@ -3665,7 +3665,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -3697,7 +3697,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.",
+      "betekent_voor_u": "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
