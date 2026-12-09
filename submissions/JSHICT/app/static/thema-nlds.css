@@ -1,0 +1,243 @@
+/* Inkooptafel — ons thema bovenop NL Design System.
+ *
+ * Dit is het enige bestand dat je aanpast om de vormgeving bij te sturen. Het doet drie dingen:
+ *   1. onze kleuren vastleggen (licht en donker), uit DESIGN-BRIEF.md;
+ *   2. die kleuren doorgeven aan de design tokens van de NLDS-componenten;
+ *   3. de drie materialen toevoegen die NLDS niet kent: de gekleurde linkerrand met label
+ *      voor "jij vult in" (oker), "regel bepaalt" (blauw) en "model stelt voor" (paars).
+ *
+ * De bestanden in ../vendor/ blijven onveranderd, zodat ze bij te werken zijn.
+ */
+
+/* ---------- 1. onze kleuren ---------- */
+
+:root {
+  --mens: #b4741a;          /* randen en grote accenten */
+  --mens-tekst: #9a6014;    /* kleine tekst in oker: donkerder, haalt AA (zie HERKOMST van de keuze in het rapport) */
+  --mens-zacht: #fdf3e2;
+  --regel: #1d4f8f;
+  --regel-zacht: #e8f0fa;
+  --model: #8a3d78;
+  --model-zacht: #faecf6;
+
+  --papier: #f7f6f3;
+  --kaart: #fffefc;
+  --inkt: #1b1f26;
+  --inkt-2: #4a515c;
+  --inkt-3: #848b96;
+  --haarlijn: #e3e0da;
+
+  --serif: Fraunces, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: Inter, "Noto Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans Mono", "Cascadia Mono", Consolas, monospace;
+
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  .voorbeeld-theme {
+    --mens: #e0a455;
+    --mens-tekst: #e0a455;  /* op donker haalt de lichte oker ruim AA */
+    --mens-zacht: #241d12;
+    --regel: #79aae6;
+    --regel-zacht: #141d29;
+    --model: #d690c2;
+    --model-zacht: #251825;
+
+    --papier: #15171b;
+    --kaart: #1c1f25;
+    --inkt: #eceae6;
+    --inkt-2: #b9b6b0;
+    --inkt-3: #8d8a85;
+    --haarlijn: #2d313a;
+  }
+}
+
+/* ---------- 2. doorgeven aan de NLDS-tokens ----------
+ *
+ * Let op de tweede selector: het voorbeeldthema zet zijn tokens op het element met de klasse
+ * .voorbeeld-theme (de body). Een waarde die daar staat wint van dezelfde waarde op :root,
+ * want erven gaat van dichtbij naar ver. Daarom zetten we onze waarden op allebei.
+ */
+
+:root,
+.voorbeeld-theme {
+  /* document */
+  --utrecht-document-background-color: var(--papier);
+  --utrecht-document-color: var(--inkt);
+  --utrecht-document-font-family: var(--sans);
+  --utrecht-document-font-size: 16px;
+  --utrecht-document-line-height: 1.55;
+
+  /* De basiskleur voor tekst van het voorbeeldthema. Alle componenten die geen eigen
+     kleur krijgen, halen hem hier op; met deze ene regel klopt ook de donkere stand. */
+  --basis-color-default-color-document: var(--inkt);
+
+  /* koppen en tekst */
+  --utrecht-heading-1-color: var(--inkt);
+  --utrecht-heading-2-color: var(--inkt);
+  --utrecht-heading-3-color: var(--inkt);
+  --utrecht-heading-4-color: var(--inkt);
+  --utrecht-heading-1-font-family: var(--serif);
+  --utrecht-heading-2-font-family: var(--serif);
+  --utrecht-heading-3-font-family: var(--serif);
+  --utrecht-heading-4-font-family: var(--serif);
+  --utrecht-paragraph-color: var(--inkt-2);
+  --utrecht-paragraph-font-family: var(--sans);
+
+  /* kopbalk */
+  --utrecht-page-header-background-color: var(--kaart);
+  --utrecht-page-header-color: var(--inkt);
+  --utrecht-page-header-border-block-end-color: var(--haarlijn);
+  --utrecht-page-header-border-block-end-width: 1px;
+  --utrecht-page-header-padding-block-start: 14px;
+  --utrecht-page-header-padding-block-end: 14px;
+
+  /* knoppen: de hoofdactie is blauw (regel), de tweede actie een omlijnde knop */
+  --utrecht-button-font-family: var(--sans);
+  --utrecht-button-border-radius: var(--radius);
+  --utrecht-button-primary-action-background-color: var(--regel);
+  --utrecht-button-primary-action-border-color: var(--regel);
+  --utrecht-button-primary-action-color: #ffffff;
+  --utrecht-button-primary-action-hover-background-color: #17406f;
+  --utrecht-button-primary-action-hover-border-color: #17406f;
+  --utrecht-button-primary-action-hover-color: #ffffff;
+  --utrecht-button-secondary-action-background-color: transparent;
+  --utrecht-button-secondary-action-border-color: var(--regel);
+  --utrecht-button-secondary-action-color: var(--regel);
+  --utrecht-button-secondary-action-hover-background-color: var(--regel-zacht);
+  --utrecht-button-secondary-action-hover-color: var(--regel);
+
+  /* formulier: oker, want dat is wat de mens invult */
+  --utrecht-form-label-color: var(--inkt);
+  --utrecht-form-label-checkbox-color: var(--inkt);
+  --utrecht-form-fieldset-legend-color: var(--inkt);
+  --utrecht-form-fieldset-legend-font-family: var(--sans);
+  --utrecht-form-label-font-family: var(--sans);
+  --utrecht-form-field-description-color: var(--inkt-2);
+  --utrecht-radio-button-border-color: var(--mens-tekst);
+  --utrecht-radio-button-background-color: var(--kaart);
+  --utrecht-radio-button-checked-background-color: var(--mens-tekst);
+  --utrecht-radio-button-checked-border-color: var(--mens-tekst);
+  --utrecht-radio-button-hover-border-color: var(--mens-tekst);
+
+  /* zichtbare focus in de okerkleur, zoals in het huidige scherm */
+  --utrecht-focus-outline-color: var(--mens-tekst);
+  --utrecht-focus-outline-style: solid;
+  --utrecht-focus-outline-width: 3px;
+  --utrecht-focus-outline-offset: 2px;
+
+  /* melding en merkje */
+  --utrecht-alert-color: var(--inkt);
+  --utrecht-alert-info-background-color: var(--regel-zacht);
+  --utrecht-alert-info-border-color: var(--regel);
+  --utrecht-alert-info-border-width: 1px;
+  --utrecht-alert-info-color: var(--inkt);
+  --utrecht-badge-data-background-color: var(--regel-zacht);
+  --utrecht-badge-data-color: var(--regel);
+  --utrecht-badge-data-border-color: var(--regel);
+  --utrecht-badge-data-border-width: 1px;
+  --utrecht-badge-data-font-family: var(--mono);
+
+  --utrecht-separator-color: var(--haarlijn);
+  --utrecht-link-color: var(--regel);
+  --utrecht-link-hover-color: var(--regel);
+}
+
+/* ---------- 3. de drie materialen ---------- */
+
+.materiaal {
+  background: var(--kaart);
+  border: 1px solid var(--haarlijn);
+  border-left: 4px solid var(--haarlijn);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-block-end: 12px;
+}
+
+.materiaal__label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 6px;
+}
+
+.materiaal--mens { border-left-color: var(--mens); }
+.materiaal--mens .materiaal__label { color: var(--mens-tekst); }
+
+.materiaal--regel { border-left-color: var(--regel); }
+.materiaal--regel .materiaal__label { color: var(--regel); }
+
+.materiaal--model {
+  border-color: var(--model);
+  border-left-color: var(--model);
+  background: var(--model-zacht);
+}
+.materiaal--model .materiaal__label { color: var(--model); }
+
+/* Knoppen binnen het paarse blok horen bij dat materiaal, dus die worden paars.
+   Zo blijft de regel overeind dat de drie materialen nooit mengen. */
+.materiaal--model {
+  --utrecht-button-primary-action-background-color: var(--model);
+  --utrecht-button-primary-action-border-color: var(--model);
+  --utrecht-button-primary-action-color: #ffffff;
+  --utrecht-button-primary-action-hover-background-color: #6f3060;
+  --utrecht-button-primary-action-hover-border-color: #6f3060;
+  --utrecht-button-secondary-action-border-color: var(--model);
+  --utrecht-button-secondary-action-color: var(--model);
+  --utrecht-button-secondary-action-hover-background-color: var(--model-zacht);
+  --utrecht-button-secondary-action-hover-color: var(--model);
+}
+
+/* De kopteller: hetzelfde materiaal, maar nadrukkelijker. */
+.materiaal--teller {
+  background: var(--regel-zacht);
+  border: 1px solid var(--regel);
+  padding: 16px 18px;
+}
+
+/* Kleine, vaste tekstjes: bron, spoor, reden. */
+.sporen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  border-block-start: 1px solid var(--haarlijn);
+  padding-block-start: 9px;
+  margin-block-start: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--inkt-2);
+}
+.merkje {
+  border: 1px solid var(--haarlijn);
+  border-radius: var(--radius);
+  padding: 1px 7px;
+}
+.merkje--wet { border-color: var(--regel); color: var(--regel); }
+.reden { font-family: var(--mono); font-size: 12.5px; color: var(--inkt-2); margin: 4px 0 0; }
+
+/* De ingeklapte, beantwoorde vraag: één regel met het gegeven antwoord. */
+.samenvatting {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  color: var(--inkt);
+}
+.samenvatting .antwoord {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mens-tekst);
+  white-space: nowrap;
+}
+.samenvatting .wijzig { font-size: 13px; color: var(--inkt-3); }

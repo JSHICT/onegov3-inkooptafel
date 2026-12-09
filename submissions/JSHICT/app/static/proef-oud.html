@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dezelfde blokken in de huidige stijl</title>
+<link rel="stylesheet" href="stijl.css">
+<style>
+  /* Alleen voor de vergelijking: dezelfde acht blokken, zonder de twee kolommen. */
+  body { padding: 0; }
+  .proef-inhoud { padding: 0 20px 24px; }
+  .proef-blok { margin-bottom: 26px; }
+  .proef-nummer {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--inkt-3);
+    margin: 0 0 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="strook" role="note">
+  <strong>Voorbeelddata, nog niet berekend door de motor.</strong>
+</div>
+
+<div class="proef-inhoud">
+
+  <section class="proef-blok">
+    <p class="proef-nummer">1 · kopbalk</p>
+    <header class="balk">
+      <div class="balk-titel">
+        <span class="merk">Inkooptafel</span>
+        <span class="merk-sub">Eisen voor digitale autonomie</span>
+      </div>
+      <p class="kruimel">Roosterpakket · Gemeente Purmerend · <span class="niveau">SEAL-3</span></p>
+    </header>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">2 · vraag met keuzerondjes</p>
+    <div class="blok-mens">
+      <div class="open-deel">
+        <p class="materiaal-label">Jij vult in</p>
+        <fieldset>
+          <legend>Wat zijn de gevolgen als de dienst 72 uur uitvalt?</legend>
+          <div class="opties">
+            <div class="optie"><input type="radio" name="o-gevolg" id="o1"><label for="o1">Beperkt</label></div>
+            <div class="optie"><input type="radio" name="o-gevolg" id="o2" checked><label for="o2">Merkbaar</label></div>
+            <div class="optie"><input type="radio" name="o-gevolg" id="o3"><label for="o3">Ernstig</label></div>
+            <div class="optie"><input type="radio" name="o-gevolg" id="o4"><label for="o4">Zeer ernstig</label></div>
+            <div class="optie"><input type="radio" name="o-gevolg" id="o5"><label for="o5">Onbekend</label></div>
+          </div>
+        </fieldset>
+        <div class="eis-voet"><span class="merkje">toets.yaml · proceskritikaliteit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">3 · beantwoorde vraag, ingeklapt</p>
+    <div class="blok-mens">
+      <button type="button" class="samenvatting">
+        <span class="sam-titel">Is er een noodoplossing?</span>
+        <span class="antwoord">Deels</span>
+        <span class="wijzig">wijzig</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">4 · kopteller</p>
+    <div class="blok-regel">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h2>65 eisen van toepassing · 44 weggelaten</h2>
+      <p class="teller-sub">uit een bibliotheek van 113 · 0 te controleren · 4 regelt u zelf</p>
+    </div>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">5 · eiskaart met spoor, en een wettelijke eis</p>
+
+    <article class="eis">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h4 class="eis-titel">
+        <span class="eis-id">SVB-B-DS-01</span> — Data inclusief metadata binnen EER — contractueel en technisch
+      </h4>
+      <p class="eis-tekst">
+        Data van de opdrachtgever, inclusief metadata en telemetrie, worden waar passend
+        contractueel en technisch binnen Nederland of — na expliciete besluitvorming — de EER
+        gehouden; beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.
+      </p>
+      <div class="eis-voet">
+        <span class="bron">bron: ABRO | 5.1.4 / 5.1.5</span>
+        <span class="scheiding">·</span><span class="merkje">hoort bij SEAL-3</span>
+        <span class="scheiding">·</span><span class="merkje">cloud = ja</span>
+      </div>
+    </article>
+
+    <article class="eis">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h4 class="eis-titel">
+        <span class="eis-id">SVB-A-DS-09</span> — Risicoanalyse, classificatie en cryptografie vastgesteld
+      </h4>
+      <p class="eis-tekst">
+        Op basis van een schriftelijk vastgelegde risicoanalyse zijn beveiligingseisen voor
+        gegevensverwerking, classificatie van assets en inzet van cryptografie vastgesteld en
+        aantoonbaar toegepast.
+      </p>
+      <div class="eis-voet">
+        <span class="bron">bron: Cbw/Cbb | Cbw art. 21 lid 3a, h en i | wettelijke ondergrens</span>
+        <span class="scheiding">·</span><span class="merkje">hoort bij SEAL-3</span>
+        <span class="scheiding">·</span><span class="merkje merkje-wet">wettelijk</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">6 · weggelaten eis met reden</p>
+    <div class="inklap" style="padding-bottom:4px">
+      <div class="regel-rij">
+        <p class="rij-titel"><span class="eis-id">SVB-C-DS-01</span> — Nederland als voorkeurslocatie voor kroonjuweel-data</p>
+        <p class="reden">weggelaten: Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">7 · voorstel van het model</p>
+    <div class="blok-model">
+      <p class="materiaal-label">Model stelt voor</p>
+      <p class="model-stempel">Voorbeeld van een modelvoorstel</p>
+      <p>Op basis van je omschrijving lijkt dit een standaard SaaS-pakket zonder koppeling aan de
+        basisregistraties. Klopt dat?</p>
+      <div class="knoprij">
+        <button type="button" class="knop knop-model">Overnemen</button>
+        <button type="button" class="knop knop-model-licht">Aanpassen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="proef-blok">
+    <p class="proef-nummer">8 · knoppen in de balk</p>
+    <div class="balk-acties">
+      <button type="button" class="wissel-knop">Vergelijk met…</button>
+      <button type="button" class="wissel-knop">Exporteren</button>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefpagina NL Design System — Inkooptafel</title>
+
+<!-- Onveranderde bestanden van derden, zie ../vendor/HERKOMST.md -->
+<link rel="stylesheet" href="../vendor/nl-design-system-unstable-voorbeeld-design-tokens/theme.css">
+<link rel="stylesheet" href="../vendor/utrecht-component-library-css/index.css">
+<!-- Ons eigen thema: hier stuur je bij -->
+<link rel="stylesheet" href="thema-nlds.css">
+
+<style>
+  /* Alleen voor deze proefpagina: de indeling van de proefstukken. */
+  body { margin: 0; background: var(--papier); color: var(--inkt); }
+  .proef-balk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 28px;
+    background: var(--mens-zacht);
+    border-block-end: 1px solid var(--mens);
+    font-size: 14px;
+  }
+  .proef-balk p { margin: 0; max-width: 70ch; }
+  .proef-inhoud { padding: 24px 28px 48px; }
+  .proef-blok { margin-block-end: 26px; max-width: 760px; }
+  .proef-nummer {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--inkt-3);
+    margin: 0 0 8px;
+  }
+  .naast-elkaar { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .naast-elkaar.aan { grid-template-columns: 1fr 1fr; }
+  .naast-elkaar.aan .oude-stijl { display: block; }
+  .oude-stijl { display: none; }
+  .oude-stijl iframe {
+    width: 100%;
+    height: 1850px;
+    border: 1px solid var(--haarlijn);
+    border-radius: var(--radius);
+    background: var(--papier);
+  }
+  .kolomkop {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--inkt-3);
+    margin: 0 0 10px;
+  }
+  .kruimel { margin: 0; font-size: 14px; color: var(--inkt-2); }
+  .niveau {
+    font-family: var(--mono);
+    background: var(--regel-zacht);
+    color: var(--regel);
+    border: 1px solid var(--regel);
+    border-radius: var(--radius);
+    padding: 1px 8px;
+    font-size: 13px;
+  }
+  .merk { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+  .merk-sub { display: block; font-size: 12px; color: var(--inkt-3); }
+  .kopbalk-inhoud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 28px;
+  }
+  @media (max-width: 1000px) {
+    .naast-elkaar.aan { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body class="voorbeeld-theme utrecht-document utrecht-document--surface">
+
+<div class="proef-balk">
+  <p>
+    <strong>Proefpagina.</strong> Dit is niet het echte scherm, maar een stijlproef in
+    NL Design System. Het echte scherm staat op <a class="utrecht-link" href="./">index.html</a>
+    en is niet veranderd. Eisteksten en bronnen komen echt uit
+    <code>data/svb-maatregelen.yaml</code>.
+  </p>
+  <button type="button" id="knop-naast" class="utrecht-button utrecht-button--secondary-action"
+    aria-pressed="false">Toon de oude stijl ernaast</button>
+</div>
+
+<div class="naast-elkaar" id="vergelijkraster">
+
+  <div>
+    <p class="kolomkop proef-inhoud" style="padding-block-end:0">Nieuw: NL Design System</p>
+    <div class="proef-inhoud" style="padding-block-start:8px">
+
+      <!-- 1. kopbalk -->
+      <section class="proef-blok">
+        <p class="proef-nummer">1 · kopbalk</p>
+        <header class="utrecht-page-header">
+          <div class="kopbalk-inhoud">
+            <span class="merk">Inkooptafel
+              <span class="merk-sub">Eisen voor digitale autonomie</span>
+            </span>
+            <p class="kruimel">
+              Roosterpakket · Gemeente Purmerend · <span class="niveau">SEAL-3</span>
+            </p>
+          </div>
+        </header>
+      </section>
+
+      <!-- 2. één vraag met keuzerondjes -->
+      <section class="proef-blok">
+        <p class="proef-nummer">2 · vraag met keuzerondjes</p>
+        <div class="materiaal materiaal--mens">
+          <p class="materiaal__label">Jij vult in</p>
+          <fieldset class="utrecht-form-fieldset utrecht-form-fieldset--html-fieldset">
+            <legend class="utrecht-form-fieldset__legend">
+              Wat zijn de gevolgen als de dienst 72 uur uitvalt?
+            </legend>
+            <div class="utrecht-form-field utrecht-form-field--radio">
+              <input class="utrecht-radio-button utrecht-radio-button--html-input" type="radio"
+                name="gevolg_72u" id="g1" value="beperkt">
+              <label class="utrecht-form-label utrecht-form-label--radio" for="g1">Beperkt</label>
+            </div>
+            <div class="utrecht-form-field utrecht-form-field--radio">
+              <input class="utrecht-radio-button utrecht-radio-button--html-input" type="radio"
+                name="gevolg_72u" id="g2" value="merkbaar" checked>
+              <label class="utrecht-form-label utrecht-form-label--radio" for="g2">Merkbaar</label>
+            </div>
+            <div class="utrecht-form-field utrecht-form-field--radio">
+              <input class="utrecht-radio-button utrecht-radio-button--html-input" type="radio"
+                name="gevolg_72u" id="g3" value="ernstig">
+              <label class="utrecht-form-label utrecht-form-label--radio" for="g3">Ernstig</label>
+            </div>
+            <div class="utrecht-form-field utrecht-form-field--radio">
+              <input class="utrecht-radio-button utrecht-radio-button--html-input" type="radio"
+                name="gevolg_72u" id="g4" value="zeer-ernstig">
+              <label class="utrecht-form-label utrecht-form-label--radio" for="g4">Zeer ernstig</label>
+            </div>
+            <div class="utrecht-form-field utrecht-form-field--radio">
+              <input class="utrecht-radio-button utrecht-radio-button--html-input" type="radio"
+                name="gevolg_72u" id="g5" value="onbekend">
+              <label class="utrecht-form-label utrecht-form-label--radio" for="g5">Onbekend</label>
+            </div>
+            <p class="utrecht-form-field-description">
+              Uit de classificatietoets in <code>data/toets.yaml</code>.
+            </p>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 3. ingeklapte, beantwoorde vraag -->
+      <section class="proef-blok">
+        <p class="proef-nummer">3 · beantwoorde vraag, ingeklapt</p>
+        <div class="materiaal materiaal--mens">
+          <button type="button" class="samenvatting">
+            <span>Is er een noodoplossing?</span>
+            <span class="antwoord">Deels</span>
+            <span class="wijzig">wijzig</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. kopteller -->
+      <section class="proef-blok">
+        <p class="proef-nummer">4 · kopteller</p>
+        <div class="materiaal materiaal--regel materiaal--teller">
+          <p class="materiaal__label">Regel bepaalt</p>
+          <h2 class="utrecht-heading-2">65 eisen van toepassing · 44 weggelaten</h2>
+          <p class="reden">uit een bibliotheek van 113 · 0 te controleren · 4 regelt u zelf</p>
+        </div>
+      </section>
+
+      <!-- 5. eiskaarten -->
+      <section class="proef-blok">
+        <p class="proef-nummer">5 · eiskaart met spoor, en een wettelijke eis</p>
+
+        <article class="materiaal materiaal--regel">
+          <p class="materiaal__label">Regel bepaalt</p>
+          <h3 class="utrecht-heading-4">
+            <span class="utrecht-badge-data">SVB-B-DS-01</span>
+            Data inclusief metadata binnen EER — contractueel en technisch
+          </h3>
+          <p class="utrecht-paragraph">
+            Data van de opdrachtgever, inclusief metadata en telemetrie, worden waar passend
+            contractueel en technisch binnen Nederland of — na expliciete besluitvorming — de EER
+            gehouden; beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.
+          </p>
+          <div class="sporen">
+            <span>bron: ABRO | 5.1.4 / 5.1.5</span>
+            <span>·</span>
+            <span class="merkje">hoort bij SEAL-3</span>
+            <span>·</span>
+            <span class="merkje">cloud = ja</span>
+          </div>
+        </article>
+
+        <article class="materiaal materiaal--regel">
+          <p class="materiaal__label">Regel bepaalt</p>
+          <h3 class="utrecht-heading-4">
+            <span class="utrecht-badge-data">SVB-A-DS-09</span>
+            Risicoanalyse, classificatie en cryptografie vastgesteld
+          </h3>
+          <p class="utrecht-paragraph">
+            Op basis van een schriftelijk vastgelegde risicoanalyse zijn beveiligingseisen voor
+            gegevensverwerking, classificatie van assets en inzet van cryptografie vastgesteld en
+            aantoonbaar toegepast.
+          </p>
+          <div class="sporen">
+            <span>bron: Cbw/Cbb | Cbw art. 21 lid 3a, h en i | wettelijke ondergrens</span>
+            <span>·</span>
+            <span class="merkje">hoort bij SEAL-3</span>
+            <span>·</span>
+            <span class="merkje merkje--wet">wettelijk</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. weggelaten eis -->
+      <section class="proef-blok">
+        <p class="proef-nummer">6 · weggelaten eis met reden</p>
+        <div class="materiaal materiaal--regel">
+          <p class="materiaal__label">Regel bepaalt</p>
+          <h3 class="utrecht-heading-4">
+            <span class="utrecht-badge-data">SVB-C-DS-01</span>
+            Nederland als voorkeurslocatie voor kroonjuweel-data
+          </h3>
+          <p class="reden">
+            weggelaten: Geldt pas vanaf SEAL-4; dit profiel komt uit op SEAL-3.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. modelblok -->
+      <section class="proef-blok">
+        <p class="proef-nummer">7 · voorstel van het model</p>
+        <div class="materiaal materiaal--model">
+          <p class="materiaal__label">Model stelt voor</p>
+          <p class="reden">Voorbeeld van een modelvoorstel</p>
+          <p class="utrecht-paragraph">
+            Op basis van je omschrijving lijkt dit een standaard SaaS-pakket zonder koppeling aan
+            de basisregistraties. Klopt dat?
+          </p>
+          <div class="utrecht-button-group utrecht-button-group--row">
+            <button type="button" class="utrecht-button utrecht-button--primary-action knop-model">Overnemen</button>
+            <button type="button" class="utrecht-button utrecht-button--secondary-action knop-model-licht">Aanpassen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. knoppen -->
+      <section class="proef-blok">
+        <p class="proef-nummer">8 · knoppen in de balk</p>
+        <div class="utrecht-button-group utrecht-button-group--row">
+          <button type="button" class="utrecht-button utrecht-button--secondary-action">Vergelijk met…</button>
+          <button type="button" class="utrecht-button utrecht-button--secondary-action">Exporteren</button>
+        </div>
+        <p class="utrecht-paragraph utrecht-paragraph--small">
+          De knop van de hoofdactie is blauw omdat blauw hier "regel bepaalt" is; de knoppen in de
+          balk zijn tweede acties en daarom omlijnd.
+        </p>
+      </section>
+
+      <section class="proef-blok">
+        <p class="proef-nummer">extra · melding</p>
+        <div class="utrecht-alert utrecht-alert--info">
+          <div class="utrecht-alert__content">
+            <p class="utrecht-paragraph utrecht-alert__message">
+              Voorbeelddata, nog niet berekend door de motor.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="oude-stijl">
+    <p class="kolomkop proef-inhoud" style="padding-block-end:0">Huidig: de stijl van nu</p>
+    <div class="proef-inhoud" style="padding-block-start:8px">
+      <iframe src="proef-oud.html" title="Dezelfde blokken in de huidige stijl"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const knop = document.getElementById('knop-naast');
+  const raster = document.getElementById('vergelijkraster');
+  knop.addEventListener('click', () => {
+    const aan = raster.classList.toggle('aan');
+    knop.setAttribute('aria-pressed', String(aan));
+    knop.textContent = aan ? 'Verberg de oude stijl' : 'Toon de oude stijl ernaast';
+  });
+  // ?naast=1 zet de vergelijking meteen aan (handig voor schermafdrukken).
+  if (new URLSearchParams(location.search).get('naast')) knop.click();
+</script>
+
+</body>
+</html>
