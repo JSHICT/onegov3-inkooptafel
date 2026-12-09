@@ -694,14 +694,46 @@ body.variant {
   .verschil-tellers { grid-template-columns: 1fr; }
 }
 
-/* ---------- afdrukken: alleen het resultaat, alles open ---------- */
+/* ---------- kruisverwijzing bij een eis ---------- */
+
+.kruisverwijzing { margin-top: 10px; display: grid; gap: 10px; }
+.koppeling {
+  border-left: 4px solid var(--regel);
+  padding: 4px 0 4px 14px;
+}
+.koppeling-kop { margin: 0; }
+.koppeling-citaat {
+  margin: 6px 0 0;
+  padding: 0;
+  font-style: italic;
+  color: var(--inkt-2);
+  max-width: 90ch;
+}
+.koppeling-citaat::before { content: "\201C"; }
+.koppeling-citaat::after { content: "\201D"; }
+.koppeling-bron { margin: 6px 0 0; }
+.koppeling-link { color: var(--regel); }
+.koppeling-sov { margin: 0; font-size: 0.95rem; color: var(--inkt-2); }
+
+/* ---------- 'Waarom dit niveau?' en gewone noten ---------- */
+
+.waarom-niveau { margin-top: 14px; background: var(--kaart); }
+.waarom-niveau .waarom-tekst { margin: 0; padding: 0 16px 14px 44px; max-width: 90ch; }
+.stap-noot { margin: 12px 0 0; color: var(--inkt-2); max-width: 70ch; }
+
+/* ---------- afdrukken: alleen het afdrukblok, alles open ---------- */
+
+.printversie { display: none; }
 
 @media print {
-  .kopbalk, .hoofdtabs, .kruimelbalk, .context-keuze, .stappen, .b-knoppen, .zoekrij,
-  .lijsttabs, .model, .helppaneel, .dossier, .kop-help, .a-links, .b-links { display: none !important; }
-  .a-resultaat, .b-scherm { display: block; }
-  .b-rechts { padding: 0; }
-  .lijstpaneel[hidden] { display: block !important; }
-  .eis { break-inside: avoid; }
+  body.variant > *:not(main),
+  body.variant main > .binnen { display: none !important; }
+  .printversie { display: block; padding: 0 8mm; }
+  .printversie h2 { font-size: 1.5rem; margin: 0 0 4px; }
+  .printversie h3 { font-size: 1.15rem; margin: 18px 0 6px; break-after: avoid; }
+  .printversie .eis > summary .eis-pijl,
+  .printversie .waarom > summary .icoon { display: none; }
+  .printversie .eis { break-inside: avoid; }
+  .printversie a::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
   body.variant { background: #ffffff; }
 }

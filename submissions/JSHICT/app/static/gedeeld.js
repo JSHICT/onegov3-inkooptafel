@@ -148,3 +148,44 @@ function bestandsnaamVan(data) {
   const niveau = data.niveau ? data.niveau.seal.toLowerCase() : 'niveau';
   return `eisen-${kort}-${niveau}.md`;
 }
+
+/* ---------- kruisverwijzing bij een eis ---------- */
+
+// Het blok 'Sluit aan op …' onder de bronregel van een eis: per koppeling de plek in GIBIT
+// 2025 of de VNG-handreiking, het citaat en de link, en de SOV-doelen. De woorden komen uit
+// export.js (Export.kruisverwijzingVan), zodat scherm en document hetzelfde zeggen.
+// Geen kruisverwijzing: null. Dan toont het scherm niets.
+function bouwKruisverwijzing(item) {
+  const kv = window.Export && window.Export.kruisverwijzingVan(item);
+  if (!kv) return null;
+  const maak = (tag, klas, tekst) => {
+    const n = document.createElement(tag);
+    if (klas) n.className = klas;
+    if (tekst) n.textContent = tekst;
+    return n;
+  };
+  const blok = maak('div', 'kruisverwijzing');
+  kv.koppelingen.forEach((k) => {
+    const koppeling = maak('div', 'koppeling');
+    const kop = maak('p', 'koppeling-kop');
+    kop.append(maak('strong', null, 'Sluit aan op: '),
+      document.createTextNode(k.tekst.replace(/^Sluit aan op: /, '')));
+    koppeling.append(kop);
+    const citaat = maak('blockquote', 'koppeling-citaat', k.citaat);
+    if (k.url) citaat.cite = k.url;
+    koppeling.append(citaat);
+    if (k.url) {
+      const link = maak('a', 'koppeling-link', 'Bekijk de bron');
+      link.href = k.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.append(maak('span', 'sr-only', ': ' + k.document + ' (opent in een nieuw venster)'));
+      const p = maak('p', 'koppeling-bron');
+      p.append(link);
+      koppeling.append(p);
+    }
+    blok.append(koppeling);
+  });
+  if (kv.sov) blok.append(maak('p', 'koppeling-sov', kv.sov));
+  return blok;
+}

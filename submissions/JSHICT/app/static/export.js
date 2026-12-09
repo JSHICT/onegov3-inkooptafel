@@ -59,6 +59,60 @@
     return uit;
   }
 
+  /* De kruisverwijzing van een eis (regels/kruisverwijzing.yaml, door de motor bij de eis
+   * gezet): op welk artikel van GIBIT 2025 of welke eis uit de VNG-handreiking hij aansluit,
+   * met het citaat, en welke SOV-doelen in het SVB-label staan. Eén plek voor de woorden,
+   * zodat het scherm en het document hetzelfde zeggen. Geen kruisverwijzing: null, en dan
+   * toont niemand iets (geen lege kop, geen 'geen koppeling'). */
+  function kortDocument(document) {
+    // 'GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)' -> 'GIBIT 2025, Artikelen'
+    return String(document || '').split('(')[0].trim().replace(/,\s*$/, '');
+  }
+
+  function sovHerkomst(herkomst) {
+    if (!herkomst) return '';
+    if (/^source_label/.test(herkomst)) return 'uit het SVB-label, volgens het EU Cloud Sovereignty Framework';
+    return herkomst;
+  }
+
+  function kruisverwijzingVan(item) {
+    const kv = item && item.kruisverwijzing;
+    if (!kv) return null;
+    const koppelingen = (kv.koppelingen || []).map((k) => ({
+      tekst: 'Sluit aan op: ' + kortDocument(k.document) + ' · ' + k.plaats +
+        (k.dekking ? ' — ' + k.dekking : ''),
+      document: k.document,
+      citaat: k.citaat,
+      url: k.url,
+      dekking: k.dekking
+    }));
+    const sov = (kv.sov || []).length
+      ? 'SOV-doel: ' + kv.sov.join(', ') + (kv.sov_herkomst ? ' (' + sovHerkomst(kv.sov_herkomst) + ')' : '')
+      : null;
+    if (!koppelingen.length && !sov) return null;
+    return { koppelingen: koppelingen, sov: sov };
+  }
+
+  // Voor de korte lijsten (weggelaten, controleren, actielijst): ingesprongen regels.
+  function kruisverwijzingKort(item) {
+    const kv = kruisverwijzingVan(item);
+    if (!kv) return [];
+    const uit = [];
+    kv.koppelingen.forEach((k) => {
+      uit.push('  ' + k.tekst + (k.url ? ' (<' + k.url + '>)' : '') + '  ');
+      uit.push('  Citaat: “' + k.citaat + '”  ');
+    });
+    if (kv.sov) uit.push('  ' + kv.sov + '  ');
+    return uit;
+  }
+
+  // Een Markdown-regel mag niet eindigen op de twee spaties van een harde regelbreuk als er
+  // niets meer volgt.
+  function zonderHardeBreuk(regels) {
+    if (regels.length) regels[regels.length - 1] = regels[regels.length - 1].replace(/\s+$/, '');
+    return regels;
+  }
+
   /* De zin boven de actielijst hangt af van wat er over de aankoop bekend is. De zinnen
    * staan in regels/begrippen.yaml en reizen mee in de uitkomst (data.naslag); hier wordt
    * alleen de eerste gekozen waarvan alle voorwaarden kloppen. */
@@ -73,6 +127,12 @@
       if (klopt) return zinnen[i].zin;
     }
     return standaard;
+  }
+
+  // Eén eis in een korte lijst: titel, reden, eventuele extra regels en de kruisverwijzing.
+  function kortItem(r, item, reden, extra) {
+    r.push('- **' + item.id + ' — ' + item.titel + '**  ');
+    r.push.apply(r, zonderHardeBreuk(['  ' + reden + '  '].concat(extra || [], kruisverwijzingKort(item))));
   }
 
   function maakMarkdown(data) {
@@ -105,20 +165,19 @@
     r.push('');
     r.push(niveau.redenering || 'Nog in te vullen.');
     const profiel = data.profiel || {};
-    if (profiel.proceskritikaliteit) {
+    // Geen 'Profiel: proceskritikaliteit kern, beschikbaarheid 3, …' meer: de motor levert
+    // de redenen als gewone zinnen (profiel.redenen). De korte technische vorm staat in de
+    // bijlage onderaan.
+    const redenen = profiel.redenen || [];
+    if (redenen.length) {
       r.push('');
-      // B en I zijn niet altijd bepaald; dan hoort er geen 'Bnull' te staan.
-      const gegeven = (x) => x !== null && x !== undefined && x !== '';
-      const scores = [];
-      scores.push('beschikbaarheid ' + (gegeven(profiel.B) ? profiel.B : 'nog niet bepaald'));
-      scores.push('integriteit ' + (gegeven(profiel.I) ? profiel.I : 'nog niet bepaald'));
-      scores.push('vertrouwelijkheid ' + (gegeven(profiel.V) ? profiel.V : 'nog niet bepaald'));
-      r.push('Profiel: proceskritikaliteit ' + profiel.proceskritikaliteit + ', ' +
-        scores.join(', ') + '.');
-      r.push('Beschikbaarheid en integriteit komen uit de classificatietoets; de hoogste ' +
-        'score van alle vragen telt. Vertrouwelijkheid heeft drie standen: openbaar, ' +
+      r.push('Wat de classificatietoets over uw aankoop zegt:');
+      r.push('');
+      redenen.forEach((reden) => r.push('- ' + leesbareReden(reden)));
+      r.push('');
+      r.push('Bij beschikbaarheid en integriteit telt de hoogste score van alle vragen; er wordt ' +
+        'niet opgeteld of gemiddeld. Vertrouwelijkheid heeft drie standen: openbaar, ' +
         'vertrouwelijk of geheim. Achterin, onder Begrippen, staat waar die toets staat.');
-      (profiel.redenen || []).forEach((reden) => r.push('- ' + leesbareReden(reden)));
     }
     r.push('');
     r.push('## Samenvatting');
@@ -158,6 +217,17 @@
         r.push('- Soort eis: ' + (eis.status || 'onbekend') +
           (eis.status === 'wettelijk' ? ' (wettelijke eis, valt niet weg door scope)' : ''));
         r.push('- ' + bronRegel(eis));
+        const kv = kruisverwijzingVan(eis);
+        if (kv) {
+          kv.koppelingen.forEach((k) => {
+            r.push('- ' + k.tekst + (k.url ? '  ' : ''));
+            if (k.url) r.push('  <' + k.url + '>');
+            r.push('');
+            r.push('  > ' + k.citaat);
+            r.push('');
+          });
+          if (kv.sov) r.push('- ' + kv.sov);
+        }
         if (eis.spoor && eis.spoor.length) r.push('- Spoor: ' + eis.spoor.join(' · '));
         r.push('');
       });
@@ -181,10 +251,7 @@
         '. Kiest u later een hoger niveau, dan komen ze alsnog in beeld.'
       : 'Geen. Op ' + seal + ' valt geen enkele eis af op het niveau.');
     r.push('');
-    doorNiveau.forEach((w) => {
-      r.push('- **' + w.id + ' — ' + w.titel + '**  ');
-      r.push('  ' + (w.reden || ''));
-    });
+    doorNiveau.forEach((w) => kortItem(r, w, w.reden || ''));
     if (doorNiveau.length) r.push('');
 
     r.push('### Door uw aankoop (' + doorScope.length + ')');
@@ -195,19 +262,13 @@
         'welk antwoord hem laat wegvallen.'
       : 'Geen. Er is geen eis die wegvalt door wat u koopt.');
     r.push('');
-    doorScope.forEach((w) => {
-      r.push('- **' + w.id + ' — ' + w.titel + '**  ');
-      r.push('  ' + (w.reden || ''));
-    });
+    doorScope.forEach((w) => kortItem(r, w, w.reden || ''));
     if (doorScope.length) r.push('');
 
     if (rest.length) {
       r.push('### Anders weggelaten (' + rest.length + ')');
       r.push('');
-      rest.forEach((w) => {
-        r.push('- **' + w.id + ' — ' + w.titel + '**  ');
-        r.push('  ' + (w.reden || '') + (w.soort ? ' _(' + w.soort + ')_' : ''));
-      });
+      rest.forEach((w) => kortItem(r, w, (w.reden || '') + (w.soort ? ' _(' + w.soort + ')_' : '')));
       r.push('');
     }
 
@@ -223,15 +284,15 @@
     (data.vragen || []).forEach((v) => { if (v.vlag) vragen[v.vlag] = v; });
     const open = [];
     controleren.forEach((c) => {
-      r.push('- **' + c.id + ' — ' + c.titel + '**  ');
-      r.push('  ' + (c.reden || '') + ((c.open_vragen || []).length ? '  ' : ''));
+      const extra = [];
       (c.open_vragen || []).forEach((vlag) => {
         const v = vragen[vlag];
         if (v && v.vraag) {
-          r.push('  Openstaande vraag: *' + v.vraag + '*');
+          extra.push('  Openstaande vraag: *' + v.vraag + '*  ');
           if (open.indexOf(vlag) === -1) open.push(vlag);
         }
       });
+      kortItem(r, c, c.reden || '', extra);
     });
     r.push('');
     if (open.length) {
@@ -254,10 +315,7 @@
     r.push('');
     const actielijst = data.actielijst || [];
     if (!actielijst.length) r.push('Geen.');
-    actielijst.forEach((a) => {
-      r.push('- **' + a.id + ' — ' + a.titel + '**  ');
-      r.push('  ' + (a.reden || ''));
-    });
+    actielijst.forEach((a) => kortItem(r, a, a.reden || ''));
     r.push('');
 
     const naslag = naslagVan(data);
@@ -302,6 +360,41 @@
       r.push('');
     }
 
+    // De technische vorm, voor wie de regels wil nalopen. Op het scherm staat dit niet; in het
+    // document wel, maar achteraan, zodat de tekst erboven gewone taal blijft.
+    const tech = [];
+    if (niveau.redenering_technisch) tech.push('- Niveau: `' + niveau.redenering_technisch + '`');
+    if (profiel.proceskritikaliteit) {
+      const waarde = (x) => (x === null || x === undefined || x === '' ? 'onbekend' : x);
+      tech.push('- Profiel: `proceskritikaliteit ' + profiel.proceskritikaliteit + ' · B ' +
+        waarde(profiel.B) + ' · I ' + waarde(profiel.I) + ' · V ' + waarde(profiel.V) + '`');
+    }
+    (profiel.redenen_technisch || []).forEach((regel) => tech.push('- Profielregel: `' + regel + '`'));
+    const antwoorden = data.antwoorden || {};
+    const toets = Object.keys(antwoorden);
+    if (toets.length) {
+      tech.push('- Antwoorden uit de classificatietoets (herkomst: data/toets.yaml): ' +
+        toets.map((k) => '`' + k + ' = ' + antwoorden[k] + '`').join(', '));
+    }
+    const scopeHerkomst = data.scope_herkomst || {};
+    const scopeWaarde = (x) => (x === true ? 'ja' : x === false ? 'nee' : 'weet ik niet');
+    Object.keys(data.scope || {}).forEach((vlag) => {
+      const herkomst = scopeHerkomst[vlag];
+      tech.push('- `' + vlag + ' = ' + scopeWaarde(data.scope[vlag]) + '` (herkomst: ' +
+        (herkomst === 'antwoord' || !herkomst
+          ? 'antwoord op de vragenboom, regels/vlaggen.yaml'
+          : herkomst.replace(/\.$/, '')) + ')');
+    });
+    if (tech.length) {
+      r.push('## Bijlage: technische onderbouwing');
+      r.push('');
+      r.push('Dezelfde redenering als hierboven, in de korte vorm waarin de regels haar vastleggen. ' +
+        'Voor wie de uitkomst wil nalopen in de regelbestanden.');
+      r.push('');
+      tech.forEach((regel) => r.push(regel));
+      r.push('');
+    }
+
     r.push('---');
     r.push('');
     r.push('Bibliotheek: ' + (meta.bibliotheek || 'onbekend') + '.');
@@ -317,7 +410,12 @@
     return r.join('\n');
   }
 
-  const api = { maakMarkdown: maakMarkdown, DIMENSIES: DIMENSIES, dimensiesVan: dimensiesVan };
+  const api = {
+    maakMarkdown: maakMarkdown,
+    DIMENSIES: DIMENSIES,
+    dimensiesVan: dimensiesVan,
+    kruisverwijzingVan: kruisverwijzingVan
+  };
 
   global.Export = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

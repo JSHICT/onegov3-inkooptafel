@@ -143,6 +143,16 @@ function eersteOpen(vragen) {
 
 // Overslaan betekent: weet ik niet. De motor rekent dan voorzichtig (zwaarder niveau,
 // of de eis gaat naar 'controleren').
+// Wat overslaan doet, nagelopen in de motor (K1). Bij een vraag uit de vragenboom blijft een
+// eis die van het antwoord afhangt staan als 'controleren' (selectie.py, open_vragen). Bij
+// een toetsvraag gaat er niets naar Controleren: zolang het antwoord ontbreekt, rekent de
+// tool met het zwaardere niveau als het antwoord dat zou kunnen geven (niveau.yaml,
+// bij_onbekend). Beslist een ander antwoord al, dan verandert er niets.
+const OVERSLAAN = {
+  scope: 'Overslaan telt als "weet ik niet". Wij zetten de eisen die daarvan afhangen bij Controleren.',
+  toets: 'Overslaan telt als "weet ik niet". Kan het antwoord het niveau zwaarder maken, dan rekenen wij met het zwaardere niveau tot u het weet.'
+};
+
 function weetNiet(v) {
   if (v.soort === 'scope') return JA_NEE_WEET_NIET[2];
   return v.opties.find((o) => o.sleutel === 'weet-ik-niet' || o.sleutel === 'onbekend');
@@ -219,8 +229,8 @@ function bouwStap(v, nr) {
         invoer.aanschaf = Object.assign({}, invoer.aanschaf, { omschrijving: veld.value.trim() });
       });
       lijf.append(label, veld);
-      lijf.append(el('p', 'stap-herkomst',
-        'Deze omschrijving gaat mee in het document. De motor rekent er niet mee.'));
+      lijf.append(el('p', 'stap-noot',
+        'Deze omschrijving gaat mee in het document. De regels rekenen er niet mee.'));
     } else {
       const groep = el('fieldset', 'keuzes');
       groep.append(el('legend', 'sr-only', v.vraag));
@@ -236,7 +246,8 @@ function bouwStap(v, nr) {
         groep.append(label);
       });
       lijf.append(groep);
-      lijf.append(el('p', 'stap-herkomst', 'Herkomst: ' + v.herkomst));
+      // De herkomst (toets.yaml, vragenboom) staat niet op het scherm, wel in de bijlage van
+      // het document.
     }
 
     const knoppen = el('div', 'stap-knoppen');
@@ -254,9 +265,7 @@ function bouwStap(v, nr) {
       naarVolgende(v);
     }));
     lijf.append(knoppen);
-    if (v.soort !== 'tekst') {
-      lijf.append(el('p', 'stap-herkomst', 'Overslaan telt als "weet ik niet": de motor rekent dan voorzichtig.'));
-    }
+    if (v.soort !== 'tekst') lijf.append(el('p', 'stap-noot', OVERSLAAN[v.soort]));
     li.append(lijf);
   }
   return li;
@@ -342,7 +351,22 @@ function bouwGetallen(data) {
     p.textContent = `${t.eisen} van de ${t.bibliotheek} eisen uit de bibliotheek gaan het bestek in. ` +
       `${t.actielijst} regelt u zelf, ${t.controleren} moet u nog controleren.`;
   });
-  document.querySelectorAll('.js-niveau-zin').forEach((p) => { p.textContent = n.redenering || ''; });
+  // 'Waarom dit niveau?' als uitklapper onder de balk, standaard dicht. De HTML heeft er een
+  // lege alinea voor; die wordt hier één keer een uitklapper, die daarna blijft staan, zodat
+  // hij open blijft als de gebruiker hem opende en er opnieuw gerekend wordt.
+  document.querySelectorAll('.js-niveau-zin').forEach((plek) => {
+    let blok = plek;
+    if (plek.tagName !== 'DETAILS') {
+      blok = document.createElement('details');
+      blok.className = 'waarom waarom-niveau js-niveau-zin';
+      const kop = el('summary');
+      kop.append(icoon('pijl'), document.createTextNode('Waarom dit niveau?'));
+      blok.append(kop, el('p', 'waarom-tekst'));
+      plek.replaceWith(blok);
+    }
+    blok.querySelector('.waarom-tekst').textContent = n.redenering || '';
+    blok.classList.toggle('verborgen', !n.redenering);
+  });
 }
 
 function bouwLijsttabs(data) {
@@ -407,6 +431,8 @@ function bouwEis(item, data) {
     bron.append(el('strong', null, 'Wettelijk'));
   }
   lijf.append(bron);
+  const kruis = bouwKruisverwijzing(item);
+  if (kruis) lijf.append(kruis);
 
   if (lijst === 'weggelaten' && item.reden) {
     const p = el('p', 'eis-reden');
@@ -725,6 +751,52 @@ function downloadMarkdown() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/* ---------- afdrukken ---------- */
+
+// Het scherm toont één tabblad met dichte uitklappers; op papier wil je alles. Vlak voor het
+// afdrukken komt er een apart blok met de kop, de getallen, de niveau-uitleg en alle vier de
+// lijsten, met elke eis open (bron, kruisverwijzing, waarom). Na het afdrukken gaat het weg.
+function maakPrintversie() {
+  verwijderPrintversie();
+  if (!uitkomst) return;
+  const data = uitkomst;
+  const t = data.tellers || {};
+  const n = data.niveau || {};
+  const a = data.aanschaf || {};
+  const blok = el('section', 'printversie');
+  blok.id = 'printversie';
+  blok.append(el('h2', null, 'Eisen voor digitale autonomie — ' + (a.kort || 'aankoop')));
+  blok.append(el('p', null, [a.organisatie, n.seal ? n.seal + ' (' + (n.herkomst || '') + ')' : null].filter(Boolean).join(' · ')));
+  blok.append(el('p', null, tellerRegel(t) + ' · bibliotheek ' + t.bibliotheek));
+  if (n.redenering) {
+    blok.append(el('h3', null, 'Waarom dit niveau?'));
+    blok.append(el('p', null, n.redenering));
+  }
+  const was = lijst;
+  LIJSTEN.forEach((l) => {
+    const items = data[l.id] || [];
+    blok.append(el('h3', null, l.label + ' (' + items.length + ')'));
+    blok.append(el('p', 'lijst-uitleg', LIJST_UITLEG[l.id]));
+    const ul = el('ul', 'eisen');
+    lijst = l.id;  // bouwEis kiest de woorden bij weggelaten op grond van het tabblad
+    items.forEach((item) => {
+      const li = bouwEis(item, data);
+      li.querySelectorAll('details').forEach((d) => { d.open = true; });
+      li.querySelector('details').removeAttribute('id');
+      ul.append(li);
+    });
+    if (!items.length) ul.append(el('li', 'lijst-leeg', 'Geen.'));
+    blok.append(ul);
+  });
+  lijst = was;
+  document.querySelector('main').append(blok);
+}
+
+function verwijderPrintversie() {
+  const oud = document.getElementById('printversie');
+  if (oud) oud.remove();
+}
+
 /* ---------- variant A: drie pagina's ---------- */
 
 const PAGINAS = ['vragen', 'resultaat', 'dossier'];
@@ -790,6 +862,8 @@ async function start() {
     });
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sluitExportmenu(); });
+  window.addEventListener('beforeprint', maakPrintversie);
+  window.addEventListener('afterprint', verwijderPrintversie);
 
   try {
     testaankopen = await api('/api/testaankopen');
