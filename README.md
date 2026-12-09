@@ -3,7 +3,9 @@
 **A buyer at a municipality or other government body answers a few questions about one purchase
 and gets the digital-sovereignty requirements that fit that purchase: each with its public
 source, each placed in the tender or on the buyer's own action list, and a reason for every
-requirement that was left out.** Readable rules decide; no language model does.
+requirement that was left out.** Readable rules decide; no language model does. A model may
+suggest answers from the buyer's own description and explain the outcome, but a suggestion only
+counts after the buyer accepts it.
 
 ![Screenshot of the tool: questions on the left, the requirement set on the right](submissions/JSHICT/app/schermafdruk.png)
 
@@ -13,10 +15,11 @@ Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechn
 ## What it does
 
 1. The buyer answers a few questions from the "classificatietoets" and seven yes/no/don't-know questions about the service.
-2. The engine derives an SVB profile and an indicative SEAL level (the buyer may choose another level, only with a reason).
+2. The engine derives an SVB profile and an indicative SEAL level. The buyer may choose another level, only with a reason; a lower level also gets a warning to have the choice checked by the CISO and the privacy officer (FG), on the screen and in the export.
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
 4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. The 49 requirements that were assessed on scope also get one plain sentence, "Dit betekent voor u" (what it means for you in practice), from [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
-5. No decision is made by a language model. Optionally, a model suggests answers from the buyer's own description (the buyer accepts or changes each one), and explains the result afterwards.
+5. No decision is made by a language model. Optionally, a model (DeepSeek via GreenPT) suggests answers from the buyer's own description, each with a literal quote; the buyer accepts or changes each one, and the screen shows the energy and CO₂ of the call. Afterwards a model can explain the result.
+6. Next to the level, every outcome carries a DACC indication (criticality K1-K4 × data classification D1-D4 → SEAL). This is **our own proposal, informative only**: it never changes the level or the selection, and it is not the official DACC matrix (see *Status*).
 
 ## Run it
 
@@ -35,7 +38,7 @@ python -m motor --alle                      # all eight purchases as one table
 python -m pytest tests                      # the tests
 ```
 
-The server listens on 127.0.0.1 only and needs no internet; only the optional explanation calls
+The server listens on 127.0.0.1 only and needs no internet; only the optional suggestions and explanation call
 GreenPT, after a click and with a key. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
 
 Node.js is only needed to regenerate the outcome documents in `uitkomsten/` (they are committed,
@@ -65,7 +68,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 369 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 393 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -173,11 +176,14 @@ no suggestion ("rather nothing than a guess").
 - Check (plain code): only known question IDs, only "ja" or "nee", the quote must appear
   literally in the description (whitespace aside), no suggestion for a question already answered
   or not shown. A suggestion that fails is dropped with its reason; if all fail, nothing is shown.
-- Logged in `logboek/voorstel-YYYYMMDD.jsonl` (local only), including the description.
+- Logged locally only (not in git): in `logboek/voorstel-YYYYMMDD.jsonl` and in the SQLite database
+  `logboek/inkooptafel.sqlite` (`motor/database.py`), including the description and what the buyer
+  did with each suggestion (accepted, changed or ignored). The cost of each call is computed from the
+  prices per model in `regels/ai.yaml`; GreenPT does not send a price.
 - Impact: GreenPT returns an `impact` block with every answer. We convert it to Wh and grams of
   CO₂ and show it with the suggestions. Measured on the eight worked purchases (9 December 2026):
   the model suggested 18 answers from the one-line purchase description, 17 equal to the answers
-  in the case; for the other 54 questions it said nothing. One was wrong ("no" because something
+  in our worked purchase (answers we wrote ourselves, not those of a real buyer); for the other 54 questions it said nothing. One was wrong ("no" because something
   was not mentioned), which is why the buyer decides. All 8 calls together: 0.41 Wh, 0.033 g CO₂,
   under one euro cent. In an earlier run `glm-5.3` was as accurate but used about five times the
   energy, and the check dropped three of its suggestions.
@@ -189,9 +195,10 @@ no suggestion ("rather nothing than a guess").
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
 | Local web screen: questions, the set grouped per dimension with "Dit betekent voor u" per assessed requirement, compare two purchases, export to Markdown or print | Questions per requirement (place C in our design) are not built |
-| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; tested on the eight purchases with energy and CO₂ per call (screen coupled in commit 2b76852) | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| C4, translation to the DACC matrix: **own proposal, informative.** Every outcome has a field `dacc` with criticality K1-K4, data classification D1-D4 and a SEAL level from our own matrix ([`regels/dacc.yaml`](submissions/JSHICT/regels/dacc.yaml)); it never changes the level or the selection, and it says so in plain words when it differs from the level from the SVB profiles | The real DACC definitions of K1-K4 and D1-D4 and the DACC matrix: not available to teams, so ours are not aligned with the DACC. Not yet shown on the screen or in the export |
-| 369 tests, plus one marked as an expected failure until the export shows the warning for a lower level (192 for the engine, server and explanation, 11 for choosing a lower level than the toets, 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; on the screen: the buyer confirms what is sent, then accepts each suggestion; energy and CO₂ of the call on hover. Measured on the eight purchases: 17 of 18 suggestions equal to the answer in our worked purchase, 1 wrong, 54 questions without a suggestion | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
+| C4, translation to the DACC matrix: **own proposal, informative.** Every outcome has a field `dacc` with criticality K1-K4, data classification D1-D4 and a SEAL level from our own matrix ([`regels/dacc.yaml`](submissions/JSHICT/regels/dacc.yaml)); it never changes the level or the selection, and it says so in plain words when it differs from the level from the SVB profiles | The real DACC definitions of K1-K4 and D1-D4 and the DACC matrix: not available to teams, so ours are not aligned with the DACC. The mentor said teams must devise them; the challenge text itself says the matrix comes from the DACC, which is why ours only informs. Shown small next to the level on the screen ("DACC-indicatie: K2 · D2 → SEAL-2", marked "eigen voorstel") and in the export |
+| Choosing a lower level than the toets: only with a reason, and with a warning (record who decided, have it checked by the CISO and the FG) on the screen and in the export | Not tested with a real CISO or FG |
+| 393 tests (192 for the engine, server and explanation, 12 for choosing a lower level than the toets, 23 for the local log database, 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 
