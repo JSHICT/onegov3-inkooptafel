@@ -1,7 +1,7 @@
 # Eisen voor digitale autonomie — Cloud-kantoorsuite
 
 - Aanschaf: Een cloudgebaseerde kantoorsuite (e-mail, documenten, samenwerken) als nadere overeenkomst
-- Organisatie: GGD Hollands Noorden
+- Organisatie: Voorbeeld-GGD (verzonnen mengvorm)
 - Niveau: SEAL-3 (indicatief, voorzichtig)
 
 ## Hoe het niveau tot stand kwam

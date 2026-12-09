@@ -1,10 +1,12 @@
-# Testaankoop (mengvorm): een cloud-kantoorsuite, afgenomen onder de raamovereenkomst van GGD HN.
+# Testaankoop (mengvorm): een cloud-kantoorsuite, afgenomen onder een raamovereenkomst zoals die uit de
+# reseller-case (de aanbesteding van GGD Hollands Noorden uit de starter). Deze aankoop is verzonnen, en
+# daarom ook de organisatie.
 # Waarom: de reseller-case vraagt zelf "How would the advice change for one specific product bought
 # under this framework, for example a cloud-based office suite?" Nu beheert de maker de dienst wel.
-naam: Cloud-kantoorsuite onder de raamovereenkomst, GGD Hollands Noorden
+naam: Cloud-kantoorsuite onder een raamovereenkomst, Voorbeeld-GGD (verzonnen mengvorm)
 aanschaf:
   omschrijving: Een cloudgebaseerde kantoorsuite (e-mail, documenten, samenwerken) als nadere overeenkomst
-  organisatie: GGD Hollands Noorden
+  organisatie: Voorbeeld-GGD (verzonnen mengvorm)
   kort: Cloud-kantoorsuite
 
 antwoorden:
