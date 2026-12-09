@@ -1373,3 +1373,10 @@ p.stap-herkomst { margin: 2px 0 0; }
 
 /* De zin bij de B-vragen over de hele classificatietoets: klein, onder de uitleg. */
 .stap-toetsnoot { font-size: 0.85rem; font-style: italic; }
+
+/* 'Nieuwe aankoop': naam en organisatie, twee korte velden naast elkaar boven de omschrijving. */
+.naam-velden { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 8px; }
+.naam-veld { margin: 0; min-width: 0; }
+.naam-label { display: block; margin: 0 0 2px; font-size: 0.9rem; font-weight: 600; }
+.naam-velden input { min-height: 44px; padding: 6px 10px; border-radius: 4px; }
+.naam-velden input:focus-visible { outline: 3px solid var(--focus, #9a6014); outline-offset: 1px; }

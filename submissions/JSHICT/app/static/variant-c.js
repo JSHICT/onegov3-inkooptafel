@@ -188,6 +188,45 @@ function kiesAntwoord(v, optie, blijf) {
 function bewaarOmschrijving() {
   const veld = $('#veld-aanschaf');
   if (veld) invoer.aanschaf = Object.assign({}, invoer.aanschaf, { omschrijving: veld.value.trim() });
+  bewaarNaam();
+}
+
+// Bij 'Nieuwe aankoop' vult de inkoper zelf de naam en de organisatie in. Ze gaan naar de balk
+// bovenaan en naar de export. De regels rekenen er niet mee: er hoeft niets opnieuw berekend.
+const NAAM_LEEG = 'Nieuwe aankoop';
+
+function bewaarNaam() {
+  const naam = $('#veld-naam');
+  const org = $('#veld-organisatie');
+  if (!naam || !org) return;
+  const nieuw = { kort: naam.value.trim() || NAAM_LEEG, organisatie: org.value.trim() };
+  invoer.aanschaf = Object.assign({}, invoer.aanschaf, nieuw);
+  if (uitkomst) {
+    uitkomst.aanschaf = Object.assign({}, uitkomst.aanschaf, nieuw);
+    toonContext(uitkomst);
+  }
+}
+
+function bouwNaamVelden() {
+  const rij = el('div', 'naam-velden');
+  const a = invoer.aanschaf || {};
+  [['veld-naam', 'Naam van de aankoop', a.kort === NAAM_LEEG ? '' : (a.kort || ''), 'Bijvoorbeeld: Kantoorpakket'],
+    ['veld-organisatie', 'Organisatie', a.organisatie || '', 'Bijvoorbeeld: Gemeente X']].forEach(([id, tekst, waarde, voorbeeld]) => {
+    const blok = el('div', 'utrecht-form-field naam-veld');
+    const label = el('label', 'utrecht-form-label naam-label', tekst);
+    label.setAttribute('for', id);
+    const veld = el('input', 'utrecht-textbox utrecht-textbox--html-input veld-omschrijving');
+    veld.type = 'text';
+    veld.id = id;
+    veld.value = waarde;
+    veld.maxLength = 80;
+    veld.placeholder = voorbeeld;
+    veld.autocomplete = 'off';
+    veld.addEventListener('input', bewaarNaam);
+    blok.append(label, veld);
+    rij.append(blok);
+  });
+  return rij;
 }
 
 function openVraag(sleutel) {
@@ -267,6 +306,7 @@ function bouwOpen(v, nr) {
       'Deze omschrijving gaat mee in het document. De regels rekenen er niet mee.');
     noot.id = 'noot-aanschaf';
     veldblok.append(label, veld, noot);
+    if (gekozen === NIEUW) blok.append(bouwNaamVelden());
     blok.append(veldblok, bouwVoorstelStart());
   } else {
     const groep = el('fieldset', 'utrecht-form-fieldset utrecht-form-fieldset--html-fieldset keuzes');
@@ -1247,7 +1287,7 @@ const NIEUW = 'nieuw';
 
 async function laadInvoer(naam) {
   if (naam === NIEUW) {
-    return { naam: 'nieuwe-aankoop', aanschaf: { kort: 'Nieuwe aankoop', organisatie: '', omschrijving: '' },
+    return { naam: 'nieuwe-aankoop', aanschaf: { kort: NAAM_LEEG, organisatie: '', omschrijving: '' },
       antwoorden: {}, scope: {} };
   }
   if (naam !== VOORBEELD) return api('/api/testaankopen/' + encodeURIComponent(naam));
