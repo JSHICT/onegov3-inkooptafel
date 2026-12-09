@@ -1,0 +1,511 @@
+# Wanneer geldt een eis? Per eis uit data/svb-maatregelen.yaml.
+#
+# Velden:
+#   doelgroep     leverancier  = hoort in het bestek
+#                 opdrachtgever = huiswerk voor de inkoper zelf (actielijst)
+#                 beheerder    = wie de dienst beheert: de leverancier als leverancier_beheert_dienst
+#                                ja is, anders de opdrachtgever
+#   beoordeeld    ja  = op scope beoordeeld (de 28 A-eisen en 20 B-eisen, keuze K3)
+#                 nee = nog niet op scope beoordeeld; blijft staan op grond van het niveau
+#   applies_when  de voorwaarde. Een lijst blokken. ELK blok moet kloppen (EN).
+#                 Binnen een blok is EEN van de genoemde vlaggen genoeg (OF).
+#                 Geen applies_when = de eis geldt altijd op zijn niveau.
+#   reden         wat de inkoper ziet als de eis wegvalt. Een blok mag een eigen reden hebben.
+#   citaat        de zin waarop de voorwaarde rust (maximaal een zin)
+#   citaat_uit    eistekst, of de bronlijn in de SVB-Handreiking Maatregelen en bewijsvoering
+#   sterkte       sterk = het citaat noemt het kenmerk letterlijk; middel = het wijst erop
+#   toelichting   waarom een beoordeelde eis GEEN voorwaarde heeft
+#
+# Wettelijke eisen (normative_status wettelijk) krijgen nooit een applies_when: de motor
+# slaat bij hen de scopecontrole over. Zie LEESMIJ.md.
+#
+# Herkomst: docs/VLAGGEN-VOORSTEL.md (worker 3, 9 december), gekozen door Josh.
+# De SVB-citaten komen uit conceptmateriaal, geen vastgesteld beleid.
+
+eisen:
+
+  # ---------------------------------------------------------------- profiel A (28)
+
+  SVB-A-DS-01:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: BIO2-basis. "Informatie met specifiek belang" is te vaag voor een vlag.
+
+  SVB-A-DS-02:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: BIO2-basis; die "blijft in hogere profielen als basis gelden".
+
+  SVB-A-DS-03:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+    reden: >-
+      U koopt alleen licenties. Uw gegevens staan niet bij de leverancier, dus er zijn geen
+      opslag en datalocatie om contractueel vast te leggen.
+    citaat: >-
+      Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingericht binnen het
+      gekozen juridische kader, inclusief expliciete vastlegging van datalocatie waar relevant.
+    citaat_uit: eistekst
+    sterkte: middel
+
+  SVB-A-DS-04:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst. Verwerkingsregister en DPIA zijn eigen werk.
+
+  SVB-A-DS-05:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst; export en vernietiging gelden ook als u zelf beheert.
+
+  SVB-A-DS-06:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-DS-07:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: BIA en PIA "maken structureel deel uit van de voorafgaande risicoanalyse", dus altijd.
+
+  SVB-A-DS-08:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+    reden: Geen leverancier slaat uw gegevens op, dus er valt niets te monitoren.
+    citaat: >-
+      Opslag en verwerking van overheidsdata door externe leveranciers worden gemonitord en periodiek
+      geëvalueerd.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-A-DS-09:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Wettelijke eis (Cbw/Cbb).
+
+  SVB-A-OS-01:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+    reden: >-
+      De leverancier beheert niets voor u. Een jaarlijkse beveiligingsaudit (ISO 27001, SOC 2) bij
+      een wederverkoper van licenties toetst niets wat u raakt.
+    citaat: >-
+      Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de gestelde eisen voldoen.
+    citaat_uit: eistekst
+    sterkte: middel
+
+  SVB-A-OS-02:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: BIO2-basis.
+
+  SVB-A-OS-03:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst; er bestaat altijd een beheerketen.
+
+  SVB-A-OS-04:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-OS-05:
+    doelgroep: leverancier
+    beoordeeld: ja
+    toelichting: >-
+      De tekst noemt uitdrukkelijk ook de "contractuele leveringsketen", dus hij geldt ook bij
+      alleen licenties.
+
+  SVB-A-OS-06:
+    doelgroep: leverancier
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-OS-07:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: De tekst zegt "altijd".
+
+  SVB-A-OS-08:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Elk contract heeft een leverancier.
+
+  SVB-A-OS-09:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Wettelijke eis (Cbw/Cbb).
+
+  SVB-A-OS-10:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Wettelijke eis (Cbw/Cbb).
+
+  SVB-A-TS-01:
+    doelgroep: leverancier
+    beoordeeld: ja
+    toelichting: BIO2-basis. Ook bij licenties word je afhankelijk.
+
+  SVB-A-TS-02:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: BIO2-basis.
+
+  SVB-A-TS-03:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-TS-04:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Het eigen exitplan; de leverancier levert input via SVB-A-TS-01.
+
+  SVB-A-TS-05:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-TS-06:
+    doelgroep: leverancier
+    beoordeeld: ja
+    toelichting: Geen kenmerk in de tekst.
+
+  SVB-A-TS-07:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+    reden: >-
+      U besteedt geen dienst uit maar koopt licenties, dus deze voorwaarde voor uitbesteding is niet
+      aan de orde. Het gewone exitplan (SVB-A-TS-04) blijft wel staan.
+    citaat: >-
+      Uitbesteding vindt alleen plaats als er een formeel exit-plan, uitwijkmogelijkheden en
+      risicoanalyses zijn ontwikkeld.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-A-TS-08:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    toelichting: Wettelijke eis (Cbw/Cbb).
+
+  SVB-A-TS-09:
+    doelgroep: beheerder
+    beoordeeld: ja
+    toelichting: Wettelijke eis (Cbw/Cbb).
+
+  # ---------------------------------------------------------------- profiel B, uitgewerkt (20)
+
+  SVB-B-DS-01:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {cloud: ja}
+    reden: De dienst is geen clouddienst. Deze eis gaat over de EER-locatie van een clouddienst.
+    citaat: Beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-DS-02:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {cloud: ja}
+        reden: De dienst is geen clouddienst; er is geen cloudaanbieder die sleutels zou beheren.
+      - een_van: {gevoelige_gegevens: ja}
+        reden: >-
+          Er zitten geen bijzondere of geheime gegevens in. Sleutelbeheer buiten de cloudaanbieder
+          komt uit de ABRO, en die bron zet de SVB alleen in waar bijzondere gevoeligheid daarom vraagt.
+    citaat: >-
+      ABRO: "Alleen toepassen waar nationale veiligheidsbelangen, bijzondere opdrachten of
+      vergelijkbare context daarom vragen; niet generiek voor iedere workload."
+    citaat_uit: bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1) en eistekst ("niet van de CSP zelf")
+    sterkte: middel
+
+  SVB-B-DS-05:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+    reden: De leverancier heeft geen beheer- of supporttoegang tot uw gegevens.
+    citaat: >-
+      Voor toegang tot gegevens via support- of beheersituaties gelden aanvullende transparantie- en
+      meldafspraken.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-DS-06:
+    doelgroep: beheerder
+    beoordeeld: ja
+    applies_when:
+      - een_van: {gevoelige_gegevens: ja}
+    reden: >-
+      Er zitten geen bijzondere of geheime gegevens in. Deze extra controles, zoals pseudonimisering
+      en het scheiden van datasets, zijn bedoeld voor gevoelige gegevens.
+    citaat: Aanvullende datacontroles worden toegepast waar risico of gevoeligheid dat vereist.
+    citaat_uit: eistekst
+    sterkte: middel
+
+  SVB-B-DS-07:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {ai: ja}
+    reden: Er zit geen AI in deze dienst.
+    citaat: >-
+      Voor AI-diensten zijn datagebruik, no-training/no-retention, inferentielocatie [...] contractueel,
+      technisch en bewijsbaar beheerst.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-DS-08:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+        reden: De leverancier beheert de dienst niet, dus heeft hij geen toegang tot uw gegevens.
+      - een_van: {extra_eisen_bestuur: ja}
+        reden: >-
+          Uw bestuur heeft voor deze aankoop geen extra autonomie gevraagd. Deze eis komt uit
+          EuroStack, en de SVB gebruikt die bron alleen als het bestuur daar uitdrukkelijk om vraagt.
+          Hij sluit bovendien veel aanbieders uit.
+    citaat: >-
+      EuroStack: "Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk
+      extra autonomie wordt verlangd, met name in verzwaarde profielen."
+    citaat_uit: bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-DS-09:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {gevoelige_gegevens: ja, kritiek_proces: ja}
+    reden: Er zitten geen bijzondere gegevens in en het proces is niet kritiek.
+    citaat: >-
+      Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contractuele
+      voorwaarden opgenomen rond onderaannemers, informatiebeveiliging en auditrechten.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-OS-01:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {cloud: ja}
+        reden: De dienst is geen clouddienst. Deze risicoanalyse gaat over het gebruik van een clouddienst.
+      - een_van: {gevoelige_gegevens: ja, kritiek_proces: ja}
+        reden: >-
+          Er zitten geen gevoelige gegevens in en het proces is niet kritiek. Een analyse van
+          statelijke dreigingen komt uit de ABRO, die alleen geldt waar bijzondere belangen spelen.
+    citaat: >-
+      Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke
+      actoren, ligt ten grondslag aan de gekozen maatregelen.
+    citaat_uit: eistekst en bronlijn ABRO (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: middel
+
+  SVB-B-OS-02:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {cloud: ja}
+    reden: >-
+      De dienst is geen clouddienst. De Cloud Controls Matrix gaat over clouddiensten; de gewone
+      audit bij de leverancier (SVB-A-OS-01) blijft staan.
+    citaat: >-
+      [De leverancier ...] maakt aantoonbaar hoe de meest recente CSA Cloud Controls Matrix (CSA CCM) is
+      geïmplementeerd.
+    citaat_uit: eistekst
+    sterkte: middel
+
+  SVB-B-OS-12:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+        reden: De leverancier beheert de dienst niet, dus er is geen leveringsketen van beheer om te lokaliseren.
+      - een_van: {extra_eisen_bestuur: ja}
+        reden: >-
+          Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis vraagt dat datacenters,
+          beheer en personeel volledig in Europa zitten. Dat sluit veel aanbieders uit en past alleen
+          bij een uitdrukkelijk bestuurlijk besluit.
+    citaat: >-
+      EuroStack: "Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk
+      extra autonomie wordt verlangd, met name in verzwaarde profielen."
+    citaat_uit: bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-OS-13:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {extra_eisen_bestuur: ja}
+    reden: >-
+      Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis is bedoeld voor strategische inkoop.
+    citaat: >-
+      EuroStack: "Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk
+      extra autonomie wordt verlangd, met name in verzwaarde profielen."
+    citaat_uit: bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-OS-15:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {extra_eisen_bestuur: ja}
+    reden: >-
+      Dit is een eigen aanscherping van de SVB bovenop de externe bronnen. Die gebruikt u alleen als
+      uw organisatie zelf extra eisen wil.
+    citaat: >-
+      Organisatiespecifieke aanscherping: "Alleen gebruiken waar de organisatie boven op externe
+      bronlijnen extra eisen nodig acht."
+    citaat_uit: bronlijn organisatiespecifiek (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-OS-16:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {leverancier_beheert_dienst: ja}
+        reden: De leverancier beheert de dienst niet, dus hij heeft geen loggegevens voor onderzoek.
+      - een_van: {extra_eisen_bestuur: ja}
+        reden: >-
+          Dit is een eigen aanscherping van de SVB bovenop de externe bronnen. Die gebruikt u alleen
+          als uw organisatie zelf extra eisen wil.
+    citaat: >-
+      Organisatiespecifieke aanscherping: "Alleen gebruiken waar de organisatie boven op externe
+      bronlijnen extra eisen nodig acht."
+    citaat_uit: bronlijn organisatiespecifiek (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-OS-20:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {kritiek_proces: ja, ketenkoppeling: ja}
+    reden: >-
+      Het proces is niet kritiek en de dienst hangt niet in een keten. Deze eis komt uit de Wwke en is
+      volgens de bron geen algemene basis.
+    citaat: >-
+      Voor voorzieningen met verhoogde continuïteitsimpact, burgerimpact of ketenafhankelijkheid wordt
+      expliciet beoordeeld welke ernstige verstoringen de dienstverlening materieel kunnen raken.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-OS-21:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {kritiek_proces: ja, gevoelige_gegevens: ja}
+        reden: Het proces is niet kritiek en de gegevens zijn niet bijzonder gevoelig.
+      - een_van: {kritiek_proces: ja, ketenkoppeling: ja}
+        reden: >-
+          Het proces is niet kritiek en hangt niet in een keten. Deze Wwke-eis is volgens de bron geen
+          algemene basis.
+    citaat: >-
+      Voor kritieke of gevoelige voorzieningen zijn verstoringsscenario's vertaald naar uitvoerbare
+      herstel-, escalatie- en communicatieprocedures.
+    citaat_uit: eistekst en bronlijn Wwke/CER (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: middel
+
+  SVB-B-OS-22:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {kritiek_proces: ja, ketenkoppeling: ja}
+    reden: >-
+      Het proces is niet kritiek en de dienst hangt niet in een keten. Deze eis komt uit de Wwke en is
+      volgens de bron geen algemene basis.
+    citaat: >-
+      Wwke/CER: "Selectief toepassen bij hoge (bedrijfs)kritikaliteit, maatschappelijke impact,
+      ketenafhankelijkheid of essentiële dienstverlening."
+    citaat_uit: bronlijn Wwke/CER (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: middel
+
+  SVB-B-TS-03:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {cloud: ja}
+    reden: U koopt geen clouddienst. Deze aankoop raakt uw beleid voor cloudaanbieders niet.
+    citaat: Er is specifiek CSP-beleid (Cloud Service Providers).
+    citaat_uit: eistekst
+    sterkte: middel
+
+  SVB-B-TS-06:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {kritiek_proces: ja}
+    reden: >-
+      Het proces is niet kritiek. Een tweede, uitgewerkte uitwijkroute is alleen voor kritieke
+      onderdelen bedoeld.
+    citaat: Voor kritieke onderdelen bestaat een concreet alternatief landingpad of migratiespoor.
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  SVB-B-TS-07:
+    doelgroep: leverancier
+    beoordeeld: ja
+    applies_when:
+      - een_van: {extra_eisen_bestuur: ja}
+    reden: >-
+      Uw bestuur heeft geen extra autonomie gevraagd. Deze EuroStack-eis vraagt "overwegend open-source
+      software"; als harde eis sluit dat veel aanbieders uit. Open standaarden blijven geborgd via
+      SVB-A-TS-06.
+    citaat: >-
+      EuroStack: "Niet als basislijn gebruiken, maar als bron voor zwaardere eisen waar bestuurlijk
+      extra autonomie wordt verlangd, met name in verzwaarde profielen."
+    citaat_uit: bronlijn EuroStack (Handreiking Maatregelen en bewijsvoering, par. 2.1)
+    sterkte: sterk
+
+  SVB-B-TS-12:
+    doelgroep: opdrachtgever
+    beoordeeld: ja
+    applies_when:
+      - een_van: {kritiek_proces: ja}
+    reden: >-
+      Het proces is niet kritiek. Deze Wwke-eis is bedoeld voor voorzieningen met verhoogde
+      continuïteitsimpact.
+    citaat: >-
+      Voor voorzieningen met verhoogde continuïteitsimpact is aantoonbaar gemaakt welke componenten,
+      data, configuratie, documentatie en beheerinformatie nodig zijn [...].
+    citaat_uit: eistekst
+    sterkte: sterk
+
+  # ---------------------------------------------------------------- profiel B, nog niet beoordeeld (24)
+  # Alleen de doelgroep. Ze blijven staan op grond van het niveau (keuze K3).
+
+  SVB-B-DS-03: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-DS-04: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-DS-10: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-03: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-04: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-05: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-OS-06: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-OS-07: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-OS-08: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-09: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-OS-10: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-OS-11: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-14: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-OS-17: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-OS-18: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-OS-19: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-TS-01: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-TS-02: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-TS-04: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-TS-05: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-TS-08: {doelgroep: opdrachtgever, beoordeeld: nee}
+  SVB-B-TS-09: {doelgroep: leverancier, beoordeeld: nee}
+  SVB-B-TS-10: {doelgroep: beheerder, beoordeeld: nee}
+  SVB-B-TS-11: {doelgroep: beheerder, beoordeeld: nee}
+
+  # Profiel C (41 eisen) staat hier niet in: niet op scope beoordeeld en doelgroep nog niet
+  # bepaald. De motor zet ze in het bestek met die opmerking in het spoor.

@@ -1,0 +1,65 @@
+# Stap 2: van profiel naar een indicatief SEAL-niveau (keuze K2).
+#
+# De challenge zegt: "You do not have to invent this step" (CHALLENGE.md). Daarom zo simpel
+# mogelijk: een paar geciteerde regels kiezen een SVB-profiel, een vaste tabel zet het profiel
+# om naar SEAL. De gebruiker mag afwijken, maar alleen met een reden (niveau_keuze + niveau_reden).
+
+koppeling:
+  bron: >-
+    CHALLENGE.md, stap 02: "With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2,
+    B ~ SEAL-3, C selectively towards SEAL-4." Zelfde koppeling in resources/svb/README.md en in de
+    SVB-Handreiking Soevereiniteitsprofielen, par. 2.4.1. De SEAL-schaal zelf: docs/sovereignty-levels.md.
+  A: SEAL-2
+  B: SEAL-3
+  C: SEAL-4
+
+# Profielregels, van boven naar beneden. De eerste regel die klopt, beslist.
+# 'als' gebruikt dezelfde blokvorm als applies_when (elk blok moet kloppen; binnen een blok is
+# een van de genoemde waarden genoeg). Naast de vlaggen kent 'als' ook:
+#   B_score   de hoogste B-score uit de toets (1-5)
+profielregels:
+  - profiel: B
+    naam: kritiek proces
+    als:
+      - een_van: {kritiek_proces: ja}
+    citaat: >-
+      Profiel B ligt in de rede bij "Hogere continuïteitseisen of afhankelijkheid van de voorziening
+      in belangrijke processen." (SVB-Handreiking Soevereiniteitsprofielen, par. 4.2)
+  - profiel: B
+    naam: gevoelige gegevens
+    als:
+      - een_van: {gevoelige_gegevens: ja}
+    citaat: >-
+      Profiel B ligt in de rede bij "Verhoogde gegevensgevoeligheid of verwerking van bijzondere of
+      maatschappelijk gevoelige persoonsgegevens." (SVB-Handreiking Soevereiniteitsprofielen, par. 4.2)
+  - profiel: B
+    naam: hoge beschikbaarheid
+    als:
+      - een_van: {B_score: [4, 5]}
+    citaat: >-
+      Profiel B ligt in de rede bij "Hogere continuïteitseisen" (par. 4.2). Dat een B-score van 4 of 5
+      (uitval mag hooguit een dagdeel duren) daaronder valt, is onze eigen vertaling.
+  - profiel: A
+    naam: geen verzwarende factor
+    als: []
+    citaat: >-
+      "Profiel A ligt in de rede wanneer de meeste stelknoppen op niveau 1 of 2 blijven en de stelknop
+      bedrijfskritikaliteit en onderscheidend vermogen laag blijft." (SVB-Handreiking Soevereiniteitsprofielen, par. 2.4)
+
+# Profiel C kiest de motor nooit zelf. De handreiking koppelt C aan kroonjuwelen en
+# vertrouwensvoorzieningen, en zegt: "Niet iedere voorziening die belangrijk is voor een directie
+# is automatisch een kroonjuweel of vertrouwensvoorziening." Dat is een bestuurlijk oordeel.
+# Wie C (SEAL-4) wil, kiest dat met niveau_keuze en een reden.
+profiel_c: alleen via niveau_keuze met reden
+
+# Onbekend: kan een regel voor B nog kloppen omdat een antwoord "weet ik niet" is, en klopt
+# geen enkele regel zeker, dan kiest de motor voorzichtig profiel B en meldt dat in de redenering
+# (zelfde gedachte als K1: voorzichtig is veiliger dan stil verlagen).
+bij_onbekend: B
+
+afwijken:
+  toegestaan: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
+  reden_verplicht: ja
+  bron: >-
+    docs/sovereignty-levels.md: "You may still argue for a different level for a specific case, if you
+    justify it."

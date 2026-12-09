@@ -1,0 +1,43 @@
+# Eisen die wij toevoegen naast de SVB-bibliotheek, in het formaat van
+# data/schemas/requirements.schema.json, plus de velden uit voorwaarden.yaml.
+#
+# Waarom: de SVB-bibliotheek bevat geen enkele eis uit de AVG. Zonder deze eis faalt de
+# testidee uit docs/rules-as-code.md ("persoonsgegevens geeft minstens een avg-eis").
+#
+# Let op de voorwaarde bij een wettelijke eis. Normaal slaat de motor de scopecontrole over bij
+# wettelijke eisen. Hier is de voorwaarde de reikwijdte van de wet zelf: artikel 28 AVG gaat
+# alleen over de verwerking van persoonsgegevens. Daarom staat 'voorwaarde_uit_de_wet: ja'.
+# Zonder persoonsgegevens geldt het artikel niet; dat is geen scopekeuze van ons.
+
+requirements:
+  - id: JSHICT-AVG-28
+    levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
+    sov: [SOV-2, SOV-3]
+    type: eis
+    title: Verwerkersovereenkomst volgens artikel 28 AVG
+    text: >-
+      De opdrachtnemer sluit met de opdrachtgever een verwerkersovereenkomst die voldoet aan artikel 28
+      AVG, en verwerkt persoonsgegevens alleen op schriftelijke instructie van de opdrachtgever.
+    evidence: Getekende verwerkersovereenkomst; overzicht van subverwerkers
+    source_label: AVG | art. 28 lid 3
+    normative_status: wettelijk
+    source: avg
+    dimension: data
+    rationale: Wettelijke ondergrens zodra een verwerker persoonsgegevens voor de opdrachtgever verwerkt.
+
+eisen:
+  JSHICT-AVG-28:
+    doelgroep: leverancier
+    beoordeeld: ja
+    voorwaarde_uit_de_wet: ja
+    applies_when:
+      - een_van: {persoonsgegevens: ja}
+    reden: >-
+      De dienst verwerkt geen persoonsgegevens. Artikel 28 AVG geldt alleen voor de verwerking van
+      persoonsgegevens, dus een verwerkersovereenkomst is niet nodig.
+    citaat: >-
+      De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling
+      krachtens het Unierecht of het lidstatelijke recht die de verwerker ten aanzien van de
+      verwerkingsverantwoordelijke bindt.
+    citaat_uit: AVG artikel 28 lid 3 (nog controleren tegen de tekst op EUR-Lex)
+    sterkte: sterk

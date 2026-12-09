@@ -1,0 +1,92 @@
+# De vragenboom: welke feiten over de aankoop de selectie sturen.
+#
+# Per vlag:
+#   vraag        wat de inkoper te zien krijgt, in gewoon Nederlands
+#   uitleg       een korte toelichting onder de vraag
+#   kort         hoe de motor de vlag noemt in een reden ("nog niet bekend of ...")
+#   antwoorden   altijd ja / nee / weet ik niet (in de scope: true / false / null)
+#   soort        basis    = iedereen krijgt deze vraag
+#                vervolg  = verschijnt alleen als toon_als klopt
+#                afgeleid = wordt niet gevraagd maar volgt uit stap 1 (de classificatietoets)
+#   toon_als     wanneer de vraag verschijnt. Zelfde vorm als applies_when in voorwaarden.yaml:
+#                elk blok moet kloppen; binnen een blok is een van de genoemde waarden genoeg.
+#                'onbekend' betekent: die vraag is beantwoord met "weet ik niet".
+#   als_verborgen  de waarde die de motor gebruikt als de vraag niet verschijnt, met de reden.
+#
+# Herkomst van de vlaggen: docs/VLAGGEN-VOORSTEL.md (worker 3, 9 december), gekozen door Josh.
+
+antwoorden: [ja, nee, weet ik niet]
+
+vlaggen:
+  leverancier_beheert_dienst:
+    soort: basis
+    vraag: Laat u de leverancier de software voor u draaien of beheren, bijvoorbeeld als online dienst of als hosting?
+    uitleg: >-
+      Kies "nee" als u alleen licenties koopt en de software zelf installeert en beheert.
+      Dit is de belangrijkste vraag: ze bepaalt welke eisen bij de leverancier horen en welke bij uzelf.
+    kort: de leverancier de dienst voor u beheert
+
+  cloud:
+    soort: vervolg
+    toon_als:
+      - een_van: {leverancier_beheert_dienst: [ja, onbekend]}
+    als_verborgen:
+      waarde: nee
+      reden: U beheert de software zelf, dus er is geen clouddienst van een leverancier.
+    vraag: Draait de dienst in de cloud, bij een cloudaanbieder?
+    uitleg: >-
+      Bijvoorbeeld een online dienst (SaaS) of opslag bij een cloudaanbieder. Kies "nee" als de
+      leverancier de dienst draait op eigen servers in een eigen datacenter (hosting zonder cloud).
+    kort: de dienst in de cloud draait
+
+  persoonsgegevens:
+    soort: basis
+    vraag: Verwerkt de dienst persoonsgegevens?
+    uitleg: >-
+      Ook namen en e-mailadressen van gebruikers tellen mee. Twijfelt u, kies dan "weet ik niet".
+    kort: de dienst persoonsgegevens verwerkt
+
+  gevoelige_gegevens:
+    soort: vervolg
+    toon_als:
+      - een_van: {persoonsgegevens: [ja, onbekend]}
+    als_verborgen:
+      waarde: nee
+      reden: Er zitten geen persoonsgegevens in, dus ook geen bijzondere persoonsgegevens.
+    ook_ja_als_toets_v: geheim
+    vraag: Zitten er bijzondere persoonsgegevens in, zoals medische of strafrechtelijke gegevens? Of informatie die volgens de toets Geheim is?
+    uitleg: >-
+      Bijzondere persoonsgegevens zijn onder meer gegevens over gezondheid, strafrecht, religie of
+      etniciteit. Komt de toets uit op Geheim, dan zet de motor dit zelf op "ja", ook zonder persoonsgegevens.
+    kort: er bijzondere of geheime gegevens in zitten
+
+  ai:
+    soort: basis
+    vraag: Zit er AI in de dienst, zoals een taalmodel of automatische beoordeling?
+    uitleg: Bijvoorbeeld een ingebouwde assistent, automatische samenvattingen of een algoritme dat beslissingen voorbereidt.
+    kort: er AI in de dienst zit
+
+  ketenkoppeling:
+    soort: basis
+    vraag: Is de dienst gekoppeld aan landelijke voorzieningen, basisregistraties of systemen van ketenpartners?
+    uitleg: >-
+      Denk aan de BAG, de BRP of systemen van andere overheden. Het gaat erom of een storing ook bij
+      anderen doorwerkt.
+    kort: de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners
+
+  extra_eisen_bestuur:
+    soort: basis
+    vraag: Heeft uw bestuur voor deze aankoop uitdrukkelijk gevraagd om extra digitale autonomie, bovenop wat het niveau vraagt?
+    uitleg: >-
+      Kies alleen "ja" als daar een besluit of opdracht van het bestuur over ligt. Een "ja" zet zware
+      eisen aan, zoals een volledig Europese leveringsketen. Die sluiten veel aanbieders uit.
+    kort: uw bestuur extra autonomie heeft gevraagd
+
+  kritiek_proces:
+    soort: afgeleid
+    afleiding: >-
+      Uit de classificatietoets (stap 1). Proceskritikaliteit "kritiek" geeft ja; "kern" of
+      "ondersteunend" geeft nee; "onbekend" of "oordeel nodig" geeft weet ik niet.
+    vraag: Kwam het proces in de classificatietoets uit op "kritiek"?
+    uitleg: Deze vraag stelt de tool niet; het antwoord komt uit stap 1.
+    kort: het proces kritiek is
