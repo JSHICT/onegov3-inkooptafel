@@ -1,0 +1,329 @@
+{
+  "wat": "Meting van AI-plek A (voorstellen): stelt het model dezelfde antwoorden voor als in onze testaankoop? Tweede meting, opdracht 43, 9 december 2026. Elke testaankoop één aanroep, met alleen de omschrijving uit de case en niets al beantwoord.",
+  "let_op": "'antwoord_in_de_testaankoop' is wat het team in cases/*.yaml invulde (deels aannames), niet het antwoord van een echte inkoper. Acht aanroepen is te weinig voor een foutpercentage. De omschrijvingen zijn die van onze testcases; er staat geen tekst van een echte inkoper in.",
+  "model": "deepseek-v4.1-flash-1017",
+  "aanbieder": "GreenPT",
+  "temperatuur": 0,
+  "prompt_sha256": "80c5aa48a68d32ae53a083cb267958f2f5bf84615dac4be25da9984fa2872e58",
+  "vragen": [
+    "V3",
+    "V5",
+    "leverancier_beheert_dienst",
+    "cloud",
+    "persoonsgegevens",
+    "gevoelige_gegevens",
+    "ai",
+    "ketenkoppeling",
+    "extra_eisen_bestuur"
+  ],
+  "bron_energie_en_co2": "het veld 'impact' dat GreenPT in elk antwoord meestuurt, omgerekend in motor/voorstel/impact.py",
+  "totaal": {
+    "aanroepen": 8,
+    "vragen_samen": 72,
+    "voorstellen": 18,
+    "gelijk_aan_de_testaankoop": 17,
+    "anders": 1,
+    "geen_voorstel": 54,
+    "weggegooid_door_de_controle": 0,
+    "tokens_in": 11599,
+    "tokens_uit": 1120,
+    "energie_wh": 0.4099,
+    "co2_gram": 0.0331
+  },
+  "per_testaankoop": [
+    {
+      "case": "bag-purmerend-seal3",
+      "omschrijving": "Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 3,
+      "geen_voorstel": 6,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "ja",
+          "citaat": "hosting",
+          "reden_model": "De leverancier verzorgt de hosting van de SaaS-applicatie, dus hij beheert de dienst voor u.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "cloud",
+          "voorstel": "ja",
+          "citaat": "Multi-tenant SaaS-applicatie",
+          "reden_model": "Een SaaS-applicatie draait als online dienst, dus in de cloud.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "ketenkoppeling",
+          "voorstel": "ja",
+          "citaat": "koppelingen",
+          "reden_model": "De applicatie heeft koppelingen met de BAG, een landelijke basisregistratie.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 1220,
+        "tokens_in": 1451,
+        "tokens_uit": 171,
+        "energie_wh": 0.062183611111111106,
+        "co2_gram": 0.005024,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "bag-purmerend",
+      "omschrijving": "Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 3,
+      "geen_voorstel": 6,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "ja",
+          "citaat": "hosting",
+          "reden_model": "De leverancier verzorgt de hosting van de SaaS-applicatie, dus hij beheert de dienst voor u.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "cloud",
+          "voorstel": "ja",
+          "citaat": "SaaS-applicatie",
+          "reden_model": "Een SaaS-applicatie draait als online dienst en dus in de cloud.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "ketenkoppeling",
+          "voorstel": "ja",
+          "citaat": "koppelingen",
+          "reden_model": "De applicatie heeft koppelingen met de BAG, een landelijke basisregistratie.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 1018,
+        "tokens_in": 1451,
+        "tokens_uit": 169,
+        "energie_wh": 0.05736444444444444,
+        "co2_gram": 0.004634999999999999,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "ggd-forensisch",
+      "omschrijving": "Vervanging van de forensische applicatie (lijkschouw, letselonderzoek, medische arrestantenzorg), aanschaf bij een marktpartij",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 2,
+      "geen_voorstel": 7,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "gevoelige_gegevens",
+          "voorstel": "ja",
+          "citaat": "medische arrestantenzorg",
+          "reden_model": "De applicatie gaat over lijkschouw, letselonderzoek en medische arrestantenzorg, dus om medische gegevens.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "nee",
+          "citaat": "aanschaf bij een marktpartij",
+          "reden_model": "U koopt de applicatie bij een marktpartij en er staat niet dat de leverancier haar voor u draait of beheert.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": false,
+          "gevolg_als_de_inkoper_het_overneemt": "Het niveau blijft SEAL-3, maar het bestek gaat van 37 naar 11 eisen: zonder leverancier die de dienst beheert, verschuiven eisen naar de eigen actielijst (19 naar 39). Nagerekend met de motor op commit 37201b0. Daarom neemt de inkoper elk voorstel zelf over."
+        }
+      ],
+      "impact": {
+        "duur_ms": 1037,
+        "tokens_in": 1464,
+        "tokens_uit": 150,
+        "energie_wh": 0.05520083333333333,
+        "co2_gram": 0.0044599999999999996,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "menging-ggd-ai-bestuur-seal4",
+      "omschrijving": "Forensische applicatie als clouddienst met AI-ondersteuning bij verslaglegging",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 3,
+      "geen_voorstel": 6,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "ja",
+          "citaat": "clouddienst",
+          "reden_model": "De applicatie is een clouddienst, dus de leverancier draait en beheert de software voor u.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "cloud",
+          "voorstel": "ja",
+          "citaat": "clouddienst",
+          "reden_model": "De omschrijving zegt dat de applicatie een clouddienst is, dus de dienst draait in de cloud.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "ai",
+          "voorstel": "ja",
+          "citaat": "AI-ondersteuning",
+          "reden_model": "De omschrijving noemt AI-ondersteuning, dus er zit AI in de dienst.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 3823,
+        "tokens_in": 1445,
+        "tokens_uit": 175,
+        "energie_wh": 0.06349388888888889,
+        "co2_gram": 0.00513,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "menging-hosting-zonder-cloud",
+      "omschrijving": "Hosting en technisch beheer van een kritieke applicatie in het datacenter van de leverancier",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 2,
+      "geen_voorstel": 7,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "ja",
+          "citaat": "Hosting en technisch beheer",
+          "reden_model": "De leverancier host en beheert de applicatie voor u.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "cloud",
+          "voorstel": "nee",
+          "citaat": "datacenter van de leverancier",
+          "reden_model": "De dienst draait in het datacenter van de leverancier zelf, niet bij een cloudaanbieder.",
+          "antwoord_in_de_testaankoop": "nee",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 849,
+        "tokens_in": 1449,
+        "tokens_uit": 122,
+        "energie_wh": 0.04570833333333333,
+        "co2_gram": 0.0036929999999999997,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "menging-kantoorsuite-cloud",
+      "omschrijving": "Een cloudgebaseerde kantoorsuite (e-mail, documenten, samenwerken) als nadere overeenkomst",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 3,
+      "geen_voorstel": 6,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "ja",
+          "citaat": "cloudgebaseerde kantoorsuite",
+          "reden_model": "Een cloudgebaseerde suite draait bij de leverancier, dus die beheert de dienst voor u.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "cloud",
+          "voorstel": "ja",
+          "citaat": "cloudgebaseerde",
+          "reden_model": "De omschrijving zegt dat de suite cloudgebaseerd is, dus de dienst draait in de cloud.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        },
+        {
+          "vraag": "persoonsgegevens",
+          "voorstel": "ja",
+          "citaat": "e-mail",
+          "reden_model": "E-mail en samenwerken gaan over gebruikers met namen en e-mailadressen, dus er zijn persoonsgegevens.",
+          "antwoord_in_de_testaankoop": "ja",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 1048,
+        "tokens_in": 1451,
+        "tokens_uit": 190,
+        "energie_wh": 0.06856777777777777,
+        "co2_gram": 0.00554,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "menging-zelf-beheerd-zonder-persoonsgegevens",
+      "omschrijving": "Licenties voor planningssoftware voor onderhoud openbare ruimte, eigen beheer",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 1,
+      "geen_voorstel": 8,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "nee",
+          "citaat": "eigen beheer",
+          "reden_model": "U koopt alleen licenties en beheert de software zelf, dus de leverancier beheert de dienst niet.",
+          "antwoord_in_de_testaankoop": "nee",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 602,
+        "tokens_in": 1444,
+        "tokens_uit": 72,
+        "energie_wh": 0.028880277777777776,
+        "co2_gram": 0.0023339999999999997,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    },
+    {
+      "case": "reseller-ggd-hn",
+      "omschrijving": "Raamovereenkomst met een wederverkoper voor licenties op standaardsoftware",
+      "vragen_gesteld": 9,
+      "aantal_voorstellen": 1,
+      "geen_voorstel": 8,
+      "weggegooid_door_de_controle": 0,
+      "voorstellen": [
+        {
+          "vraag": "leverancier_beheert_dienst",
+          "voorstel": "nee",
+          "citaat": "licenties op standaardsoftware",
+          "reden_model": "U koopt alleen licenties en de software wordt niet door de leverancier gedraaid of beheerd.",
+          "antwoord_in_de_testaankoop": "nee",
+          "gelijk": true
+        }
+      ],
+      "impact": {
+        "duur_ms": 693,
+        "tokens_in": 1444,
+        "tokens_uit": 71,
+        "energie_wh": 0.028544166666666666,
+        "co2_gram": 0.002306,
+        "bron": "GreenPT impact, versie 20250922"
+      }
+    }
+  ],
+  "meting": {
+    "opdracht": 43,
+    "datum": "2026-12-09",
+    "verslag": "docs/VOORSTELTEST.md buiten de repo; samengevat in de README"
+  }
+}
