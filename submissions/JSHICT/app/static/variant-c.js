@@ -1339,6 +1339,7 @@ async function start() {
   $('#knop-schaal').addEventListener('click', openSchaal);
   $('#knop-vergelijk').addEventListener('click', openVergelijk);
   $('#keuze-ander').addEventListener('change', toonVergelijking);
+  $('#knop-voorstel-open').addEventListener('click', openVoorstel);
   $('#knop-uitleg-open').addEventListener('click', () =>
     toonPaneel('model', 'Model legt uit', 'label-model', 'Uitleg in gewone taal'));
   $('#knop-uitleg').addEventListener('click', vraagUitleg);

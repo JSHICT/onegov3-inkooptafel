@@ -92,7 +92,11 @@
     if (!impact) return '';
     const nl = (x, cijfers) => Number(x).toLocaleString('nl-NL', { maximumSignificantDigits: cijfers });
     const delen = [];
-    if (typeof impact.duur_ms === 'number') delen.push((impact.duur_ms / 1000).toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s');
+    const tijd = (ms) => (ms < 1000 ? Math.round(ms) + ' ms'
+      : (ms / 1000).toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s');
+    // duur: hoe lang de aanroep duurde; rekentijd: hoe lang het model zelf rekende.
+    if (typeof impact.duur_ms === 'number' && impact.duur_ms >= 1) delen.push(tijd(impact.duur_ms));
+    if (typeof impact.rekentijd_ms === 'number') delen.push('rekentijd ' + tijd(impact.rekentijd_ms));
     if (typeof impact.energie_wh === 'number') delen.push(nl(impact.energie_wh, 2) + ' Wh');
     if (typeof impact.co2_gram === 'number') delen.push(nl(impact.co2_gram, 2) + ' g CO₂e');
     if (delen.length && impact.bron) delen.push('bron: ' + impact.bron);

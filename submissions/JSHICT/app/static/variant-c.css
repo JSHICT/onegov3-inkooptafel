@@ -1156,6 +1156,9 @@ main:focus { outline: none; }
 }
 .variant-c .knop-model { background: var(--model-donker); color: #ffffff; }          /* 9:1 */
 .variant-c .knop-model:hover { background: #55234a; border-color: #55234a; color: #ffffff; }
+/* Met focus blijft de knop paars; de dikke focusrand eromheen laat zien waar u bent. */
+.variant-c .knop-model:focus-visible { background: var(--model-donker); color: #ffffff; }
+.variant-c .knop-model-rand:focus-visible { background: var(--vlak); color: var(--model-donker); }
 .variant-c .knop-model-rand { background: var(--vlak); color: var(--model-donker); }
 .variant-c .knop-model-rand:hover { background: var(--model-zacht); color: var(--model-donker); }
 
@@ -1268,4 +1271,28 @@ p.stap-herkomst { margin: 2px 0 0; }
 }
 @media print {
   .voorstel-start, .voorstel, .voorstel-balk, .impact-tip { display: none !important; }
+}
+
+/* Het paarse blok onderaan heeft twee knoppen: antwoorden laten voorstellen en uitleg. Het
+   blok is even hoog als toen er één knop stond: de zin staat naast het label, de knoppen
+   eronder op één regel. */
+.variant-c .model { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 4px; padding-bottom: 4px; }
+.variant-c .model .label-materiaal { flex: 0 0 auto; }
+.variant-c .model-zin { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-knoppen { flex: 1 1 100%; display: flex; gap: 8px; }
+.variant-c .model-knoppen .utrecht-button {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+@media (min-width: 981px) and (min-height: 600px) and (max-height: 800px) {
+  .variant-c .model { padding-top: 3px; padding-bottom: 3px; }
+  .variant-c .model .label-materiaal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .model-knoppen { flex-wrap: wrap; }
+  .variant-c .model-zin { white-space: normal; }
 }

@@ -21,6 +21,7 @@ let overgenomen = new Set();   // sleutels van vragen waarvan het antwoord uit e
 let voorstelFase = null;       // null, 'bevestig' of 'bezig'
 let voorstelMelding = '';      // rustige melding: fout, of 'geen voorstellen'
 let voorstelVerstuurd = '';    // de zin van de server over wat er naar buiten gaat
+let voorstelNep = false;       // de server draait met het nepmodel: er gaat dan niets naar buiten
 
 const VOORSTEL_WAARSCHUWING = 'Zet geen namen, persoonsgegevens of vertrouwelijke informatie in de omschrijving.';
 // Alleen als de server (nog) niet zegt wat er verstuurd wordt.
@@ -54,6 +55,8 @@ function modelNaam(model) {
 
 function voorstelDoor() {
   const b = voorstelBron || {};
+  // Het nepmodel van de server is geen taalmodel en gaat niet naar GreenPT: dat staat er dan ook.
+  if (b.nepmodel) return 'Voorgesteld door het nepmodel';
   return 'Voorgesteld door ' + modelNaam(b.model) + (b.aanbieder ? ' (' + b.aanbieder + ')' : '');
 }
 
@@ -73,29 +76,21 @@ function wisVoorstellen() {
 
 /* ---------- vragen om voorstellen ---------- */
 
-// Alleen om het scherm te kunnen bouwen en tonen zonder server: ?nepvoorstel=1 geeft een
-// verzonnen antwoord in de vorm van het contract. Zonder die parameter gebeurt dit nooit.
-function nepVoorstel(omschrijving) {
-  const open = alleVragen().filter((v) => v.soort !== 'tekst' && !v.beantwoord).slice(0, 3);
-  const woorden = omschrijving.split(/\s+/);
-  return new Promise((klaar) => setTimeout(() => klaar({
-    status: 'ok',
-    melding: null,
-    model: 'deepseek-v4.1-flash-1017',
-    aanbieder: 'GreenPT',
-    verstuurd: VOORSTEL_VERSTUURD_TERUGVAL,
-    voorstellen: open.map((v, i) => ({
-      vraag: v.soort === 'toets' ? v.id : v.vlag,
-      waarde: v.opties[Math.min(i, v.opties.length - 1)].sleutel,
-      reden: 'Nepvoorstel om het scherm te tonen; hier staat straks de reden van het model.',
-      citaat: woorden.slice(i * 3, i * 3 + 6).join(' ') || omschrijving
-    })),
-    impact: { duur_ms: 3140, tokens_in: 812, tokens_uit: 164, energie_wh: 0.41, co2_gram: 0.052, bron: 'GreenPT impact, nepwaarden' }
-  }), 900));
+// De zin van de server eindigt met een eigen waarschuwing over namen. Het scherm toont de
+// waarschuwing apart en vet; twee keer achter elkaar is te veel.
+function zonderWaarschuwing(zin) {
+  return String(zin || '').split(/(?<=\.)\s+/).filter((z) => !/geen namen/i.test(z)).join(' ');
 }
 
-function isNepVoorstel() {
-  return new URLSearchParams(location.search).get('nepvoorstel') === '1';
+// De tweede ingang, in het paarse blok onderaan: opent 'Wat ga je aanschaffen?' met de
+// tekst van de aankoop en gaat door naar dezelfde bevestiging. Er is dan nog niets verstuurd.
+async function openVoorstel() {
+  if (!invoer || voorstelFase === 'bezig') return;
+  openStap = 'aanschaf';
+  bouwStappen();
+  await startVoorstel();
+  const blok = document.querySelector('.stap.open');
+  if (blok) blok.scrollIntoView({ block: 'nearest' });
 }
 
 // Stap 1: de knop. Er gaat nog niets naar buiten: eerst laten zien wat er verstuurd wordt.
@@ -112,8 +107,9 @@ async function startVoorstel() {
   voorstelMelding = '';
   if (!voorstelVerstuurd) {
     try {
-      const info = isNepVoorstel() ? {} : await api('/api/voorstel');
-      voorstelVerstuurd = info.verstuurd || VOORSTEL_VERSTUURD_TERUGVAL;
+      const info = await api('/api/voorstel');
+      voorstelVerstuurd = zonderWaarschuwing(info.verstuurd) || VOORSTEL_VERSTUURD_TERUGVAL;
+      voorstelNep = !!info.nepmodel;
     } catch (fout) {
       voorstelVerstuurd = VOORSTEL_VERSTUURD_TERUGVAL;
     }
@@ -144,7 +140,7 @@ async function verstuurVoorstel() {
   if (status) status.focus();
   let u;
   try {
-    u = isNepVoorstel() ? await nepVoorstel(tekst) : await api('/api/voorstel', {
+    u = await api('/api/voorstel', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ omschrijving: tekst, al_beantwoord: alBeantwoord })
@@ -168,7 +164,8 @@ async function verstuurVoorstel() {
     nieuw.set(sleutelVanVoorstel(p.vraag), { waarde: p.waarde, reden: p.reden || '', citaat: p.citaat || '' });
   });
   voorstellen = nieuw;
-  voorstelBron = { model: u.model, aanbieder: u.aanbieder, impact: u.impact || null, aantal: nieuw.size };
+  voorstelBron = { model: u.model, aanbieder: u.aanbieder, impact: u.impact || null, aantal: nieuw.size,
+    nepmodel: !!u.nepmodel, afgekeurd: (u.weggegooid || []).length };
   // Een voorstel dat zegt wat er al staat, of een waarde die de vraag niet kent, hoeft niet.
   alleVragen().forEach((v) => {
     const p = voorstellen.get(v.sleutel);
@@ -177,13 +174,16 @@ async function verstuurVoorstel() {
     if (!optie || (v.beantwoord && v.gekozen === optie.sleutel)) voorstellen.delete(v.sleutel);
   });
   const n = zichtbareVoorstellen().length;
-  voorstelMelding = n ? '' : (voorstellen.size
+  voorstelMelding = n ? '' : u.melding || (voorstellen.size
     ? 'Het model deed alleen voorstellen bij vragen die dit scherm nu niet stelt. Er is niets overgenomen.'
     : 'Het model vond in uw omschrijving geen antwoorden op de vragen. Liever niets dan gokken.');
   if (n) openStap = null;               // alle vragen dicht: dan staan de voorstellen in beeld
   bouwStappen();
   const balk = $('#voorstel-balk');
-  if (n && balk) balk.focus(); else { const b = $('#knop-voorstel'); if (b) b.focus(); }
+  // Het eerste voorstel in beeld: het kan onder een rij beantwoorde vragen staan.
+  const eerste = document.querySelector('#stappen .voorstel');
+  if (eerste) eerste.parentElement.scrollIntoView({ block: 'nearest' });
+  if (n && balk) balk.focus({ preventScroll: true }); else { const b = $('#knop-voorstel'); if (b) b.focus(); }
 }
 
 /* ---------- overnemen ---------- */
@@ -250,8 +250,9 @@ function bouwVoorstelStart() {
   if (voorstelFase === 'bevestig') {
     blok.append(el('p', 'voorstel-verstuurd', voorstelVerstuurd));
     blok.append(el('p', 'voorstel-waarschuwing', VOORSTEL_WAARSCHUWING));
+    if (voorstelNep) blok.append(el('p', 'voorstel-zin', 'Het nepmodel staat aan: nu gaat er niets naar GreenPT.'));
     const knoppen = el('div', 'voorstel-knoppen');
-    const ja = knop('utrecht-button knop-model', 'Versturen naar GreenPT', verstuurVoorstel);
+    const ja = knop('utrecht-button knop-model', voorstelNep ? 'Voorstellen maken' : 'Versturen naar GreenPT', verstuurVoorstel);
     ja.id = 'knop-voorstel-versturen';
     knoppen.append(ja, knop('utrecht-button knop-model-rand', 'Niet versturen', annuleerVoorstel));
     blok.append(knoppen);
@@ -323,8 +324,8 @@ function bouwVoorstelBalk() {
   if (!n) return;
   const elders = voorstellen.size - n;
   balk.append(el('p', 'voorstel-balk-tekst',
-    (n === 1 ? 'Het model stelt 1 antwoord voor.' : `Het model stelt ${n} antwoorden voor.`) +
-    ' Ze tellen pas mee na overnemen.' +
+    (n === 1 ? 'Het model stelt 1 antwoord voor. Het telt pas mee na overnemen.'
+      : `Het model stelt ${n} antwoorden voor. Ze tellen pas mee na overnemen.`) +
     (elders > 0 ? ` (${elders} ${elders === 1 ? 'voorstel hoort' : 'voorstellen horen'} bij een vraag die nu niet gesteld wordt.)` : '')));
   const knoppen = el('div', 'voorstel-balk-knoppen');
   knoppen.append(
@@ -341,7 +342,11 @@ function impactTekst() {
   const n = b.aantal;
   const kop = n === 1 ? 'Dit voorstel kwam uit één aanroep' : `Deze ${n} voorstellen kwamen uit één aanroep`;
   const impact = window.Export.impactZin(b.impact);
-  return kop + (impact ? ' · ' + impact : '') + '. Model: ' + (b.model || 'onbekend') + '.';
+  // Voorstellen die de controle van de server weggooide (onbekende vraag, citaat staat niet in
+  // de omschrijving): de inkoper ziet ze niet, maar het aantal staat er eerlijk bij.
+  const af = b.afgekeurd
+    ? ` ${b.afgekeurd} ${b.afgekeurd === 1 ? 'voorstel' : 'voorstellen'} afgekeurd door de controle.` : '';
+  return kop + (impact ? ' · ' + impact : '') + '.' + af + ' Model: ' + (b.model || 'onbekend') + '.';
 }
 
 function toonImpact(knopBron) {
@@ -386,7 +391,8 @@ function voorstelVoorExport() {
   if (!voorstelBron && !overgenomen.size) return null;
   const ids = alleVragen().filter((v) => overgenomen.has(v.sleutel)).map((v) => (v.soort === 'toets' ? v.id : v.vlag));
   const b = voorstelBron || {};
-  return { overgenomen: ids, aantal: b.aantal || 0, model: b.model || null, aanbieder: b.aanbieder || null,
+  return { overgenomen: ids, aantal: b.aantal || 0, model: b.model || null,
+    aanbieder: b.nepmodel ? null : (b.aanbieder || null),
     impact: b.impact || null };
 }
 
