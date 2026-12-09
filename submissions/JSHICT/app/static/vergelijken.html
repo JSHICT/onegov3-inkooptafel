@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Offertes vergelijken: de antwoorden van leveranciers op de vragenlijst naast elkaar.
+     De tool telt alleen, volgens vaste regels van de server. Er is geen cijfer, geen ranglijst
+     en geen oordeel per leverancier: de inkoper weegt zelf. Deze pagina mag scrollen.
+     De opmaak staat in vergelijken.css, het gedrag in vergelijken.js. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Offertes vergelijken — Inkooptafel</title>
+<!-- Onveranderde bestanden van derden, zie ../vendor/HERKOMST.md -->
+<link rel="stylesheet" href="../vendor/nl-design-system-unstable-voorbeeld-design-tokens/theme.css">
+<link rel="stylesheet" href="../vendor/utrecht-component-library-css/index.css">
+<link rel="stylesheet" href="vergelijken.css">
+</head>
+<body class="offertes voorbeeld-theme utrecht-document">
+
+<a class="utrecht-skip-link utrecht-skip-link--visible-on-focus" href="#inhoud">Naar de inhoud</a>
+
+<header class="kopbalk">
+  <div class="kop-naam">
+    <p class="kop-merk">Inkooptafel</p>
+    <p class="ondertitel">Eisen voor digitale autonomie</p>
+  </div>
+  <nav aria-label="Onderdelen">
+    <a class="kop-link" href="index.html">Terug naar de eisen</a>
+  </nav>
+</header>
+
+<main id="inhoud" class="blad">
+  <h1>Offertes vergelijken</h1>
+
+  <section class="telregels" aria-labelledby="telregels-kop">
+    <p class="label-regel" id="telregels-kop">Zo telt de tool</p>
+    <p id="telregels">De telregels worden geladen.</p>
+    <p class="geen-cijfer"><strong>Er is geen eindcijfer. U weegt zelf.</strong></p>
+  </section>
+
+  <p class="melding verborgen" id="melding" role="alert"></p>
+
+  <section class="blok" aria-labelledby="aanvraag-kop">
+    <h2 id="aanvraag-kop">Aanvraag</h2>
+    <p class="leeg verborgen" id="geen-aanvragen">Er is nog geen aanvraag opgeslagen. Ga naar
+      <a class="utrecht-link utrecht-link--html-a" href="index.html">de eisen</a>, kies Exporteren en dan
+      'Aanvraag opslaan'.</p>
+    <div class="aanvraag-rij" id="aanvraag-rij">
+      <div class="utrecht-form-field">
+        <label class="utrecht-form-label" for="keuze-aanvraag">Opgeslagen aanvraag</label>
+        <select id="keuze-aanvraag" class="utrecht-select utrecht-select--html-select"></select>
+      </div>
+      <p class="aanvraag-info" id="aanvraag-info" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="blok verborgen" id="blok-toevoegen" aria-labelledby="toevoegen-kop">
+    <h2 id="toevoegen-kop">Antwoord van een leverancier toevoegen</h2>
+    <p class="uitleg">Kies het bestand dat de leverancier heeft ingevuld en teruggestuurd (het invulbestand, CSV).
+      Het bestand gaat alleen naar de tool op deze computer.</p>
+    <form id="formulier-leverancier" class="toevoegen" novalidate>
+      <div class="utrecht-form-field">
+        <label class="utrecht-form-label" for="veld-leverancier">Naam van de leverancier</label>
+        <input type="text" id="veld-leverancier" class="utrecht-textbox utrecht-textbox--html-input" maxlength="120" autocomplete="off" required>
+      </div>
+      <div class="utrecht-form-field">
+        <label class="utrecht-form-label" for="veld-bestand">Ingevuld bestand (CSV)</label>
+        <input type="file" id="veld-bestand" class="veld-bestand" accept=".csv,text/csv,text/plain" required>
+      </div>
+      <button type="submit" class="utrecht-button utrecht-button--primary-action" id="knop-toevoegen">Antwoord van een leverancier toevoegen</button>
+    </form>
+    <div id="upload-uitkomst" class="upload-uitkomst verborgen" role="status"></div>
+  </section>
+
+  <section class="blok verborgen" id="blok-overzicht" aria-labelledby="overzicht-kop">
+    <h2 id="overzicht-kop">Overzicht per leverancier</h2>
+    <p class="uitleg">De leveranciers staan in de volgorde waarin u ze hebt toegevoegd. Dat is geen rangorde.</p>
+    <div class="kolommen" id="kolommen"></div>
+  </section>
+
+  <section class="blok verborgen" id="blok-eisen" aria-labelledby="eisen-kop">
+    <h2 id="eisen-kop">Per eis</h2>
+    <div class="filters">
+      <div class="utrecht-form-field utrecht-form-field--checkbox filter">
+        <input type="checkbox" id="filter-verschillen" class="utrecht-checkbox utrecht-checkbox--html-input">
+        <label class="utrecht-form-label utrecht-form-label--checkbox" for="filter-verschillen">Alleen verschillen</label>
+      </div>
+      <div class="utrecht-form-field utrecht-form-field--checkbox filter">
+        <input type="checkbox" id="filter-wettelijk" class="utrecht-checkbox utrecht-checkbox--html-input">
+        <label class="utrecht-form-label utrecht-form-label--checkbox" for="filter-wettelijk">Alleen wettelijke eisen</label>
+      </div>
+      <p class="filter-stand" id="filter-stand" aria-live="polite"></p>
+    </div>
+    <div class="tabel-houder" tabindex="0" role="region" aria-labelledby="eisen-kop">
+      <table class="utrecht-table eisentabel" id="eisentabel">
+        <thead class="utrecht-table__header" id="eisen-thead"></thead>
+        <tbody class="utrecht-table__body" id="eisen-tbody"></tbody>
+      </table>
+    </div>
+    <p class="leeg verborgen" id="geen-rijen">Geen eisen met dit filter.</p>
+  </section>
+</main>
+
+<script src="gedeeld.js"></script>
+<script src="vergelijken.js"></script>
+</body>
+</html>

@@ -185,3 +185,19 @@
 
 /* Een kort slotstuk blijft op één pagina. */
 .afdruk-bijeen { break-inside: avoid; }
+
+/* ---------- de vragenlijst voor leveranciers ---------- */
+/* De tabel staat op liggend papier: zo blijft er ruimte om te schrijven. */
+@page liggend { size: A4 landscape; margin: 16mm 16mm 20mm; }
+.afdruk-vl-lijst { page: liggend; margin-top: 0; }
+.afdruk-terug { margin: 6mm 0 0; padding: 3mm 4mm; border: 0.3mm solid var(--accent); border-left-width: 1.5mm; }
+.afdruk-tabel.afdruk-vl th:nth-child(1) { width: 25mm; }
+.afdruk-tabel.afdruk-vl th:nth-child(2) { width: auto; }
+.afdruk-tabel.afdruk-vl th:nth-child(3) { width: 23mm; }
+.afdruk-tabel.afdruk-vl th:nth-child(4) { width: 26mm; }
+.afdruk-tabel.afdruk-vl th:nth-child(5) { width: 52mm; }
+.afdruk-tabel.afdruk-vl th:nth-child(6) { width: 44mm; }
+.afdruk-vl td p { margin: 0 0 1mm; }
+.afdruk-betekent { font-size: 8.5pt; color: var(--grijs); }
+.afdruk-vl td.afdruk-invul { border-left: 0.2mm solid var(--lijn); }
+.afdruk-keuze { font-size: 8pt; color: var(--grijs); }

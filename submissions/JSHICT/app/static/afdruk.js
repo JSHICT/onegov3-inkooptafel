@@ -355,5 +355,86 @@
     return stijl;
   }
 
-  global.Afdruk = { bouw: bouw, voetStijl: voetStijl, samenvatting: samenvatting };
+  /* ---------- de vragenlijst voor leveranciers ----------
+   * Zelfde stijl, ander document: een voorpagina met de inleiding, en daarna één tabel met de
+   * eisen 'in het bestek' en drie lege kolommen om in te vullen. De lijst komt van de server
+   * (/api/vragenlijst); hier wordt niets gekozen of berekend. De tabel staat op liggend papier,
+   * zodat er ruimte is om te schrijven. */
+  function bouwVragenlijst(lijst, opties) {
+    const o = opties || {};
+    const a = lijst.aankoop || {};
+    const datum = o.datum || (lijst.datum ? new Date(lijst.datum) : new Date());
+    const naam = o.naam || a.naam || 'Aankoop';
+    const rijen = lijst.rijen || [];
+    const keuzes = (lijst.invulwaarden || ['ja', 'deels', 'nee']).join(' / ');
+    const doc = el('article', 'afdruk afdruk-vragenlijst');
+    doc.lang = 'nl';
+    doc.dataset.voet = `Vragenlijst voor leveranciers · ${naam} · ${datumVoluit(datum)}`;
+
+    const pagina = el('section', 'afdruk-voorpagina');
+    pagina.append(el('p', 'afdruk-soort', 'Uitvraag aan leveranciers'));
+    pagina.append(el('h1', null, 'Vragenlijst voor leveranciers'));
+    pagina.append(el('p', 'afdruk-aankoop', naam));
+    const gegevens = el('dl', 'afdruk-gegevens');
+    [['Organisatie', a.organisatie || 'nog in te vullen'], ['Datum', datumVoluit(datum)],
+      ['Aantal eisen', String(rijen.length)]].forEach(([kop, waarde]) => {
+      gegevens.append(el('dt', null, kop), el('dd', null, waarde));
+    });
+    pagina.append(gegevens);
+    const niveau = el('div', 'afdruk-niveau');
+    niveau.append(el('p', 'afdruk-niveau-label', 'Soevereiniteitsniveau'),
+      el('p', 'afdruk-niveau-waarde', lijst.niveau || 'nog niet bepaald'));
+    pagina.append(niveau);
+    pagina.append(el('h2', 'afdruk-samenvatting-kop', 'Wat wij vragen en hoe u antwoordt'));
+    pagina.append(el('p', 'afdruk-samenvatting', lijst.inleiding || ''));
+    const slotVoor = el('p', 'afdruk-terug');
+    slotVoor.append(el('strong', null, 'Vul het bijgeleverde bestand in en stuur het terug.'),
+      document.createTextNode(' Deze afdruk is om te lezen; uw antwoorden lezen wij uit het bestand.'));
+    pagina.append(slotVoor);
+    const colofon = el('div', 'afdruk-colofon');
+    colofon.append(el('p', null, 'Gemaakt met Inkooptafel. In deze lijst staan alleen de eisen voor het bestek.'));
+    pagina.append(colofon);
+    doc.append(pagina);
+
+    const sectie = el('section', 'afdruk-hoofdstuk afdruk-vl-lijst');
+    const kop = el('div', 'afdruk-kop');
+    kop.append(el('h2', null, `Eisen (${rijen.length})`));
+    kop.append(el('p', 'afdruk-inleiding', `Vul per eis in: voldoet (${keuzes}), een toelichting en het bewijs.`));
+    sectie.append(kop);
+    const tabel = el('table', 'afdruk-tabel afdruk-vl');
+    const thead = el('thead');
+    const kopRij = el('tr');
+    ['Eis', 'Wat wij vragen', 'Wettelijk', 'Voldoet', 'Toelichting', 'Bewijs'].forEach((t) => {
+      const th = el('th', null, t);
+      th.scope = 'col';
+      kopRij.append(th);
+    });
+    thead.append(kopRij);
+    const lijf = el('tbody');
+    rijen.forEach((r) => {
+      const tr = el('tr');
+      const vraag = el('td');
+      vraag.append(el('p', 'afdruk-titel', afbreekbaar(r.titel || '')));
+      vraag.append(el('p', null, r.eistekst || ''));
+      if (r.betekent) {
+        const b = el('p', 'afdruk-betekent');
+        b.append(el('strong', null, 'Dit betekent: '), document.createTextNode(r.betekent));
+        vraag.append(b);
+      }
+      const voldoet = el('td', 'afdruk-invul');
+      voldoet.append(el('span', 'afdruk-keuze', keuzes));
+      tr.append(el('td', 'afdruk-nummer', r.eis), vraag, el('td', null, r.wettelijk ? 'Ja' : 'Nee'),
+        voldoet, el('td', 'afdruk-invul'), el('td', 'afdruk-invul'));
+      lijf.append(tr);
+    });
+    tabel.append(thead, lijf);
+    sectie.append(tabel);
+    const slot = el('p', 'afdruk-terug afdruk-bijeen');
+    slot.append(el('strong', null, 'Vul het bijgeleverde bestand in en stuur het terug.'));
+    sectie.append(slot);
+    doc.append(sectie);
+    return doc;
+  }
+
+  global.Afdruk = { bouw: bouw, bouwVragenlijst: bouwVragenlijst, voetStijl: voetStijl, samenvatting: samenvatting };
 })(window);

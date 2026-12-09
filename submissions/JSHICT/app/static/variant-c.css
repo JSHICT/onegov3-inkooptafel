@@ -1380,3 +1380,54 @@ p.stap-herkomst { margin: 2px 0 0; }
 .naam-label { display: block; margin: 0 0 2px; font-size: 0.9rem; font-weight: 600; }
 .naam-velden input { min-height: 44px; padding: 6px 10px; border-radius: 4px; }
 .naam-velden input:focus-visible { outline: 3px solid var(--focus, #9a6014); outline-offset: 1px; }
+
+/* ---------- kopbalk: link naar 'Offertes vergelijken' ---------- */
+.kop-acties { display: flex; align-items: center; gap: 8px; }
+.kop-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kop-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- exportmenu: drie groepjes ---------- */
+.exportmenu { min-width: 300px; }
+.exportmenu-kop {
+  margin: 6px 0 0;
+  padding: 6px 12px 0;
+  border-top: 1px solid var(--rand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--inkt-2);
+}
+.exportmenu-kop:first-child { margin-top: 0; border-top: 0; }
+
+/* ---------- bevestiging: zweeft onder de balk, het scherm verspringt niet ---------- */
+.bevestiging {
+  position: fixed;
+  top: 132px;
+  right: 32px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  padding: 10px 14px 10px 16px;
+  background: var(--vlak);
+  border: 1px solid var(--rand-veld);
+  border-left: 5px solid var(--regel);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(11, 47, 97, 0.18);
+}
+.bevestiging p { margin: 0; }
+.bevestiging-sluit { min-height: 44px; padding: 8px 14px; white-space: nowrap; font: inherit; font-weight: 600; color: var(--regel); background: var(--vlak); border: 1px solid var(--regel); border-radius: var(--radius); cursor: pointer; }
+.bevestiging-sluit:hover { background: var(--regel-zacht); }
+@media (max-height: 800px) { .bevestiging { top: 116px; right: 16px; } }

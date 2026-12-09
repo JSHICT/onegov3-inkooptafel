@@ -1520,13 +1520,102 @@ function vragenVoorAfdruk() {
   });
 }
 
+// Wat er afgedrukt wordt: het advies (standaard), of de vragenlijst voor leveranciers. De
+// vragenlijst komt van de server (alleen de eisen 'in het bestek') en wordt vooraf opgehaald.
+let afdrukVragenlijst = null;
+
+function invoerVoorServer() {
+  bewaarOmschrijving();
+  return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(invoer) };
+}
+
+function naamVanAankoop() {
+  const a = (uitkomst && uitkomst.aanschaf) || {};
+  return a.kort || a.omschrijving || 'Aankoop';
+}
+
+// Zet de vragenlijst klaar voor de eerstvolgende afdruk.
+async function bereidVragenlijstVoor() {
+  const lijst = await api('/api/vragenlijst', invoerVoorServer());
+  afdrukVragenlijst = lijst;
+  return lijst;
+}
+
+async function drukVragenlijstAf() {
+  if (!uitkomst) return;
+  try {
+    await bereidVragenlijstVoor();
+    melding('');
+    window.print();
+  } catch (fout) {
+    melding(fout instanceof MotorWeg ? GEEN_MOTOR : fout.message, true);
+  }
+}
+
+// Het invulbestand voor de leverancier. De server maakt het; het scherm bewaart het alleen.
+async function downloadVragenlijstCsv() {
+  if (!uitkomst) return;
+  try {
+    const antwoord = await fetch('/api/vragenlijst.csv', invoerVoorServer());
+    if (!antwoord.ok) {
+      const data = await antwoord.json().catch(() => ({}));
+      throw new Error(data.fout || 'Het invulbestand kon niet gemaakt worden.');
+    }
+    const blob = await antwoord.blob();
+    const url = URL.createObjectURL(blob);
+    const link = el('a');
+    link.href = url;
+    link.download = 'vragenlijst-' + (naamVanAankoop().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aankoop') + '.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    melding('');
+  } catch (fout) {
+    melding(fout instanceof TypeError ? GEEN_MOTOR : fout.message, true);
+  }
+}
+
+function toonBevestiging(tekst, link) {
+  const doel = $('#bevestiging-tekst');
+  doel.textContent = tekst ? tekst + ' ' : '';
+  if (tekst && link) {
+    const a = el('a', 'utrecht-link utrecht-link--html-a', link.tekst);
+    a.href = link.href;
+    doel.append(a);
+    doel.append(document.createTextNode('.'));
+  }
+  $('#bevestiging').classList.toggle('verborgen', !tekst);
+}
+
+// De aanvraag gaat naar de lokale database van de server. Daarna kunnen de antwoorden van
+// leveranciers erbij, op de pagina 'Offertes vergelijken'.
+async function bewaarAanvraag() {
+  if (!uitkomst) return;
+  bewaarOmschrijving();
+  const a = uitkomst.aanschaf || {};
+  try {
+    const nieuw = await api('/api/aanvraag', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ naam: naamVanAankoop(), organisatie: a.organisatie || '', invoer }) });
+    melding('');
+    toonBevestiging('Opgeslagen. U kunt nu antwoorden van leveranciers toevoegen in',
+      { tekst: 'Offertes vergelijken', href: 'vergelijken.html?aanvraag=' + encodeURIComponent(nieuw.id) });
+    $('#bevestiging-sluit').focus();
+  } catch (fout) {
+    toonBevestiging('');
+    melding(fout instanceof MotorWeg ? GEEN_MOTOR : 'De aanvraag is niet opgeslagen. ' + fout.message, true);
+  }
+}
+
 function maakPrintversie() {
   verwijderPrintversie();
   if (!uitkomst) return;
   sluitPaneel();
   const blok = el('div', 'printversie');
   blok.id = 'printversie';
-  const doc = window.Afdruk.bouw(uitkomst, { vragen: vragenVoorAfdruk(), voorstel: voorstelVoorExport() });
+  const doc = afdrukVragenlijst
+    ? window.Afdruk.bouwVragenlijst(afdrukVragenlijst, { naam: naamVanAankoop() })
+    : window.Afdruk.bouw(uitkomst, { vragen: vragenVoorAfdruk(), voorstel: voorstelVoorExport() });
   blok.append(doc);
   document.head.append(window.Afdruk.voetStijl(doc.dataset.voet));
   document.body.append(blok);
@@ -1604,7 +1693,26 @@ async function start() {
     if (!e.target.closest('#seal-uitleg') && !e.target.closest('#knop-seal')) toonSealUitleg(false);
   });
   window.addEventListener('beforeprint', maakPrintversie);
-  window.addEventListener('afterprint', verwijderPrintversie);
+  window.addEventListener('afterprint', () => {
+    verwijderPrintversie();
+    afdrukVragenlijst = null;   // de volgende afdruk is weer het advies
+  });
+  document.querySelector('[data-actie="vragenlijst-pdf"]').addEventListener('click', () => {
+    sluitExportmenu();
+    drukVragenlijstAf();
+  });
+  document.querySelector('[data-actie="vragenlijst-csv"]').addEventListener('click', () => {
+    sluitExportmenu();
+    downloadVragenlijstCsv();
+  });
+  document.querySelector('[data-actie="aanvraag"]').addEventListener('click', () => {
+    sluitExportmenu();
+    bewaarAanvraag();
+  });
+  $('#bevestiging-sluit').addEventListener('click', () => {
+    toonBevestiging('');
+    $('#knop-export').focus();
+  });
 
   // Verandert de hoogte van het scherm, dan passen er meer of minder eisen op een pagina.
   let wacht = null;

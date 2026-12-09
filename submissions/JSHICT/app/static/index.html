@@ -23,10 +23,13 @@
     <h1>Inkooptafel</h1>
     <p class="ondertitel">Eisen voor digitale autonomie</p>
   </div>
+  <nav class="kop-acties" aria-label="Onderdelen">
+  <a class="kop-link" href="vergelijken.html">Offertes vergelijken</a>
   <button type="button" class="kop-help" id="knop-help" aria-expanded="false" aria-controls="helppaneel">
     <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.3"/></svg>
     <span>Help</span>
   </button>
+  </nav>
 </header>
 
 <div class="helppaneel verborgen" id="helppaneel">
@@ -55,13 +58,24 @@
           <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
           Exporteren</button>
         <div class="exportmenu verborgen" id="exportmenu">
+          <p class="exportmenu-kop" id="exportkop-eisen">Uw eisen</p>
           <button type="button" data-actie="markdown">Download als Markdown</button>
           <button type="button" data-actie="print">Afdrukken of bewaren als pdf</button>
+          <p class="exportmenu-kop" id="exportkop-vragenlijst">Vragenlijst voor leveranciers</p>
+          <button type="button" data-actie="vragenlijst-pdf">Vragenlijst als pdf</button>
+          <button type="button" data-actie="vragenlijst-csv">Vragenlijst als invulbestand (CSV)</button>
+          <p class="exportmenu-kop" id="exportkop-aanvraag">Offertes vergelijken</p>
+          <button type="button" data-actie="aanvraag">Aanvraag opslaan</button>
         </div>
       </div>
     </div>
   </div>
   <p class="melding verborgen" id="melding" role="alert"></p>
+  <!-- Een bevestiging, bijvoorbeeld na 'Aanvraag opslaan'. Zweeft, zodat het scherm niet verspringt. -->
+  <div class="bevestiging verborgen" id="bevestiging" role="status">
+    <p id="bevestiging-tekst"></p>
+    <button type="button" class="bevestiging-sluit" id="bevestiging-sluit">Sluiten</button>
+  </div>
 
   <div class="c-scherm">
     <section class="c-links" aria-labelledby="vragen-kop">
