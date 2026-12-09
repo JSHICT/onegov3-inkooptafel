@@ -1,0 +1,70 @@
+"""Alles aan elkaar: invoer -> uitkomst in de vorm van het contract (MOTOR-EN-AI.md par. 4).
+
+Invoer (een dict, of een YAML-bestand in cases/):
+    naam, aanschaf            (vrij, voor de weergave)
+    antwoorden                antwoorden op de classificatietoets, plat
+    scope                     vlag -> true / false / null (null = weet ik niet)
+    niveau_keuze, niveau_reden  eigen SEAL-keuze; de reden is dan verplicht
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from . import regels
+from .niveau import bepaal
+from .selectie import selecteer
+from .stap1 import InvoerFout, profiel
+from .vragen import effectieve_scope
+
+TOEGESTAAN = {"naam", "aanschaf", "antwoorden", "scope", "niveau_keuze", "niveau_reden", "toelichting"}
+
+
+def bereken(invoer: dict, nu: datetime | None = None) -> dict:
+    vreemd = set(invoer) - TOEGESTAAN
+    if vreemd:
+        raise InvoerFout(f"onbekende velden in de invoer: {sorted(vreemd)}")
+
+    # stap 1
+    prof = profiel(invoer.get("antwoorden") or {}, invoer.get("naam") or "aankoop")
+    feiten, herkomst, getoond = effectieve_scope(invoer.get("scope") or {}, prof)
+
+    # stap 2
+    niv = bepaal(feiten, prof["B"], invoer.get("niveau_keuze"), invoer.get("niveau_reden"))
+
+    # stap 3
+    sel = selecteer(niv["seal"], feiten)
+
+    bib = regels.bibliotheek()
+    tellers = {k: len(v) for k, v in sel.items()}
+    tellers.update(
+        bibliotheek=len(bib),
+        bibliotheek_svb=sum(1 for r in bib if r["source"] == "svb-maatregelenbibliotheek"),
+        extra_eisen=sum(1 for r in bib if r["source"] != "svb-maatregelenbibliotheek"),
+        weggelaten_niveau=sum(1 for r in sel["weggelaten"] if r["soort"] == "niveau"),
+        weggelaten_scope=sum(1 for r in sel["weggelaten"] if r["soort"] == "scope"),
+    )
+    assert sum(tellers[k] for k in ("eisen", "weggelaten", "controleren", "actielijst")) == len(bib)
+
+    return {
+        "naam": invoer.get("naam"),
+        "aanschaf": invoer.get("aanschaf"),
+        "profiel": {k: prof[k] for k in ("proceskritikaliteit", "B", "I", "V", "redenen")},
+        "niveau": niv,
+        "scope": feiten,
+        "scope_herkomst": herkomst,
+        "vragen": getoond,
+        "antwoorden": invoer.get("antwoorden") or {},
+        "eisen": sel["eisen"],
+        "weggelaten": sel["weggelaten"],
+        "controleren": sel["controleren"],
+        "actielijst": sel["actielijst"],
+        "tellers": tellers,
+        "voorstellen": [],
+        "meta": {
+            "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",
+            "regels": "submissions/JSHICT/regels/",
+            "gegenereerd_op": (nu or datetime.now().astimezone()).isoformat(timespec="seconds"),
+            "let_op": "Advies, geen juridische conclusie. De SVB-maatregelen zijn concept.",
+        },
+    }

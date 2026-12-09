@@ -1,0 +1,132 @@
+"""De regels en de bibliotheek inlezen en controleren.
+
+Een fout in een regelbestand geeft een duidelijke melding in plaats van een stille,
+verkeerde uitkomst.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from inkooptafel import catalog
+
+from . import BIBLIOTHEEK, REGELS_DIR
+
+DOELGROEPEN = {"leverancier", "opdrachtgever", "beheerder"}
+STERKTES = {"sterk", "middel"}
+SOORTEN = {"basis", "vervolg", "afgeleid"}
+
+
+class RegelFout(ValueError):
+    """Een regelbestand klopt niet."""
+
+
+def _ja(w) -> bool:
+    return w is True or w == "ja"
+
+
+def _check_blokken(blokken, vlagnamen: set[str], waar: str, extra: set[str] = frozenset()) -> None:
+    if not isinstance(blokken, list):
+        raise RegelFout(f"{waar}: verwacht een lijst blokken (- een_van: ...)")
+    for b in blokken:
+        if not isinstance(b, dict) or not isinstance(b.get("een_van"), dict) or not b["een_van"]:
+            raise RegelFout(f"{waar}: elk blok heeft de vorm '- een_van: {{vlag: ja}}'")
+        for vlag in b["een_van"]:
+            if vlag not in vlagnamen | extra:
+                raise RegelFout(f"{waar}: onbekende vlag '{vlag}' (niet in vlaggen.yaml)")
+
+
+@lru_cache(maxsize=1)
+def vlaggen() -> dict:
+    doc = catalog.load_yaml(REGELS_DIR / "vlaggen.yaml")
+    vl = doc["vlaggen"]
+    namen = set(vl)
+    gezien: set[str] = set()
+    for naam, v in vl.items():
+        for veld in ("soort", "vraag", "uitleg", "kort"):
+            if not v.get(veld):
+                raise RegelFout(f"vlaggen.yaml: {naam} mist '{veld}'")
+        if v["soort"] not in SOORTEN:
+            raise RegelFout(f"vlaggen.yaml: {naam}: soort moet een van {sorted(SOORTEN)} zijn")
+        if v["soort"] == "vervolg":
+            if not v.get("toon_als") or not v.get("als_verborgen"):
+                raise RegelFout(f"vlaggen.yaml: vervolgvraag {naam} heeft toon_als en als_verborgen nodig")
+            _check_blokken(v["toon_als"], namen, f"vlaggen.yaml: {naam}.toon_als")
+            for b in v["toon_als"]:
+                for ouder in b["een_van"]:
+                    if ouder not in gezien:
+                        raise RegelFout(f"vlaggen.yaml: {naam} hangt af van '{ouder}'; zet die vraag eerder")
+        gezien.add(naam)
+    return doc
+
+
+@lru_cache(maxsize=1)
+def bibliotheek() -> list[dict]:
+    """SVB-bibliotheek plus onze extra eisen, gecontroleerd tegen het starter-schema."""
+    svb = catalog.load_yaml(BIBLIOTHEEK)["requirements"]
+    extra = catalog.load_yaml(REGELS_DIR / "extra-eisen.yaml")["requirements"]
+    alles = {"requirements": svb + extra}
+    fouten = catalog.validate("requirements", alles)
+    if fouten:
+        raise RegelFout("bibliotheek past niet in requirements.schema.json:\n  " + "\n  ".join(fouten))
+    ids = [r["id"] for r in alles["requirements"]]
+    dubbel = {i for i in ids if ids.count(i) > 1}
+    if dubbel:
+        raise RegelFout(f"dubbele eis-ID's: {sorted(dubbel)}")
+    return alles["requirements"]
+
+
+@lru_cache(maxsize=1)
+def voorwaarden() -> dict:
+    """Per eis-ID: doelgroep, beoordeeld, applies_when, reden, citaat, sterkte."""
+    vw = dict(catalog.load_yaml(REGELS_DIR / "voorwaarden.yaml")["eisen"])
+    extra = catalog.load_yaml(REGELS_DIR / "extra-eisen.yaml")["eisen"]
+    for k in extra:
+        if k in vw:
+            raise RegelFout(f"{k} staat zowel in voorwaarden.yaml als in extra-eisen.yaml")
+    vw.update(extra)
+    namen = set(vlaggen()["vlaggen"])
+    status = {r["id"]: r.get("normative_status") for r in bibliotheek()}
+    for eid, v in vw.items():
+        waar = f"voorwaarden: {eid}"
+        if eid not in status:
+            raise RegelFout(f"{waar}: deze eis bestaat niet in de bibliotheek")
+        if v.get("doelgroep") not in DOELGROEPEN:
+            raise RegelFout(f"{waar}: doelgroep moet een van {sorted(DOELGROEPEN)} zijn")
+        if v.get("beoordeeld") not in ("ja", "nee", True, False):
+            raise RegelFout(f"{waar}: beoordeeld moet ja of nee zijn")
+        if "applies_when" in v:
+            _check_blokken(v["applies_when"], namen, waar)
+            if status[eid] == "wettelijk" and not _ja(v.get("voorwaarde_uit_de_wet")):
+                raise RegelFout(f"{waar}: een wettelijke eis mag geen scopevoorwaarde hebben")
+            heeft_reden = bool(v.get("reden")) or all(b.get("reden") for b in v["applies_when"])
+            if not heeft_reden:
+                raise RegelFout(f"{waar}: een voorwaarde heeft een reden bij weglaten nodig")
+            for veld in ("citaat", "citaat_uit"):
+                if not v.get(veld):
+                    raise RegelFout(f"{waar}: '{veld}' ontbreekt; geen citaat = geen voorwaarde")
+            if v.get("sterkte") not in STERKTES:
+                raise RegelFout(f"{waar}: sterkte moet sterk of middel zijn")
+    return vw
+
+
+@lru_cache(maxsize=1)
+def niveau() -> dict:
+    doc = catalog.load_yaml(REGELS_DIR / "niveau.yaml")
+    namen = set(vlaggen()["vlaggen"])
+    for r in doc["profielregels"]:
+        if r["profiel"] not in doc["koppeling"]:
+            raise RegelFout(f"niveau.yaml: onbekend profiel {r['profiel']}")
+        if r["als"]:
+            _check_blokken(r["als"], namen, f"niveau.yaml: regel {r['naam']}", extra={"B_score"})
+    return doc
+
+
+@lru_cache(maxsize=1)
+def bronnen() -> dict:
+    return {s["id"]: s for s in catalog.load("sources")["sources"]}
+
+
+def laad_case(pad: Path) -> dict:
+    return catalog.load_yaml(pad)
