@@ -145,7 +145,7 @@ def leg_uit(uitkomst: dict, *, roep: Callable[[dict, str, list], str] | None = N
                 "melding": f"Het model liep uit zijn ruimte: {uitgelopen}. Er is niets getoond. De "
                            "eisenset hierboven is volledig; alleen de uitleg in gewone taal ontbreekt."}
     try:
-        uitleg = controleer(ruw, toegestane_ids(invoer), inst["samenvatting_max_woorden"])
+        uitleg = controleer(ruw, toegestane_ids(invoer), inst["samenvatting_max_woorden"], invoer=invoer)
     except Afgekeurd as fout:
         regel["controle"] = {"geslaagd": False, "reden": str(fout)}
         _log(logmap, regel, nu)

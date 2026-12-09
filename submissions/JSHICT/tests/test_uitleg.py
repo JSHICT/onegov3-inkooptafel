@@ -208,6 +208,11 @@ def test_voorbeeldregel_in_het_logboek_heeft_dezelfde_vorm():
     assert regel["nepmodel"] is False and regel["controle"] == {"geslaagd": True, "reden": None}
     assert regel["finish_reason"] == "stop" and regel["denken"] == "none"
     assert set(regel["invoer"]) == {"niveau", "tellers", "eisen"}
+    # De voorbeeldregel heeft de invoer zoals die nu wordt verstuurd: de bestek-teller heet 'bestek'.
+    tellers = regel["invoer"]["tellers"]
+    assert "eisen" not in tellers and {"bestek", "totaal_in_de_set"} <= set(tellers)
+    invoer = regel["invoer"]
+    controleer(regel["antwoord"], toegestane_ids(invoer), invoer=invoer)   # ook door de getallencontrole
 
 
 # ---------- de aanroep: denken uit, JSON als antwoordvorm, en een duidelijke melding bij 'length'
@@ -282,6 +287,88 @@ def test_logregel_heeft_finish_reason_en_tokens_maar_geen_sleutel(uitkomst, tmp_
     assert regel["finish_reason"] == "stop" and regel["usage"] == usage
     assert regel["denken"] == "none" and regel["antwoordvorm"] == "json_object"
     assert "test-sleutel" not in tekst
+
+
+# ---------- tellers met duidelijke namen, en de getallencontrole
+
+def test_model_krijgt_de_bestekteller_als_bestek_en_een_kant_en_klaar_totaal(uitkomst):
+    t, m = uitkomst["tellers"], schone_invoer(uitkomst)["tellers"]
+    assert "eisen" not in m, "de teller 'eisen' werd gelezen als 'alle eisen'"
+    assert m["bestek"] == t["eisen"] and m["actielijst"] == t["actielijst"]
+    assert m["totaal_in_de_set"] == t["eisen"] + t["actielijst"] + t["controleren"]
+    assert m["weggelaten_door_niveau"] + m["weggelaten_door_scope"] == m["weggelaten"]
+    assert "eisen" in uitkomst["tellers"], "de uitkomst van de motor zelf verandert niet"
+
+
+def _antwoord_met(tekst, invoer):
+    eid = invoer["eisen"][0]["id"]
+    return json.dumps({"samenvatting": "Samenvatting zonder getallen.",
+                       "alineas": [{"tekst": tekst, "eis_ids": [eid]}]})
+
+
+def _invoer_van(case):
+    return schone_invoer(bereken(laad_case(CASES_DIR / f"{case}.yaml"), nu=NU))
+
+
+# Echte foute zinnen uit de modeltest van 9 december (docs/MODELTEST.md, ronde 1).
+@pytest.mark.parametrize("case, zin, fout", [
+    ("bag-purmerend-seal3", "Van de 114 eisen uit de bibliotheek blijven er 38 over: 17 in het bestek "
+     "en 21 op de actielijst.", "17"),
+    ("bag-purmerend-seal3", "Op dit niveau horen 38 eisen: 27 in het bestek voor de leverancier, 21 op "
+     "de actielijst die u zelf uitvoert.", "27"),
+    ("bag-purmerend", "Van de 114 eisen uit de bibliotheek blijven er 17 over: 12 daarvan zet u zelf als "
+     "opdrachtgever op de actielijst, 5 zijn eisen aan de leverancier in het bestek.", "5"),
+    ("ggd-forensisch", "Er zijn 37 eisen opgenomen: 27 in het bestek voor de leverancier, 19 op de "
+     "actielijst die u zelf regelt, en 10 die voorlopig blijven staan.", "27"),
+    ("menging-ggd-ai-bestuur-seal4", "Er zijn 87 eisen: 60 in het bestek (aan de leverancier) en 27 op "
+     "de actielijst (u regelt ze zelf).", "60"),
+    ("menging-kantoorsuite-cloud", "Er zijn 38 eisen opgenomen: 26 in het bestek (die u aan de "
+     "leverancier vraagt), 20 op de actielijst (die u zelf inricht).", "26"),
+])
+def test_een_verkeerd_getal_wordt_afgekeurd(case, zin, fout):
+    invoer = _invoer_van(case)
+    with pytest.raises(Afgekeurd, match=f"de uitleg noemt {fout}, maar dat getal komt niet uit de regels"):
+        controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+# Echte goede zinnen uit dezelfde test: die moeten erdoor blijven komen.
+@pytest.mark.parametrize("case, zin", [
+    ("menging-hosting-zonder-cloud", "53 eisen zijn weggelaten, met een reden: 41 omdat ze bij een hoger "
+     "niveau horen en 12 omdat ze niet bij deze aankoop passen. De bibliotheek telt 114 eisen."),
+    ("menging-kantoorsuite-cloud", "Er zijn 38 eisen die in het bestek komen. Vier eisen blijven op de "
+     "controleren-lijst staan tot u een antwoord heeft. De vier lijsten staan hieronder."),
+    ("menging-kantoorsuite-cloud", "Ook vraagt u om een verwerkersovereenkomst volgens artikel 28 AVG "
+     "(JSHICT-AVG-28) en een SOC 2 Type II of gelijkwaardig (SVB-B-OS-02), op niveau SEAL-3."),
+    ("menging-zelf-beheerd-zonder-persoonsgegevens", "Van de 114 eisen in de bibliotheek blijven er 24 "
+     "over: 4 komen in het bestek, 20 op uw eigen actielijst."),
+])
+def test_een_goed_getal_en_getallen_uit_de_eistitels_komen_erdoor(case, zin):
+    invoer = _invoer_van(case)
+    controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+def test_uitgeschreven_aantal_wordt_ook_getoetst():
+    invoer = _invoer_van("menging-kantoorsuite-cloud")     # controleren = 4
+    with pytest.raises(Afgekeurd, match="zeven"):
+        controleer(_antwoord_met("Zeven eisen blijven staan.", invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+def test_grens_een_bestaand_getal_bij_de_verkeerde_lijst_valt_niet_op():
+    """Bekende grens: de controle toetst of een getal uit de tellers komt, niet bij welke lijst het
+    hoort. DeepSeek schreef bij de GGD '19 eisen aan de leverancier (bestek)'; 19 is de actielijst.
+    Met de teller 'bestek' in de invoer zou dit minder vaak moeten gebeuren (ronde 2 in MODELTEST.md)."""
+    invoer = _invoer_van("ggd-forensisch")
+    zin = "Van de 114 eisen blijven er 37 over: 19 eisen aan de leverancier (bestek)."
+    controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
+
+
+def test_leg_uit_keurt_een_verkeerd_getal_af_met_de_reden(uitkomst, tmp_path):
+    def fout(berichten):
+        invoer = json.loads(berichten[-1]["content"])
+        return _antwoord_met("Er zijn 99 eisen in het bestek.", invoer)
+    roep, _ = _model(fout)
+    u = _leg_uit(uitkomst, roep, tmp_path)
+    assert u["status"] == "afgekeurd" and "de uitleg noemt 99" in u["melding"]
 
 
 # ---------- nepmodel en sleutel lezen

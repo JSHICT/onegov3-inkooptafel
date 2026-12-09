@@ -9,6 +9,71 @@ import re
 ID_PATROON = re.compile(r"\b(?:SVB-[A-Z]-[A-Z]{2}-\d{1,3}|JSHICT-[A-Z0-9]+-\d{1,3})\b")
 CODEBLOK = re.compile(r"^```(?:json)?\s*\n(.*)\n```\s*$", re.S)
 
+# Getallen die geen aantal zijn en dus niet getoetst worden: in eis-ID's en in SEAL-n / SOV-n.
+GEEN_AANTAL = re.compile(ID_PATROON.pattern + r"|\b(?:SEAL|SOV)-\d\b")
+WOORD = re.compile(r"[\w]+\.?")
+# Uitgeschreven aantallen tellen alleen vlak voor "eis" of "eisen" ("vier eisen"); "de vier lijsten"
+# is geen aantal eisen. "een" doet niet mee: dat is meestal het lidwoord.
+TELWOORDEN = {w: n for n, w in enumerate(
+    "nul een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien "
+    "zestien zeventien achttien negentien twintig".split()) if w != "een"}
+TELWOORD = re.compile(r"\b(" + "|".join(TELWOORDEN) + r")\s+(?:eis|eisen)\b", re.I)
+
+
+def _woord(w: str) -> str:
+    w = w.lower().strip(".,;:()'\"")
+    return "artikel" if w == "art" else w
+
+
+def _getal_contexten(tekst: str) -> set[tuple]:
+    """Elk getal in de invoertekst met zijn buurwoorden, zoals ('artikel', '28') of ('2', 'type')."""
+    woorden = [_woord(w) for w in WOORD.findall(tekst)]
+    uit = set()
+    for i, w in enumerate(woorden):
+        if w.isdigit():
+            if i > 0:
+                uit.add((woorden[i - 1], w))
+            if i + 1 < len(woorden):
+                uit.add((w, woorden[i + 1]))
+    return uit
+
+
+def _strings(x) -> list[str]:
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, dict):
+        return [s for v in x.values() for s in _strings(v)]
+    if isinstance(x, list):
+        return [s for v in x for s in _strings(v)]
+    return []
+
+
+def controleer_getallen(tekst: str, invoer: dict) -> None:
+    """Elk aantal in de tekst moet een teller uit de invoer zijn. Gooit Afgekeurd bij het eerste
+    getal dat er niet uit komt.
+
+    Toegestaan: een waarde uit invoer["tellers"]; een getal in een eis-ID of in SEAL-n; en een getal
+    dat met hetzelfde buurwoord ook in de invoer staat (zoals "artikel 28" of "SOC 2" uit een
+    eistitel). Een som mag alleen als die zelf als teller in de invoer staat.
+    """
+    tellers = {v for v in (invoer.get("tellers") or {}).values() if isinstance(v, int)}
+    bron = "\n".join(s for k in ("niveau", "eisen") for s in _strings(invoer.get(k)))
+    context = _getal_contexten(GEEN_AANTAL.sub(" ", bron))
+    schoon = GEEN_AANTAL.sub(" ", tekst)
+    woorden = [_woord(w) for w in WOORD.findall(schoon)]
+    for i, w in enumerate(woorden):
+        if not w.isdigit() or int(w) in tellers:
+            continue
+        voor = woorden[i - 1] if i > 0 else None
+        na = woorden[i + 1] if i + 1 < len(woorden) else None
+        if (voor, w) in context or (w, na) in context:
+            continue
+        raise Afgekeurd(f"de uitleg noemt {w}, maar dat getal komt niet uit de regels")
+    for m in TELWOORD.finditer(schoon):
+        n = TELWOORDEN[m.group(1).lower()]
+        if n not in tellers:
+            raise Afgekeurd(f"de uitleg noemt {m.group(1).lower()} ({n}), maar dat getal komt niet uit de regels")
+
 
 class Afgekeurd(Exception):
     """Het antwoord van het model kwam niet door de controle. De tekst zegt waarom."""
@@ -18,8 +83,10 @@ def _woorden(tekst: str) -> int:
     return len(tekst.split())
 
 
-def controleer(ruw: str, toegestaan: set[str], max_woorden: int = 150) -> dict:
-    """Ontleed en controleer het antwoord. Geeft {samenvatting, alineas} of gooit Afgekeurd."""
+def controleer(ruw: str, toegestaan: set[str], max_woorden: int = 150, invoer: dict | None = None) -> dict:
+    """Ontleed en controleer het antwoord. Geeft {samenvatting, alineas} of gooit Afgekeurd.
+
+    Met invoer erbij worden ook de getallen getoetst (controleer_getallen)."""
     if not isinstance(ruw, str) or not ruw.strip():
         raise Afgekeurd("het model gaf een leeg antwoord")
     tekst = ruw.strip()
@@ -63,5 +130,7 @@ def controleer(ruw: str, toegestaan: set[str], max_woorden: int = 150) -> dict:
     verzonnen = sorted(set(ID_PATROON.findall(alle_tekst)) - toegestaan)
     if verzonnen:
         raise Afgekeurd(f"de tekst noemt eis-ID's die niet in de uitkomst staan: {', '.join(verzonnen)}")
+    if invoer is not None:
+        controleer_getallen(alle_tekst, invoer)
 
     return {"samenvatting": samenvatting.strip(), "alineas": schoon}

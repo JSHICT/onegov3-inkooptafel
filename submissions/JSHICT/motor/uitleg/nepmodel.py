@@ -25,7 +25,7 @@ def antwoord(berichten: list[dict]) -> str:
     alineas = []
     if _ids(invoer, "bestek"):
         alineas.append({
-            "tekst": (f"[Nepmodel] Het niveau {seal} {herkomst}. Daarom gaan {t.get('eisen', 0)} eisen naar "
+            "tekst": (f"[Nepmodel] Het niveau {seal} {herkomst}. Daarom gaan {t.get('bestek', 0)} eisen naar "
                       f"het bestek. Dit zijn de eisen die u aan de leverancier stelt."),
             "eis_ids": _ids(invoer, "bestek")})
     if _ids(invoer, "actielijst"):
@@ -45,7 +45,7 @@ def antwoord(berichten: list[dict]) -> str:
             "eis_ids": _ids(invoer, "weggelaten")})
     return json.dumps({
         "samenvatting": (f"[Nepmodel] Dit is geen echte uitleg van GreenPT, maar een voorbeeld met vaste "
-                         f"zinnen. Niveau {seal}: {t.get('eisen', 0)} eisen in het bestek, "
+                         f"zinnen. Niveau {seal}: {t.get('bestek', 0)} eisen in het bestek, "
                          f"{t.get('actielijst', 0)} op de actielijst, {t.get('controleren', 0)} te "
                          f"controleren en {t.get('weggelaten', 0)} weggelaten."),
         "alineas": alineas,

@@ -17,10 +17,18 @@ Wat je WEL doet:
   "bestek" (eisen aan de leverancier), "actielijst" (regelt de opdrachtgever zelf),
   "controleren" (blijft staan tot een antwoord bekend is) en "weggelaten" (met reden);
 - de belangrijkste groepen eisen in gewone woorden samenvatten, met hun ID's;
+
+Getallen:
+- noem een aantal alleen zoals het in "tellers" staat, bij de naam die erbij hoort. "bestek" is
+  het aantal eisen in het bestek, niet het totaal. "totaal_in_de_set" is bestek, actielijst en
+  controleren samen. "weggelaten_door_niveau" en "weggelaten_door_scope" samen zijn "weggelaten";
+- reken niet zelf: niet optellen, niet aftrekken. Staat een getal niet in "tellers", noem het dan niet;
+- een getal dat niet uit "tellers" komt, keurt de controle af.
 - bij "controleren" zeggen welk antwoord de inkoper nog moet uitzoeken.
 
-Invoer: één JSON-object met de velden "niveau", "tellers" en "eisen". Elke eis heeft "id",
-"titel", "lijst" en "reden".
+Invoer: één JSON-object met de velden "niveau", "tellers" en "eisen". "eisen" is de lijst met álle
+eisen uit de vier lijsten; elke eis heeft "id", "titel", "lijst" en "reden". Het aantal per lijst
+staat in "tellers".
 
 Uitvoer: ALLEEN één JSON-object, zonder tekst ervoor of erna en zonder codeblok, precies in deze vorm:
 

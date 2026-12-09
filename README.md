@@ -63,7 +63,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 211 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 225 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -90,8 +90,10 @@ way. Numbers from `python -m motor --alle`; a test (`tests/test_motor.py`) check
 
 Used for: a plain-language explanation of the outcome for the buyer. Not for the SEAL
 level, not for the classification, not for the selection. Tested with real calls on
-9 December 2026: all eight worked purchases with two models (16 calls, all passed the check,
-3 to 12 seconds each, under one euro cent per explanation). The automated tests use a fake model
+9 December 2026: all eight worked purchases with two models, twice (32 calls, all passed the
+check, 3 to 15 seconds each, under one euro cent per explanation). In the first round the
+models named a wrong count for the "bestek" list in half of the explanations; after the fix below,
+every count in the second round was right. The automated tests use a fake model
 and never go over the network.
 
 - Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
@@ -120,13 +122,17 @@ and never go over the network.
   model stopped (`finish_reason`), the tokens used and the result of the check; never the key.
   These files stay local (`.gitignore`); `logboek/VOORBEELD.jsonl` is one real, approved call
   (9 December 2026, the office-suite purchase).
-- What is sent: only the SEAL level with its origin, the counters, and per requirement its ID,
+- What is sent: only the SEAL level with its origin, the counters (under names that cannot be
+  misread: `bestek`, not `eisen`, plus a ready-made `totaal_in_de_set`, so the model never has
+  to add or subtract), and per requirement its ID,
   title, list (bestek, actielijst, controleren, weggelaten) and reason or trace. Not sent: the
   free-text "wat ga je aanschaffen", the organisation, the name of the purchase or case, the
   questionnaire answers, the user's own reason for a level, or full requirement texts. One
   function decides this: `schone_invoer()` in `motor/uitleg/invoer.py`, also used by the tests.
 - Check after the call (plain code, no AI): strict JSON, every paragraph names at least one ID,
-  every named ID exists in the outcome. If the check fails, the answer is discarded and the screen
+  every named ID exists in the outcome, and every number is one of the counters that were sent
+  (numbers inside requirement IDs, "SEAL-3" or a requirement title such as "artikel 28" are
+  allowed). If the check fails, the answer is discarded and the screen
   says "De uitleg kwam niet door de controle" with the reason. The selection never changes.
 
 The key is read from the environment or from `submissions/JSHICT/.env` (`GREENPT_API_KEY`),
@@ -139,10 +145,10 @@ then says clearly that the explanation comes from a fake model.
 | Done | Not done |
 |---|---|
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
-| Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call does not yet test numbers: in real tests the models sometimes named a wrong count for the "bestek" list |
+| Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
 | Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| 211 tests (151 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| 225 tests (165 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 

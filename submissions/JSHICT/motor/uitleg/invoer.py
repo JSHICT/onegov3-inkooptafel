@@ -13,8 +13,14 @@ LIJSTEN = (("eisen", "bestek"), ("actielijst", "actielijst"),
            ("controleren", "controleren"), ("weggelaten", "weggelaten"))
 
 NIVEAU_VELDEN = ("seal", "herkomst", "indicatief", "profiel_svb", "regel")
-TELLER_VELDEN = ("eisen", "actielijst", "controleren", "weggelaten",
-                 "weggelaten_niveau", "weggelaten_scope", "bibliotheek")
+
+# De tellers die het model krijgt, met namen die niet te verwarren zijn: naam voor het model ->
+# naam in de uitkomst van de motor. In de motor heet de bestek-teller 'eisen'. Een model las dat
+# als 'alle eisen' en trok er de actielijst van af (echte aanroepen, 9 december; zie de tests).
+# Daarom krijgt het model hier 'bestek', en een kant-en-klaar totaal, zodat het niet hoeft te rekenen.
+TELLER_NAMEN = (("bestek", "eisen"), ("actielijst", "actielijst"), ("controleren", "controleren"),
+                ("weggelaten", "weggelaten"), ("weggelaten_door_niveau", "weggelaten_niveau"),
+                ("weggelaten_door_scope", "weggelaten_scope"), ("bibliotheek", "bibliotheek"))
 
 # "Europese servers": bron https://greenpt.com/api, waar GreenPT zegt dat aanvragen in de EU
 # worden verwerkt. (Wie in de VS wil laten rekenen, moet een ander adres kiezen, api.us.greenpt.ai;
@@ -52,9 +58,17 @@ def schone_invoer(uitkomst: dict) -> dict:
             })
     return {
         "niveau": {k: niveau[k] for k in NIVEAU_VELDEN if k in niveau},
-        "tellers": {k: tellers[k] for k in TELLER_VELDEN if k in tellers},
+        "tellers": tellers_voor_het_model(tellers),
         "eisen": eisen,
     }
+
+
+def tellers_voor_het_model(tellers: dict) -> dict:
+    """De tellers van de motor onder duidelijke namen, plus het totaal in de set."""
+    uit = {naam: tellers[bron] for naam, bron in TELLER_NAMEN if isinstance(tellers.get(bron), int)}
+    if all(k in uit for k in ("bestek", "actielijst", "controleren")):
+        uit["totaal_in_de_set"] = uit["bestek"] + uit["actielijst"] + uit["controleren"]
+    return uit
 
 
 def toegestane_ids(invoer: dict) -> set[str]:
