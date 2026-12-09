@@ -1,0 +1,80 @@
+# Leveranciers: de vragenlijst en het vergelijken van hun antwoorden.
+#
+# GEEN AI en GEEN score. De tool telt alleen, volgens de vaste regels hieronder. Welke leverancier
+# het beste past, beslist de mens (beoordelingscriterium M4: de mens weegt). Daarom staat hier
+# nergens een gewicht, een punt of een rangorde.
+#
+# motor/leverancier.py leest dit bestand. Pas een zin aan, en de tool gebruikt hem meteen.
+# Alle tekst is in B1-taal: korte zinnen, gewone woorden.
+
+# De tekst boven de vragenlijst. {wat} is wat er gekocht wordt, {organisatie} wie koopt,
+# {niveau} het SEAL-niveau, {aantal} het aantal eisen in de lijst.
+inleiding: >-
+  {organisatie} wil dit kopen: {wat}. De tool kwam uit op niveau {niveau}. Daarom vragen wij u om
+  {aantal} eisen. Vul per eis drie dingen in. Bij 'voldoet': ja, deels of nee. Bij 'toelichting':
+  hoe u aan de eis voldoet, of waarom niet. Bij 'bewijs': waar wij dat kunnen nalezen, zoals een
+  rapport, een certificaat of een artikel in het contract. Zonder bewijs telt een 'ja' niet als
+  aangetoond. Verander de kolommen eis, titel, eistekst en wettelijk niet.
+
+# De antwoorden die een leverancier mag geven in de kolom 'voldoet'. Leeg mag ook: dan telt de eis
+# als 'niet beantwoord'. Hoofdletters en spaties eromheen maken niet uit.
+invulwaarden: [ja, deels, nee]
+
+# Het bestand dat de leverancier invult.
+csv:
+  kolommen: [eis, titel, eistekst, wettelijk, voldoet, toelichting, bewijs]
+  scheidingsteken: ";"          # bij het lezen mag ',' ook
+  max_bytes: 1000000            # een groter bestand weigert de tool (1 MB)
+
+# De telregels: van boven naar beneden, de eerste die past, telt.
+#   voldoet  welke antwoorden passen ('' = leeg)
+#   bewijs   ingevuld of leeg; weglaten = maakt niet uit
+# Een eis die niet in het bestand staat, krijgt 'niet_beantwoord'.
+statussen:
+  - status: aangetoond
+    voldoet: [ja]
+    bewijs: ingevuld
+    label: Aangetoond (ja, met bewijs)
+  - status: ja_zonder_bewijs
+    voldoet: [ja]
+    bewijs: leeg
+    label: Ja, maar zonder bewijs
+  - status: deels
+    voldoet: [deels]
+    label: Deels
+  - status: nee
+    voldoet: [nee]
+    label: Nee
+  - status: niet_beantwoord
+    voldoet: [""]
+    label: Niet beantwoord
+
+# Een wettelijke eis met een andere status dan deze, meldt de tool apart bij de leverancier.
+wettelijk_goed: [aangetoond]
+
+# De telregels in één alinea, voor op het scherm onder de vergelijking.
+regels_tekst: >-
+  De tool geeft geen cijfer en kiest geen winnaar. Hij telt alleen. Een eis telt als aangetoond
+  als de leverancier 'ja' invult en ook bewijs noemt. 'Ja' zonder bewijs telt apart: dat moet u
+  nog nagaan. 'Deels' en 'nee' tellen ook apart. Een eis zonder antwoord telt als niet
+  beantwoord. Bij een wettelijke eis die niet is aangetoond, zet de tool een melding bij de
+  leverancier: die eis moet hoe dan ook geregeld zijn. Lees het bewijs zelf na. U weegt de
+  antwoorden, niet de tool.
+
+# Foutzinnen bij het inlezen. {regel} is het regelnummer in het bestand, {eis} de eis,
+# {waarde} wat er stond, {toegestaan} de invulwaarden.
+fouten:
+  onbekende_eis: >-
+    Eis '{eis}' staat niet in deze vragenlijst. Deze regel is overgeslagen.
+  foute_waarde: >-
+    Bij eis '{eis}' staat '{waarde}' in de kolom voldoet. Dat moet {toegestaan} zijn, of leeg.
+    Deze regel is overgeslagen.
+  dubbel: >-
+    Eis '{eis}' staat er twee keer in. Alleen de eerste telt; deze regel is overgeslagen.
+  geen_eis: Er staat geen eis in deze regel. Deze regel is overgeslagen.
+  geen_kopregel: >-
+    In dit bestand staat geen kopregel met de kolommen 'eis' en 'voldoet'. Gebruik het bestand
+    dat de tool maakte, en verander de kopregel niet.
+  niets_bruikbaars: >-
+    In dit bestand staat geen enkele regel die de tool kan gebruiken. Er is niets opgeslagen.
+  te_groot: Het bestand is te groot. Het mag hooguit 1 MB zijn.

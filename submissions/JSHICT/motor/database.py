@@ -4,7 +4,7 @@ Het bestand is logboek/inkooptafel.sqlite, naast de JSONL-logboeken. Het staat a
 computer en gaat niet mee in git (zie .gitignore). Leegmaken: zet de server stil en verwijder het
 bestand; bij de volgende aanroep maakt de tool een nieuwe, lege database.
 
-Vier tabellen, plus 'schema' met het versienummer:
+Zes tabellen, plus 'schema' met het versienummer:
 
   aanroep     één regel per aanroep van een taalmodel (soort 'voorstel' of 'uitleg'), met model,
               status, duur, tokens, energie, CO2 en kosten. Bij een voorstel ook de omschrijving
@@ -12,6 +12,13 @@ Vier tabellen, plus 'schema' met het versienummer:
   voorstel    de voorstellen die door de controle kwamen: vraag, waarde, reden, citaat.
   weggegooid  de voorstellen die de controle weggooide, met de reden.
   keuze       wat de inkoper met een voorstel deed: overgenomen, aangepast of genegeerd.
+  aanvraag    een opgeslagen aanvraag aan leveranciers: naam, organisatie, de invoer van de aankoop,
+              het niveau en de bestekeisen zoals ze waren bij het opslaan (motor/leverancier.py).
+  leverancier_antwoord  het ingevulde bestand van één leverancier bij een aanvraag: per eis
+              voldoet, toelichting en bewijs, plus de fouten bij het inlezen.
+
+Schemaversie 2 (opdracht 60) voegt aanvraag en leverancier_antwoord toe. Een database van versie 1
+wordt bij het openen bijgewerkt: de nieuwe tabellen komen erbij, de oude gegevens blijven staan.
 
 Fail-soft, niet fail-stil: bewaar_aanroep() laat een aanroep nooit mislukken door een fout in de
 database. De fout komt wel in het terminalvenster. Het JSONL-logboek blijft daarnaast bestaan.
@@ -40,7 +47,7 @@ from . import REGELS_DIR, TEAM_DIR
 
 BESTANDSNAAM = "inkooptafel.sqlite"
 LOGMAP = TEAM_DIR / "logboek"
-SCHEMA_VERSIE = 1
+SCHEMA_VERSIE = 2
 ACTIES = ("overgenomen", "aangepast", "genegeerd")
 SOORTEN = ("voorstel", "uitleg")
 
@@ -88,6 +95,24 @@ CREATE TABLE IF NOT EXISTS keuze (
     actie       TEXT NOT NULL CHECK (actie IN ('overgenomen', 'aangepast', 'genegeerd')),
     eind_waarde TEXT
 );
+CREATE TABLE IF NOT EXISTS aanvraag (
+    id          INTEGER PRIMARY KEY,
+    tijd        TEXT NOT NULL,
+    naam        TEXT NOT NULL,
+    organisatie TEXT,
+    niveau      TEXT NOT NULL,
+    invoer      TEXT NOT NULL,   -- JSON: de body van /api/uitkomst
+    rijen       TEXT NOT NULL,   -- JSON: de bestekeisen bij het opslaan (de vragenlijst)
+    aantallen   TEXT NOT NULL    -- JSON: in_bestek, zelf_regelen, controleren, weggelaten
+);
+CREATE TABLE IF NOT EXISTS leverancier_antwoord (
+    id          INTEGER PRIMARY KEY,
+    aanvraag_id INTEGER NOT NULL REFERENCES aanvraag(id),
+    naam        TEXT NOT NULL,
+    tijd        TEXT NOT NULL,
+    antwoorden  TEXT NOT NULL,   -- JSON: {eis: {voldoet, toelichting, bewijs}}
+    fouten      TEXT NOT NULL    -- JSON: [{regel, reden}]
+);
 """
 
 
@@ -100,7 +125,11 @@ def pad_in(logmap: Path | None = None) -> Path:
 
 
 def verbind(pad: Path) -> sqlite3.Connection:
-    """Open (en maak zo nodig) de database. Weigert een database met een nieuwere schemaversie."""
+    """Open (en maak zo nodig) de database.
+
+    Een oudere schemaversie wordt bijgewerkt (CREATE TABLE IF NOT EXISTS heeft de nieuwe tabellen
+    dan al gemaakt). Een nieuwere versie weigert de tool: die kent hij niet.
+    """
     pad.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(pad, timeout=5)
     db.row_factory = sqlite3.Row
@@ -110,7 +139,10 @@ def verbind(pad: Path) -> sqlite3.Connection:
     if rij is None:
         db.execute("INSERT INTO schema (versie) VALUES (?)", (SCHEMA_VERSIE,))
         db.commit()
-    elif rij["versie"] != SCHEMA_VERSIE:
+    elif rij["versie"] < SCHEMA_VERSIE:
+        db.execute("UPDATE schema SET versie = ?", (SCHEMA_VERSIE,))
+        db.commit()
+    elif rij["versie"] > SCHEMA_VERSIE:
         db.close()
         raise RuntimeError(f"{pad.name} heeft schemaversie {rij['versie']}, deze tool kent {SCHEMA_VERSIE}")
     return db
