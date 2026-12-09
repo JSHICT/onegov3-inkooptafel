@@ -29,6 +29,11 @@ een GREENPT-sleutel is ingesteld (zie hieronder).
 | `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, of het nepmodel aan staat, en `vragen`: de vragen waar een voorstel voor kan komen |
 | `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst`. Met `aanroep_id`, en elk voorstel heeft een `id` |
 | `POST /api/voorstel/keuze` | `{"voorstel_id", "actie", "eind_waarde"}` → legt vast wat de inkoper met een voorstel deed, in de lokale logboek-database. Zie *Wat de inkoper met een voorstel deed* |
+| `GET /api/vragenlijst?…`, `POST /api/vragenlijst` | De vragenlijst voor leveranciers: alleen de eisen in het bestek. Zie *Leveranciers: vragenlijst en vergelijken* |
+| `POST /api/vragenlijst.csv` | Dezelfde lijst als CSV-bestand om in te vullen |
+| `POST /api/aanvraag`, `GET /api/aanvragen`, `GET /api/aanvraag/<id>` | Een aanvraag opslaan en terugzien |
+| `POST /api/aanvraag/<id>/leverancier` | Het ingevulde bestand van een leverancier uploaden |
+| `GET /api/aanvraag/<id>/vergelijking` | De leveranciers naast elkaar: alleen tellen, geen AI, geen score |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
 
 **Invoer van `POST /api/uitkomst`**: één JSON-object, dezelfde vorm als een bestand in `cases/`
@@ -270,6 +275,98 @@ NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel", "B3", "B7")
 `TOETSVRAGEN_OP_HET_SCHERM` blijft `("V3", "V5")`. Bewust niet toegevoegd: de andere V-vragen (alleen
 nodig om "openbaar" vast te stellen voor DACC, zes vragen), I1-I7 (veranderen niets) en
 `formeel_kritiek` (het oordeel van de proceseigenaar wint al).
+
+## Leveranciers: vragenlijst en vergelijken
+
+De inkoper maakt uit de uitkomst een vragenlijst voor leveranciers. Elke leverancier vult per eis in:
+voldoet (ja, deels of nee), een toelichting en het bewijs. De inkoper slaat de aanvraag op, uploadt
+de ingevulde bestanden en ziet de leveranciers naast elkaar.
+
+**Geen AI en geen score.** De tool telt alleen, met de vaste regels in `regels/vergelijken.yaml`.
+Daar staan ook de inleiding, de telregels in één alinea en de foutzinnen, in B1-taal. Welke
+leverancier past, beslist de mens (criterium M4). Code: `motor/leverancier.py`.
+
+### Het contract
+
+**1. De vragenlijst**
+
+- `GET /api/vragenlijst?invoer=<JSON van de aankoop>` of `GET /api/vragenlijst?testaankoop=<naam>`,
+  of `POST /api/vragenlijst` met dezelfde body als `/api/uitkomst`. Antwoord:
+
+```json
+{"aankoop": {"naam": "...", "organisatie": "...", "omschrijving": "..."},
+ "niveau": "SEAL-2", "datum": "2026-12-09",
+ "inleiding": "<B1: wat we kopen, het niveau, hoe u antwoordt>",
+ "rijen": [{"eis": "SVB-A-DS-01", "titel": "...", "eistekst": "...", "betekent": "...",
+            "wettelijk": false, "bron": "..."}],
+ "niet_in_lijst": {"zelf_regelen": 12, "controleren": 0, "weggelaten": 85},
+ "invulwaarden": ["ja", "deels", "nee"]}
+```
+
+  `rijen` bevat **alleen** de eisen in het bestek (`eisen` in de uitkomst), niet de actielijst, niet
+  wat u moet controleren en niet wat is weggelaten. `wettelijk` is waar bij een eis met status
+  wettelijk.
+- `POST /api/vragenlijst.csv` (dezelfde body): `text/csv`, UTF-8 met BOM, scheidingsteken `;`.
+  Kolommen `eis;titel;eistekst;wettelijk;voldoet;toelichting;bewijs`; de laatste drie zijn leeg.
+
+**2. Een aanvraag opslaan** (in `logboek/inkooptafel.sqlite`, tabel `aanvraag`)
+
+- `POST /api/aanvraag` met `{"naam", "organisatie", "invoer": <de body van /api/uitkomst>}` →
+  `{"id": 1}`. `naam` is verplicht. De tool rekent de uitkomst één keer uit en bewaart de bestekeisen
+  zoals ze toen waren: past iemand later de regels aan, dan gaat de vergelijking nog steeds over de
+  lijst die de leveranciers kregen.
+- `GET /api/aanvragen` → `[{id, naam, organisatie, niveau, tijd, aantal_leveranciers}]`, nieuwste eerst.
+- `GET /api/aanvraag/<id>` → `{id, naam, organisatie, invoer, uitkomst_kort: {niveau, aantallen:
+  {in_bestek, zelf_regelen, controleren, weggelaten}}, leveranciers: [{id, naam, tijd}]}`.
+
+**3. Het antwoord van een leverancier** (tabel `leverancier_antwoord`)
+
+- `POST /api/aanvraag/<id>/leverancier` met `{"naam": "<naam leverancier>", "csv": "<inhoud van het
+  bestand als tekst>"}` → `{"id", "gelezen", "fouten": [{"regel", "reden"}]}`.
+- Regels bij het inlezen:
+  - een onbekende eis is een fout; die regel slaat de tool over;
+  - `voldoet` moet ja, deels, nee of leeg zijn (hoofdletters maken niet uit); anders een fout;
+  - een eis die twee keer staat: alleen de eerste telt;
+  - een eis die ontbreekt, telt bij het vergelijken als 'niet beantwoord';
+  - `;` en `,` mogen allebei (de kopregel bepaalt welke), en een BOM mag;
+  - regels vóór de kopregel slaat de tool over (bijvoorbeeld 'FICTIEF voorbeeld').
+- Geen kopregel met `eis` en `voldoet`, of geen enkele bruikbare regel: 400, en er wordt niets
+  opgeslagen. Een bestand groter dan 1 MB: 400 ("Het bestand is te groot").
+
+**4. Vergelijken**
+
+- `GET /api/aanvraag/<id>/vergelijking` →
+
+```json
+{"leveranciers": [{"id": 1, "naam": "...",
+                   "telling": {"aangetoond": 8, "ja_zonder_bewijs": 3, "deels": 3, "nee": 2,
+                               "niet_beantwoord": 1, "totaal": 17},
+                   "wettelijk_niet_aangetoond": ["SVB-A-OS-09"]}],
+ "eisen": [{"eis": "...", "titel": "...", "wettelijk": true,
+            "per_leverancier": {"1": {"status": "aangetoond", "toelichting": "...", "bewijs": "..."}}}],
+ "regels": "<de telregels in één alinea>"}
+```
+
+- Status per eis: `aangetoond` = ja en bewijs ingevuld; `ja_zonder_bewijs`; `deels`; `nee`;
+  `niet_beantwoord` = leeg of niet in het bestand. Een wettelijke eis die niet `aangetoond` is,
+  staat in `wettelijk_niet_aangetoond`.
+
+Fouten: foute invoer 400, een onbekende aanvraag 404, altijd met een zin in `fout`.
+
+### De demo klaarzetten
+
+```
+python tools/demo_vergelijken.py
+```
+
+Dit slaat de BAG-testaankoop (SEAL-2) op als aanvraag 'BAG-applicatie Purmerend (demo)' en uploadt
+twee **verzonnen** leveranciers uit `cases/leveranciers/`: Leverancier Noord (fictief, sterk) en
+Leverancier Zuid (fictief, met gaten, en twee wettelijke eisen niet aangetoond). Daarna toont het de
+telling. Draai je het nog een keer, dan maakt het geen tweede aanvraag; `--opnieuw` doet dat wel.
+Daarna: `python app/server.py` en kies de aanvraag in het scherm.
+
+Leegmaken: zoals bij de rest van de logboek-database (zie *Wat er lokaal bewaard wordt*). Let op: een
+opgeslagen aanvraag bevat de invoer van de aankoop, en de antwoorden van leveranciers.
 
 ## Wat hier staat
 
