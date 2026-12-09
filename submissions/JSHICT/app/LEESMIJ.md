@@ -1,4 +1,4 @@
-# Het scherm openen
+# SOVRA: het scherm openen
 
 Vanuit `submissions/JSHICT`:
 
@@ -16,8 +16,8 @@ dezelfde `export.js` als achter de knop Exporteren hieronder.
 
 De server gebruikt alleen de standaardbibliotheek van Python (plus PyYAML en jsonschema, die de
 motor al nodig heeft). Hij luistert alleen op 127.0.0.1; niets is van buiten deze computer
-bereikbaar. Er gaat alleen iets naar internet als u om een uitleg of om voorstellen vraagt en er
-een GREENPT-sleutel is ingesteld (zie hieronder).
+bereikbaar. Er gaat alleen iets naar internet als u op een knop klikt voor uitschrijven, voor
+voorstellen of voor een uitleg, en er een GREENPT-sleutel is ingesteld (zie hieronder).
 
 | Adres | Wat |
 |---|---|
@@ -28,6 +28,7 @@ een GREENPT-sleutel is ingesteld (zie hieronder).
 | `POST /api/uitleg` | Een uitkomst → de uitleg in gewone taal, of een melding (geen sleutel, controle mislukt). Verandert de uitkomst niet |
 | `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, of het nepmodel aan staat, en `vragen`: de vragen waar een voorstel voor kan komen |
 | `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst`. Met `aanroep_id`, en elk voorstel heeft een `id` |
+| `POST /api/uitschrijven` | `{"tekst"}` (hooguit 1000 tekens) → een uitgeschreven omschrijving voor vraag 1, met wat ontbreekt als open vraag tussen [haken]. Naar GreenPT gaat alleen die tekst. Noemt de uitkomst buiten de haken iets als AI, medische gegevens, cloud of een koppeling dat niet in de tekst stond, dan weigert de server hem (`status: geweigerd`). Verandert niets: pas "Gebruik deze tekst" zet hem in vraag 1. Zonder sleutel: het nepmodel (een vast sjabloon, er gaat niets weg) |
 | `POST /api/voorstel/keuze` | `{"voorstel_id", "actie", "eind_waarde"}` → legt vast wat de inkoper met een voorstel deed, in de lokale logboek-database. Zie *Wat de inkoper met een voorstel deed* |
 | `GET /api/vragenlijst?…`, `POST /api/vragenlijst` | De vragenlijst voor leveranciers: alleen de eisen in het bestek. Zie *Leveranciers: vragenlijst en vergelijken* |
 | `POST /api/vragenlijst.csv` | Dezelfde lijst als CSV-bestand om in te vullen |

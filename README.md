@@ -5,9 +5,10 @@
 **A buyer at a municipality or other government body answers a few questions about one purchase
 and gets the digital-sovereignty requirements that fit that purchase: each with its public
 source, each placed in the tender or on the buyer's own action list, and a reason for every
-requirement that was left out.** Readable rules decide; no language model does. A model may
-suggest answers from the buyer's own description and explain the outcome, but a suggestion only
-counts after the buyer accepts it.
+requirement that was left out.** Readable rules decide; no language model does. After a click, a
+model may write a few typed words out as a description (adding no facts), suggest answers from the
+buyer's own description and explain the outcome, but a suggestion only counts after the buyer
+accepts it.
 
 ![Screenshot of the tool: questions on the left, the requirement set on the right](submissions/JSHICT/app/schermafdruk.png)
 
@@ -50,7 +51,7 @@ Per criterion in [docs/judging-criteria.md](docs/judging-criteria.md), where to 
 2. The engine derives an SVB profile and an indicative SEAL level. The buyer may choose another level, only with a reason; a lower level also gets a warning to have the choice checked by the CISO and the privacy officer (FG), on the screen and in the export.
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
 4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. Every requirement in the library (all 114, including our own GDPR requirement) also gets one plain sentence, "Dit betekent voor u" (what it means for you in practice); for the 16 requirements from the Dutch Cybersecurity Act (Cbw) that sentence starts with "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt" (a legal floor if your organisation falls under that act). From [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
-5. No decision is made by a language model. Optionally, a model (DeepSeek via GreenPT) suggests answers from the buyer's own description, each with a literal quote; the buyer accepts or changes each one, and the screen shows the energy and CO₂ of the call. Afterwards a model can explain the result.
+5. No decision is made by a language model. Optionally, and each time only after a click, a model (DeepSeek via GreenPT) can write a few typed words out as a purchase description without adding facts ("Uitschrijven": what is missing becomes an open question in [brackets]), suggest answers from the buyer's own description, each with a literal quote (the buyer accepts or changes each one, and the screen shows the energy and CO₂ of the call), and afterwards explain the result.
 6. Next to the level, every outcome carries a DACC indication (criticality K1-K4 × data classification D1-D4 → SEAL), or says it cannot be determined when the toets answers are unknown. This is **our own proposal, informative only**: it never changes the level or the selection, and it is not the official DACC matrix (see *Status*).
 7. From the requirements in the tender, the tool makes a questionnaire for suppliers (pdf, and a CSV file to fill in). Each supplier answers per requirement: complies (yes, partly, no), an explanation and the evidence. The buyer uploads the answers and sees the suppliers side by side, or only the differences. **No final score and no ranking:** the tool counts according to fixed rules in a rules file ([`vergelijken.yaml`](submissions/JSHICT/regels/vergelijken.yaml)): "yes" only counts as demonstrated with evidence, and a legal requirement that is not demonstrated gets a separate warning. The buyer weighs. No language model is involved.
 
@@ -71,8 +72,8 @@ python -m motor --alle                      # all eight purchases as one table
 python -m pytest tests                      # the tests
 ```
 
-The server listens on 127.0.0.1 only and needs no internet; only the optional suggestions and explanation call
-GreenPT, after a click and with a key. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
+The server listens on 127.0.0.1 only and needs no internet; only the optional write-out ("Uitschrijven"),
+suggestions and explanation call GreenPT, each only after a click and with a key. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
 
 Node.js is only needed to regenerate the outcome documents in `uitkomsten/` (they are committed,
 so you can read them without it).
@@ -94,7 +95,7 @@ comes from these files in [submissions/JSHICT/regels/](submissions/JSHICT/regels
 - [`extra-eisen.yaml`](submissions/JSHICT/regels/extra-eisen.yaml): one requirement of our own from law (AVG article 28, processor agreement), with its condition.
 - [`niveau.yaml`](submissions/JSHICT/regels/niveau.yaml): from the classification to SVB profile A/B/C and indicative SEAL-2/3/4, each rule with its quote.
 - [`kruisverwijzing.yaml`](submissions/JSHICT/regels/kruisverwijzing.yaml): for 23 of our worked-out requirements, where they also appear in GIBIT 2025 or the VNG cloud guidance (PvE annex), with article or PvE ID, a verbatim quote and whether it covers the requirement fully or partly; plus, for 14 requirements, the SOV objective of the EU Cloud Sovereignty Framework where the SVB label names one (S4); shown in the outcome, never used for the selection.
-- [`ai.yaml`](submissions/JSHICT/regels/ai.yaml) and [`prompts/uitleg.md`](submissions/JSHICT/regels/prompts/uitleg.md): settings and prompt for the explanation only; they cannot change the selection.
+- [`ai.yaml`](submissions/JSHICT/regels/ai.yaml) and [`prompts/`](submissions/JSHICT/regels/prompts/): settings (one block each for `uitleg`, `voorstel` and `uitschrijven`, plus the prices per model) and the three prompts for the model calls only; they cannot change the selection.
 
 The requirement texts and sources come unchanged from the starter: `data/svb-maatregelen.yaml`,
 `data/sources.yaml`, `data/toets.yaml` and the schemas in `data/schemas/`. Step 1, the
@@ -146,8 +147,9 @@ asks the buyer to check (`bij_twijfel` in `voorwaarden.yaml`). Numbers from
 
 ## GreenPT
 
-Used for two things, both optional: suggesting answers to the questions from the buyer's own
-description (AI-plek A, below), and a plain-language explanation of the outcome (AI-plek B). Not
+Used for three things, all optional and each only after a click: writing a few typed words out as
+a purchase description (Uitschrijven, below), suggesting answers to the questions from the buyer's
+own description (AI-plek A, below), and a plain-language explanation of the outcome (AI-plek B). Not
 for the SEAL level, not for the classification, not for the selection. Tested with real calls on
 9 December 2026, in four rounds: all eight worked purchases with two models, then three more
 rounds with the chosen model only (56 calls, 3 to 15 seconds each, under one euro cent per
@@ -174,10 +176,12 @@ and never go over the network.
   EU and are not used to train models" ([greenpt.com/api](https://greenpt.com/api)).
 - Called from: `roep_aan()` in
   [`submissions/JSHICT/motor/uitleg/greenpt.py`](submissions/JSHICT/motor/uitleg/greenpt.py)
-  (standard-library `urllib`, `POST https://api.greenpt.ai/v1/chat/completions`), only via
-  `leg_uit()` in `motor/uitleg/uitleg.py`, and only after the user clicks "Leg uit in gewone taal"
-  (`POST /api/uitleg` in `submissions/JSHICT/app/server.py`).
-- Prompts: [`submissions/JSHICT/regels/prompts/`](submissions/JSHICT/regels/prompts/) (`uitleg.md` for the explanation, `voorstel.md` for the suggested answers).
+  (standard-library `urllib`, `POST https://api.greenpt.ai/v1/chat/completions`), only via three
+  functions, each only after a click on the screen (endpoints in `submissions/JSHICT/app/server.py`):
+  `leg_uit()` in `motor/uitleg/uitleg.py` after "Leg uit in gewone taal" (`POST /api/uitleg`);
+  `stel_voor()` in `motor/voorstel/voorstel.py` after "Versturen naar GreenPT" (`POST /api/voorstel`);
+  `schrijf_uit()` in `motor/uitschrijven.py` after "Schrijf uit" (`POST /api/uitschrijven`).
+- Prompts: [`submissions/JSHICT/regels/prompts/`](submissions/JSHICT/regels/prompts/) (`uitleg.md` for the explanation, `voorstel.md` for the suggested answers, `uitschrijven.md` for writing out the description).
 - Prompts and responses logged in: `submissions/JSHICT/logboek/greenpt-YYYYMMDD.jsonl`, one JSON
   line per call with time, model, settings, prompt hash, the input sent, the raw answer, why the
   model stopped (`finish_reason`), the tokens used and the result of the check; never the key.
@@ -200,7 +204,7 @@ and never go over the network.
 The key is read from the environment or from `submissions/JSHICT/.env` (`GREENPT_API_KEY`),
 which is ignored by git. Without a key the tool works fully and shows "Geen GreenPT-sleutel
 ingesteld". For a demo without a key, start the server with `INKOOPTAFEL_NEPMODEL=1`: the screen
-then says clearly that the explanation and the suggestions come from a fake model.
+then says clearly that the written-out text, the explanation and the suggestions come from a fake model.
 
 ### AI-plek A: voorstellen (suggested answers)
 
@@ -245,6 +249,14 @@ missing becomes an open question in [square brackets], the server refuses an out
 AI, medical data, cloud, a link to other systems and the like when the buyer did not, and a quote
 from inside brackets never counts as evidence for a suggested answer; the text only goes into
 question 1 when the buyer clicks "Gebruik deze tekst".
+
+- What is sent: only the words the buyer typed in the Uitschrijven field (at most 1000 characters),
+  after a click on "Schrijf uit". Not sent: the answers, the organisation, the requirements
+  (`berichten_voor()` in `motor/uitschrijven.py`). Without a key nothing is sent: a fixed template (the fake
+  model, labelled as such) puts the typed words in a sentence with the open questions.
+- Settings in the `uitschrijven` block of `regels/ai.yaml` (same pinned DeepSeek model, temperature 0,
+  thinking off, JSON, at most 180 words back, wait at most 20 seconds); prompt
+  `regels/prompts/uitschrijven.md`. Logged locally only, in `logboek/uitschrijven-YYYYMMDD.jsonl`.
 
 ## Status at submission (10 December 2026)
 
