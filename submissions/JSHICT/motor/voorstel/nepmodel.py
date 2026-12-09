@@ -29,11 +29,22 @@ REGELS = [
      "Volgens de omschrijving zitten er geen persoonsgegevens in."),
     ("persoonsgegevens", "ja", r"persoonsgegevens|patiënt\w*|cliënt\w*|inwoners?",
      "De omschrijving noemt gegevens over personen."),
+    # Ontkenningen staan vóór de ja-regel van dezelfde vraag: 'geen AI' mag nooit 'AI: ja' worden.
+    ("gevoelige_gegevens", "nee",
+     r"(?:geen|zonder) (?:medische|bijzondere|gevoelige)[\w ]{0,40}?gegevens"
+     r"|(?:medische|bijzondere|gevoelige)[\w ]{0,40}?gegevens (?:staan|zitten) er niet in",
+     "Volgens de omschrijving zitten er geen medische of andere bijzondere gegevens in."),
     ("gevoelige_gegevens", "ja", r"medisch\w*|lijkschouw|letsel\w*|strafrecht\w*|gezondheid\w*",
      "Het gaat om medische of strafrechtelijke gegevens."),
+    ("ai", "nee",
+     r"(?:geen|zonder)\s+(?:\w+\s+){0,2}?(?:\bAI\b|kunstmatige intelligentie|taalmodel)"
+     r"|\bniet\b[^.;!?]{0,30}?(?:\bAI\b|kunstmatige intelligentie|taalmodel)",
+     "Volgens de omschrijving zit er geen AI in."),
     ("ai", "ja", r"\bAI\b|AI-\w+|kunstmatige intelligentie|taalmodel",
      "De omschrijving noemt AI."),
-    ("ketenkoppeling", "ja", r"koppeling\w*|basisregistrati\w*|ketenpartners?",
+    ("ketenkoppeling", "nee", r"(?:niet|geen|zonder)\s+(?:\w+\s+)?(?:gekoppeld|koppel\w*)",
+     "Volgens de omschrijving is de dienst niet gekoppeld aan andere systemen."),
+    ("ketenkoppeling", "ja", r"koppel\w*|gekoppeld|basisregistrati\w*|ketenpartners?",
      "De omschrijving noemt koppelingen met andere systemen."),
 ]
 
