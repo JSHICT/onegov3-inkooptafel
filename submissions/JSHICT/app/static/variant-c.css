@@ -1140,3 +1140,132 @@ main:focus { outline: none; }
   .voortgang-tekst .utrecht-link-button { flex: 0 0 auto; }
 }
 .getal-waarde.licht-op { display: inline-block; padding: 0 6px; margin-left: -6px; }
+
+/* ---------- het model stelt antwoorden voor ---------- */
+
+/* Alles van het model is paars, zoals 'Model legt uit'. Een voorstel is geen antwoord: het
+   staat onder de vraag, met een eigen rand, tot u het overneemt. */
+.variant-c .knop-model,
+.variant-c .knop-model-rand {
+  min-height: 44px;
+  border: 1px solid var(--model-donker);
+  border-radius: var(--radius);
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.variant-c .knop-model { background: var(--model-donker); color: #ffffff; }          /* 9:1 */
+.variant-c .knop-model:hover { background: #55234a; border-color: #55234a; color: #ffffff; }
+.variant-c .knop-model-rand { background: var(--vlak); color: var(--model-donker); }
+.variant-c .knop-model-rand:hover { background: var(--model-zacht); color: var(--model-donker); }
+
+.veld-omschrijving {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--inkt);
+  background: var(--vlak);
+  border: 1px solid var(--rand-veld);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  resize: vertical;
+  min-height: 44px;
+  display: block;
+}
+
+.voorstel-start {
+  margin-top: 8px;
+  padding: 8px 12px 10px;
+  background: var(--model-zacht);
+  border: 1px solid var(--model);
+  border-left-width: 6px;
+  border-radius: 6px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.voorstel-start p { margin: 0; }
+.voorstel-zin, .voorstel-verstuurd { font-size: 0.9rem; }
+.voorstel-waarschuwing { font-size: 0.9rem; font-weight: 700; }
+.voorstel-status { font-weight: 700; color: var(--model-donker); }
+.voorstel-melding { font-size: 0.9rem; color: var(--inkt); }
+.voorstel-melding:empty { display: none; }
+.voorstel-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.voorstel {
+  margin: 4px 0 2px 22px;
+  padding: 2px 12px 8px;
+  background: var(--model-zacht);
+  border: 1px solid #d9b3cf;
+  border-left: 4px solid var(--model);
+  border-radius: 0 6px 6px 0;
+}
+.stap-open .voorstel { margin: 0 0 8px; background: var(--vlak); }
+.voorstel p { margin: 0; }
+.voorstel-bron {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--model-donker);
+  cursor: help;
+}
+/* Het klikvlak is 44 pixels hoog, de regel zelf blijft laag. */
+.voorstel-bron::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+.voorstel-merk {
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--vlak);
+  border: 1px solid var(--model);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.voorstel-waarde { font-size: 0.95rem; line-height: 1.4; }
+.voorstel-citaat { font-size: 0.85rem; font-style: italic; color: var(--inkt-2); margin-top: 2px; }
+.voorstel .voorstel-knoppen { margin-top: 6px; }
+.stap-herkomst { color: var(--model-donker); font-size: 0.85rem; }
+p.stap-herkomst { margin: 2px 0 0; }
+
+.voorstel-balk {
+  flex: 0 0 auto;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  background: var(--model-zacht);
+  border-left: 6px solid var(--model);
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+.voorstel-balk-tekst { margin: 0; padding-top: 4px; font-size: 0.9rem; flex: 1 1 100%; }
+.voorstel-balk-knoppen { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 0 20px; }
+.voorstel-balk-knoppen .utrecht-link-button { flex: 0 0 auto; width: auto; padding-left: 0; padding-right: 0; white-space: nowrap; }
+.voorstel-balk .utrecht-link-button { min-height: 44px; font-size: 0.9rem; color: var(--model-donker); }
+
+.impact-tip {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: var(--inkt);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .voorstel { margin-left: 0; }
+}
+@media print {
+  .voorstel-start, .voorstel, .voorstel-balk, .impact-tip { display: none !important; }
+}

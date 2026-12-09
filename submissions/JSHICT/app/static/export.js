@@ -86,6 +86,19 @@
       vanaf: vanaf };
   }
 
+  // Wat één aanroep van het model kostte, in gewone eenheden: '3,1 s · 0,41 Wh · 0,052 g CO₂e'.
+  // Geen meting: een lege tekst, en dan laat de aanroeper de regel weg.
+  function impactZin(impact) {
+    if (!impact) return '';
+    const nl = (x, cijfers) => Number(x).toLocaleString('nl-NL', { maximumSignificantDigits: cijfers });
+    const delen = [];
+    if (typeof impact.duur_ms === 'number') delen.push((impact.duur_ms / 1000).toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s');
+    if (typeof impact.energie_wh === 'number') delen.push(nl(impact.energie_wh, 2) + ' Wh');
+    if (typeof impact.co2_gram === 'number') delen.push(nl(impact.co2_gram, 2) + ' g CO₂e');
+    if (delen.length && impact.bron) delen.push('bron: ' + impact.bron);
+    return delen.join(' · ');
+  }
+
   function bronRegel(item, data) {
     if (!item.bron) return 'Bron: onbekend';
     const b = bronLeesbaar(item, data);
@@ -430,11 +443,16 @@
         waarde(profiel.B) + ' · I ' + waarde(profiel.I) + ' · V ' + waarde(profiel.V) + '`');
     }
     (profiel.redenen_technisch || []).forEach((regel) => tech.push('- Profielregel: `' + regel + '`'));
+    // Antwoorden die de inkoper overnam uit een voorstel van het model. Het scherm geeft dit
+    // mee (veld 'voorstel'); de motor weet er niets van en rekent er niet anders door.
+    const voorstel = data.voorstel || null;
+    const overgenomenIds = (voorstel && voorstel.overgenomen) || [];
+    const viaVoorstel = (id) => (overgenomenIds.indexOf(id) >= 0 ? ' (voorgesteld door het model, overgenomen)' : '');
     const antwoorden = data.antwoorden || {};
     const toets = Object.keys(antwoorden);
     if (toets.length) {
       tech.push('- Antwoorden uit de classificatietoets (herkomst: data/toets.yaml): ' +
-        toets.map((k) => '`' + k + ' = ' + antwoorden[k] + '`').join(', '));
+        toets.map((k) => '`' + k + ' = ' + antwoorden[k] + '`' + viaVoorstel(k)).join(', '));
     }
     const scopeHerkomst = data.scope_herkomst || {};
     const scopeWaarde = (x) => (x === true ? 'ja' : x === false ? 'nee' : 'weet ik niet');
@@ -443,8 +461,17 @@
       tech.push('- `' + vlag + ' = ' + scopeWaarde(data.scope[vlag]) + '` (herkomst: ' +
         (herkomst === 'antwoord' || !herkomst
           ? 'antwoord op de vragenboom, regels/vlaggen.yaml'
-          : herkomst.replace(/\.$/, '')) + ')');
+          : herkomst.replace(/\.$/, '')) + ')' + viaVoorstel(vlag));
     });
+    if (voorstel && (voorstel.aantal || overgenomenIds.length)) {
+      const impact = impactZin(voorstel.impact);
+      tech.push('- Voorstellen van het model: ' + voorstel.aantal +
+        (voorstel.aantal === 1 ? ' voorstel' : ' voorstellen') + ' uit één aanroep' +
+        (voorstel.model ? ' van `' + voorstel.model + '`' : '') +
+        (voorstel.aanbieder ? ' via ' + voorstel.aanbieder : '') +
+        (impact ? ' · ' + impact : '') + '. Overgenomen: ' + overgenomenIds.length +
+        '. Een voorstel telt pas mee nadat de inkoper het heeft overgenomen.');
+    }
     if (tech.length) {
       r.push('## Bijlage: technische onderbouwing');
       r.push('');
@@ -476,6 +503,7 @@
     dimensiesVan: dimensiesVan,
     kruisverwijzingVan: kruisverwijzingVan,
     bronLeesbaar: bronLeesbaar,
+    impactZin: impactZin,
     VANAF: VANAF
   };
 

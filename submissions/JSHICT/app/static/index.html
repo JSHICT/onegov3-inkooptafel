@@ -70,6 +70,8 @@
         <h2 id="vragen-kop">Vragen over je inkoop</h2>
         <p class="stand" id="vragen-stand" aria-live="polite"></p>
       </div>
+      <!-- Alleen zichtbaar als het model antwoorden heeft voorgesteld. -->
+      <div class="voorstel-balk verborgen" id="voorstel-balk" tabindex="-1" role="status"></div>
       <ol class="stappen" id="stappen"></ol>
 
       <section class="model" aria-labelledby="model-kop">
@@ -141,6 +143,9 @@
 </main>
 
 <!-- Het zijpaneel. Eén dialoog met vier mogelijke inhouden; er is er steeds één zichtbaar. -->
+<!-- Wat de voorstelronde kostte; verschijnt bij hover of focus op 'Voorgesteld door …'. -->
+<div class="impact-tip" id="impact-tip" role="tooltip" hidden></div>
+
 <dialog class="utrecht-drawer utrecht-drawer--inline-end paneel" id="paneel" aria-labelledby="paneel-titel">
   <div class="paneel-kop">
     <div>
@@ -188,6 +193,7 @@
 
 <script src="export.js"></script>
 <script src="gedeeld.js"></script>
+<script src="voorstel.js"></script>
 <script src="variant-c.js"></script>
 </body>
 </html>

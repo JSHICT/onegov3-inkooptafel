@@ -69,7 +69,8 @@ const ICONEN = {
   links: '<path d="M15 6l-6 6 6 6"/>',
   vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   potlood: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.2"/>'
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.2"/>',
+  model: '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'
 };
 
 function icoon(naam, klas) {
@@ -159,6 +160,7 @@ function weetNiet(v) {
 }
 
 function kiesAntwoord(v, optie) {
+  eigenAntwoord(v.sleutel);   // zelf gekozen: geen voorstel (meer)
   if (v.soort === 'toets') {
     invoer.antwoorden = Object.assign({}, invoer.antwoorden, { [v.id]: optie.sleutel });
   } else if (v.soort === 'scope') {
@@ -210,7 +212,9 @@ function bouwRij(v, nr) {
   }
   const tekst = el('span', 'stap-tekst');
   tekst.append(el('span', 'stap-vraag', v.vraag));
-  tekst.append(el('span', 'stap-antwoord', v.beantwoord ? v.antwoord : 'Nog niet beantwoord'));
+  const antwoord = el('span', 'stap-antwoord', v.beantwoord ? v.antwoord : 'Nog niet beantwoord');
+  if (v.beantwoord && overgenomen.has(v.sleutel)) antwoord.append(el('span', 'stap-herkomst', ' · ' + OVERGENOMEN_LABEL));
+  tekst.append(antwoord);
   rij.append(nummer, tekst);
   rij.append(el('span', 'stap-wijzig', v.beantwoord ? 'Wijzigen' : 'Beantwoorden'));
   rij.title = v.vraag;
@@ -232,8 +236,9 @@ function bouwOpen(v, nr) {
     const veldblok = el('div', 'utrecht-form-field');
     const label = el('label', 'utrecht-form-label stap-legenda', v.vraag);
     label.setAttribute('for', 'veld-aanschaf');
-    const veld = el('input', 'utrecht-textbox utrecht-textbox--html-input');
-    veld.type = 'text';
+    // Een paar regels hoog: wie wil, beschrijft hier in eigen woorden wat hij koopt.
+    const veld = el('textarea', 'utrecht-textarea utrecht-textarea--html-textarea veld-omschrijving');
+    veld.rows = 3;
     veld.id = 'veld-aanschaf';
     veld.value = v.waarde;
     veld.placeholder = 'Bijvoorbeeld: licenties voor een kantoorpakket';
@@ -243,7 +248,7 @@ function bouwOpen(v, nr) {
       'Deze omschrijving gaat mee in het document. De regels rekenen er niet mee.');
     noot.id = 'noot-aanschaf';
     veldblok.append(label, veld, noot);
-    blok.append(veldblok);
+    blok.append(veldblok, bouwVoorstelStart());
   } else {
     const groep = el('fieldset', 'utrecht-form-fieldset utrecht-form-fieldset--html-fieldset keuzes');
     const legenda = el('legend', 'utrecht-form-fieldset__legend utrecht-form-fieldset__legend--html-legend stap-legenda', v.vraag);
@@ -268,7 +273,12 @@ function bouwOpen(v, nr) {
       rooster.append(veld);
     });
     groep.append(rooster);
+    const kaart = bouwVoorstelKaart(v, true);
+    if (kaart) blok.append(kaart);
     blok.append(groep);
+    if (v.beantwoord && overgenomen.has(v.sleutel)) {
+      blok.append(el('p', 'stap-herkomst', OVERGENOMEN_LABEL.charAt(0).toUpperCase() + OVERGENOMEN_LABEL.slice(1) + '.'));
+    }
   }
 
   const knoppen = el('div', 'stap-knoppen');
@@ -328,6 +338,9 @@ function bouwStappen() {
     li.classList.toggle('open', isOpen);
     li.classList.toggle('klaar', v.beantwoord && !isOpen);
     li.append(isOpen ? bouwOpen(v, i + 1) : bouwRij(v, i + 1));
+    // Een voorstel van het model staat onder de vraag, niet erin: het is nog geen antwoord.
+    const kaart = isOpen ? null : bouwVoorstelKaart(v, false);
+    if (kaart) { li.classList.add('met-voorstel'); li.append(kaart); }
     doel.append(li);
   });
   doel.scrollTop = scroll;
@@ -339,6 +352,7 @@ function bouwStappen() {
   }
   const beantwoord = vragen.filter((v) => v.beantwoord).length;
   $('#vragen-stand').textContent = `${beantwoord} van de ${vragen.length} beantwoord`;
+  bouwVoorstelBalk();
 }
 
 /* ---------- het resultaatblok ---------- */
@@ -1089,6 +1103,7 @@ async function kies(naam) {
     openStap = undefined;
     blad = 1;
     nootOpen = false;
+    wisVoorstellen();
     wijziging = '';
     veranderd = new Set();
     $('#wijziging-live').textContent = '';
@@ -1252,7 +1267,8 @@ function openVergelijk() {
 
 function downloadMarkdown() {
   if (!uitkomst) return;
-  const tekst = window.Export.maakMarkdown(uitkomst);
+  // Het document zegt erbij welke antwoorden uit een voorstel van het model komen.
+  const tekst = window.Export.maakMarkdown(Object.assign({}, uitkomst, { voorstel: voorstelVoorExport() }));
   const blob = new Blob([tekst], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = el('a');
