@@ -12,6 +12,36 @@ counts after the buyer accepts it.
 Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
 Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechnl/onegov3-inkooptafel).
 
+Public repository: <link follows> · Alkemio: <link follows>
+
+## Judging criterion → where the evidence is
+
+Per criterion in [docs/judging-criteria.md](docs/judging-criteria.md), where to check it. Where something is not shown, it says so.
+
+| # | Criterion | Where the evidence is |
+|---|---|---|
+| M1 | Working tool, focused set from SEAL level and scope | [*Worked cases*](#worked-cases): BAG and GGD both at SEAL-3, sets differ by seven requirements; test `test_bag_en_ggd_op_seal3_verschillen_precies_op_zeven_eisen` in [`tests/test_motor.py`](submissions/JSHICT/tests/test_motor.py); all eight outcomes in [`uitkomsten/`](submissions/JSHICT/uitkomsten/LEESMIJ.md). Live demo and recording: 10 December |
+| M2 | Every selected requirement traceable to a public source | A source per requirement in every outcome ([`uitkomsten/`](submissions/JSHICT/uitkomsten/LEESMIJ.md)); test `test_elke_eis_heeft_een_bekende_bron` in [`tests/test_motor.py`](submissions/JSHICT/tests/test_motor.py) |
+| M3 | A reason for every requirement left out | The list "weggelaten" on the screen and in the export, always with a reason; test `test_elke_weggelaten_eis_heeft_een_nederlandse_reden` in [`tests/test_motor.py`](submissions/JSHICT/tests/test_motor.py) |
+| M4 | Selection rules explicit, no decision in a prompt | [*Where the rules live*](#where-the-rules-live); tests `test_een_regel_aanpassen_verandert_de_uitkomst` ([`test_motor.py`](submissions/JSHICT/tests/test_motor.py)), `test_uitleg_verandert_de_uitkomst_nooit` ([`test_uitleg.py`](submissions/JSHICT/tests/test_uitleg.py)), `test_een_voorstel_verandert_de_uitkomst_niet` ([`test_voorstel.py`](submissions/JSHICT/tests/test_voorstel.py)) |
+| M5 | Code and rules open, public repo linked in Alkemio | [*Licence*](#licence): code Apache-2.0, rules CC BY 4.0. **One exception:** [`ibd-kritieke-processen.yaml`](submissions/JSHICT/regels/ibd-kritieke-processen.yaml) is CC BY-NC-SA 4.0, because its source requires that. Public link and Alkemio: see above, follows on 10 December |
+| S1 | Works for different kinds of procurement | Eight purchases in [`cases/`](submissions/JSHICT/cases/), built on the starter cases (BAG in two variants, GGD, reseller) plus four mixes of our own (one after the HenT hosting case); `python -m motor --alle` |
+| S2 | Usable by non-technical users in about five minutes | **Not measured yet: to be measured on 10 December.** Plain Dutch on the screen, "Dit betekent voor u" for every requirement, "weet ik niet" as a real answer; one conversation with a buyer, not a test |
+| S3 | Coverage against the DACC library | **Not possible for us:** the DACC library is not shared with teams ([docs/requirements.md](docs/requirements.md)) |
+| S4 | Aligned with frameworks and the floor from law | [`kruisverwijzing.yaml`](submissions/JSHICT/regels/kruisverwijzing.yaml) (GIBIT, VNG, EU CSF) and [`tests/test_kruisverwijzing.py`](submissions/JSHICT/tests/test_kruisverwijzing.py); law: 16 Cbw requirements and our AVG requirement never drop out by scope (`test_wettelijke_eisen_vallen_nooit_weg_door_de_scope`) |
+| S5 | Library and rules separate from the interface | Rules in [`regels/`](submissions/JSHICT/regels/), the screen only calls the engine; `test_een_regel_aanpassen_verandert_de_uitkomst`; the stored outcomes in `uitkomsten/` show what changed ([`tests/test_uitkomsten.py`](submissions/JSHICT/tests/test_uitkomsten.py)) |
+| X1 | A language model decides level, classification or selection | Avoided: see M4 and [*GreenPT*](#greenpt). A suggestion counts only after the buyer accepts it; measurement in [`metingen/`](submissions/JSHICT/metingen/LEESMIJ.md) |
+| X2 | Requirements that exclude suppliers without justification | Partly addressed: every requirement in the tender has a source and a reason, and scope removes what does not fit. Not reviewed by a procurement lawyer |
+| X3 | Showing every requirement for a level | Avoided: the BAG gets 38 requirements in the tender instead of 72 ([*Worked cases*](#worked-cases)) |
+| X4 | Autonomy washing | Unknown answers go to "controleren", not to the tender; a lower level needs a reason. Supplier claims: "yes" only counts with evidence ([`vergelijken.yaml`](submissions/JSHICT/regels/vergelijken.yaml)) |
+| X5 | Non-reproducible or closed | 469 tests; outcomes regenerate identically ([`tests/test_uitkomsten.py`](submissions/JSHICT/tests/test_uitkomsten.py)); the suggestion measurement with every suggestion in [`metingen/voorstellen-meting.json`](submissions/JSHICT/metingen/voorstellen-meting.json). The calls to GreenPT themselves need a key |
+| C1 | Open-source viability | Not done |
+| C2 | Link to the DACC maturity model | Not done |
+| C3 | Usable by several organisations at once | Not done |
+| C4 | Toets to DACC matrix (K1-K4 × D1-D4) | Own proposal, informative: [`dacc.yaml`](submissions/JSHICT/regels/dacc.yaml); test `test_geen_invloed_op_niveau_en_selectie` in [`tests/test_dacc.py`](submissions/JSHICT/tests/test_dacc.py) |
+| C5 | Link to landing zones | Not done |
+| C6 | Record once, account many times | Not done |
+
 ## What it does
 
 1. The buyer describes the purchase and answers seven questions from the "classificatietoets" (three on how critical the process is, two on availability, two on confidentiality) and seven yes/no/don't-know questions about the service.
@@ -19,7 +49,7 @@ Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechn
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
 4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. Every requirement in the library (all 114, including our own GDPR requirement) also gets one plain sentence, "Dit betekent voor u" (what it means for you in practice); for the 16 requirements from the Dutch Cybersecurity Act (Cbw) that sentence starts with "Wettelijke ondergrens als uw organisatie onder de Cyberbeveiligingswet valt" (a legal floor if your organisation falls under that act). From [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
 5. No decision is made by a language model. Optionally, a model (DeepSeek via GreenPT) suggests answers from the buyer's own description, each with a literal quote; the buyer accepts or changes each one, and the screen shows the energy and CO₂ of the call. Afterwards a model can explain the result.
-6. Next to the level, every outcome carries a DACC indication (criticality K1-K4 × data classification D1-D4 → SEAL). This is **our own proposal, informative only**: it never changes the level or the selection, and it is not the official DACC matrix (see *Status*).
+6. Next to the level, every outcome carries a DACC indication (criticality K1-K4 × data classification D1-D4 → SEAL), or says it cannot be determined when the toets answers are unknown. This is **our own proposal, informative only**: it never changes the level or the selection, and it is not the official DACC matrix (see *Status*).
 7. From the requirements in the tender, the tool makes a questionnaire for suppliers (pdf, and a CSV file to fill in). Each supplier answers per requirement: complies (yes, partly, no), an explanation and the evidence. The buyer uploads the answers and sees the suppliers side by side, or only the differences. **No final score and no ranking:** the tool counts according to fixed rules in a rules file ([`vergelijken.yaml`](submissions/JSHICT/regels/vergelijken.yaml)): "yes" only counts as demonstrated with evidence, and a legal requirement that is not demonstrated gets a separate warning. The buyer weighs. No language model is involved.
 
 ## Run it
@@ -198,7 +228,8 @@ no suggestion ("rather nothing than a guess").
   did with each suggestion (accepted, changed or ignored). The cost of each call is computed from the
   prices per model in `regels/ai.yaml`; GreenPT does not send a price.
 - Impact: GreenPT returns an `impact` block with every answer. We convert it to Wh and grams of
-  CO₂ and show it with the suggestions. Measured on the eight worked purchases (9 December 2026):
+  CO₂ and show it with the suggestions. Measured on the eight worked purchases (9 December 2026; every suggestion, quote and impact in
+  [`metingen/voorstellen-meting.json`](submissions/JSHICT/metingen/voorstellen-meting.json)):
   the model suggested 18 answers from the one-line purchase description, 17 equal to the answers
   in our worked purchase (answers we wrote ourselves, not those of a real buyer); for the other 54 questions it said nothing. One was wrong ("no" because something
   was not mentioned), which is why the buyer decides. All 8 calls together: 0.41 Wh, 0.033 g CO₂,
