@@ -1,0 +1,931 @@
+/* Inkooptafel — de vormgeving van indeling C (variant-c.html).
+ *
+ * Bovenop de NL Design System-basis uit ../vendor/ (de Utrecht-componenten en het
+ * voorbeeldthema). Dit bestand doet drie dingen:
+ *   1. onze kleuren vastleggen. Altijd licht: er is geen donkere stand;
+ *   2. die kleuren doorgeven aan de design tokens van de NLDS-componenten die we gebruiken;
+ *   3. de indeling: alles op één scherm, en wat NLDS niet heeft (tabbladen, de drie getallen,
+ *      de compacte vraagregels).
+ *
+ * Geen Rijkshuisstijl: eigen blauw, geen lint, geen logo.
+ * De drie materialen blijven: oker = jij vult in, blauw = regel bepaalt, paars = model legt uit.
+ */
+
+/* ---------- 1. onze kleuren ---------- */
+
+:root {
+  color-scheme: light;      /* ook als het systeem donker staat, blijft dit scherm licht */
+
+  --kop: #0f4a94;           /* donkerblauwe kopbalk; wit erop 8,5:1 */
+  --regel: #0f4a94;         /* knoppen, links, actieve tab */
+  --regel-donker: #0b2f61;  /* de grote getallen */
+  --regel-zacht: #e8f1fb;   /* lichtblauwe resultaatblokken */
+  --context: #dbe8f7;       /* lichtblauwe contextbalk */
+  --balk-leeg: #b9cfea;
+
+  --mens: #b4741a;          /* randen en grote accenten */
+  --mens-tekst: #9a6014;    /* kleine tekst in oker: donkerder, haalt AA */
+  --mens-zacht: #fdf3e2;
+  --model: #8a3d78;
+  --model-donker: #6f3060;
+  --model-zacht: #faecf6;
+  --goed: #2f7d32;          /* vinkje bij een beantwoorde vraag; wit erop 5,1:1 */
+
+  --vlak: #ffffff;
+  --inkt: #1b1f26;
+  --inkt-2: #4a515c;        /* op wit 8:1, op lichtblauw 7:1 */
+  --rand: #c3cfdd;          /* scheidingslijnen, geen bediening */
+  --rand-veld: #687385;     /* rand van invoervelden: 4,7:1 op wit */
+
+  --sans: "Noto Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --radius: 4px;
+  --rij: 44px;              /* hoogte van één eis in de lijst; ook in variant-c.js */
+}
+
+/* ---------- 2. doorgeven aan de NLDS-tokens ----------
+ * Het voorbeeldthema zet zijn tokens op .voorbeeld-theme (de body). Deze selector is
+ * specifieker en wint dus, ongeacht de volgorde van de bestanden. */
+
+body.variant-c.voorbeeld-theme {
+  --utrecht-document-background-color: var(--vlak);
+  --utrecht-document-color: var(--inkt);
+  --utrecht-document-font-family: var(--sans);
+  --utrecht-document-font-size: 1rem;
+  --utrecht-document-line-height: 1.5;
+  --basis-color-default-color-document: var(--inkt);
+
+  /* zichtbare focus: overal dezelfde dikke rand */
+  --utrecht-focus-outline-color: var(--mens-tekst);
+  --utrecht-focus-outline-style: solid;
+  --utrecht-focus-outline-width: 3px;
+  --utrecht-focus-outline-offset: 2px;
+  --utrecht-focus-background-color: transparent;
+  --utrecht-focus-color: inherit;
+  --utrecht-focus-inverse-outline-color: #ffffff;
+
+  /* knoppen */
+  --utrecht-button-font-family: var(--sans);
+  --utrecht-button-font-size: 1rem;
+  --utrecht-button-font-weight: 700;
+  --utrecht-button-line-height: 1.25;
+  --utrecht-button-border-radius: var(--radius);
+  --utrecht-button-border-width: 1px;
+  --utrecht-button-min-block-size: 44px;
+  --utrecht-button-min-inline-size: 44px;
+  --utrecht-button-padding-block-start: 8px;
+  --utrecht-button-padding-block-end: 8px;
+  --utrecht-button-padding-inline-start: 16px;
+  --utrecht-button-padding-inline-end: 16px;
+  --utrecht-button-column-gap: 8px;
+  --utrecht-button-icon-size: 1.25em;
+
+  --utrecht-button-primary-action-background-color: var(--regel);
+  --utrecht-button-primary-action-border-color: var(--regel);
+  --utrecht-button-primary-action-color: #ffffff;
+  --utrecht-button-primary-action-hover-background-color: var(--regel-donker);
+  --utrecht-button-primary-action-hover-border-color: var(--regel-donker);
+  --utrecht-button-primary-action-hover-color: #ffffff;
+  --utrecht-button-primary-action-focus-background-color: var(--regel-donker);
+  --utrecht-button-primary-action-focus-border-color: var(--regel-donker);
+  --utrecht-button-primary-action-focus-color: #ffffff;
+  --utrecht-button-primary-action-active-background-color: var(--regel-donker);
+  --utrecht-button-primary-action-active-color: #ffffff;
+  --utrecht-button-primary-action-disabled-background-color: #d5dae1;
+  --utrecht-button-primary-action-disabled-border-color: #d5dae1;
+  --utrecht-button-primary-action-disabled-color: var(--inkt-2);
+
+  --utrecht-button-secondary-action-background-color: var(--vlak);
+  --utrecht-button-secondary-action-border-color: var(--regel);
+  --utrecht-button-secondary-action-color: var(--regel);
+  --utrecht-button-secondary-action-hover-background-color: var(--regel-zacht);
+  --utrecht-button-secondary-action-hover-border-color: var(--regel);
+  --utrecht-button-secondary-action-hover-color: var(--regel);
+  --utrecht-button-secondary-action-focus-background-color: var(--regel-zacht);
+  --utrecht-button-secondary-action-focus-border-color: var(--regel);
+  --utrecht-button-secondary-action-focus-color: var(--regel);
+  --utrecht-button-secondary-action-active-background-color: var(--regel-zacht);
+  --utrecht-button-secondary-action-active-color: var(--regel);
+
+  --utrecht-button-subtle-background-color: transparent;
+  --utrecht-button-subtle-border-color: transparent;
+  --utrecht-button-subtle-color: var(--regel);
+  --utrecht-button-subtle-hover-background-color: rgba(15, 74, 148, 0.1);
+  --utrecht-button-subtle-hover-color: var(--regel);
+  --utrecht-button-subtle-focus-background-color: rgba(15, 74, 148, 0.1);
+  --utrecht-button-subtle-focus-color: var(--regel);
+  --utrecht-button-subtle-active-background-color: rgba(15, 74, 148, 0.16);
+  --utrecht-button-subtle-active-color: var(--regel);
+
+  /* knop die eruitziet als link, en gewone links */
+  --utrecht-link-color: var(--regel);
+  --utrecht-link-hover-color: var(--regel-donker);
+  --utrecht-link-visited-color: var(--regel);
+  --utrecht-link-focus-color: var(--regel-donker);
+  --utrecht-link-text-decoration: underline;
+  --utrecht-link-button-color: var(--regel);
+  --utrecht-link-button-hover-color: var(--regel-donker);
+  --utrecht-link-button-focus-color: var(--regel-donker);
+  --utrecht-link-button-font-size: 1rem;
+  --utrecht-link-button-padding-inline-start: 4px;
+  --utrecht-link-button-padding-inline-end: 4px;
+
+  /* formuliervelden */
+  --utrecht-form-label-color: var(--inkt);
+  --utrecht-form-label-font-family: var(--sans);
+  --utrecht-form-label-font-size: 1rem;
+  --utrecht-form-label-font-weight: 700;
+  --utrecht-form-label-radio-font-weight: 400;
+  --utrecht-form-fieldset-legend-color: var(--inkt);
+  --utrecht-form-fieldset-legend-font-family: var(--sans);
+  --utrecht-form-field-description-color: var(--inkt-2);
+  --utrecht-form-field-description-font-size: 0.9rem;
+
+  --utrecht-textbox-background-color: var(--vlak);
+  --utrecht-textbox-border-color: var(--rand-veld);
+  --utrecht-textbox-border-width: 1px;
+  --utrecht-textbox-border-bottom-width: 1px;
+  --utrecht-textbox-border-radius: var(--radius);
+  --utrecht-textbox-color: var(--inkt);
+  --utrecht-textbox-font-family: var(--sans);
+  --utrecht-textbox-font-size: 1rem;
+  --utrecht-textbox-min-block-size: 44px;
+  --utrecht-textbox-max-inline-size: 100%;
+  --utrecht-textbox-padding-block-start: 8px;
+  --utrecht-textbox-padding-block-end: 8px;
+  --utrecht-textbox-padding-inline-start: 12px;
+  --utrecht-textbox-padding-inline-end: 12px;
+  --utrecht-textbox-placeholder-color: #5d6673;   /* 5,9:1 op wit */
+  --utrecht-textbox-focus-border-color: var(--regel);
+  --utrecht-textbox-hover-border-color: var(--inkt);
+
+  --utrecht-select-background-color: var(--vlak);
+  --utrecht-select-border-color: var(--rand-veld);
+  --utrecht-select-border-width: 1px;
+  --utrecht-select-border-bottom-width: 1px;
+  --utrecht-select-border-radius: var(--radius);
+  --utrecht-select-color: var(--inkt);
+  --utrecht-select-font-family: var(--sans);
+  --utrecht-select-font-size: 1rem;
+  --utrecht-select-min-block-size: 44px;
+  --utrecht-select-max-inline-size: 100%;
+  --utrecht-select-padding-block-start: 8px;
+  --utrecht-select-padding-block-end: 8px;
+  --utrecht-select-padding-inline-start: 12px;
+  --utrecht-select-padding-inline-end: 36px;
+  --utrecht-select-focus-border-color: var(--regel);
+  --utrecht-select-hover-border-color: var(--inkt);
+
+  /* keuzerondjes: oker, want dat is wat de mens invult */
+  --utrecht-radio-button-size: 24px;
+  --utrecht-radio-button-background-color: var(--vlak);
+  --utrecht-radio-button-border-color: var(--mens-tekst);
+  --utrecht-radio-button-border-width: 2px;
+  --utrecht-radio-button-color: var(--mens-tekst);
+  --utrecht-radio-button-checked-background-color: var(--vlak);
+  --utrecht-radio-button-checked-border-color: var(--mens-tekst);
+  --utrecht-radio-button-checked-color: var(--mens-tekst);
+  --utrecht-radio-button-hover-border-color: var(--mens-tekst);
+  --utrecht-radio-button-focus-border-color: var(--mens-tekst);
+  --utrecht-radio-button-active-border-color: var(--mens-tekst);
+
+  /* paginering */
+  --utrecht-pagination-font-family: var(--sans);
+  --utrecht-pagination-font-size: 1rem;
+  --utrecht-pagination-page-link-color: var(--regel);
+  --utrecht-pagination-page-link-background-color: transparent;
+  --utrecht-pagination-page-link-border-width: 1px;
+  --utrecht-pagination-page-link-border-color: transparent;
+  --utrecht-pagination-page-link-border-radius: var(--radius);
+  --utrecht-pagination-page-link-font-weight: 700;
+  --utrecht-pagination-page-link-text-decoration: underline;
+  --utrecht-pagination-page-link-hover-background-color: var(--regel-zacht);
+  --utrecht-pagination-page-link-hover-color: var(--regel-donker);
+  --utrecht-pagination-page-link-current-background-color: var(--regel);
+  --utrecht-pagination-page-link-current-border-color: var(--regel);
+  --utrecht-pagination-page-link-current-color: #ffffff;
+  --utrecht-pagination-page-link-current-text-decoration: none;
+  --utrecht-pagination-page-link-distanced-margin-inline-start: 2px;
+  --utrecht-pagination-relative-link-color: var(--regel);
+  --utrecht-pagination-relative-link-background-color: transparent;
+  --utrecht-pagination-relative-link-border-width: 1px;
+  --utrecht-pagination-relative-link-border-color: transparent;
+  --utrecht-pagination-relative-link-border-radius: var(--radius);
+  --utrecht-pagination-relative-link-font-weight: 700;
+  --utrecht-pagination-relative-link-text-decoration: none;
+  --utrecht-pagination-relative-link-hover-background-color: var(--regel-zacht);
+  --utrecht-pagination-relative-link-hover-color: var(--regel-donker);
+  --utrecht-pagination-relative-link-disabled-color: #5d6673;
+  --utrecht-pagination-relative-link-distanced-margin-inline-start: 4px;
+  --utrecht-pagination-relative-link-distanced-margin-inline-end: 4px;
+
+  /* merkje */
+  --utrecht-data-badge-background-color: var(--vlak);
+  --utrecht-data-badge-color: var(--inkt);
+  --utrecht-data-badge-border-radius: 999px;
+  --utrecht-data-badge-font-family: var(--sans);
+  --utrecht-data-badge-font-size: 1rem;
+  --utrecht-data-badge-font-weight: 700;
+  --utrecht-data-badge-line-height: 1.4;
+  --utrecht-data-badge-padding-block: 2px;
+  --utrecht-data-badge-padding-inline: 14px;
+  --utrecht-data-badge-min-inline-size: 0;
+  --utrecht-data-badge-min-block-size: 0;
+
+  /* zijpaneel */
+  --utrecht-drawer-background-color: var(--vlak);
+  --utrecht-drawer-color: var(--inkt);
+  --utrecht-drawer-border-color: var(--rand);
+  --utrecht-drawer-border-width: 1px;
+  --utrecht-drawer-max-inline-size: 640px;
+  --utrecht-drawer-padding-block-start: 0;
+  --utrecht-drawer-padding-block-end: 0;
+  --utrecht-drawer-padding-inline-start: 0;
+  --utrecht-drawer-padding-inline-end: 0;
+  --utrecht-drawer-z-index: 20;
+  --utrecht-backdrop-background-color: #0b2f61;
+  --utrecht-backdrop-opacity: 0.35;
+
+  /* overslaan naar de inhoud */
+  --utrecht-skip-link-background-color: var(--vlak);
+  --utrecht-skip-link-color: var(--regel);
+  --utrecht-skip-link-padding-inline-start: 16px;
+  --utrecht-skip-link-padding-inline-end: 16px;
+  --utrecht-skip-link-z-index: 30;
+}
+
+/* Knoppen die bij het paarse materiaal horen, worden paars. Zo mengen de materialen niet. */
+.model,
+.paneel-model {
+  --utrecht-button-primary-action-background-color: var(--model);
+  --utrecht-button-primary-action-border-color: var(--model);
+  --utrecht-button-primary-action-hover-background-color: var(--model-donker);
+  --utrecht-button-primary-action-hover-border-color: var(--model-donker);
+  --utrecht-button-primary-action-focus-background-color: var(--model-donker);
+  --utrecht-button-primary-action-focus-border-color: var(--model-donker);
+  --utrecht-button-primary-action-active-background-color: var(--model-donker);
+  --utrecht-button-secondary-action-border-color: var(--model);
+  --utrecht-button-secondary-action-color: var(--model);
+  --utrecht-button-secondary-action-hover-background-color: #ffffff;
+  --utrecht-button-secondary-action-hover-border-color: var(--model-donker);
+  --utrecht-button-secondary-action-hover-color: var(--model-donker);
+  --utrecht-button-secondary-action-focus-background-color: #ffffff;
+  --utrecht-button-secondary-action-focus-border-color: var(--model-donker);
+  --utrecht-button-secondary-action-focus-color: var(--model-donker);
+  --utrecht-button-secondary-action-active-background-color: #ffffff;
+  --utrecht-button-secondary-action-active-color: var(--model-donker);
+  --utrecht-link-button-color: var(--model);
+  --utrecht-link-button-hover-color: var(--model-donker);
+  --utrecht-link-button-focus-color: var(--model-donker);
+}
+
+/* ---------- 3. basis ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body.variant-c {
+  margin: 0;
+  min-height: 100%;
+  background: var(--vlak);
+  color: var(--inkt);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.verborgen, [hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Zichtbare focus overal, ook op eigen knoppen en regels. */
+.variant-c :focus-visible {
+  outline: 3px solid var(--mens-tekst);
+  outline-offset: 2px;
+}
+.variant-c [tabindex="-1"]:focus-visible { outline: none; }
+.variant-c legend[tabindex="-1"]:focus-visible,
+.variant-c h2[tabindex="-1"]:focus-visible { outline: 3px solid var(--mens-tekst); outline-offset: 2px; }
+
+.icoon { width: 1.25em; height: 1.25em; flex: 0 0 auto; }
+
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+
+.klein { font-size: 0.9rem; color: var(--inkt-2); }
+
+/* ---------- kopbalk ---------- */
+
+.kopbalk {
+  background: var(--kop);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 60px;
+  padding: 6px 32px;
+  flex: 0 0 auto;
+}
+.kop-naam { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; }
+.kopbalk h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.kopbalk .ondertitel { font-size: 1rem; }
+.kop-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 8px;
+  cursor: pointer;
+}
+.kop-help:hover { text-decoration: underline; }
+.variant-c .kopbalk :focus-visible { outline-color: #ffffff; }
+
+.helppaneel {
+  background: var(--vlak);
+  border-bottom: 1px solid var(--rand);
+  padding: 14px 32px;
+  display: grid;
+  gap: 6px;
+}
+.helppaneel p { max-width: 90ch; }
+.andere-indelingen { font-size: 0.9rem; color: var(--inkt-2); }
+
+/* ---------- contextbalk ---------- */
+
+main { padding: 12px 32px 14px; }
+main:focus { outline: none; }
+
+.contextbalk {
+  background: var(--context);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 6px 6px 6px 18px;
+  flex: 0 0 auto;
+}
+.context-wat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 0;
+}
+.context-wat .punt { color: var(--inkt-2); font-weight: 400; }
+.context-acties { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.context-keuze { font-size: 0.95rem; color: var(--inkt); }
+#keuze-case { width: 240px; }
+.export-houder { position: relative; }
+.exportmenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--vlak);
+  border: 1px solid var(--rand-veld);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(11, 47, 97, 0.18);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  z-index: 5;
+  min-width: 260px;
+}
+.exportmenu button {
+  text-align: left;
+  background: none;
+  border: 0;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--inkt);
+  cursor: pointer;
+}
+.exportmenu button:hover { background: var(--regel-zacht); }
+
+.melding {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-left: 4px solid var(--regel);
+  background: var(--regel-zacht);
+  flex: 0 0 auto;
+}
+.melding.fout { border-left-color: #b3261e; background: #fbeaea; color: #5c1510; }
+
+/* ---------- materiaallabels ---------- */
+
+.label-materiaal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.label-mens { color: var(--mens-tekst); }
+.label-regel { color: var(--regel); }
+.label-model { color: var(--model); }
+
+/* ---------- de twee kolommen ---------- */
+
+.c-scherm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+}
+.c-links, .c-rechts { min-width: 0; display: flex; flex-direction: column; }
+.c-links { gap: 10px; }
+
+.c-links-kop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  flex: 0 0 auto;
+}
+.c-links-kop h2, .resultaat-kop h2 { font-size: 1.35rem; font-weight: 700; }
+.stand { font-size: 0.9rem; color: var(--inkt-2); }
+
+/* ---------- vragen ---------- */
+
+/* position: relative op de lijsten: anders tellen de verborgen schermlezerteksten in regels
+   buiten beeld mee voor de hoogte van de pagina, en gaat de pagina toch scrollen. */
+.stappen, .eisen { position: relative; }
+
+.stappen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stap { flex: 0 0 auto; }
+
+.stap-rij {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 12px;
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.stap-rij:hover { border-color: var(--regel); background: #f6f9fd; }
+.variant-c .stap-rij:focus-visible { outline-offset: -3px; }
+.stap-nr {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid var(--inkt-2);
+  color: var(--inkt-2);
+  background: var(--vlak);
+}
+.stap-nr .icoon { width: 16px; height: 16px; stroke-width: 3; }
+.stap.klaar .stap-nr { background: var(--goed); border-color: var(--goed); color: #ffffff; }
+.stap.open .stap-nr { background: var(--mens-tekst); border-color: var(--mens-tekst); color: #ffffff; }
+.stap-tekst { flex: 1 1 auto; min-width: 0; line-height: 1.3; }
+.stap-vraag, .stap-antwoord { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stap-vraag { font-weight: 700; font-size: 0.95rem; }
+.stap-antwoord { font-size: 0.9rem; color: var(--inkt-2); }
+.stap-wijzig { flex: 0 0 auto; color: var(--regel); text-decoration: underline; font-size: 0.95rem; }
+
+.stap-open {
+  background: var(--mens-zacht);
+  border: 1px solid var(--mens);
+  border-left-width: 6px;
+  border-radius: 6px;
+  padding: 10px 16px 12px 14px;
+}
+.stap-open-kop { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.variant-c .stap-legenda {
+  display: block;
+  padding: 0;
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--inkt);
+}
+.variant-c .keuzes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.stap-uitleg { margin: 0 0 6px; font-size: 0.9rem; color: var(--inkt-2); }
+.variant-c .keuze {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 32px;
+  max-width: none;
+}
+.variant-c .keuze input { flex: 0 0 auto; margin: 0; cursor: pointer; }
+.variant-c .keuze label { cursor: pointer; padding: 3px 0; flex: 1 1 auto; }
+.stap-open .utrecht-form-field:not(.keuze) { margin: 0; max-width: none; display: block; }
+.stap-open .utrecht-textbox { width: 100%; }
+.stap-knoppen { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.stap-noot { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--inkt-2); }
+
+/* ---------- model legt uit (compact, in de vragenkolom) ---------- */
+
+.model {
+  flex: 0 0 auto;
+  background: var(--model-zacht);
+  border: 1px solid var(--model);
+  border-left-width: 6px;
+  border-radius: 6px;
+  padding: 8px 10px 8px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+}
+.model .label-materiaal { grid-column: 1; }
+.model-zin { grid-column: 1; font-size: 0.9rem; }
+.model .utrecht-button { grid-column: 2; grid-row: 1 / span 2; }
+
+/* ---------- het resultaatblok ---------- */
+
+.resultaat-kop {
+  flex: 0 0 auto;
+  background: var(--regel-zacht);
+  border-radius: 6px 6px 0 0;
+  padding: 10px 20px 10px;
+}
+.resultaat-titel { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+.getallen { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6px; }
+.getal { padding: 0 20px; border-left: 1px solid var(--rand-veld); }
+.getal:first-child { padding-left: 0; border-left: 0; }
+.getal-waarde {
+  display: block;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--regel-donker);
+  letter-spacing: -0.01em;
+}
+.getal-label { display: block; font-size: 0.95rem; }
+.voortgang {
+  margin-top: 8px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--balk-leeg);
+  overflow: hidden;
+}
+.voortgang-vulling { height: 100%; background: var(--regel); }
+.voortgang-tekst { margin-top: 4px; font-size: 0.9rem; color: var(--inkt-2); }
+.voortgang-tekst .utrecht-link-button { font-size: 0.9rem; font-weight: 700; min-height: 24px; }
+
+/* ---------- tabbladen (NLDS heeft hier nog geen vaste component voor) ---------- */
+
+.lijsttabs {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  border-bottom: 1px solid var(--rand);
+}
+.lijsttab {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  font: inherit;
+  color: var(--inkt);
+  padding: 8px 14px 4px;
+  cursor: pointer;
+}
+.lijsttab[aria-selected="true"] { color: var(--regel); font-weight: 700; border-bottom-color: var(--regel); }
+.lijsttab:hover { color: var(--regel); border-bottom-color: var(--balk-leeg); }
+.lijsttab[aria-selected="true"]:hover { border-bottom-color: var(--regel); }
+.variant-c .lijsttab:focus-visible { outline-offset: -3px; }
+
+.lijstpaneel { display: flex; flex-direction: column; padding-top: 10px; min-height: 0; }
+.lijstpaneel:focus { outline: none; }
+.lijst-uitleg { flex: 0 0 auto; margin-bottom: 8px; color: var(--inkt-2); font-size: 0.95rem; }
+
+.zoekrij { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
+.veld { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.veld-zoek { flex: 1 1 260px; }
+.veld-dimensie { flex: 0 1 auto; }
+.zoekveld { position: relative; flex: 1 1 auto; display: block; min-width: 0; }
+.zoekveld .icoon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--inkt-2); pointer-events: none; }
+.variant-c .zoekveld input { width: 100%; padding-left: 40px; }
+#dimensie { width: 250px; }
+
+/* ---------- de lijst eisen: regels van vaste hoogte ---------- */
+
+.eisen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  grid-auto-rows: min-content;
+  align-content: start;
+}
+.eis-rij {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--rij);
+  padding: 6px 12px 6px 14px;
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.eis-rij:hover { border-color: var(--regel); background: #f6f9fd; }
+.variant-c .eis-rij:focus-visible { outline-offset: -3px; }
+.eis-icoon { color: var(--regel); }
+.eis-id { font-weight: 700; color: var(--regel); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.eis-streep { width: 1px; align-self: stretch; background: var(--rand-veld); margin: 4px 0; }
+.eis-titel { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.eis-pijl { color: var(--inkt-2); }
+.variant-c .merk-wet,
+.variant-c .plek-merk {
+  background: var(--regel-zacht);
+  color: var(--regel-donker);
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.lijst-leeg { padding: 10px 2px; color: var(--inkt-2); }
+
+.lijstvoet {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.lijst-telling { font-size: 0.9rem; color: var(--inkt-2); }
+
+/* Paginering: de NLDS-klassen op knoppen, omdat bladeren hier geen nieuwe pagina laadt. */
+.utrecht-pagination { display: flex; align-items: center; flex-wrap: wrap; margin-left: auto; }
+.utrecht-pagination__pages { display: inline-flex; align-items: center; }
+.utrecht-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.utrecht-pagination__page-link { text-decoration: var(--utrecht-pagination-page-link-text-decoration); }
+.utrecht-pagination__page-link:hover {
+  background-color: var(--utrecht-pagination-page-link-hover-background-color);
+  color: var(--utrecht-pagination-page-link-hover-color);
+}
+.utrecht-pagination__page-link--current:hover {
+  background-color: var(--utrecht-pagination-page-link-current-background-color);
+  color: var(--utrecht-pagination-page-link-current-color);
+}
+.utrecht-pagination button[aria-disabled="true"] { cursor: not-allowed; background: none; }
+.blad-gat { display: inline-block; min-width: 24px; text-align: center; color: var(--inkt-2); }
+
+/* ---------- het zijpaneel ---------- */
+
+.variant-c .paneel {
+  margin: 0;
+  width: 640px;
+  height: 100%;
+  border-style: solid;
+  border-top: 0;
+  border-bottom: 0;
+  box-shadow: -8px 0 28px rgba(11, 47, 97, 0.2);
+}
+.paneel-kop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 12px 14px 24px;
+  background: var(--regel-zacht);
+}
+.paneel[data-soort="model"] .paneel-kop { background: var(--model-zacht); }
+.paneel-kop h2 { font-size: 1.35rem; margin-top: 4px; overflow-wrap: anywhere; }
+.paneel-kop .utrecht-button { flex: 0 0 auto; }
+.paneel-lijf { padding: 18px 24px 28px; display: grid; gap: 12px; align-content: start; }
+.paneel-lijf h3 { font-size: 1.05rem; }
+.paneel-plek { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+
+.eis-inhoud { display: grid; gap: 12px; }
+.eis-tekst { font-size: 1.05rem; }
+.eis-bron {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  background: #f1f4f8;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+.eis-bron .scheiding { width: 1px; height: 1.2em; background: var(--rand-veld); }
+.waarom { background: var(--regel-zacht); border-radius: var(--radius); padding: 12px 16px; }
+.waarom ul { margin: 6px 0 0; padding-left: 20px; }
+.waarom li { margin: 4px 0; }
+.open-vraag { padding: 8px 12px; border-left: 4px solid var(--mens); background: var(--mens-zacht); }
+.open-vraag strong { color: var(--mens-tekst); }
+
+/* kruisverwijzing ('Sluit aan op'), opgebouwd door gedeeld.js */
+.kruisverwijzing { display: grid; gap: 10px; }
+.koppeling { border-left: 4px solid var(--regel); padding: 2px 0 2px 14px; }
+.koppeling-citaat { margin: 6px 0 0; padding: 0; font-style: italic; color: var(--inkt-2); }
+.koppeling-citaat::before { content: "\201C"; }
+.koppeling-citaat::after { content: "\201D"; }
+.koppeling-bron { margin-top: 6px; }
+.koppeling-link { color: var(--regel); }
+.koppeling-link:hover { color: var(--regel-donker); }
+.koppeling-sov { font-size: 0.95rem; color: var(--inkt-2); }
+
+.paneel-model .utrecht-link-button { font-weight: 700; }
+.uitleg-alinea { display: grid; gap: 4px; padding-top: 4px; }
+.uitleg-ids { font-size: 0.9rem; color: var(--inkt-2); }
+
+.veld-blok { display: grid; gap: 6px; justify-items: start; }
+.veld-blok select { width: 100%; max-width: 420px; }
+#vergelijk-uitkomst { display: grid; gap: 12px; }
+.verschil-tellers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.verschil-teller { background: var(--regel-zacht); border-radius: var(--radius); padding: 10px 12px; font-size: 0.95rem; }
+.verschil-teller strong { display: block; }
+.verschillen { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.verschillen li { border-left: 4px solid var(--regel); padding: 2px 0 2px 12px; }
+
+/* ---------- breed scherm: alles op één scherm, de pagina scrolt niet ----------
+ * Dezelfde grens staat in variant-c.js (VAST). */
+
+@media (min-width: 981px) and (min-height: 600px) {
+  body.variant-c {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .helppaneel {
+    position: absolute;
+    top: 60px;
+    right: 32px;
+    z-index: 10;
+    width: min(640px, calc(100% - 64px));
+    border: 1px solid var(--rand-veld);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 8px 24px rgba(11, 47, 97, 0.2);
+  }
+  main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .c-scherm {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(380px, 0.78fr) minmax(0, 1.22fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* De contextbalk blijft één regel: een lange naam wordt afgekapt, niet omgebroken. */
+  .contextbalk, .context-wat, .context-acties { flex-wrap: nowrap; }
+  .context-wat { flex: 1 1 0; white-space: nowrap; }
+  .context-wat > span { flex: 0 0 auto; }
+  .context-wat > #ctx-kort { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .context-acties { flex: 0 0 auto; }
+  #keuze-case { width: 210px; }
+
+  .c-links { padding-right: 20px; border-right: 1px solid var(--rand); min-height: 0; }
+  .c-rechts { padding-left: 24px; min-height: 0; }
+
+  /* De vragenkolom scrolt zelf. De ruimte rondom is voor de focusrand. */
+  .stappen {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 3px 8px 3px 3px;
+    margin: -3px -8px -3px -3px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--balk-leeg) transparent;
+  }
+
+  .lijstpaneel { flex: 1 1 auto; }
+  .eisen {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    grid-auto-rows: var(--rij);
+  }
+  .eis-rij { height: var(--rij); }
+  .eis-titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Op een laag scherm (zoals 1280 x 720) is elke regel hoogte nodig. */
+@media (min-width: 981px) and (min-height: 600px) and (max-height: 800px) {
+  .lijst-uitleg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kopbalk { min-height: 52px; padding-top: 2px; padding-bottom: 2px; }
+  .helppaneel { top: 52px; }
+  main { padding-top: 10px; padding-bottom: 10px; }
+  .c-scherm { margin-top: 10px; }
+}
+
+/* ---------- smal scherm: onder elkaar, de pagina scrolt gewoon ---------- */
+
+@media (max-width: 980px) {
+  .c-rechts { margin-top: 8px; }
+}
+
+@media (max-width: 600px) {
+  .kopbalk { padding: 6px 16px; }
+  .kopbalk h1 { font-size: 1.3rem; }
+  .kopbalk .ondertitel { font-size: 0.9rem; }
+  .kop-help span { display: none; }
+  .helppaneel { padding: 12px 16px; }
+  main { padding: 0 16px 24px; }
+  .contextbalk { border-radius: 0; margin: 0 -16px; padding: 10px 16px; }
+  .context-wat { font-size: 1rem; }
+  .context-acties { width: 100%; }
+  #keuze-case { flex: 1 1 100%; width: 100%; }
+  .context-keuze { flex: 1 1 100%; margin-bottom: -4px; }
+  .stap-vraag, .stap-antwoord { white-space: normal; }
+  .stap-rij { align-items: flex-start; padding: 8px 12px; }
+  .model { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .model .utrecht-button { grid-column: 1; grid-row: auto; justify-self: start; }
+  .resultaat-kop { padding: 10px 14px; }
+  .getallen { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+  .getal { padding: 0 10px; }
+  .getal-waarde { font-size: 1.6rem; }
+  .getal-label { font-size: 0.85rem; overflow-wrap: anywhere; }
+  .lijsttab { padding: 8px 8px 4px; font-size: 0.95rem; }
+  .veld { flex: 1 1 100%; flex-wrap: wrap; gap: 4px; }
+  .zoekveld, #dimensie { flex: 1 1 100%; width: 100%; }
+  .eis-rij { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; }
+  .eis-streep { display: none; }
+  .eis-titel { flex-basis: 100%; order: 5; }
+  .eis-pijl { margin-left: auto; }
+  .lijstvoet { justify-content: center; }
+  .utrecht-pagination { margin: 0 auto; justify-content: center; }
+  .utrecht-pagination { flex-wrap: nowrap; }
+  .utrecht-pagination button { min-width: 32px; padding: 4px; gap: 2px; }
+  .paneel-kop { padding: 12px 8px 12px 16px; }
+  .paneel-lijf { padding: 16px 16px 24px; }
+  .verschil-tellers { grid-template-columns: 1fr; }
+}
+
+/* ---------- afdrukken: alleen het afdrukblok, alles uitgeschreven ---------- */
+
+.printversie { display: none; }
+
+@media print {
+  body.variant-c { height: auto; overflow: visible; display: block; }
+  body.variant-c > *:not(.printversie) { display: none !important; }
+  .printversie { display: block; padding: 0 8mm; }
+  .printversie h2 { font-size: 1.5rem; margin: 0 0 4px; }
+  .printversie h3 { font-size: 1.15rem; margin: 18px 0 6px; break-after: avoid; }
+  .printversie h4 { font-size: 1rem; margin: 0 0 6px; }
+  .print-eis { break-inside: avoid; border-top: 1px solid var(--rand); padding: 10px 0; }
+  .printversie .waarom h3 { margin: 0; font-size: 1rem; }
+  .printversie a::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+}

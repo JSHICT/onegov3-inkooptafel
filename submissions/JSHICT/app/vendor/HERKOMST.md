@@ -33,7 +33,47 @@ De bestanden in deze map blijven zoals ze zijn, zodat ze bij te werken zijn met 
 `npm pack`. Onze eigen aanpassingen staan in `static/thema-nlds.css`, en de opmaak van de twee
 stijlvarianten in `static/variant.css`.
 
+## Welke NLDS-onderdelen indeling C gebruikt
+
+`static/variant-c.html` laadt de twee bestanden hierboven en daarnaast alleen
+`static/variant-c.css` (niet `thema-nlds.css`, want dat heeft een donkere stand en indeling C is
+altijd licht). De kleuren gaan via de design tokens naar de componenten.
+
+| Onderdeel op het scherm | NLDS-component (klasse uit de Utrecht-bibliotheek) |
+|---|---|
+| Knoppen: Volgende vraag, Vergelijk met…, Exporteren, Sluiten, de paarse uitlegknop | Button: `utrecht-button`, met `--primary-action`, `--secondary-action` en `--subtle` |
+| Vraag overslaan, Waarom dit niveau?, de eis-nummers in de uitleg | Link Button: `utrecht-link-button` |
+| De vraag met keuzerondjes | Fieldset met legenda (`utrecht-form-fieldset`), Form Field (`utrecht-form-field--radio`), Radio Button (`utrecht-radio-button`), Form Label (`utrecht-form-label`) |
+| Tekstveld en zoekveld | Textbox: `utrecht-textbox`, met een zichtbaar label (`utrecht-form-label`) en de toelichting als `utrecht-form-field-description` |
+| Keuzelijsten: testaankoop, dimensie, andere aankoop | Select: `utrecht-select` |
+| Vorige · 1 2 3 · Volgende onder de lijst | Pagination: `utrecht-pagination`, met `__relative-link` en `__page-link` (hier op knoppen, omdat bladeren geen nieuwe pagina laadt) |
+| Het zijpaneel met een eis, de niveau-uitleg, de modeluitleg en de vergelijking | Drawer: `utrecht-drawer--inline-end` op een `dialog` |
+| Het SEAL-niveau in de contextbalk, 'Wettelijk', de lijst waar een eis in staat | Data Badge: `utrecht-data-badge` |
+| 'Naar de inhoud' voor toetsenbordgebruikers | Skip Link: `utrecht-skip-link` |
+| Links in het helppaneel | Link: `utrecht-link` |
+| Lettertype, tekstkleur en achtergrond van de pagina | Document: `utrecht-document` |
+
+Zelf gebouwd, omdat NLDS er geen vaste component voor heeft of omdat het bij ons ontwerp hoort
+(alles in `static/variant-c.css`):
+
+- **Tabbladen** (In het bestek, Zelf regelen, Controleren, Weggelaten). Tabs heeft bij NLDS de
+  status 'Community' en zit niet in de Utrecht-CSS. Eigen opmaak, met het gewone toetsenbordpatroon
+  voor tabbladen (pijltjes, Home, End).
+- **De drie getallen met de balk** (REGEL BEPAALT), de **contextbalk** en de **kopbalk**.
+- **De compacte vraagregels** met vinkje, antwoord en 'Wijzigen'.
+- **De regels in de eisenlijst** (vaste hoogte, openen het zijpaneel) en het **exportmenu**.
+- **De drie materiaallabels**: oker 'jij vult in', blauw 'regel bepaalt', paars 'model legt uit'.
+
+Gevolgde richtlijnen van nldesignsystem.nl: een zichtbaar label bij elk veld (een placeholder
+vervangt het label niet), de vraag als legenda van de groep keuzerondjes, echte `button`-elementen,
+een zichtbare focusrand, bediening van minstens 44 bij 44 pixels waar het past (de paginanummers
+zijn 40 bij 40), en niets dat alleen met kleur wordt gezegd.
+
 ## Iconen
+
+Voor `static/variant-c.html` en `static/variant-c.js` geldt hetzelfde als hieronder; daar komen
+een kruisje (sluiten) en een pijl naar links bij.
+
 
 De iconen in `static/variant-a.html`, `static/variant-b.html` en `static/variant.js` (document,
 zoeken, filter, help, doel, tekstballon, potlood, vinkje, pijlen, downloaden, afdrukken,

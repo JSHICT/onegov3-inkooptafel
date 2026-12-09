@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- Indeling C: alles op één scherm zonder te scrollen. Links de vragen, rechts het resultaat
+     met paginering; een eis opent in een zijpaneel. Altijd licht. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Inkooptafel — eisen voor digitale autonomie</title>
+<!-- Onveranderde bestanden van derden, zie ../vendor/HERKOMST.md -->
+<link rel="stylesheet" href="../vendor/nl-design-system-unstable-voorbeeld-design-tokens/theme.css">
+<link rel="stylesheet" href="../vendor/utrecht-component-library-css/index.css">
+<link rel="stylesheet" href="variant-c.css">
+</head>
+<body class="variant-c voorbeeld-theme utrecht-document">
+
+<a class="utrecht-skip-link utrecht-skip-link--visible-on-focus" href="#inhoud">Naar de inhoud</a>
+
+<header class="kopbalk">
+  <div class="kop-naam">
+    <h1>Inkooptafel</h1>
+    <p class="ondertitel">Eisen voor digitale autonomie</p>
+  </div>
+  <button type="button" class="kop-help" id="knop-help" aria-expanded="false" aria-controls="helppaneel">
+    <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.3"/></svg>
+    <span>Help</span>
+  </button>
+</header>
+
+<div class="helppaneel verborgen" id="helppaneel">
+  <p><strong>Wat doet dit hulpmiddel?</strong> U beantwoordt links de vragen over uw aankoop. Rechts ziet u
+    meteen wat vaste regels daaruit afleiden: het beschermingsniveau en welke eisen in het bestek horen. Een
+    taalmodel legt alleen uit; het beslist niets.</p>
+  <p>Alles draait op uw eigen computer. Er zijn geen accounts. Er gaat alleen iets naar buiten als u zelf om
+    een uitleg in gewone taal vraagt.</p>
+  <!-- Tijdelijk, tot de keuze voor één scherm gemaakt is. -->
+  <p class="andere-indelingen">Dezelfde tool in een andere indeling:
+    <a class="utrecht-link" href="index.html">Huidig scherm</a> ·
+    <a class="utrecht-link" href="variant-a.html">Indeling A: losse pagina's</a> ·
+    <a class="utrecht-link" href="variant-b.html">Indeling B: één lang scherm</a>.</p>
+</div>
+
+<main id="inhoud" tabindex="-1">
+  <div class="contextbalk">
+    <p class="context-wat">
+      <span id="ctx-kort">Aankoop</span><span class="punt" aria-hidden="true">·</span>
+      <span id="ctx-org">organisatie</span><span class="punt" aria-hidden="true">·</span>
+      <span class="utrecht-data-badge seal-pil"><span class="sr-only">niveau </span><span id="ctx-seal">—</span></span>
+    </p>
+    <div class="context-acties">
+      <label class="context-keuze" for="keuze-case">Testaankoop</label>
+      <select id="keuze-case" class="utrecht-select utrecht-select--html-select"></select>
+      <button type="button" class="utrecht-button utrecht-button--secondary-action" id="knop-vergelijk" aria-haspopup="dialog">
+        <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 16H7M11 12l-4 4 4 4"/></svg>
+        Vergelijk met…</button>
+      <div class="export-houder">
+        <button type="button" class="utrecht-button utrecht-button--secondary-action" id="knop-export" aria-expanded="false" aria-controls="exportmenu">
+          <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+          Exporteren</button>
+        <div class="exportmenu verborgen" id="exportmenu">
+          <button type="button" data-actie="markdown">Download als Markdown</button>
+          <button type="button" data-actie="print">Afdrukken of bewaren als pdf</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="melding verborgen" id="melding" role="alert"></p>
+
+  <div class="c-scherm">
+    <section class="c-links" aria-labelledby="vragen-kop">
+      <div class="c-links-kop">
+        <h2 id="vragen-kop">Vragen over je inkoop</h2>
+        <p class="stand" id="vragen-stand" aria-live="polite"></p>
+      </div>
+      <ol class="stappen" id="stappen"></ol>
+
+      <section class="model" aria-labelledby="model-kop">
+        <p class="label-materiaal label-model" id="model-kop">
+          <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>
+          Model legt uit
+        </p>
+        <p class="model-zin">Het model legt alleen uit. De eisen komen uit de regels.</p>
+        <button type="button" class="utrecht-button utrecht-button--secondary-action" id="knop-uitleg-open" aria-haspopup="dialog">Uitleg in gewone taal…</button>
+      </section>
+    </section>
+
+    <section class="c-rechts" aria-labelledby="resultaat-kop">
+      <div class="resultaat-kop" id="resultaat">
+        <div class="resultaat-titel">
+          <p class="label-materiaal label-regel">
+            <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+            Regel bepaalt
+          </p>
+          <h2 id="resultaat-kop">Resultaat van je inkoopprofiel</h2>
+        </div>
+        <div class="getallen" id="getallen"></div>
+        <div class="voortgang" id="voortgang" role="progressbar" aria-label="Aandeel in het bestek" aria-valuemin="0">
+          <div class="voortgang-vulling"></div>
+        </div>
+        <p class="voortgang-tekst">
+          <span id="voortgang-tekst"></span>
+          <button type="button" class="utrecht-link-button utrecht-link-button--html-button utrecht-link-button--inline verborgen" id="knop-niveau" aria-haspopup="dialog">Waarom dit niveau?</button>
+        </p>
+      </div>
+
+      <div class="lijsttabs" id="lijsttabs" role="tablist" aria-label="Lijsten met eisen"></div>
+
+      <div class="lijstpaneel" id="lijstpaneel" role="tabpanel" tabindex="-1">
+        <p class="lijst-uitleg" id="lijst-uitleg"></p>
+        <div class="zoekrij">
+          <div class="veld veld-zoek">
+            <label class="utrecht-form-label" for="zoek">Zoek</label>
+            <span class="zoekveld">
+              <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="zoek" class="utrecht-textbox utrecht-textbox--html-input" placeholder="Eisnummer of onderwerp" autocomplete="off">
+            </span>
+          </div>
+          <div class="veld veld-dimensie">
+            <label class="utrecht-form-label" for="dimensie">Dimensie</label>
+            <select id="dimensie" class="utrecht-select utrecht-select--html-select"></select>
+          </div>
+        </div>
+        <ul class="eisen" id="eisenlijst"></ul>
+        <div class="lijstvoet">
+          <p class="lijst-telling" id="lijst-telling" aria-live="polite"></p>
+          <nav class="utrecht-pagination" id="paginering" aria-label="Pagina's van deze lijst"></nav>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Het zijpaneel. Eén dialoog met vier mogelijke inhouden; er is er steeds één zichtbaar. -->
+<dialog class="utrecht-drawer utrecht-drawer--inline-end paneel" id="paneel" aria-labelledby="paneel-titel">
+  <div class="paneel-kop">
+    <div>
+      <p class="label-materiaal" id="paneel-label"></p>
+      <h2 id="paneel-titel" tabindex="-1"></h2>
+    </div>
+    <button type="button" class="utrecht-button utrecht-button--subtle" id="paneel-sluit">
+      <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      Sluiten</button>
+  </div>
+
+  <div class="paneel-lijf" id="paneel-eis" hidden></div>
+
+  <div class="paneel-lijf" id="paneel-niveau" hidden></div>
+
+  <div class="paneel-lijf paneel-model" id="paneel-model" hidden>
+    <p id="model-stempel">Uitleg in gewone taal, via GreenPT.</p>
+    <p>Het model legt alleen uit. De eisen komen uit de regels en veranderen niet door deze uitleg.</p>
+    <p class="klein" id="model-verstuurd">Er gaat pas iets naar buiten als u op de knop klikt.</p>
+    <p><button type="button" class="utrecht-button utrecht-button--primary-action" id="knop-uitleg">Leg uit in gewone taal</button></p>
+    <p class="klein" id="model-melding" role="status" aria-live="polite"></p>
+    <div id="model-tekst"></div>
+  </div>
+
+  <div class="paneel-lijf" id="paneel-vergelijk" hidden>
+    <div class="veld-blok">
+      <label class="utrecht-form-label" for="keuze-ander">Andere aankoop</label>
+      <select id="keuze-ander" class="utrecht-select utrecht-select--html-select"></select>
+    </div>
+    <div id="vergelijk-uitkomst" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<script src="export.js"></script>
+<script src="gedeeld.js"></script>
+<script src="variant-c.js"></script>
+</body>
+</html>
