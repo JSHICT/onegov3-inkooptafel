@@ -212,7 +212,7 @@ Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contr
 
 #### SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens hangen indeling, versleuteling en beveiligingseisen aantoonbaar samen met uw risicoanalyse, en wijzigingen daarin zijn beheerst en na te gaan.
+**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze dienst; wijzigingen daarin zijn beheerst en na te gaan.
 
 Voor gevoelige datasets zijn classificatie, cryptografie en beveiligingseisen expliciet gekoppeld aan de workload-risicoanalyse; wijzigingen hierin zijn beheerst en herleidbaar.
 
@@ -242,7 +242,7 @@ Voor Profiel C-componenten ligt de regie op sleutelbeheer bij de organisatie of 
 
 #### SVB-C-DS-03 — Cryptografie en cryptografische continuïteit verzwaard
 
-**Dit betekent voor u:** Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u reservecertificaten van een andere leverancier.
+**Dit betekent voor u:** Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u afspraken over reservecertificaten van een andere leverancier.
 
 Voor kritieke gegevensverwerking worden cryptografiebeleid, sleutelbeheer en cryptografische continuïteit verzwaard ingericht; waar nodig zijn afspraken over reservecertificaten van een alternatieve leverancier onderdeel van BCM-gereedheid.
 
@@ -272,7 +272,7 @@ Voor de betreffende kroonjuwelen wordt maximale regie op toegang en verwerking v
 
 #### SVB-C-DS-06 — AI-verwerking Profiel C maximaal of selectief gescheiden beheerst
 
-**Dit betekent voor u:** Bij kritieke AI houdt u maximale of gescheiden regie over wat er met uw gegevens gebeurt, ook prompts en logging. Trainen erop mag alleen na een bestuursbesluit.
+**Dit betekent voor u:** Bij kritieke AI houdt u maximale of gescheiden regie over uw gegevens, ook prompts en logging. Trainen, het model verbeteren of ander gebruik mag alleen na een bestuursbesluit.
 
 Voor kritieke AI-toepassingen of AI-verwerking binnen Profiel C worden datagebruik, promptdata, embeddings, modeltelemetrie, inferentie, modelhosting, sleutelbeheer, logging, verwijderbaarheid en beheerketen maximaal of selectief gescheiden beheerst. Gebruik voor training, modelverbetering of niet-SVB-doeleinden is uitgesloten tenzij expliciet en bestuurlijk gemotiveerd afgeweken wordt.
 
@@ -449,7 +449,7 @@ De leverancier beschikt gedurende de contractperiode over een SOC 2 type 2-rappo
 
 #### SVB-B-OS-03 — Privileged access via PAM, herleidbaar naar individuen
 
-**Dit betekent voor u:** Beheerrechten (privileged access) zijn beperkt via een beheersysteem (PAM), worden herbekeken en gelogd, en zijn terug te voeren op een persoon. Uw service- en noodaccounts zijn ook geregeld.
+**Dit betekent voor u:** Beheerrechten zijn beperkt via een beheersysteem (PAM), worden regelmatig herbekeken en gelogd, en elke beheerhandeling is terug te voeren op een persoon. Uw service- en noodaccounts zijn vastgelegd en afgeschermd.
 
 Privileged access wordt beperkt via PAM, periodiek herbeoordeeld en gelogd; activiteiten vanaf beheerdersaccounts zijn herleidbaar naar individuen. Serviceaccounts zijn geregistreerd, periodiek beoordeeld en aan voorwaarden gebonden; break-glass-toegang is procedureel en aantoonbaar afgeschermd.
 
@@ -649,7 +649,7 @@ Kritieke beheer- en supporttaken staan aantoonbaar onder zwaardere organisatie- 
 
 #### SVB-C-OS-09 — Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie
 
-**Dit betekent voor u:** Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf bij logs en bewijs.
+**Dit betekent voor u:** Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf, of via een goedgekeurde partij, bij logs en bewijs.
 
 Voor kritieke Profiel C-componenten staan security operations, logging, monitoring, kwetsbaarhedenbeheer, patching, incidentonderzoek, forensische toegang en compliancebewijs onder maximale of selectief gescheiden organisatie- of EU-regie. De de organisatie beschikt, of kan via een geaccepteerde partij beschikken, over zelfstandige toegang tot relevante logdata, detecties, auditsporen, kwetsbaarheidsinformatie en verantwoordingsinformatie.
 
@@ -729,7 +729,7 @@ Voor kroonjuwelen, vertrouwensvoorzieningen en voorzieningen met disproportionel
 
 #### SVB-C-OS-17 — Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij
 
-**Dit betekent voor u:** Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij of platform waar u geen grip op heeft.
+**Dit betekent voor u:** Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij, platform of rechtsgebied waar u geen grip op heeft.
 
 Kritieke operationele afhankelijkheden in beheerketen, support, monitoring, logging, identity, privileged access en herstelprocessen mogen niet zonder expliciet besluit volledig samenvallen bij één onbeheersbare leverancier, jurisdictie, platform of beheerketen.
 
@@ -831,7 +831,7 @@ Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig 
 
 #### SVB-B-TS-01 — Opdrachtspecifieke architectuur beschikbaar
 
-**Dit betekent voor u:** Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw: locaties, onderdelen, beheerketens en onderaannemers.
+**Dit betekent voor u:** Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw van deze dienst: locaties, onderdelen, beheerketens en onderaannemers.
 
 Voor Profiel B-voorzieningen met verhoogde afhankelijkheid, gegevensgevoeligheid of continuïteitsimpact is een actuele opdrachtspecifieke architectuur beschikbaar. Deze bevat ten minste de relevante locaties van verwerking, opslag, transport, beheeractiviteiten, gebruikte infrastructuur- en systeemcomponenten, toegewezen IT-functies, beheerketens en materiële subverwerkers.
 
@@ -946,7 +946,7 @@ Er bestaat een aantoonbaar alternatief landingpad, second source, fallback of ge
 
 #### SVB-C-TS-05 — Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen
 
-**Dit betekent voor u:** U accepteert geen 'gouden kooi': gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.
+**Dit betekent voor u:** U accepteert geen 'gouden kooi' (sovereign prison): gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.
 
 Voor kritieke digitale voorzieningen wordt een 'sovereign prison' niet geaccepteerd: EU-opslag op gesloten, propriëtaire buitenlandse kerntechnologie zonder reversibility is expliciet een onwenselijk risicopatroon.
 
@@ -1006,7 +1006,7 @@ Voor trust anchors en kroonjuwelen zijn noodvoorzieningen, crisiscommunicatie en
 
 #### SVB-C-TS-11 — Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord
 
-**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.
+**Dit betekent voor u:** Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.
 
 Kritieke beheerrollen, privileged access en noodtoegang zijn expliciet aangewezen, zoveel mogelijk gescheiden en zwaarder gemonitord; waar volledige scheiding niet mogelijk is, wordt dit onderbouwd en voorzien van compenserende maatregelen.
 

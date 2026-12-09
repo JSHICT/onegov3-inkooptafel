@@ -397,7 +397,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw: locaties, onderdelen, beheerketens en onderaannemers.",
+      "betekent_voor_u": "Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw van deze dienst: locaties, onderdelen, beheerketens en onderaannemers.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1157,7 +1157,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u reservecertificaten van een andere leverancier.",
+      "betekent_voor_u": "Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u afspraken over reservecertificaten van een andere leverancier.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -1232,7 +1232,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Bij kritieke AI houdt u maximale of gescheiden regie over wat er met uw gegevens gebeurt, ook prompts en logging. Trainen erop mag alleen na een bestuursbesluit.",
+      "betekent_voor_u": "Bij kritieke AI houdt u maximale of gescheiden regie over uw gegevens, ook prompts en logging. Trainen, het model verbeteren of ander gebruik mag alleen na een bestuursbesluit.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -1532,7 +1532,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf bij logs en bewijs.",
+      "betekent_voor_u": "Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf, of via een goedgekeurde partij, bij logs en bewijs.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -1732,7 +1732,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij of platform waar u geen grip op heeft.",
+      "betekent_voor_u": "Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij, platform of rechtsgebied waar u geen grip op heeft.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -1907,7 +1907,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "U accepteert geen 'gouden kooi': gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.",
+      "betekent_voor_u": "U accepteert geen 'gouden kooi' (sovereign prison): gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2057,7 +2057,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.",
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen, beheerrechten en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -3347,7 +3347,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens hangen indeling, versleuteling en beveiligingseisen aantoonbaar samen met uw risicoanalyse, en wijzigingen daarin zijn beheerst en na te gaan.",
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens zijn indeling, versleuteling en beveiligingseisen uitdrukkelijk gekoppeld aan uw risicoanalyse voor deze dienst; wijzigingen daarin zijn beheerst en na te gaan.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -3381,7 +3381,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
-      "betekent_voor_u": "Beheerrechten (privileged access) zijn beperkt via een beheersysteem (PAM), worden herbekeken en gelogd, en zijn terug te voeren op een persoon. Uw service- en noodaccounts zijn ook geregeld.",
+      "betekent_voor_u": "Beheerrechten zijn beperkt via een beheersysteem (PAM), worden regelmatig herbekeken en gelogd, en elke beheerhandeling is terug te voeren op een persoon. Uw service- en noodaccounts zijn vastgelegd en afgeschermd.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
