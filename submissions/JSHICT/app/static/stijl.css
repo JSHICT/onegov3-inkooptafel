@@ -1,6 +1,6 @@
 /* Inkooptafel — scherm, eerste versie met voorbeelddata.
    Drie materialen: oker = jij vult in, blauw = regel bepaalt, paars = model stelt voor.
-   Ze mengen nooit in hetzelfde blok. Kleuren uit DESIGN-BRIEF.md.
+   Ze mengen nooit in hetzelfde blok. Kleuren uit ons eigen ontwerp.
    Lettertypen worden lokaal gezocht; is Fraunces/Inter/JetBrains Mono er niet, dan valt het
    terug op systeemletters. Er wordt niets van internet gehaald. */
 
@@ -461,6 +461,7 @@ a { color: var(--regel); }
 }
 .voet p { margin: 0 0 4px; }
 .voet-klein { font-size: 12.5px; color: var(--inkt-3); }
+.andere-indelingen { margin-top: 10px !important; font-size: 13px; }
 
 /* ---------- printen (Ctrl+P geeft een nette pdf) ---------- */
 

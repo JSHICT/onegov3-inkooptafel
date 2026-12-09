@@ -1,7 +1,7 @@
 /* Inkooptafel — ons thema bovenop NL Design System.
  *
  * Dit is het enige bestand dat je aanpast om de vormgeving bij te sturen. Het doet drie dingen:
- *   1. onze kleuren vastleggen (licht en donker), uit DESIGN-BRIEF.md;
+ *   1. onze kleuren vastleggen (licht en donker), uit ons eigen ontwerp;
  *   2. die kleuren doorgeven aan de design tokens van de NLDS-componenten;
  *   3. de drie materialen toevoegen die NLDS niet kent: de gekleurde linkerrand met label
  *      voor "jij vult in" (oker), "regel bepaalt" (blauw) en "model stelt voor" (paars).

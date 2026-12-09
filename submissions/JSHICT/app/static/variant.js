@@ -143,7 +143,7 @@ function eersteOpen(vragen) {
 
 // Overslaan betekent: weet ik niet. De motor rekent dan voorzichtig (zwaarder niveau,
 // of de eis gaat naar 'controleren').
-// Wat overslaan doet, nagelopen in de motor (K1). Bij een vraag uit de vragenboom blijft een
+// Wat overslaan doet, nagelopen in de motor. Bij een vraag uit de vragenboom blijft een
 // eis die van het antwoord afhangt staan als 'controleren' (selectie.py, open_vragen). Bij
 // een toetsvraag gaat er niets naar Controleren: zolang het antwoord ontbreekt, rekent de
 // tool met het zwaardere niveau als het antwoord dat zou kunnen geven (niveau.yaml,

@@ -1,8 +1,8 @@
 /* Inkooptafel — de vormgeving van variant A en variant B.
  *
- * Bovenop de NL Design System-basis (vendor/ en thema-nlds.css). Richting: de beelden van
- * Josh in docs/stijl-voorbeelden/: een rustige, zakelijke overheidsopmaak met een
- * donkerblauwe kopbalk, een lichtblauwe contextbalk, tabbladen en uitklapregels.
+ * Bovenop de NL Design System-basis (vendor/ en thema-nlds.css). Richting: een rustige,
+ * zakelijke overheidsopmaak met een donkerblauwe kopbalk, een lichtblauwe contextbalk,
+ * tabbladen en uitklapregels.
  * Geen Rijkshuisstijl: eigen blauw, geen lint, geen logo.
  *
  * De drie materialen blijven: oker = jij vult in, blauw = regel bepaalt, paars = model legt uit.
@@ -693,6 +693,17 @@ body.variant {
   .stap-lijf { padding-left: 16px; }
   .verschil-tellers { grid-template-columns: 1fr; }
 }
+
+/* ---------- voetregel: tijdelijk de links naar de andere indelingen ---------- */
+
+.voet-variant {
+  border-top: 1px solid var(--tab-lijn);
+  padding: 16px 0 32px;
+  font-size: 0.9rem;
+  color: var(--inkt-2);
+}
+.voet-variant p { margin: 0; }
+.voet-variant a { color: var(--regel); }
 
 /* ---------- kruisverwijzing bij een eis ---------- */
 

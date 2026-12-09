@@ -1,6 +1,6 @@
 /* Inkooptafel — de uitkomst als Markdown.
  *
- * Eén pure functie: uitkomst (de vorm uit docs/MOTOR-EN-AI.md, paragraaf 4) in, tekst uit.
+ * Eén pure functie: uitkomst (de vorm die motor/uitkomst.py teruggeeft) in, tekst uit.
  * Niets in deze functie beslist iets; ze schrijft alleen op wat de regels hebben bepaald.
  *
  * Werkt in de browser (window.Export) en in Node (module.exports), zodat dezelfde tekst
