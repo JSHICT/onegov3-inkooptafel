@@ -279,6 +279,10 @@ function bouwNaamVelden() {
 // een uitkomst met een nieuw feit (motor/uitschrijven.py). Pas met 'Gebruik deze tekst' komt de
 // uitkomst in vraag 1. Er wordt niets beantwoord. Een klikroute bestuurt de onderdelen via hun id.
 let uitschrijven = null;   // dicht; open: { invoer, uitkomst, door, melding, bezig }
+// Vóór de klik, zoals bij de voorstellen en de uitleg: wat er naar GreenPT gaat. Waar volgens
+// motor/uitschrijven.py (berichten_voor stuurt alleen {"tekst"}; veld 'verstuurd' van de server).
+const UITSCHRIJVEN_VERSTUURD = 'Naar GreenPT gaat alleen de tekst die u in dit veld typt.';
+let uitschrijvenNep = false;   // de server draait met het nepmodel (GET /api/uitleg): er gaat niets naar buiten
 
 function uitschrijvenDoor(r) {
   if (r.nepmodel) return 'Voorgesteld door het nepmodel (geen taalmodel, vast sjabloon)';
@@ -376,7 +380,9 @@ function bouwUitschrijfPaneel() {
   const start = knop('utrecht-button knop-model', s.bezig ? 'Bezig…' : 'Schrijf uit', startUitschrijven);
   start.id = 'uitschrijven-start';
   start.disabled = s.bezig;
-  paneel.append(veldLabel, veld, start);
+  paneel.append(veldLabel, veld, el('p', 'voorstel-verstuurd', UITSCHRIJVEN_VERSTUURD));
+  if (uitschrijvenNep) paneel.append(el('p', 'voorstel-zin', 'Het nepmodel staat aan: nu gaat er niets naar GreenPT.'));
+  paneel.append(start);
 
   const uitkomst = el('div', 'uitschrijven-uitkomst');
   uitkomst.id = 'uitschrijven-uitkomst';
@@ -2017,6 +2023,7 @@ async function start() {
     const info = await api('/api/uitleg');
     $('#model-verstuurd').textContent = info.verstuurd + ' Er gaat pas iets naar buiten als u op de knop klikt.';
     if (info.nepmodel) $('#model-stempel').textContent = 'Nepmodel aan: geen GreenPT, vaste zinnen.';
+    uitschrijvenNep = !!info.nepmodel;
   } catch (fout) { /* de knop meldt het zelf als er iets mis is */ }
 
   const params = new URLSearchParams(location.search);

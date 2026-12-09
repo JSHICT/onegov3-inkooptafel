@@ -246,3 +246,17 @@ def test_scherm_zet_de_tekst_alleen_in_vraag_1():
     blok = js[begin:js.index("\n}\n", begin)]
     assert "bewaarOmschrijving()" in blok
     assert "antwoorden" not in blok and "scope" not in blok and "reken(" not in blok
+
+
+def test_scherm_zegt_voor_de_klik_wat_er_naar_greenpt_gaat():
+    """Het paneel toont vóór 'Schrijf uit' wat er verstuurd wordt, en die zin is waar: hij is het
+    begin van wat de server zelf zegt (VERSTUURD_IN_EEN_ZIN), en er gaat alleen de tekst mee."""
+    zin = "Naar GreenPT gaat alleen de tekst die u in dit veld typt."
+    assert u.VERSTUURD_IN_EEN_ZIN.startswith(zin)
+    assert u.berichten_voor(WMO, u.instellingen())[-1]["content"] == json.dumps({"tekst": WMO}, ensure_ascii=False)
+    js = (SERVER_PY.parent / "static" / "variant-c.js").read_text(encoding="utf-8")
+    assert f"const UITSCHRIJVEN_VERSTUURD = '{zin}';" in js
+    begin = js.index("function bouwUitschrijfPaneel(")
+    blok = js[begin:js.index("\n}\n", begin)]
+    assert blok.index("UITSCHRIJVEN_VERSTUURD") < blok.index("paneel.append(start)")
+    assert "Het nepmodel staat aan: nu gaat er niets naar GreenPT." in blok
