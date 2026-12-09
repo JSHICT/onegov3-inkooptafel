@@ -1,93 +1,75 @@
-# OneGov #3 | Van beleid naar inkooptafel
+# onegov3-inkooptafel — team JSHICT
 
-> *From a classification model to requirements that go straight into the tender.*
+Gebaseerd op de starter govtechnl/onegov3-inkooptafel.
 
-This repository hosts the challenge brief, supporting documents, machine-readable starter data and optional tooling for challenge 2 of **OneGov #3**, part of the OneGov Hackathon Series hosted by [GovTechNL](https://govtechnl.nl), with challenge owners **DACC** (Digitale Autonomie Competentiecentrum) and **VNG Realisatie**.
+Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
 
-- **Theme:** Digital autonomy and sovereignty
-- **Date:** 9-10 December 2026
-- **Location:** The Hague Tech, Den Haag
-- **Challenge owners:** Jacco Brouwer (VNG Realisatie), Thijs Turèl (DACC / AMS Institute)
-- **Content expert classificatietoets:** Suzanne Kaufmann (Data Governance Lead, Gemeente Amsterdam), on location on 9 and 10 December
-- **Tech partner:** [GreenPT](https://greenpt.nl/)
-- **Community, teams and submissions:** [alkem.io/onegov-hackathon](https://alkem.io/onegov-hackathon)
-- **Contact:** [hack@govtechnl.nl](mailto:hack@govtechnl.nl)
-- **Submission deadline:** Thursday 10 December 2026, 14:00, on [Alkemio](https://alkem.io/onegov-hackathon)
-- **Programme, prizes, judging and help:** [EVENT.md](EVENT.md)
-- **Organised by:** GovTechNL with Digicampus, The Hague Tech, VNG Realisatie, Provincie Zuid-Holland, Platform AI & Overheid and Gemeente Den Haag
+**Status: plan, at the start of day 1.** This README describes what team JSHICT intends to
+build. Apart from the starter code inherited from govtechnl/onegov3-inkooptafel, nothing in
+this repository is our own work yet, and nothing here is claimed to work. Fields we do not
+know yet say "nog in te vullen" and are filled in as the work lands.
 
-## The challenge in one paragraph
+## What it does (planned)
 
-There is plenty of policy on digital autonomy, but it disappears at the procurement table because nobody can make it concrete. Not every system needs the same level of autonomy. The DACC's procurement-requirements tool determines an indicative **SEAL level** from a system's criticality and data classification, and then shows **every** requirement for that level. What is missing is the step after that: a requirement set that also fits **what is actually being procured**. A small procurement for one module, on a high SEAL level, does not need the full list.
+Takes a SEAL level and the scope of a procurement (a handful of yes/no questions a buyer can
+answer) and returns a focused requirement set: every selected requirement with its public
+source, and every requirement left out with a reason in plain Dutch.
 
-**How do we give a buyer the requirements that fit their procurement: matched not only to the SEAL level, but also to what is being bought, with an explanation for every requirement that is left out?**
+The deliverable is a justified list, not a score. Requirements that follow from law stay in;
+requirements that do not fit this purchase drop out with the reason attached.
 
-The full brief is in [CHALLENGE.md](CHALLENGE.md). New teams start with [START_HERE.md](START_HERE.md).
+## Run it
 
-## What's in here
+Nog in te vullen. We have not written any tool of our own yet.
 
-| Path | Purpose | Status |
-|---|---|---|
-| [CHALLENGE.md](CHALLENGE.md) | Full challenge brief (English working translation of the Dutch original) | Available |
-| [START_HERE.md](START_HERE.md) | Step-by-step start for teams | Available |
-| [docs/](docs/) | Requirement libraries and scope, classificatietoets, sovereignty levels, sources, rules-as-code guidance, procurement context, personas, scenarios, judging criteria, glossary | Available |
-| [data/toets.yaml](data/toets.yaml) | The classificatietoets (beta, still being developed): steps 0-4, process criticality, all BIV questions, scores and decision rules | Available |
-| [data/svb-maatregelen.yaml](data/svb-maatregelen.yaml) | SVB measures library (concept): 113 measures per profile A/B/C and dimension, with SEAL levels, evidence and source label. `applies_when` left empty for you | Available |
-| [data/sources.yaml](data/sources.yaml) | Laws, frameworks and guidance with possible minimum requirements | Available (links for most sources; the rest follow) |
-| [data/schemas/](data/schemas/) | JSON Schemas for the catalogues, answers to the toets, your rules, a requirement library and a procurement scope | Available |
-| [data/ibd/](data/ibd/) | IBD list of critical processes for municipalities | Being prepared |
-| [cases/](cases/) | Four procurement cases of different scope to demonstrate your tool on | Available |
-| [tooling/](tooling/) | Optional Python starter: the toets as code, a rules engine, a scope-based requirement selection, examples, tests | Available |
-| [submissions/](submissions/) | Where your team's work goes if you build in a fork of this repository | Empty |
-| [resources/svb/](resources/svb/) | SVB material: ATLAS, Handreiking Soevereiniteitsprofielen, measures library, checklists A/B/C (concept) | Available |
-| [resources/](resources/) | The definitive Dutch challenge brief (PDF) and other source material from the challenge owners. The demo of the DACC procurement-requirements tool is shared on Alkemio | Available |
+The starter's optional Python tooling can be run as documented in
+[tooling/README.md](tooling/README.md); `inkooptafel/selectie.py` (step 03, SEAL level plus
+scope to a focused set) is starter code, not ours. One example command per demo case is added
+here once our own version runs.
 
-## Quick start
+## Where the rules live
 
-```bash
-cd tooling
-python -m venv .venv
-source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
-pip install -e .[dev]
-pytest -v
+No decision is to be made by a language model (M4, X1).
 
-# Steps 0-4: from answers to a profile (process criticality, B, I, V)
-python -m inkooptafel.toets examples/assessment-example.yaml
+- Scope vocabulary: nog in te vullen
+- Rules (`applies_when` + reason): nog in te vullen
+- Tests: nog in te vullen (command: nog in te vullen)
 
-# From profile to sovereignty advice and requirements (illustrative rules, not advice)
-python -m inkooptafel.advies examples/assessment-example.yaml --rules examples/example-rules.yaml
+Starter material we build on: `data/svb-maatregelen.yaml`, `data/sources.yaml`,
+`data/toets.yaml` and the schemas in `data/schemas/`.
 
-# From SEAL level and scope to a focused requirement set (illustrative library, not advice)
-python -m inkooptafel.selectie examples/scope-example.yaml --library examples/example-requirements.yaml
-```
+## Worked cases
 
-The tooling is optional. **Teams are free to choose any language and approach**, as long as the decision rules are explicit and testable.
+Planned: at least two cases of different scope (M1), taken from the starter's
+[cases/](cases/) folder. Which cases, and where their output lands: nog in te vullen.
 
-## Important to know
+## GreenPT
 
-- The core of the challenge is step 03: from a SEAL level **and** the scope of the procurement to a focused requirement set, with a reason for every requirement left out. See [docs/requirements.md](docs/requirements.md).
-- The DACC's own requirement library is **not** shared with teams. Build your library from public sources; the jury uses the DACC library as a checklist.
-- Material shared on Alkemio only stays out of your repository, prompts and pitch deck.
-- Minimum requirements from law and regulation (see [docs/sources.md](docs/sources.md)) form the floor of your advice.
-- A language model may help find requirements in public sources, as long as each keeps its source. Do not let it decide the SEAL level, the classification or the selection. See [docs/rules-as-code.md](docs/rules-as-code.md).
-- This repository contains no confidential tender documents or supplier information. Keep it that way in your submission.
+Planned use: a plain-language explanation of the outcome for the buyer. Not for the SEAL
+level, not for the classification, not for the selection.
 
-## Licensing
+- Model (pinned name and version): nog in te vullen
+- Called from: nog in te vullen
+- Prompts and responses logged in: nog in te vullen
 
-See [CONTRIBUTING.md](CONTRIBUTING.md#licensing-of-contributions) for the canonical rule. In short:
+At the time of this commit there is no GreenPT integration in this repository and no key has
+been added. Any key will live only in `.env`, which is ignored by git.
 
-- This **starter repo** ships under **Apache-2.0** (code, see [LICENSE](LICENSE)) and **CC BY 4.0** (data, docs, challenge text, see [LICENSE-DATA](LICENSE-DATA)).
-- **Team submissions** must be open source under an **OSI-approved licence** for code (Apache-2.0, MIT, EUPL-1.2, ...) and an open licence (CC BY 4.0 recommended, CC0 accepted) for rules, data and documentation.
-- Laws, frameworks and guidance listed in `data/sources.yaml` keep their own terms. This repo links to them; it does not redistribute them.
+## Assumptions and limitations
 
-## Contributing
+- Nothing here has been demonstrated yet; this is the starting state of day 1.
+- SVB measures are concept material, not adopted policy.
+- Which parts of a case are simulated or assumed: nog in te vullen.
 
-Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Team submissions go through [Alkemio](https://alkem.io/onegov-hackathon); a Pull Request from your team is welcome but optional.
+## Licence
 
-## Submission
+Code: Apache-2.0 ([LICENSE](LICENSE)). Rules, data and docs: CC BY 4.0
+([LICENSE-DATA](LICENSE-DATA)). Both come unchanged from the starter.
 
-Submit on [Alkemio](https://alkem.io/onegov-hackathon) before **Thursday 10 December 2026, 14:00**, with a link to your public repository (your fork or your own), a short explanation of your approach, assumptions and limitations, and your pitch deck. A Pull Request into this repository is optional. See [CHALLENGE.md](CHALLENGE.md#submission) and [EVENT.md](EVENT.md#submission).
+Exception: material in `resources/svb/` and the measure texts in `data/svb-maatregelen.yaml`
+come from the SVB and are not automatically covered by these licences (see
+[resources/svb/README.md](resources/svb/README.md), "Use and licence").
 
-## Disclaimer
+## Team
 
-Tools and rules built during the hackathon are prototypes, not legal advice and not ready for use in real tenders without further substantive and legal review by the challenge owners.
+Team name: JSHICT. Members: nog in te vullen.
