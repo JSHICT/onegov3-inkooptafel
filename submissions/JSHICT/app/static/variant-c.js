@@ -41,6 +41,9 @@ let blad = 1;                  // welke pagina van de lijst
 let perBlad = 0;               // hoeveel eisen er op een pagina passen (gemeten)
 let paneelSoort = null;        // wat het zijpaneel toont: eis, niveau, model of vergelijk
 let paneelEis = null;          // id van de eis in het zijpaneel
+let nootOpen = false;          // staat de uitleg over overslaan open?
+let wijziging = '';            // wat het laatste antwoord veranderde, als zin
+let veranderd = new Set();     // welke getallen en tabbladen daardoor even oplichten
 const cache = {};              // naam -> uitkomst van een onveranderde testaankoop
 
 // Op een breed en hoog genoeg scherm staat alles vast op één scherm. Anders staat het onder
@@ -65,7 +68,8 @@ const ICONEN = {
   rechts: '<path d="M9 6l6 6-6 6"/>',
   links: '<path d="M15 6l-6 6 6 6"/>',
   vink: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  potlood: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'
+  potlood: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.2"/>'
 };
 
 function icoon(naam, klas) {
@@ -282,7 +286,27 @@ function bouwOpen(v, nr) {
     }));
   }
   blok.append(knoppen);
-  if (v.soort !== 'tekst') blok.append(el('p', 'stap-noot', OVERSLAAN[v.soort]));
+  if (v.soort !== 'tekst') {
+    // Wat overslaan doet, staat achter een i-knop: zo blijft de open vraag kort. De knop
+    // klapt de uitleg eronder open en dicht (geen tooltip: werkt ook met het toetsenbord).
+    const noot = el('p', 'stap-noot', OVERSLAAN[v.soort]);
+    noot.id = 'noot-overslaan';
+    noot.hidden = !nootOpen;
+    const info = el('button', 'info-knop');
+    info.type = 'button';
+    info.id = 'knop-overslaan-info';
+    info.setAttribute('aria-label', 'Wat doet overslaan?');
+    info.setAttribute('aria-expanded', String(nootOpen));
+    info.setAttribute('aria-controls', noot.id);
+    info.append(icoon('info'));
+    info.addEventListener('click', () => {
+      nootOpen = !nootOpen;
+      noot.hidden = !nootOpen;
+      info.setAttribute('aria-expanded', String(nootOpen));
+    });
+    knoppen.append(info);
+    blok.append(noot);
+  }
   return blok;
 }
 
@@ -333,23 +357,57 @@ const LIJST_UITLEG = {
   weggelaten: 'Deze eisen staan in de bibliotheek, maar horen niet bij uw aankoop. Bij elke eis staat waarom.'
 };
 
-// De laagste SEAL-stap waarop een eis geldt. SVB-profiel A hoort bij SEAL-2, B bij SEAL-3 en
-// C bij SEAL-4 (indicatieve koppeling uit de SVB-handreiking).
-const VANAF = { A: 'SEAL-2', B: 'SEAL-3', C: 'SEAL-4' };
+/* Wat veranderde er door het laatste antwoord? Alleen tellen en benoemen: de oude uitkomst
+ * naast de nieuwe. Geeft de zin voor onder de balk en welke getallen even moeten oplichten.
+ * Geen verschil: een lege zin, en dan toont het scherm niets. */
+const WIJZIGING_WOORD = {
+  eisen: 'in het bestek',
+  actielijst: 'zelf regelen',
+  controleren: 'controleren',
+  weggelaten: 'weggelaten'
+};
+
+function verschilMet(oud, nieuw) {
+  const delen = [];
+  const licht = new Set();
+  const sealOud = oud.niveau && oud.niveau.seal;
+  const sealNieuw = nieuw.niveau && nieuw.niveau.seal;
+  if (sealOud !== sealNieuw) {
+    delen.push(`niveau van ${sealOud} naar ${sealNieuw}`);
+    licht.add('seal');
+  }
+  LIJSTEN.forEach((l) => {
+    const d = (nieuw[l.id] || []).length - (oud[l.id] || []).length;
+    if (!d) return;
+    delen.push(`${Math.abs(d)} ${d > 0 ? 'erbij' : 'minder'} ${WIJZIGING_WOORD[l.id]}`);
+    licht.add(l.id);
+  });
+  if (!delen.length) {
+    // Even veel eisen per lijst, maar het kunnen andere zijn.
+    const plek = new Map();
+    LIJSTEN.forEach((l) => (oud[l.id] || []).forEach((i) => plek.set(i.id, l.id)));
+    let verschoven = 0;
+    LIJSTEN.forEach((l) => (nieuw[l.id] || []).forEach((i) => { if (plek.get(i.id) !== l.id) verschoven++; }));
+    if (verschoven) delen.push(`${verschoven} ${verschoven === 1 ? 'eis' : 'eisen'} naar een andere lijst`);
+  }
+  return { zin: delen.length ? 'Veranderd: ' + delen.join(' · ') + '.' : '', licht };
+}
 
 function bouwGetallen(data) {
   const t = data.tellers || {};
   const n = data.niveau || {};
+  const eigen = n.herkomst === 'eigen keuze';
   const aandeel = t.bibliotheek ? Math.round((100 * t.eisen) / t.bibliotheek) : 0;
   const doel = $('#getallen');
   doel.textContent = '';
   [
-    [n.seal || '—', 'Soevereiniteitsniveau'],
-    [t.eisen, 'In het bestek'],
-    [t.weggelaten, 'Weggelaten']
-  ].forEach(([waarde, label]) => {
+    ['seal', n.seal || '—', 'Soevereiniteitsniveau'],
+    ['eisen', t.eisen, 'In het bestek'],
+    ['weggelaten', t.weggelaten, 'Weggelaten']
+  ].forEach(([sleutel, waarde, label]) => {
     const vak = el('div', 'getal');
-    vak.append(el('span', 'getal-waarde', String(waarde)), el('span', 'getal-label', label));
+    vak.append(el('span', 'getal-waarde' + (veranderd.has(sleutel) ? ' licht-op' : ''), String(waarde)),
+      el('span', 'getal-label', label));
     doel.append(vak);
   });
   const balk = $('#voortgang');
@@ -357,9 +415,25 @@ function bouwGetallen(data) {
   balk.setAttribute('aria-valuemax', String(t.bibliotheek));
   balk.setAttribute('aria-valuetext', `${t.eisen} van de ${t.bibliotheek} eisen in het bestek`);
   balk.querySelector('.voortgang-vulling').style.width = aandeel + '%';
-  $('#voortgang-tekst').textContent = `${t.eisen} van de ${t.bibliotheek} eisen gaan het bestek in. ` +
-    `${t.actielijst} regelt u zelf, ${t.controleren} moet u nog controleren. `;
+  // Onder de balk staat de samenvatting, of, vlak na een antwoord, wat dat antwoord veranderde.
+  // De getallen erboven en de tabbladen eronder blijven dezelfde aantallen tonen.
+  const regel = $('#voortgang-tekst');
+  regel.textContent = (wijziging || `${t.eisen} van de ${t.bibliotheek} eisen gaan het bestek in. ` +
+    `${t.actielijst} regelt u zelf, ${t.controleren} moet u nog controleren.`) + ' ';
+  regel.classList.toggle('wijziging', !!wijziging);
   $('#knop-niveau').classList.toggle('verborgen', !n.redenering);
+  $('#knop-niveau').textContent = eigen ? 'Niveau wijzigen' : 'Waarom dit niveau?';
+
+  // Een eigen niveau staat er zichtbaar bij, met de reden die u opgaf.
+  const eigenRegel = $('#eigen-niveau');
+  eigenRegel.classList.toggle('verborgen', !eigen);
+  eigenRegel.textContent = '';
+  if (eigen) {
+    const reden = (invoer && invoer.niveau_reden) || '';
+    eigenRegel.append(el('strong', null, `U koos zelf ${n.seal}`),
+      document.createTextNode(` (de regels komen uit op ${n.indicatief}). Reden: ${reden}`));
+    eigenRegel.title = reden;
+  }
 
   // 'Wat betekent SEAL-3?': alleen als de naslag het begrip kent.
   const kort = sealKort(data);
@@ -463,7 +537,15 @@ function bouwLijsttabs(data) {
   const doel = $('#lijsttabs');
   doel.textContent = '';
   LIJSTEN.forEach((l, i) => {
-    const tab = el('button', 'lijsttab', `${l.label} (${(data[l.id] || []).length})`);
+    const aantal = (data[l.id] || []).length;
+    const tab = el('button', 'lijsttab' + (veranderd.has(l.id) ? ' licht-op' : ''));
+    if (l.id === 'controleren' && aantal) {
+      // Hier wacht werk op de inkoper: het aantal staat in een opvallend okerkleurig merkje.
+      tab.append(document.createTextNode(l.label + ' '), el('span', 'tab-merk', String(aantal)),
+        el('span', 'sr-only', aantal === 1 ? ' eis wacht op een antwoord' : ' eisen wachten op een antwoord'));
+    } else {
+      tab.textContent = `${l.label} (${aantal})`;
+    }
     tab.type = 'button';
     tab.id = 'tab-' + l.id;
     tab.setAttribute('role', 'tab');
@@ -491,43 +573,6 @@ function vraagBijVlag(data, vlag) {
   return v ? v.vraag : null;
 }
 
-function opsomming(woorden) {
-  if (woorden.length < 2) return woorden.join('');
-  return woorden.slice(0, -1).join(', ') + ' en ' + woorden[woorden.length - 1];
-}
-
-// De bron van een eis, leesbaar. In de bibliotheek staat een kort label, zoals
-// 'EU | SOV-3 / SOV-6 | SEAL-2 basis': de bron, de plek in de bron en de zwaarte. Hier wordt
-// dat 'European Cloud Sovereignty Framework (EU)' en 'doelen SOV-3 en SOV-6'. De volle naam en
-// de link komen uit de naslag van de uitkomst. Alleen de weergave verandert; de data niet.
-function bronDelen(item, data) {
-  const bron = item.bron || {};
-  const stukken = String(bron.label || '').split('|').map((s) => s.trim()).filter(Boolean);
-  if (!stukken.length) return { naam: bron.naam || bron.id || 'onbekend', url: bron.url || null, rest: [] };
-  const kort = stukken[0];
-  const bekend = ((data.naslag || {}).bronnen || []).find((b) => b.label === kort);
-  let naam = kort;
-  if (bekend && bekend.naam && !/^geen volledige naam/.test(bekend.naam) && kort.length <= 10) {
-    // 'Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)' -> 'Cyberbeveiligingswet (Cbw/Cbb)'
-    naam = bekend.naam.split(' (')[0].trim() + ' (' + kort + ')';
-  }
-  const rest = [];
-  let doelenGenoemd = false;
-  stukken.slice(1).forEach((stuk) => {
-    const doelen = stuk.match(/SOV-\d+/g);
-    if (doelen && /^SOV-\d+(\s*\/\s*SOV-\d+)*$/.test(stuk)) {
-      rest.push((doelen.length > 1 ? 'doelen ' : 'doel ') + opsomming(doelen));
-      doelenGenoemd = true;
-    } else if (/^(SEAL-[\d/]+\s+)?(basis|versterkt|maximaal)$/.test(stuk) && VANAF[item.profiel_svb]) {
-      // 'SEAL-2 basis', 'versterkt': dat is het profiel (A basis, B versterkt, C maximaal),
-      // en dat staat verderop al als 'geldt vanaf SEAL-…'. Niet twee keer zeggen.
-    } else {
-      rest.push(stuk);
-    }
-  });
-  return { naam, url: bekend ? bekend.url : null, rest, doelenGenoemd };
-}
-
 // Alles wat bij één eis hoort: de tekst, de bron, 'Sluit aan op', het SOV-doel en waarom hij
 // erbij staat (of is weggelaten). Gebruikt door het zijpaneel en door de afdrukversie.
 function eisInhoud(item, data, lijstId) {
@@ -543,7 +588,8 @@ function eisInhoud(item, data, lijstId) {
 
   lijf.append(el('p', 'eis-tekst', item.tekst));
 
-  const delen = bronDelen(item, data);
+  // Hoe de bronregel leesbaar wordt, staat in export.js: scherm en document zeggen hetzelfde.
+  const delen = window.Export.bronLeesbaar(item, data);
   const bron = el('p', 'eis-bron');
   bron.append(icoon('document'));
   const naam = el('span', null, 'Bron: ');
@@ -559,8 +605,7 @@ function eisInhoud(item, data, lijstId) {
   }
   bron.append(naam);
   delen.rest.forEach((deel) => bron.append(el('span', 'scheiding'), el('span', null, deel)));
-  const vanaf = VANAF[item.profiel_svb];
-  if (vanaf) bron.append(el('span', 'scheiding'), el('span', null, 'geldt vanaf ' + vanaf));
+  if (delen.vanaf) bron.append(el('span', 'scheiding'), el('span', null, 'geldt vanaf ' + delen.vanaf));
   if (item.status === 'wettelijk') bron.append(el('span', 'scheiding'), el('strong', null, 'wettelijk'));
   lijf.append(bron);
 
@@ -818,37 +863,210 @@ function openEis(id) {
   const plek = el('p', 'paneel-plek');
   plek.append(el('span', 'eis-id', id), el('span', 'utrecht-data-badge plek-merk', gevonden.label));
   doel.append(plek, eisInhoud(gevonden.item, uitkomst, gevonden.lijstId));
-  toonPaneel('eis', 'Regel bepaalt', 'label-regel', gevonden.item.titel);
+  const alOpen = $('#paneel').open && paneelSoort === 'eis';
+  if (alOpen) {
+    // Bladeren: het paneel blijft staan en de focus blijft op de knop waar hij was.
+    $('#paneel-titel').textContent = gevonden.item.titel;
+    $('#paneel').scrollTop = 0;
+  } else {
+    toonPaneel('eis', 'Regel bepaalt', 'label-regel', gevonden.item.titel);
+  }
+  werkEisNavBij();
 }
+
+/* Vorige en volgende eis: binnen de lijst van het tabblad dat openstaat, met het filter en de
+ * zoekterm erop. Staat de eis in het paneel niet in die lijst (bijvoorbeeld geopend vanuit de
+ * uitleg van het model), dan zijn de knoppen uit. */
+function eisBuren() {
+  const rij = uitkomst ? gefilterd(uitkomst) : [];
+  const plek = rij.findIndex((i) => i.id === paneelEis);
+  return { rij, plek };
+}
+
+function werkEisNavBij() {
+  const { rij, plek } = eisBuren();
+  const zet = (knopId, uit) => {
+    const b = $(knopId);
+    // aria-disabled in plaats van disabled: dan valt de focus niet weg aan het eind van de lijst.
+    b.setAttribute('aria-disabled', String(uit));
+  };
+  zet('#eis-vorige', plek <= 0);
+  zet('#eis-volgende', plek < 0 || plek >= rij.length - 1);
+  $('#eis-plek').textContent = plek < 0 ? '' : `Eis ${plek + 1} van ${rij.length}`;
+}
+
+function bladerEis(stap) {
+  if (paneelSoort !== 'eis') return;
+  const { rij, plek } = eisBuren();
+  const naar = plek < 0 ? null : rij[plek + stap];
+  if (!naar) return;
+  // De lijst erachter bladert mee, zodat u bij het sluiten op de goede pagina staat.
+  blad = Math.floor((plek + stap) / perBlad) + 1;
+  bouwLijst(uitkomst);
+  openEis(naar.id);
+}
+
+/* 'Waarom dit niveau?' Bovenaan de redenering van de regels. Daaronder kunt u zelf een ander
+ * niveau kiezen. De motor rekent daar alleen mee als er een reden bij staat; die regel staat in
+ * regels/niveau.yaml, niet hier. Alle vier de niveaus mogen, hoger of lager. */
+const SEAL_KEUZES = ['SEAL-1', 'SEAL-2', 'SEAL-3', 'SEAL-4'];
 
 function openNiveau() {
   const n = (uitkomst && uitkomst.niveau) || {};
+  const eigen = n.herkomst === 'eigen keuze';
+  const regels = n.indicatief || n.seal;
   const doel = $('#paneel-niveau');
   doel.textContent = '';
   doel.append(el('p', null, n.redenering || ''));
+
+  const form = el('form', 'niveau-form');
+  form.noValidate = true;
+  const groep = el('fieldset', 'utrecht-form-fieldset utrecht-form-fieldset--html-fieldset keuzes');
+  groep.append(el('legend', 'utrecht-form-fieldset__legend utrecht-form-fieldset__legend--html-legend stap-legenda',
+    'Kiest u zelf een ander niveau?'));
+  groep.append(el('p', 'utrecht-form-field-description stap-uitleg',
+    'U mag afwijken van wat de regels aangeven, hoger of lager. Dat kan alleen met een reden; ' +
+    'die komt in het document te staan.'));
+  const rooster = el('div', 'niveau-keuzes');
+  SEAL_KEUZES.forEach((seal) => {
+    const veld = el('div', 'utrecht-form-field utrecht-form-field--radio keuze');
+    const rondje = el('input', 'utrecht-radio-button utrecht-radio-button--html-input');
+    rondje.type = 'radio';
+    rondje.name = 'niveau-keuze';
+    rondje.id = 'niveau-' + seal;
+    rondje.value = seal;
+    rondje.checked = seal === n.seal;
+    const label = el('label', 'utrecht-form-label utrecht-form-label--radio',
+      seal === regels ? seal + ' — volgens de regels' : seal);
+    label.setAttribute('for', rondje.id);
+    veld.append(rondje, label);
+    rooster.append(veld);
+  });
+  groep.append(rooster);
+  form.append(groep);
+
+  const redenVeld = el('div', 'utrecht-form-field niveau-reden');
+  const redenLabel = el('label', 'utrecht-form-label', 'Waarom kiest u dit niveau?');
+  redenLabel.setAttribute('for', 'niveau-reden');
+  const hulp = el('p', 'utrecht-form-field-description', 'Verplicht. Bijvoorbeeld een besluit van het bestuur.');
+  hulp.id = 'niveau-reden-hulp';
+  const reden = el('textarea', 'utrecht-textarea utrecht-textarea--html-textarea');
+  reden.id = 'niveau-reden';
+  reden.rows = 3;
+  reden.required = true;
+  reden.value = eigen ? ((invoer && invoer.niveau_reden) || '') : '';
+  reden.setAttribute('aria-describedby', 'niveau-reden-hulp niveau-fout');
+  const fout = el('p', 'utrecht-form-field-error-message niveau-fout');
+  fout.id = 'niveau-fout';
+  fout.setAttribute('role', 'alert');
+  redenVeld.append(redenLabel, hulp, reden, fout);
+  form.append(redenVeld);
+
+  const knoppen = el('div', 'stap-knoppen');
+  const toepassen = el('button', 'utrecht-button utrecht-button--primary-action', 'Niveau toepassen');
+  toepassen.type = 'submit';
+  knoppen.append(toepassen);
+  form.append(knoppen);
+
+  // Zolang het niveau van de regels gekozen is, hoeft er geen reden bij.
+  const gekozenSeal = () => (form.querySelector('input[name="niveau-keuze"]:checked') || {}).value;
+  const werkBij = () => {
+    const afwijkend = gekozenSeal() !== regels;
+    redenVeld.hidden = !afwijkend;
+    toepassen.textContent = afwijkend ? 'Niveau toepassen'
+      : (eigen ? 'Terug naar het niveau van de regels' : 'Niveau toepassen');
+    toepassen.disabled = !afwijkend && !eigen;
+    fout.textContent = '';
+    reden.removeAttribute('aria-invalid');
+  };
+  form.addEventListener('change', (e) => { if (e.target.name === 'niveau-keuze') werkBij(); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    pasNiveauToe(gekozenSeal(), regels, reden, fout, toepassen);
+  });
+  werkBij();
+  doel.append(form);
   toonPaneel('niveau', 'Regel bepaalt', 'label-regel', 'Waarom ' + (n.seal || 'dit niveau') + '?');
+}
+
+async function pasNiveauToe(seal, regels, reden, fout, knopToepassen) {
+  const afwijkend = seal !== regels;
+  const tekst = reden.value.trim();
+  if (afwijkend && !tekst) {
+    fout.textContent = 'Geef een reden. Zonder reden rekent de tool niet met een eigen niveau.';
+    reden.setAttribute('aria-invalid', 'true');
+    reden.focus();
+    return;
+  }
+  // Eerst proberen met een kopie: zegt de motor nee, dan blijft alles zoals het was.
+  const proef = Object.assign({}, invoer);
+  if (afwijkend) {
+    proef.niveau_keuze = seal;
+    proef.niveau_reden = tekst;
+  } else {
+    delete proef.niveau_keuze;
+    delete proef.niveau_reden;
+  }
+  const mijn = ++rekenTeller;
+  knopToepassen.disabled = true;
+  try {
+    const u = await bereken(proef);
+    if (mijn !== rekenTeller) return;
+    invoer = proef;
+    delete cache[gekozen];
+    sluitPaneel();
+    neemOver(u, 'Door uw niveaukeuze');
+  } catch (e) {
+    if (mijn !== rekenTeller) return;
+    fout.textContent = e instanceof MotorWeg ? GEEN_MOTOR : e.message;
+  } finally {
+    knopToepassen.disabled = false;
+  }
 }
 
 /* ---------- rekenen en kiezen ---------- */
 
 const GEEN_MOTOR = 'Er is geen verbinding met de motor. Start hem met: python app/server.py';
 
+// Toont de nieuwe uitkomst en zegt erbij wat er veranderde ten opzichte van de vorige.
+function neemOver(nieuw, aanleiding) {
+  const v = uitkomst ? verschilMet(uitkomst, nieuw) : { zin: '', licht: new Set() };
+  wijziging = v.zin;
+  veranderd = v.licht;
+  uitkomst = nieuw;
+  melding(null);
+  toonUitkomst(nieuw);
+  // Voor schermlezers: alleen de verandering wordt voorgelezen, en alleen als er een is.
+  $('#wijziging-live').textContent = wijziging.replace('Veranderd', aanleiding || 'Door uw antwoord');
+  veranderd = new Set();   // het oplichten hoort bij deze ene keer tekenen
+}
+
+// Duurt het rekenen merkbaar lang, dan staat er 'Bezig…' onder de balk.
+function toonBezig(aan) {
+  $('#resultaat').toggleAttribute('aria-busy', aan);
+  $('#bezig').classList.toggle('verborgen', !aan);
+  // 'Bezig' staat op de plek van de samenvatting, niet erbij: zo verspringt de lijst niet.
+  $('#voortgang-tekst').classList.toggle('verborgen', aan);
+}
+
 async function reken() {
   if (!invoer) return;
   const mijn = ++rekenTeller;
-  const blok = $('#resultaat');
-  blok.setAttribute('aria-busy', 'true');
+  $('#resultaat').setAttribute('aria-busy', 'true');
+  const klok = setTimeout(() => { if (mijn === rekenTeller) toonBezig(true); }, 250);
   try {
     const u = await bereken(invoer);
     if (mijn !== rekenTeller) return;
-    uitkomst = u;
-    melding(null);
-    toonUitkomst(u);
+    // Eerst 'Bezig' weg: de lijst meet zijn hoogte bij het tekenen.
+    clearTimeout(klok);
+    toonBezig(false);
+    neemOver(u);
   } catch (fout) {
     if (mijn !== rekenTeller) return;
     melding(fout instanceof MotorWeg ? GEEN_MOTOR : fout.message, true);
   } finally {
-    if (mijn === rekenTeller) blok.removeAttribute('aria-busy');
+    clearTimeout(klok);
+    if (mijn === rekenTeller) toonBezig(false);
   }
 }
 
@@ -870,6 +1088,10 @@ async function kies(naam) {
     cache[naam] = uitkomst;
     openStap = undefined;
     blad = 1;
+    nootOpen = false;
+    wijziging = '';
+    veranderd = new Set();
+    $('#wijziging-live').textContent = '';
     melding(null);
     toonUitkomst(uitkomst);
   } catch (fout) {
@@ -1108,6 +1330,16 @@ async function start() {
   // Een klik naast het paneel sluit het ook.
   $('#paneel').addEventListener('click', (e) => { if (e.target === $('#paneel')) sluitPaneel(); });
   $('#paneel').addEventListener('close', () => { paneelSoort = null; paneelEis = null; });
+  $('#eis-vorige').addEventListener('click', () => bladerEis(-1));
+  $('#eis-volgende').addEventListener('click', () => bladerEis(1));
+  // Met de pijltjes naar de vorige en volgende eis, zolang de focus in het paneel staat en
+  // niet in een veld waar de pijltjes iets anders doen.
+  $('#paneel').addEventListener('keydown', (e) => {
+    if (paneelSoort !== 'eis' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); bladerEis(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); bladerEis(-1); }
+  });
 
   $('#knop-export').addEventListener('click', () => {
     const open = $('#exportmenu').classList.toggle('verborgen') === false;

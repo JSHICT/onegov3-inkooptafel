@@ -38,10 +38,58 @@
     return bekend.concat(overig);
   }
 
-  function bronRegel(item) {
+  // De laagste SEAL-stap waarop een eis geldt. SVB-profiel A hoort bij SEAL-2, B bij SEAL-3
+  // en C bij SEAL-4 (indicatieve koppeling uit de SVB-handreiking).
+  const VANAF = { A: 'SEAL-2', B: 'SEAL-3', C: 'SEAL-4' };
+
+  function opsomming(woorden) {
+    if (woorden.length < 2) return woorden.join('');
+    return woorden.slice(0, -1).join(', ') + ' en ' + woorden[woorden.length - 1];
+  }
+
+  /* De bron van een eis, leesbaar. In de bibliotheek staat een kort label, zoals
+   * 'EU | SOV-3 / SOV-6 | SEAL-2 basis': de bron, de plek in de bron en de zwaarte. Dit maakt
+   * er 'European Cloud Sovereignty Framework (EU)', 'doelen SOV-3 en SOV-6' en 'geldt vanaf
+   * SEAL-2' van. De volle naam en de link komen uit de naslag van de uitkomst. Alleen de
+   * weergave verandert; de data niet. Eén plek, zodat scherm en document hetzelfde zeggen. */
+  function bronLeesbaar(item, data) {
+    const bron = item.bron || {};
+    const vanaf = VANAF[item.profiel_svb] || null;
+    const stukken = String(bron.label || '').split('|').map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    if (!stukken.length) {
+      return { naam: bron.naam || bron.id || 'onbekend', url: bron.url || null, rest: [],
+        doelenGenoemd: false, vanaf: vanaf };
+    }
+    const kort = stukken[0];
+    const bekend = (naslagVan(data || {}).bronnen || []).filter(function (b) { return b.label === kort; })[0];
+    let naam = kort;
+    if (bekend && bekend.naam && !/^geen volledige naam/.test(bekend.naam) && kort.length <= 10) {
+      // 'Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)' -> 'Cyberbeveiligingswet (Cbw/Cbb)'
+      naam = bekend.naam.split(' (')[0].trim() + ' (' + kort + ')';
+    }
+    const rest = [];
+    let doelenGenoemd = false;
+    stukken.slice(1).forEach(function (stuk) {
+      const doelen = stuk.match(/SOV-\d+/g);
+      if (doelen && /^SOV-\d+(\s*\/\s*SOV-\d+)*$/.test(stuk)) {
+        rest.push((doelen.length > 1 ? 'doelen ' : 'doel ') + opsomming(doelen));
+        doelenGenoemd = true;
+      } else if (/^(SEAL-[\d/]+\s+)?(basis|versterkt|maximaal)$/.test(stuk) && vanaf) {
+        // 'SEAL-2 basis', 'versterkt': dat is het profiel (A basis, B versterkt, C maximaal),
+        // en dat staat verderop al als 'geldt vanaf SEAL-…'. Niet twee keer zeggen.
+      } else {
+        rest.push(stuk);
+      }
+    });
+    return { naam: naam, url: bekend ? bekend.url : null, rest: rest, doelenGenoemd: doelenGenoemd,
+      vanaf: vanaf };
+  }
+
+  function bronRegel(item, data) {
     if (!item.bron) return 'Bron: onbekend';
-    const label = item.bron.label || item.bron.id || 'onbekend';
-    return 'Bron: ' + label;
+    const b = bronLeesbaar(item, data);
+    return 'Bron: ' + [b.naam].concat(b.rest, b.vanaf ? ['geldt vanaf ' + b.vanaf] : []).join(' · ');
   }
 
   /* 'B 3: bepaald door B1, B3, B4' zegt een inkoper niets: B is een letter, 3 van hoeveel,
@@ -226,7 +274,8 @@
         // Dit is de normatieve status, dus wat voor soort eis het is.
         r.push('- Soort eis: ' + (eis.status || 'onbekend') +
           (eis.status === 'wettelijk' ? ' (wettelijke eis, valt niet weg door scope)' : ''));
-        r.push('- ' + bronRegel(eis));
+        r.push('- ' + bronRegel(eis, data));
+        const sovInBron = bronLeesbaar(eis, data).doelenGenoemd;
         const kv = kruisverwijzingVan(eis);
         if (kv) {
           kv.koppelingen.forEach((k) => {
@@ -236,7 +285,8 @@
             r.push('  > ' + k.citaat);
             r.push('');
           });
-          if (kv.sov) r.push('- ' + kv.sov);
+          // Staan de SOV-doelen al in de bronregel, dan hoeven ze er niet nog eens onder.
+          if (kv.sov && !sovInBron) r.push('- ' + kv.sov);
         }
         if (eis.spoor && eis.spoor.length) r.push('- Spoor: ' + eis.spoor.join(' · '));
         r.push('');
@@ -356,8 +406,8 @@
     if (bronnen.length) {
       r.push('## Bronnen');
       r.push('');
-      r.push('Bij elke eis staat een bronregel, zoals `BIO2 | 8.03.01 / 8.03.02 | basis`. ' +
-        'Het eerste woord is de bron. Dit zijn de bronnen die in dit document voorkomen.');
+      r.push('Bij elke eis staat een bronregel: eerst de bron, dan de plek in die bron en ' +
+        'vanaf welk niveau de eis geldt. Dit zijn de bronnen die in dit document voorkomen.');
       r.push('');
       bronnen.forEach((b) => {
         r.push('- **' + b.label + '** — ' + (b.naam || 'onbekend') + '  ');
@@ -424,7 +474,9 @@
     maakMarkdown: maakMarkdown,
     DIMENSIES: DIMENSIES,
     dimensiesVan: dimensiesVan,
-    kruisverwijzingVan: kruisverwijzingVan
+    kruisverwijzingVan: kruisverwijzingVan,
+    bronLeesbaar: bronLeesbaar,
+    VANAF: VANAF
   };
 
   global.Export = api;

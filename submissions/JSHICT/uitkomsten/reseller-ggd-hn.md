@@ -38,13 +38,12 @@ Deze eisen gaan mee in het bestek: ze vragen iets van de leverancier. Per eis st
 Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.
 
 - Soort eis: referentie
-- Bron: EU | SOV-2 | SEAL-1/2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doel SOV-2 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
   > Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige bescherming.
 
-- SOV-doel: SOV-2 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-A-OS-06 — Eigendom en zeggenschap leverancier inzichtelijk
@@ -54,7 +53,7 @@ Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contra
 Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel en relevante change-of-control-risico's zijn op basisniveau inzichtelijk en worden betrokken bij de plaatsings- en risicoafweging.
 
 - Soort eis: referentie
-- Bron: EU | SOV-1 / SOV-5 | SEAL-2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-1 en SOV-5 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G12 (Transparantie eigendomsstructuur en zeggenschap) — volledig  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
@@ -65,7 +64,6 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 
   > Leverancier staat ervoor in dat, wanneer zijn onderneming wordt overgenomen door een derde, hij aan alle contractuele eisen zal blijven voldoen, dat de continuïteit geborgd blijft en dat de overname niet in strijd is met de bepalingen van art. 2.163f Aanbestedingswet.
 
-- SOV-doel: SOV-1, SOV-5 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-B-OS-05 — Ketentransparantie toeleveranciers verplicht
@@ -73,7 +71,7 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 Voorafgaand aan en tijdens de looptijd is ketentransparantie over toeleveranciers verplicht; beveiligingseisen werken door in de supply chain en de beveiliging van toeleveringsketens is expliciet onderdeel van de risicoanalyse.
 
 - Soort eis: baseline
-- Bron: BIO2 | 5.21.02 t/m 5.21.05 | versterkt
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 5.21.02 t/m 5.21.05 · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 #### SVB-B-OS-09 — Service delivery chain aantoonbaar inzichtelijk
@@ -81,7 +79,7 @@ Voorafgaand aan en tijdens de looptijd is ketentransparantie over toeleverancier
 Voor kritieke leveranciers, onderaannemers, supportpartijen, softwareleveranciers en beheerketenpartijen is de service delivery chain aantoonbaar inzichtelijk, inclusief locatie, jurisdictie, toegangspaden, afhankelijkheden, auditrechten en meldplichten bij materiële wijzigingen.
 
 - Soort eis: referentie
-- Bron: EU | SOV-5 | SEAL-3 versterkt
+- Bron: European Cloud Sovereignty Framework (EU) · doel SOV-5 · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 #### SVB-B-OS-10 — Wijzigingen eigendom, zeggenschap en control plane gemeld
@@ -89,7 +87,7 @@ Voor kritieke leveranciers, onderaannemers, supportpartijen, softwareleverancier
 Wijzigingen in eigendom, zeggenschap, financiering, onderaanneming, supportmodel, control plane, sanctiepositie of toepasselijk recht worden vooraf of onverwijld gemeld en beoordeeld op soevereiniteitsimpact.
 
 - Soort eis: referentie
-- Bron: EU | SOV-1 / SOV-2 / SOV-5 | SEAL-3 versterkt
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-1, SOV-2 en SOV-5 · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 ### Technologisch (5)
@@ -101,7 +99,7 @@ Wijzigingen in eigendom, zeggenschap, financiering, onderaanneming, supportmodel
 Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid beheersbaar is; een expliciet uitgewerkte exit-strategie is vast onderdeel van het contract.
 
 - Soort eis: baseline
-- Bron: BIO2 | 5.20.06 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 5.20.06 · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 29.1 (Exit-plan) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -121,7 +119,7 @@ Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid be
 Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate van overdraagbaarheid van diensten wordt expliciet meegenomen in de keuze van de sourcing-leveringsvorm.
 
 - Soort eis: referentie
-- Bron: Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis
+- Bron: Rijksbrede Handreiking IT-sourcing · 2.2 / 2.6 · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 8.1 (Interoperabiliteitseisen, normen en standaarden) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -139,7 +137,7 @@ Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate
 Voor Profiel B-voorzieningen met verhoogde afhankelijkheid, gegevensgevoeligheid of continuïteitsimpact is een actuele opdrachtspecifieke architectuur beschikbaar. Deze bevat ten minste de relevante locaties van verwerking, opslag, transport, beheeractiviteiten, gebruikte infrastructuur- en systeemcomponenten, toegewezen IT-functies, beheerketens en materiële subverwerkers.
 
 - Soort eis: referentie
-- Bron: ABRO | 5.3.1 | referentiepunt / versterkt
+- Bron: ABRO · 5.3.1 · referentiepunt / versterkt · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 #### SVB-B-TS-02 — Leverancier ondersteunt exit- en retransitiestrategie
@@ -147,7 +145,7 @@ Voor Profiel B-voorzieningen met verhoogde afhankelijkheid, gegevensgevoeligheid
 Voor Profiel B-voorzieningen ondersteunt de leverancier de exit- en retransitiestrategie van de organisatie met actuele documentatie, overdraagbare configuratie- en datainformatie, redelijke medewerking, testbare overdrachtsafspraken en inzicht in afhankelijkheden die exit kunnen belemmeren.
 
 - Soort eis: referentie
-- Bron: ABRO | 5.5.3 | referentiepunt / versterkt
+- Bron: ABRO · 5.5.3 · referentiepunt / versterkt · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 #### SVB-B-TS-09 — Lock-in actief beperkt via portabiliteit en overdraagbaarheid
@@ -155,7 +153,7 @@ Voor Profiel B-voorzieningen ondersteunt de leverancier de exit- en retransities
 Lock-in wordt actief beperkt via interoperabiliteit, overdraagbaarheid, beheersing van huidige en toekomstige retransitierisico's en maatregelen om continuïteit tijdens overdracht te waarborgen.
 
 - Soort eis: referentie
-- Bron: Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 / 4.2 / 4.3 / 5.2 | versterkt
+- Bron: Rijksbrede Handreiking IT-sourcing · 3.4 / 4.1 / 4.2 / 4.3 / 5.2 · geldt vanaf SEAL-3
 - Spoor: Hoort bij niveau SEAL-3 (SVB-profiel B). · Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.
 
 ## Weggelaten, en waarom
@@ -509,8 +507,8 @@ U koopt alleen licenties en draait de software zelf; beheer, logging en toegangs
 De woorden die in dit document voorkomen, in gewone taal. Achter elke uitleg staat waar hij vandaan komt.
 
 - **SEAL-niveau**  
-  SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig in handen van niet-EU-partijen) via SEAL-2 (EU-recht geldt en is afdwingbaar, maar er blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.  
-  Bron: docs/sovereignty-levels.md (kop 'SEAL levels')
+  SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig in handen van niet-EU-partijen) via SEAL-1 (EU-recht geldt formeel, maar is in de praktijk maar beperkt af te dwingen), SEAL-2 (EU-recht geldt en is afdwingbaar, maar er blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.  
+  Bron: EU Cloud Sovereignty Framework, versie 1.2.1 (oktober 2025)
 - **Profiel A, B en C**  
   De SVB verdeelt voorzieningen in drie profielen. Profiel A (basis) betekent dat reguliere borging toereikend is. Profiel B (versterkt) betekent dat er meer nodig is vanwege hogere gegevensgevoeligheid, continuïteitsimpact, burgerimpact, afhankelijkheid of benodigde aantoonbaarheid. Profiel C (maximaal of selectief gescheiden) is bedoeld voor een kleine groep voorzieningen met zeer hoge kritikaliteit, een vertrouwensfunctie of groot afhankelijkheidsrisico. Het profiel bepaalt het minimaal vereiste borgingsniveau; het is nadrukkelijk geen scoremodel.  
   Bron: resources/svb/Handreiking_Soevereiniteitsprofielen.pdf (hoofdstuk 1, de drie opsommingstekens over Profiel A, B en C)
@@ -553,7 +551,7 @@ De woorden die in dit document voorkomen, in gewone taal. Achter elke uitleg sta
 
 ## Bronnen
 
-Bij elke eis staat een bronregel, zoals `BIO2 | 8.03.01 / 8.03.02 | basis`. Het eerste woord is de bron. Dit zijn de bronnen die in dit document voorkomen.
+Bij elke eis staat een bronregel: eerst de bron, dan de plek in die bron en vanaf welk niveau de eis geldt. Dit zijn de bronnen die in dit document voorkomen.
 
 - **BIO2** — Baseline Informatiebeveiliging Overheid 2 (BIO2)  
   Normatieve baseline. Concretiseert brede basismaatregelen en blijft in hogere profielen als basis gelden.  

@@ -40,7 +40,7 @@ Deze eisen gaan mee in het bestek: ze vragen iets van de leverancier. Per eis st
 Informatie met specifiek belang wordt fysiek en/of logisch gescheiden; toegang blijft beperkt tot gebruikers die die informatie voor hun taak nodig hebben.
 
 - Soort eis: baseline
-- Bron: BIO2 | 8.03.01 / 8.03.02 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 8.03.01 / 8.03.02 · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-DS-02 — Basislogging ingericht
@@ -50,7 +50,7 @@ Informatie met specifiek belang wordt fysiek en/of logisch gescheiden; toegang b
 Logging wordt minimaal en herleidbaar ingericht, inclusief verplichte logelementen, overzicht van logbestanden en risicogedreven bewaartermijnen, mede afgestemd op langdurige aanwezigheid van aanvallers.
 
 - Soort eis: baseline
-- Bron: BIO2 | 8.15.01 t/m 8.15.04 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 8.15.01 t/m 8.15.04 · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-DS-03 — Verwerking en datalocatie contractueel herleidbaar
@@ -60,8 +60,7 @@ Logging wordt minimaal en herleidbaar ingericht, inclusief verplichte logelement
 Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingericht binnen het gekozen juridische kader, inclusief expliciete vastlegging van datalocatie waar relevant.
 
 - Soort eis: referentie
-- Bron: EU | SOV-3 | SEAL-2 basis
-- SOV-doel: SOV-3 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
+- Bron: European Cloud Sovereignty Framework (EU) · doel SOV-3 · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is ja, dus hij geldt hier.
 
 #### SVB-A-DS-05 — Lifecycle-controls voor data
@@ -71,7 +70,7 @@ Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingeric
 Lifecycle-controls voor export, bewaartermijnen, vernietiging en beëindiging zijn vastgelegd en uitvoerbaar.
 
 - Soort eis: referentie
-- Bron: EU | SOV-3 / SOV-6 | SEAL-2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-3 en SOV-6 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G07 (Volledige data-export inclusief metadata) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
@@ -82,7 +81,6 @@ Lifecycle-controls voor export, bewaartermijnen, vernietiging en beëindiging zi
 
   > het door Leverancier vernietigen van de Data waarvoor Opdrachtgever verantwoordelijk is (tegen afgifte van een verklaring van vernietiging);
 
-- SOV-doel: SOV-3, SOV-6 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-DS-06 — Privileged access op data beperkt en gelogd
@@ -92,13 +90,12 @@ Lifecycle-controls voor export, bewaartermijnen, vernietiging en beëindiging zi
 Privileged access op data en beheerfuncties is beperkt, gelogd en periodiek herbeoordeeld.
 
 - Soort eis: referentie
-- Bron: EU | SOV-3 / SOV-4 | SEAL-2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-3 en SOV-4 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE S04 (Toegangsbeperking leverancier; alleen SaaS) — volledig  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
   > Toegang tot data is beperkt, gecontroleerd en gelogd.
 
-- SOV-doel: SOV-3, SOV-4 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### JSHICT-AVG-28 — Verwerkersovereenkomst volgens artikel 28 AVG
@@ -108,7 +105,7 @@ Privileged access op data en beheerfuncties is beperkt, gelogd en periodiek herb
 De opdrachtnemer sluit met de opdrachtgever een verwerkersovereenkomst die voldoet aan artikel 28 AVG, en verwerkt persoonsgegevens alleen op schriftelijke instructie van de opdrachtgever.
 
 - Soort eis: wettelijk (wettelijke eis, valt niet weg door scope)
-- Bron: AVG | art. 28 lid 3
+- Bron: Algemene verordening gegevensbescherming (AVG) · art. 28 lid 3
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 31.1 (Verwerkersrelatie) — volledig  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -125,7 +122,7 @@ De opdrachtnemer sluit met de opdrachtgever een verwerkersovereenkomst die voldo
 Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de gestelde eisen voldoen; de entiteit voert daarnaast zelfstandig validatieonderzoek uit en borgt de mogelijkheid tot externe audit.
 
 - Soort eis: baseline
-- Bron: BIO2 | 5.20.03 / 5.20.04 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 5.20.03 / 5.20.04 · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 28.1 (Controlerecht) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -145,7 +142,7 @@ Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de ges
 Er is een toegankelijk meldloket, een formele meldprocedure, expliciete proceseigenaarschap voor incidentoplossing, maandelijkse rapportage en koppeling met crisisbeheersing.
 
 - Soort eis: baseline
-- Bron: BIO2 | 5.24.01 t/m 5.24.05 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 5.24.01 t/m 5.24.05 · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-OS-03 — Rollen, verantwoordelijkheden en escalatiepaden vastgelegd
@@ -155,8 +152,7 @@ Er is een toegankelijk meldloket, een formele meldprocedure, expliciete procesei
 Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet vastgelegd.
 
 - Soort eis: referentie
-- Bron: EU | SOV-4 | SEAL-2 basis
-- SOV-doel: SOV-4 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
+- Bron: European Cloud Sovereignty Framework (EU) · doel SOV-4 · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-OS-04 — Incidentafhandeling, logging en monitoring basisniveau
@@ -166,13 +162,12 @@ Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet
 Incidentafhandeling, logging en monitoring zijn aantoonbaar ingericht op basisniveau.
 
 - Soort eis: referentie
-- Bron: EU | SOV-4 / SOV-7 | SEAL-2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-4 en SOV-7 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G23 (Transparantie in logging en processen) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
   > Logging en processen zijn volledig inzichtelijk voor toezicht en controle.
 
-- SOV-doel: SOV-4, SOV-7 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 #### SVB-A-OS-05 — Jurisdictionele context beoordeeld
@@ -182,13 +177,12 @@ Incidentafhandeling, logging en monitoring zijn aantoonbaar ingericht op basisni
 Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.
 
 - Soort eis: referentie
-- Bron: EU | SOV-2 | SEAL-1/2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doel SOV-2 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
   > Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige bescherming.
 
-- SOV-doel: SOV-2 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-A-OS-06 — Eigendom en zeggenschap leverancier inzichtelijk
@@ -198,7 +192,7 @@ Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contra
 Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel en relevante change-of-control-risico's zijn op basisniveau inzichtelijk en worden betrokken bij de plaatsings- en risicoafweging.
 
 - Soort eis: referentie
-- Bron: EU | SOV-1 / SOV-5 | SEAL-2 basis
+- Bron: European Cloud Sovereignty Framework (EU) · doelen SOV-1 en SOV-5 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G12 (Transparantie eigendomsstructuur en zeggenschap) — volledig  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
@@ -209,7 +203,6 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 
   > Leverancier staat ervoor in dat, wanneer zijn onderneming wordt overgenomen door een derde, hij aan alle contractuele eisen zal blijven voldoen, dat de continuïteit geborgd blijft en dat de overname niet in strijd is met de bepalingen van art. 2.163f Aanbestedingswet.
 
-- SOV-doel: SOV-1, SOV-5 (uit het SVB-label, volgens het EU Cloud Sovereignty Framework)
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.
 
 #### SVB-A-OS-09 — Incidentbehandeling schriftelijk vastgelegd
@@ -219,7 +212,7 @@ Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel
 Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie, opvolging, proportionele logging en vastlegging van leerpunten.
 
 - Soort eis: wettelijk (wettelijke eis, valt niet weg door scope)
-- Bron: Cbw/Cbb | Incidentenbehandeling (Cbw art. 21 lid 3b; Cbb art. 8) | wettelijke ondergrens
+- Bron: Cyberbeveiligingswet (Cbw/Cbb) · Incidentenbehandeling (Cbw art. 21 lid 3b; Cbb art. 8) · wettelijke ondergrens · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 32.6 (Informatiebeveiliging) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -236,7 +229,7 @@ Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie
 Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid beheersbaar is; een expliciet uitgewerkte exit-strategie is vast onderdeel van het contract.
 
 - Soort eis: baseline
-- Bron: BIO2 | 5.20.06 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 5.20.06 · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 29.1 (Exit-plan) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -256,7 +249,7 @@ Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid be
 Back-upbeleid, expliciete RPO/RTO-afweging, gescheiden back-uplocatie en minimaal jaarlijkse hersteltest zijn verplicht ingericht.
 
 - Soort eis: baseline
-- Bron: BIO2 | 8.13.01 t/m 8.13.04 | basis
+- Bron: Baseline Informatiebeveiliging Overheid 2 (BIO2) · 8.13.01 t/m 8.13.04 · geldt vanaf SEAL-2
 - Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G34 (Scheiding van back-up- en productieomgeving) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>
 
@@ -276,7 +269,7 @@ Back-upbeleid, expliciete RPO/RTO-afweging, gescheiden back-uplocatie en minimaa
 Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate van overdraagbaarheid van diensten wordt expliciet meegenomen in de keuze van de sourcing-leveringsvorm.
 
 - Soort eis: referentie
-- Bron: Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis
+- Bron: Rijksbrede Handreiking IT-sourcing · 2.2 / 2.6 · geldt vanaf SEAL-2
 - Sluit aan op: GIBIT 2025, Artikelen · artikel 8.1 (Interoperabiliteitseisen, normen en standaarden) — gedeeltelijk  
   <https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>
 
@@ -296,7 +289,7 @@ Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate
 Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig vastgelegd en aantoonbaar toegepast.
 
 - Soort eis: wettelijk (wettelijke eis, valt niet weg door scope)
-- Bron: Cbw/Cbb | Toegangsbeleid en assetbeheer (Cbw art. 21 lid 3i; Cbb art. 15 en 16) | wettelijke ondergrens
+- Bron: Cyberbeveiligingswet (Cbw/Cbb) · Toegangsbeleid en assetbeheer (Cbw art. 21 lid 3i; Cbb art. 15 en 16) · wettelijke ondergrens · geldt vanaf SEAL-2
 - Spoor: Hoort bij niveau SEAL-2 (SVB-profiel A). · Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst. · De leverancier beheert de dienst, dus dit vraagt u van de leverancier.
 
 ## Weggelaten, en waarom
@@ -587,8 +580,8 @@ De leverancier draait of beheert de dienst, maar deze eisen gaan over uw eigen o
 De woorden die in dit document voorkomen, in gewone taal. Achter elke uitleg staat waar hij vandaan komt.
 
 - **SEAL-niveau**  
-  SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig in handen van niet-EU-partijen) via SEAL-2 (EU-recht geldt en is afdwingbaar, maar er blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.  
-  Bron: docs/sovereignty-levels.md (kop 'SEAL levels')
+  SEAL staat voor Sovereignty Effectiveness Assurance Level, een schaal van het Europese Cloud Sovereignty Framework. Hij loopt van SEAL-0 (dienst, technologie of beheer volledig in handen van niet-EU-partijen) via SEAL-1 (EU-recht geldt formeel, maar is in de praktijk maar beperkt af te dwingen), SEAL-2 (EU-recht geldt en is afdwingbaar, maar er blijven wezenlijke niet-EU-afhankelijkheden) en SEAL-3 (betekenisvolle EU-invloed, met hooguit marginale niet-EU-zeggenschap) naar SEAL-4 (technologie en operatie volledig onder EU-controle, alleen EU-recht). Hoe hoger het niveau, hoe meer u van een leverancier vraagt en hoe kleiner de groep aanbieders die eraan kan voldoen.  
+  Bron: EU Cloud Sovereignty Framework, versie 1.2.1 (oktober 2025)
 - **Profiel A, B en C**  
   De SVB verdeelt voorzieningen in drie profielen. Profiel A (basis) betekent dat reguliere borging toereikend is. Profiel B (versterkt) betekent dat er meer nodig is vanwege hogere gegevensgevoeligheid, continuïteitsimpact, burgerimpact, afhankelijkheid of benodigde aantoonbaarheid. Profiel C (maximaal of selectief gescheiden) is bedoeld voor een kleine groep voorzieningen met zeer hoge kritikaliteit, een vertrouwensfunctie of groot afhankelijkheidsrisico. Het profiel bepaalt het minimaal vereiste borgingsniveau; het is nadrukkelijk geen scoremodel.  
   Bron: resources/svb/Handreiking_Soevereiniteitsprofielen.pdf (hoofdstuk 1, de drie opsommingstekens over Profiel A, B en C)
@@ -631,7 +624,7 @@ De woorden die in dit document voorkomen, in gewone taal. Achter elke uitleg sta
 
 ## Bronnen
 
-Bij elke eis staat een bronregel, zoals `BIO2 | 8.03.01 / 8.03.02 | basis`. Het eerste woord is de bron. Dit zijn de bronnen die in dit document voorkomen.
+Bij elke eis staat een bronregel: eerst de bron, dan de plek in die bron en vanaf welk niveau de eis geldt. Dit zijn de bronnen die in dit document voorkomen.
 
 - **BIO2** — Baseline Informatiebeveiliging Overheid 2 (BIO2)  
   Normatieve baseline. Concretiseert brede basismaatregelen en blijft in hogere profielen als basis gelden.  

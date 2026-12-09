@@ -98,8 +98,13 @@
         </div>
         <p class="voortgang-tekst">
           <span id="voortgang-tekst"></span>
+          <span class="bezig verborgen" id="bezig">Bezig met rekenen…</span>
           <button type="button" class="utrecht-link-button utrecht-link-button--html-button utrecht-link-button--inline verborgen" id="knop-niveau" aria-haspopup="dialog">Waarom dit niveau?</button>
         </p>
+        <!-- Alleen zichtbaar als u zelf een niveau koos: het niveau en uw reden. -->
+        <p class="eigen-niveau verborgen" id="eigen-niveau"></p>
+        <!-- Voor schermlezers: wat het laatste antwoord veranderde. -->
+        <p class="sr-only" id="wijziging-live" aria-live="polite"></p>
         <!-- De korte uitleg van het getoonde niveau. Zweeft over de lijst, zodat de pagina niet
              hoger wordt. De tekst komt uit de naslag van de uitkomst. -->
         <div class="seal-uitleg verborgen" id="seal-uitleg" role="region" aria-labelledby="knop-seal">
@@ -148,6 +153,16 @@
   </div>
 
   <div class="paneel-lijf" id="paneel-eis" hidden></div>
+  <!-- Bladeren tussen de eisen van het tabblad dat openstaat. Alleen zichtbaar bij een eis. -->
+  <nav class="eis-nav" id="eis-nav" aria-label="Bladeren tussen eisen">
+    <button type="button" class="utrecht-button utrecht-button--secondary-action" id="eis-vorige">
+      <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+      Vorige eis</button>
+    <p class="klein" id="eis-plek" aria-live="polite"></p>
+    <button type="button" class="utrecht-button utrecht-button--secondary-action" id="eis-volgende">
+      Volgende eis
+      <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button>
+  </nav>
 
   <div class="paneel-lijf" id="paneel-niveau" hidden></div>
 

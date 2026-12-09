@@ -1012,3 +1012,131 @@ main:focus { outline: none; }
   .printversie .waarom h3 { margin: 0; font-size: 1rem; }
   .printversie a::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
 }
+
+/* ---------- wat een antwoord veranderde ---------- */
+
+/* Vlak na een antwoord staat onder de balk wat er veranderde, en lichten de getallen en
+   tabbladen die veranderden kort op. Wie minder beweging wil, krijgt alleen de tekst. */
+#voortgang-tekst.wijziging { color: var(--regel-donker); font-weight: 700; }
+.bezig { font-weight: 700; color: var(--inkt-2); margin-right: 8px; }
+.licht-op { border-radius: var(--radius); }
+@media (prefers-reduced-motion: no-preference) {
+  .licht-op { animation: licht-op 2.4s ease-out 1; }
+  #voortgang-tekst.wijziging { animation: licht-op 2.4s ease-out 1; }
+}
+@keyframes licht-op {
+  0%, 35% { background-color: #ffe08a; box-shadow: 0 0 0 4px #ffe08a; }
+  100% { background-color: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+
+/* ---------- een eigen niveau ---------- */
+
+.eigen-niveau {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-left: 4px solid var(--mens);
+  background: var(--mens-zacht);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.niveau-form { display: grid; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--rand); }
+.niveau-form .stap-uitleg { margin: 0 0 4px; color: var(--inkt-2); font-size: 0.95rem; }
+.niveau-keuzes { display: grid; }
+.niveau-keuzes .keuze { min-height: 44px; display: flex; align-items: center; }
+.niveau-reden { display: grid; gap: 4px; }
+.niveau-reden .utrecht-form-label { font-weight: 700; }
+.niveau-reden .utrecht-form-field-description { margin: 0; color: var(--inkt-2); font-size: 0.9rem; }
+.niveau-reden textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--inkt);
+  background: var(--vlak);
+  border: 1px solid var(--rand-veld);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  resize: vertical;
+}
+.niveau-reden textarea[aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
+.niveau-fout { margin: 0; color: #b3261e; font-weight: 700; }   /* op wit 6,5:1 */
+.niveau-fout:empty { display: none; }
+
+/* ---------- bladeren tussen eisen in het zijpaneel ---------- */
+
+.variant-c .paneel[open] { display: flex; flex-direction: column; }
+.paneel-kop, .eis-nav { flex: 0 0 auto; }
+.eis-nav { display: none; }
+.paneel[data-soort="eis"] .eis-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 10px 24px;
+  background: var(--vlak);
+  border-top: 1px solid var(--rand);
+}
+.eis-nav p { margin: 0; text-align: center; color: var(--inkt-2); }
+.eis-nav .utrecht-button[aria-disabled="true"] {
+  color: var(--inkt-2);
+  border-color: var(--rand);
+  background: var(--vlak);
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ---------- Controleren valt op ---------- */
+
+/* Wit op donkere oker: 5,2:1. */
+.tab-merk {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 12px;
+  background: var(--mens-tekst);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- de i-knop bij overslaan ---------- */
+
+.info-knop {
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  display: inline-grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mens-tekst);
+  cursor: pointer;
+}
+.info-knop:hover, .info-knop[aria-expanded="true"] { background: #f6e2bf; color: var(--inkt); }
+.info-knop .icoon { width: 22px; height: 22px; }
+
+@media (max-width: 600px) {
+  .eigen-niveau { white-space: normal; }
+  .paneel[data-soort="eis"] .eis-nav { padding: 8px 12px; }
+  .eis-nav .utrecht-button { padding-left: 10px; padding-right: 10px; }
+}
+@media print {
+  .eis-nav, .info-knop, .bezig { display: none !important; }
+}
+
+/* Op het vaste scherm blijft de regel onder de balk altijd één regel hoog: anders kost een
+   lange melding een eis in de lijst. */
+@media (min-width: 981px) and (min-height: 600px) {
+  .voortgang-tekst { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  #voortgang-tekst { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .voortgang-tekst .utrecht-link-button { flex: 0 0 auto; }
+}
+.getal-waarde.licht-op { display: inline-block; padding: 0 6px; margin-left: -6px; }
