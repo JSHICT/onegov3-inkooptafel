@@ -1586,6 +1586,22 @@ function toonBevestiging(tekst, link) {
     doel.append(document.createTextNode('.'));
   }
   $('#bevestiging').classList.toggle('verborgen', !tekst);
+  // De bevestiging verdwijnt vanzelf. Niet zolang de muis erop staat of de link de focus heeft:
+  // dan is iemand haar aan het lezen of gebruiken.
+  clearTimeout(bevestigingKlok);
+  if (tekst) bevestigingKlok = setTimeout(sluitBevestigingVanzelf, BEVESTIGING_MS);
+}
+
+const BEVESTIGING_MS = 10000;
+let bevestigingKlok = null;
+
+function sluitBevestigingVanzelf() {
+  const blok = $('#bevestiging');
+  if (blok.matches(':hover') || blok.contains(document.activeElement)) {
+    bevestigingKlok = setTimeout(sluitBevestigingVanzelf, 2000);
+    return;
+  }
+  toonBevestiging('');
 }
 
 // De aanvraag gaat naar de lokale database van de server. Daarna kunnen de antwoorden van
@@ -1600,7 +1616,7 @@ async function bewaarAanvraag() {
     melding('');
     toonBevestiging('Opgeslagen. U kunt nu antwoorden van leveranciers toevoegen in',
       { tekst: 'Offertes vergelijken', href: 'vergelijken.html?aanvraag=' + encodeURIComponent(nieuw.id) });
-    $('#bevestiging-sluit').focus();
+    $('#knop-export').focus();
   } catch (fout) {
     toonBevestiging('');
     melding(fout instanceof MotorWeg ? GEEN_MOTOR : 'De aanvraag is niet opgeslagen. ' + fout.message, true);
@@ -1682,6 +1698,11 @@ async function start() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     sluitExportmenu();
+    if (!$('#bevestiging').classList.contains('verborgen')) {
+      const hadFocus = $('#bevestiging').contains(document.activeElement);
+      toonBevestiging('');
+      if (hadFocus) $('#knop-export').focus();
+    }
     if (!$('#helppaneel').classList.contains('verborgen')) $('#knop-help').click();
     if (sealUitlegOpen() && !$('#paneel').open) {
       toonSealUitleg(false);
@@ -1708,10 +1729,6 @@ async function start() {
   document.querySelector('[data-actie="aanvraag"]').addEventListener('click', () => {
     sluitExportmenu();
     bewaarAanvraag();
-  });
-  $('#bevestiging-sluit').addEventListener('click', () => {
-    toonBevestiging('');
-    $('#knop-export').focus();
   });
 
   // Verandert de hoogte van het scherm, dan passen er meer of minder eisen op een pagina.

@@ -357,7 +357,7 @@
 
   /* ---------- de vragenlijst voor leveranciers ----------
    * Zelfde stijl, ander document: een voorpagina met de inleiding, en daarna één tabel met de
-   * eisen 'in het bestek' en drie lege kolommen om in te vullen. De lijst komt van de server
+   * eisen 'in het bestek' (titel en eistekst) en drie lege kolommen om in te vullen. De lijst komt van de server
    * (/api/vragenlijst); hier wordt niets gekozen of berekend. De tabel staat op liggend papier,
    * zodat er ruimte is om te schrijven. */
   function bouwVragenlijst(lijst, opties) {
@@ -415,12 +415,9 @@
       const tr = el('tr');
       const vraag = el('td');
       vraag.append(el('p', 'afdruk-titel', afbreekbaar(r.titel || '')));
+      // Alleen de eistekst. De zin 'Dit betekent voor u' is voor de inkoper geschreven ('u' is
+      // daar de inkoper) en hoort dus niet in een document voor de leverancier.
       vraag.append(el('p', null, r.eistekst || ''));
-      if (r.betekent) {
-        const b = el('p', 'afdruk-betekent');
-        b.append(el('strong', null, 'Dit betekent: '), document.createTextNode(r.betekent));
-        vraag.append(b);
-      }
       const voldoet = el('td', 'afdruk-invul');
       voldoet.append(el('span', 'afdruk-keuze', keuzes));
       tr.append(el('td', 'afdruk-nummer', r.eis), vraag, el('td', null, r.wettelijk ? 'Ja' : 'Nee'),

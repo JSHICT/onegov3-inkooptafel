@@ -198,6 +198,5 @@
 .afdruk-tabel.afdruk-vl th:nth-child(5) { width: 52mm; }
 .afdruk-tabel.afdruk-vl th:nth-child(6) { width: 44mm; }
 .afdruk-vl td p { margin: 0 0 1mm; }
-.afdruk-betekent { font-size: 8.5pt; color: var(--grijs); }
 .afdruk-vl td.afdruk-invul { border-left: 0.2mm solid var(--lijn); }
 .afdruk-keuze { font-size: 8pt; color: var(--grijs); }

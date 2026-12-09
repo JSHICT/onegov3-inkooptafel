@@ -23,6 +23,9 @@
     <h1>Inkooptafel</h1>
     <p class="ondertitel">Eisen voor digitale autonomie</p>
   </div>
+  <!-- Een bevestiging, bijvoorbeeld na 'Aanvraag opslaan'. Staat in de lege ruimte van de kopbalk:
+       zo dekt ze niets af en verspringt het scherm niet. Verdwijnt vanzelf, of met Esc. -->
+  <p class="bevestiging verborgen" id="bevestiging" role="status"><span id="bevestiging-tekst"></span></p>
   <nav class="kop-acties" aria-label="Onderdelen">
   <a class="kop-link" href="vergelijken.html">Offertes vergelijken</a>
   <button type="button" class="kop-help" id="knop-help" aria-expanded="false" aria-controls="helppaneel">
@@ -71,11 +74,6 @@
     </div>
   </div>
   <p class="melding verborgen" id="melding" role="alert"></p>
-  <!-- Een bevestiging, bijvoorbeeld na 'Aanvraag opslaan'. Zweeft, zodat het scherm niet verspringt. -->
-  <div class="bevestiging verborgen" id="bevestiging" role="status">
-    <p id="bevestiging-tekst"></p>
-    <button type="button" class="bevestiging-sluit" id="bevestiging-sluit">Sluiten</button>
-  </div>
 
   <div class="c-scherm">
     <section class="c-links" aria-labelledby="vragen-kop">
