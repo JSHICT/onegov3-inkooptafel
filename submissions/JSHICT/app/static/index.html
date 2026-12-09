@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkooptafel — eisen voor digitale autonomie</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+
+<a class="overslaan" href="#uitkomst">Direct naar de eisenset</a>
+
+<div class="strook" role="note">
+  <strong>Voorbeelddata, nog niet berekend door de motor.</strong>
+  Eis-ID's, titels, teksten en bronnen komen echt uit <code>data/svb-maatregelen.yaml</code>;
+  de selectie zelf is nog niet gemaakt.
+</div>
+
+<header class="balk">
+  <div class="balk-titel">
+    <span class="merk">Inkooptafel</span>
+    <span class="merk-sub">Eisen voor digitale autonomie</span>
+  </div>
+  <p class="kruimel" id="kruimel">
+    <span id="kruimel-kort">—</span> ·
+    <span id="kruimel-org">—</span> ·
+    <span class="niveau" id="kruimel-niveau">—</span>
+  </p>
+  <div class="wissel" role="group" aria-label="Kies een voorbeeld">
+    <button type="button" id="knop-klein" class="wissel-knop" aria-pressed="true">Roosterpakket</button>
+    <button type="button" id="knop-gevoelig" class="wissel-knop" aria-pressed="false">Forensische applicatie</button>
+  </div>
+</header>
+
+<main class="twee-kolommen">
+
+  <section class="kolom kolom-vragen" aria-labelledby="kop-vragen">
+    <h1 id="kop-vragen">Vragen over je inkoop</h1>
+    <p class="kolom-uitleg">
+      Deze antwoorden horen bij het gekozen voorbeeld. Je kunt ze aanpassen; het scherm rekent
+      er nog niets mee.
+    </p>
+    <form id="vragen" novalidate></form>
+  </section>
+
+  <section class="kolom kolom-uitkomst" id="uitkomst" aria-labelledby="kop-uitkomst">
+
+    <div class="teller blok-regel">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <h2 id="kop-uitkomst"><span id="teller-tekst">—</span></h2>
+      <p class="teller-sub" id="teller-sub">—</p>
+    </div>
+
+    <div class="herkomst blok-regel-zacht">
+      <p class="materiaal-label">Regel bepaalt</p>
+      <p id="niveau-redenering">—</p>
+      <p class="profiel-regel" id="profiel-regel">—</p>
+    </div>
+
+    <h3 class="lijst-kop">Van toepassing (<span id="aantal-eisen">0</span>)</h3>
+    <div id="eisen" class="eisenvak" tabindex="0" role="region" aria-label="Eisen die van toepassing zijn"></div>
+
+    <details class="inklap" id="blok-weggelaten">
+      <summary><span class="summary-tekst">Weggelaten (<span id="aantal-weggelaten">0</span>)</span></summary>
+      <div id="weggelaten"></div>
+    </details>
+
+    <details class="inklap" id="blok-controleren">
+      <summary><span class="summary-tekst">Controleren (<span id="aantal-controleren">0</span>)</span></summary>
+      <p class="inklap-uitleg">
+        Deze eisen blijven staan omdat een antwoord nog onbekend is. Zoek het uit, raad niet.
+      </p>
+      <div id="controleren"></div>
+    </details>
+
+    <details class="inklap" id="blok-actielijst">
+      <summary><span class="summary-tekst">Actielijst (<span id="aantal-actielijst">0</span>)</span></summary>
+      <p class="inklap-uitleg">
+        Geen eis aan de leverancier: dit regelt de opdrachtgever zelf.
+      </p>
+      <div id="actielijst"></div>
+    </details>
+
+    <div class="blok-model" id="modelblok">
+      <p class="materiaal-label">Model stelt voor</p>
+      <p class="model-stempel">Voorbeeld van een modelvoorstel</p>
+      <p id="model-tekst">—</p>
+      <div class="knoprij">
+        <button type="button" class="knop knop-model" id="knop-overnemen">Overnemen</button>
+        <button type="button" class="knop knop-model-licht" id="knop-aanpassen">Aanpassen</button>
+      </div>
+      <p class="melding" id="model-melding" role="status" aria-live="polite"></p>
+    </div>
+
+  </section>
+</main>
+
+<footer class="voet">
+  <p>Uw inkoopgegevens verlaten uw computer niet.</p>
+  <p class="voet-klein">
+    Eisen uit de SVB-maatregelenbibliotheek (concept, geen vastgesteld beleid).
+    Vragen uit de classificatietoets in <code>data/toets.yaml</code>.
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
