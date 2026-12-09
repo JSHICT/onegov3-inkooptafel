@@ -13,6 +13,9 @@
 
 // Alleen de toetsvragen die het scherm toont. Andere antwoorden uit een testaankoop
 // (zoals B1 of I1) blijven in de invoer staan en gaan mee naar de motor.
+// Bij de B-vragen: met twee van de zeven kan de score lager uitkomen dan met de hele toets.
+const HELE_TOETS = 'Heeft u de hele classificatietoets al ingevuld? Neem dan de hoogste score over.';
+
 const VRAGEN_TOETS = [
   {
     id: 'gevolg_72u',
@@ -46,6 +49,37 @@ const VRAGEN_TOETS = [
       { waarde: 'kern', label: 'Kern' },
       { waarde: 'ondersteunend', label: 'Ondersteunend' },
       { waarde: 'onbekend', label: 'Onbekend' }
+    ]
+  },
+  // Beschikbaarheid: twee van de zeven B-vragen van de toets. Zonder B-score houdt de motor
+  // voorzichtig SEAL-3 aan. Er is geen 'weet ik niet': de toets kent die bij B niet. Een open
+  // vraag gaat gewoon niet mee naar de motor.
+  {
+    id: 'B3',
+    vraag: 'Hoe lang mag de dienst uitvallen voordat inwoners, bedrijven of ketenpartners er last van hebben?',
+    uitleg: 'Tel in werkuren. Hoe korter, hoe zwaarder de eisen aan de leverancier.',
+    noot: HELE_TOETS,
+    herkomst: 'toets.yaml · B3 (beschikbaarheid)',
+    opties: [
+      { waarde: 'max-4-werkuren', label: 'Hooguit 4 werkuren' },
+      { waarde: '8-werkuren', label: '8 werkuren (een werkdag)' },
+      { waarde: '16-werkuren', label: '16 werkuren (twee werkdagen)' },
+      { waarde: '40-werkuren', label: '40 werkuren (een werkweek)' },
+      { waarde: 'meer-dan-40-werkuren', label: 'Langer dan een werkweek' }
+    ]
+  },
+  {
+    id: 'B7',
+    vraag: 'Hoe snel moet de dienst na een storing weer werken, en hoeveel gegevens mogen er dan verloren zijn?',
+    uitleg: 'Dit komt in het contract terug als hersteltijd en als het moment van de laatste reservekopie.',
+    noot: HELE_TOETS,
+    herkomst: 'toets.yaml · B7 (beschikbaarheid)',
+    opties: [
+      { waarde: 'minder-dan-4-uur', label: 'Binnen 4 uur' },
+      { waarde: 'tot-8-uur', label: 'Binnen 8 uur' },
+      { waarde: '8-tot-24-uur', label: 'Binnen een dag' },
+      { waarde: 'meer-dan-24-uur', label: 'Langer dan een dag' },
+      { waarde: 'meer-dan-een-week', label: 'Langer dan een week' }
     ]
   },
   {

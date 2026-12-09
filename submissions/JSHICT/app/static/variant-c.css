@@ -1370,3 +1370,6 @@ p.stap-herkomst { margin: 2px 0 0; }
   .voortgang { margin-top: 6px; }
   .eigen-niveau { margin-top: 3px; }
 }
+
+/* De zin bij de B-vragen over de hele classificatietoets: klein, onder de uitleg. */
+.stap-toetsnoot { font-size: 0.85rem; font-style: italic; }

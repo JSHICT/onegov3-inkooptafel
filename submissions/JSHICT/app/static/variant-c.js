@@ -112,6 +112,8 @@ function alleVragen() {
     soort: 'toets',
     id: v.id,
     vraag: v.vraag,
+    uitleg: v.uitleg,
+    noot: v.noot,
     opties: v.opties.map((o) => ({ sleutel: o.waarde, waarde: o.waarde, label: o.label })),
     beantwoord: v.id in (invoer.antwoorden || {}),
     gekozen: (invoer.antwoorden || {})[v.id]
@@ -152,7 +154,9 @@ function eersteOpen(vragen) {
 // het zwaardere niveau zolang het antwoord ontbreekt.
 const OVERSLAAN = {
   scope: 'Overslaan telt als "weet ik niet". Wij zetten de eisen die daarvan afhangen bij Controleren.',
-  toets: 'Overslaan telt als "weet ik niet". Kan het antwoord het niveau zwaarder maken, dan rekenen wij met het zwaardere niveau tot u het weet.'
+  toets: 'Overslaan telt als "weet ik niet". Kan het antwoord het niveau zwaarder maken, dan rekenen wij met het zwaardere niveau tot u het weet.',
+  // Een vraag zonder 'weet ik niet' (de B-vragen): overslaan laat hem open.
+  open: 'Overslaan laat deze vraag open. Zolang het antwoord ontbreekt, rekenen wij met het zwaardere niveau.'
 };
 
 function weetNiet(v) {
@@ -160,15 +164,25 @@ function weetNiet(v) {
   return v.opties.find((o) => o.sleutel === 'weet-ik-niet' || o.sleutel === 'onbekend');
 }
 
-function kiesAntwoord(v, optie) {
-  eigenAntwoord(v.sleutel);   // zelf gekozen: geen voorstel (meer)
+// Stond er bij deze vraag een voorstel en kiest u met de muis of de vinger zelf een antwoord
+// (via 'Aanpassen' of in de open vraag), dan gaat het scherm door naar de volgende vraag, net
+// als bij 'Overnemen'. Met het toetsenbord niet: daar kiest elke pijltjestoets al een antwoord,
+// en dan zou de vraag onder uw handen wegspringen. Daar gebruikt u 'Volgende vraag'.
+let metAanwijzer = false;
+document.addEventListener('pointerdown', () => { metAanwijzer = true; }, true);
+document.addEventListener('keydown', () => { metAanwijzer = false; }, true);
+
+function kiesAntwoord(v, optie, blijf) {
+  const hadVoorstel = voorstellen.has(v.sleutel);
+  eigenAntwoord(v.sleutel, optie);   // zelf gekozen: geen voorstel (meer)
   if (v.soort === 'toets') {
     invoer.antwoorden = Object.assign({}, invoer.antwoorden, { [v.id]: optie.sleutel });
   } else if (v.soort === 'scope') {
     invoer.scope = Object.assign({}, invoer.scope, { [v.vlag]: optie.waarde });
   }
   delete cache[gekozen];
-  reken();
+  const klaar = reken();
+  if (hadVoorstel && metAanwijzer && !blijf) Promise.resolve(klaar).then(() => naarVolgende(v));
 }
 
 function bewaarOmschrijving() {
@@ -190,6 +204,10 @@ function naarVolgende(v) {
   const daarna = vragen.slice(hier + 1).find((x) => !x.beantwoord) || vragen[hier + 1];
   if (daarna) {
     openVraag(daarna.sleutel);
+    const overnemen = document.getElementById('overnemen-' + daarna.sleutel);
+    if (overnemen) overnemen.focus();
+    const open = document.querySelector('#stappen .stap-open');
+    if (open) open.scrollIntoView({ block: overnemen ? 'center' : 'nearest' });
   } else {
     // Alle vragen gehad: de focus gaat naar de regel van deze vraag, die nu dicht is.
     openStap = null;
@@ -257,6 +275,7 @@ function bouwOpen(v, nr) {
     legenda.tabIndex = -1;
     groep.append(legenda);
     if (v.uitleg) groep.append(el('p', 'utrecht-form-field-description stap-uitleg', v.uitleg));
+    if (v.noot) groep.append(el('p', 'utrecht-form-field-description stap-uitleg stap-toetsnoot', v.noot));
     // De keuzes staan naast elkaar als dat past: dan blijft de open vraag laag en zijn er
     // meer andere vragen te zien.
     const rooster = el('div', 'keuze-rooster');
@@ -292,7 +311,7 @@ function bouwOpen(v, nr) {
   if (v.soort !== 'tekst') {
     knoppen.append(knop('utrecht-link-button utrecht-link-button--html-button', 'Vraag overslaan', () => {
       const optie = weetNiet(v);
-      if (optie) kiesAntwoord(v, optie);
+      if (optie) kiesAntwoord(v, optie, true);
       naarVolgende(v);
     }));
   }
@@ -300,7 +319,7 @@ function bouwOpen(v, nr) {
   if (v.soort !== 'tekst') {
     // Wat overslaan doet, staat achter een i-knop: zo blijft de open vraag kort. De knop
     // klapt de uitleg eronder open en dicht (geen tooltip: werkt ook met het toetsenbord).
-    const noot = el('p', 'stap-noot', OVERSLAAN[v.soort]);
+    const noot = el('p', 'stap-noot', weetNiet(v) ? OVERSLAAN[v.soort] : OVERSLAAN.open);
     noot.id = 'noot-overslaan';
     noot.hidden = !nootOpen;
     const info = el('button', 'info-knop');
@@ -1223,8 +1242,14 @@ async function uitkomstVan(naam) {
 // 'Begin met een voorbeeld': een lege aankoop met alleen een omschrijving. De tekst staat in
 // voorbeeld.json, niet hier. Er zijn dan nog geen antwoorden; het model kan ze voorstellen.
 const VOORBEELD = 'voorbeeld';
+// 'Nieuwe aankoop': helemaal leeg, ook de omschrijving.
+const NIEUW = 'nieuw';
 
 async function laadInvoer(naam) {
+  if (naam === NIEUW) {
+    return { naam: 'nieuwe-aankoop', aanschaf: { kort: 'Nieuwe aankoop', organisatie: '', omschrijving: '' },
+      antwoorden: {}, scope: {} };
+  }
   if (naam !== VOORBEELD) return api('/api/testaankopen/' + encodeURIComponent(naam));
   const vb = await api('voorbeeld.json');
   return { naam: vb.naam, aanschaf: { kort: vb.kort, organisatie: vb.organisatie, omschrijving: vb.omschrijving },
@@ -1241,7 +1266,7 @@ async function kies(naam) {
     uitkomst = await bereken(invoer);
     cache[naam] = uitkomst;
     // Bij het voorbeeld staat de omschrijving open: daar begint u, en daar staat de knop.
-    openStap = naam === VOORBEELD ? 'aanschaf' : undefined;
+    openStap = naam === VOORBEELD || naam === NIEUW ? 'aanschaf' : undefined;
     blad = 1;
     nootOpen = false;
     wisVoorstellen();
@@ -1268,9 +1293,11 @@ function vulKeuzelijst(keuze, metVoorbeeld) {
   }
   const nieuw = el('optgroup');
   nieuw.label = 'Zelf beginnen';
+  const leeg = el('option', null, 'Nieuwe aankoop');
+  leeg.value = NIEUW;
   const vb = el('option', null, 'Begin met een voorbeeld');
   vb.value = VOORBEELD;
-  nieuw.append(vb);
+  nieuw.append(leeg, vb);
   const groep = el('optgroup');
   groep.label = 'Testaankopen';
   testaankopen.forEach((t) => {
@@ -1566,7 +1593,7 @@ async function start() {
 
   const params = new URLSearchParams(location.search);
   const casus = params.get('case');
-  const eerste = casus === VOORBEELD || (casus && testaankopen.some((t) => t.naam === casus)) ? casus
+  const eerste = casus === VOORBEELD || casus === NIEUW || (casus && testaankopen.some((t) => t.naam === casus)) ? casus
     : (testaankopen.some((t) => t.naam === 'bag-purmerend-seal3') ? 'bag-purmerend-seal3' : testaankopen[0].naam);
   const l = params.get('lijst');
   if (LIJSTEN.some((x) => x.id === l)) lijst = l;

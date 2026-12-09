@@ -22,7 +22,7 @@ from .. import regels
 
 WAARDEN = ["ja", "nee"]
 TOETSVRAGEN_OP_HET_SCHERM = ("V3", "V5")
-NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel")  # staan op het scherm, de mens beslist
+NIET_VOORGESTELD = ("gevolg_72u", "noodoplossing", "oordeel", "B3", "B7")  # staan op het scherm, de mens beslist
 
 
 def toetsvragen() -> list[dict]:

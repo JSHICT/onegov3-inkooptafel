@@ -22,7 +22,10 @@ let voorstelFase = null;       // null, 'bevestig' of 'bezig'
 let voorstelMelding = '';      // rustige melding: fout, of 'geen voorstellen'
 let voorstelVerstuurd = '';    // de zin van de server over wat er naar buiten gaat
 let voorstelVragen = null;     // de vragen waarvoor de server voorstellen kan doen (GET /api/voorstel)
-let voorstelNep = false;       // de server draait met het nepmodel: er gaat dan niets naar buiten
+let voorstelNep = false;
+// Per vraag het id en de waarde van het voorstel dat het model deed. Blijft staan nadat het
+// voorstel is overgenomen of weggegooid, zodat een latere eigen keuze nog gemeld kan worden.
+let voorstelIds = new Map();       // de server draait met het nepmodel: er gaat dan niets naar buiten
 
 const VOORSTEL_WAARSCHUWING = 'Zet geen namen, persoonsgegevens of vertrouwelijke informatie in de omschrijving.';
 // Alleen als de server (nog) niet zegt wat er verstuurd wordt.
@@ -71,6 +74,7 @@ function zichtbareVoorstellen() {
 
 function wisVoorstellen() {
   voorstellen = new Map();
+  voorstelIds = new Map();
   voorstelBron = null;
   overgenomen = new Set();
   voorstelFase = null;
@@ -166,9 +170,10 @@ async function verstuurVoorstel() {
   const nieuw = new Map();
   (u.voorstellen || []).forEach((p) => {
     if (!p || !p.vraag) return;
-    nieuw.set(sleutelVanVoorstel(p.vraag), { waarde: p.waarde, reden: p.reden || '', citaat: p.citaat || '' });
+    nieuw.set(sleutelVanVoorstel(p.vraag), { id: p.id, waarde: p.waarde, reden: p.reden || '', citaat: p.citaat || '' });
   });
   voorstellen = nieuw;
+  voorstelIds = new Map([...nieuw].map(([sleutel, p]) => [sleutel, { id: p.id, waarde: String(p.waarde).toLowerCase() }]));
   // Voorstellen voor een vraag die niet op het scherm staat: niet stil weglaten, maar tellen.
   const opScherm = new Set(alleVragen().map((v) => v.sleutel));
   const buitenScherm = [...nieuw.keys()].filter((k) => !opScherm.has(k)).length;
@@ -196,6 +201,19 @@ async function verstuurVoorstel() {
 
 /* ---------- overnemen ---------- */
 
+// Wat de inkoper met een voorstel deed, gaat naar de lokale logboek-database van de server
+// (POST /api/voorstel/keuze). Dat is alleen een logboek: lukt het niet, dan werkt het scherm
+// gewoon door en staat de fout in de console.
+function meldKeuze(sleutel, actie, eindWaarde) {
+  const bekend = voorstelIds.get(sleutel);
+  if (!bekend || bekend.id === undefined || bekend.id === null) return;
+  const body = { voorstel_id: bekend.id, actie };
+  if (eindWaarde !== undefined) body.eind_waarde = eindWaarde;
+  fetch('/api/voorstel/keuze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => (r.ok ? null : r.text().then((t) => { throw new Error(r.status + ' ' + t.slice(0, 200)); })))
+    .catch((fout) => console.warn('De keuze bij voorstel ' + bekend.id + ' is niet vastgelegd:', fout.message || fout));
+}
+
 function zetAntwoord(v, optie) {
   if (v.soort === 'toets') invoer.antwoorden = Object.assign({}, invoer.antwoorden, { [v.id]: optie.sleutel });
   else invoer.scope = Object.assign({}, invoer.scope, { [v.vlag]: optie.waarde });
@@ -210,19 +228,19 @@ async function voorstelOvernemen(sleutel) {
   const optie = p && optieVanVoorstel(v, p.waarde);
   if (!optie) return;
   zetAntwoord(v, optie);
-  if (openStap === sleutel) openStap = null;
+  meldKeuze(sleutel, 'overgenomen');
   delete cache[gekozen];
   verbergImpact();
   await reken();
-  // De focus gaat naar het volgende voorstel, of anders naar de vraag die net beantwoord is.
-  const volgende = document.querySelector('.voorstel .knop-overnemen') || document.getElementById('rij-' + sleutel);
-  if (volgende) volgende.focus();
+  // Daarna hetzelfde als 'Volgende vraag': door naar de eerstvolgende open vraag. Staat daar
+  // ook een voorstel, dan krijgt 'Overnemen' de focus.
+  naarVolgende(v);
 }
 
 async function alleVoorstellenOvernemen() {
   zichtbareVoorstellen().forEach((v) => {
     const optie = optieVanVoorstel(v, voorstellen.get(v.sleutel).waarde);
-    if (optie) zetAntwoord(v, optie);
+    if (optie) { zetAntwoord(v, optie); meldKeuze(v.sleutel, 'overgenomen'); }
   });
   openStap = null;
   delete cache[gekozen];
@@ -233,6 +251,7 @@ async function alleVoorstellenOvernemen() {
 }
 
 function voorstellenWeg() {
+  [...voorstellen.keys()].forEach((sleutel) => meldKeuze(sleutel, 'genegeerd', null));
   voorstellen = new Map();
   verbergImpact();
   bouwStappen();
@@ -241,7 +260,17 @@ function voorstellenWeg() {
 }
 
 // De inkoper kiest zelf een antwoord: dan is het geen overgenomen voorstel (meer).
-function eigenAntwoord(sleutel) {
+function eigenAntwoord(sleutel, optie) {
+  // Deed het model bij deze vraag een voorstel, dan melden we wat de inkoper uiteindelijk koos:
+  // hetzelfde (overgenomen), iets anders (aangepast, met de eindwaarde) of 'weet ik niet'
+  // (genegeerd). Verandert hij later van gedachten, dan gaat er een nieuwe melding; de laatste telt.
+  const bekend = voorstelIds.get(sleutel);
+  if (bekend && optie) {
+    const gekozenWaarde = String(optie.sleutel).toLowerCase();
+    if (gekozenWaarde === bekend.waarde) meldKeuze(sleutel, 'overgenomen');
+    else if (gekozenWaarde === 'ja' || gekozenWaarde === 'nee') meldKeuze(sleutel, 'aangepast', gekozenWaarde);
+    else meldKeuze(sleutel, 'genegeerd', null);
+  }
   voorstellen.delete(sleutel);
   overgenomen.delete(sleutel);
 }
