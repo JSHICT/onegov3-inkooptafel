@@ -45,7 +45,8 @@ let nootOpen = false;          // staat de uitleg over overslaan open?
 let wijziging = '';            // wat het laatste antwoord veranderde, als zin
 let veranderd = new Set();     // welke getallen en tabbladen daardoor even oplichten
 const cache = {};              // naam -> uitkomst van een onveranderde testaankoop
-let ibdLijst = null;           // de IBD-lijst met kritieke processen (GET /api/ibd-processen)
+let kwesties = [];             // de drie inkoopkwesties voor de demo (kwesties.json)
+let ibdLijst = null;          // de IBD-lijst met kritieke processen (GET /api/ibd-processen)
 let formeelWeetNiet = false;   // 'weet ik niet' bij formeel_kritiek: gaat NIET naar de motor
 
 // Op een breed en hoog genoeg scherm staat alles vast op één scherm. Anders staat het onder
@@ -1368,10 +1369,17 @@ async function laadInvoer(naam) {
     return { naam: 'nieuwe-aankoop', aanschaf: { kort: NAAM_LEEG, organisatie: '', omschrijving: '' },
       antwoorden: {}, scope: {} };
   }
-  if (naam !== VOORBEELD) return api('/api/testaankopen/' + encodeURIComponent(naam));
-  const vb = await api('voorbeeld.json');
+  const kwestie = kwesties.find((k) => k.naam === naam);
+  if (!kwestie && naam !== VOORBEELD) return api('/api/testaankopen/' + encodeURIComponent(naam));
+  // Een kwestie uit kwesties.json, of het Roosterpakket uit voorbeeld.json: alleen een omschrijving.
+  const vb = kwestie && !kwestie.bestand ? kwestie : await api((kwestie && kwestie.bestand) || 'voorbeeld.json');
   return { naam: vb.naam, aanschaf: { kort: vb.kort, organisatie: vb.organisatie, omschrijving: vb.omschrijving },
     antwoorden: {}, scope: {} };
+}
+
+// Een lege aankoop met alleen een omschrijving (Nieuwe aankoop, een kwestie of het voorbeeld).
+function isLeeg(naam) {
+  return naam === NIEUW || naam === VOORBEELD || kwesties.some((k) => k.naam === naam);
 }
 
 async function kies(naam) {
@@ -1384,7 +1392,7 @@ async function kies(naam) {
     uitkomst = await bereken(invoer);
     cache[naam] = uitkomst;
     // Bij het voorbeeld staat de omschrijving open: daar begint u, en daar staat de knop.
-    openStap = naam === VOORBEELD || naam === NIEUW ? 'aanschaf' : undefined;
+    openStap = isLeeg(naam) ? 'aanschaf' : undefined;
     blad = 1;
     nootOpen = false;
     formeelWeetNiet = false;
@@ -1410,13 +1418,16 @@ function vulKeuzelijst(keuze, metVoorbeeld) {
     });
     return;
   }
-  const nieuw = el('optgroup');
-  nieuw.label = 'Zelf beginnen';
   const leeg = el('option', null, 'Nieuwe aankoop');
   leeg.value = NIEUW;
-  const vb = el('option', null, 'Begin met een voorbeeld');
-  vb.value = VOORBEELD;
-  nieuw.append(leeg, vb);
+  // De drie kwesties voor de demo (kwesties.json). Lukt het laden niet, dan het oude voorbeeld.
+  const demo = el('optgroup');
+  demo.label = 'Voorbeelden voor de demo';
+  (kwesties.length ? kwesties : [{ naam: VOORBEELD, kort: 'Begin met een voorbeeld' }]).forEach((k) => {
+    const o = el('option', null, (k.letter ? k.letter + '. ' : '') + k.kort);
+    o.value = k.naam;
+    demo.append(o);
+  });
   const groep = el('optgroup');
   groep.label = 'Testaankopen';
   testaankopen.forEach((t) => {
@@ -1424,7 +1435,7 @@ function vulKeuzelijst(keuze, metVoorbeeld) {
     o.value = t.naam;
     groep.append(o);
   });
-  keuze.append(nieuw, groep);
+  keuze.append(leeg, demo, groep);
 }
 
 /* ---------- model legt uit ---------- */
@@ -1827,6 +1838,12 @@ async function start() {
     melding(GEEN_MOTOR, true);
     return;
   }
+  // De drie kwesties voor de demo. Lukt dat niet, dan staat alleen het oude voorbeeld in de lijst.
+  try {
+    kwesties = (await api('kwesties.json')).kwesties || [];
+  } catch (fout) {
+    kwesties = [];
+  }
   // De IBD-lijst voor de procesvraag. Lukt dat niet, dan heeft die vraag alleen 'Staat er niet bij'.
   try {
     ibdLijst = await api('/api/ibd-processen');
@@ -1843,7 +1860,7 @@ async function start() {
 
   const params = new URLSearchParams(location.search);
   const casus = params.get('case');
-  const eerste = casus === VOORBEELD || casus === NIEUW || (casus && testaankopen.some((t) => t.naam === casus)) ? casus
+  const eerste = (casus && isLeeg(casus)) || (casus && testaankopen.some((t) => t.naam === casus)) ? casus
     : (testaankopen.some((t) => t.naam === 'bag-purmerend-seal3') ? 'bag-purmerend-seal3' : testaankopen[0].naam);
   const l = params.get('lijst');
   if (LIJSTEN.some((x) => x.id === l)) lijst = l;

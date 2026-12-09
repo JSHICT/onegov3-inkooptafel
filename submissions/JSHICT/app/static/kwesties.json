@@ -1,0 +1,25 @@
+{
+  "_uitleg": "De drie inkoopkwesties voor de demo (keuzelijst 'Aankoop', groep 'Voorbeelden voor de demo'). Elk alleen een omschrijving, zonder antwoorden: het model stelt voor, de inkoper beantwoordt de rest. De omschrijvingen raken elke vraag die het model mag voorstellen (V3, V5 en de vragen over de dienst), maar zeggen bewust niets over wat de organisatie zelf beslist: formeel kritiek, het IBD-proces, 72 uur stilliggen, noodoplossing, het oordeel en de uitval (B3, B7). Verzonnen voorbeelden, geen echte organisaties. Het Roosterpakket staat in voorbeeld.json (ook gebruikt door 'Voorbeeldtekst invoegen') en is hier alleen genoemd.",
+  "kwesties": [
+    {
+      "naam": "wmo-portaal",
+      "letter": "A",
+      "kort": "Wmo-portaal (SaaS)",
+      "organisatie": "Voorbeeldgemeente",
+      "omschrijving": "Wij willen een Wmo-portaal aanschaffen waarin inwoners Wmo-ondersteuning aanvragen. Het is een SaaS-dienst: de leverancier beheert het portaal en host het in een Europese cloud. Er staan persoonsgegevens van inwoners in, ook medische gegevens over hun gezondheid en beperking; uitlekken brengt niemand in levensgevaar. Er zit geen AI in, het portaal is gekoppeld aan landelijke voorzieningen voor inloggen en berichtenverkeer, en het bestuur heeft geen extra eisen gesteld."
+    },
+    {
+      "naam": "chatbot-ai",
+      "letter": "B",
+      "kort": "Chatbot met AI",
+      "organisatie": "Voorbeeldgemeente",
+      "omschrijving": "Wij willen een chatbot met AI op de gemeentesite, die algemene vragen van inwoners beantwoordt, zoals over openingstijden en afval. De leverancier beheert de chatbot als online dienst in de cloud. Inwoners kunnen hun naam en e-mailadres invullen; medische of andere bijzondere gegevens staan er niet in, en uitlekken brengt niemand in levensgevaar of onomkeerbare schade. De chatbot is niet gekoppeld aan landelijke voorzieningen of systemen van ketenpartners, en het bestuur heeft geen extra eisen gesteld."
+    },
+    {
+      "naam": "voorbeeld",
+      "letter": "C",
+      "kort": "Roosterpakket",
+      "bestand": "voorbeeld.json"
+    }
+  ]
+}
