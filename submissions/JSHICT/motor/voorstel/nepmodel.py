@@ -1,0 +1,58 @@
+"""Een nepmodel voor voorstellen: vaste zoekwoorden, geen taalmodel, geen netwerk.
+
+Aan met INKOOPTAFEL_NEPMODEL=1 (dezelfde schakelaar als bij de uitleg). Het geeft bij dezelfde tekst
+altijd dezelfde voorstellen, met een echt citaat uit de omschrijving, zodat het scherm zonder kosten
+gebouwd en getest kan worden. Elke reden begint met "[Nepmodel]".
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+NAAM = "nepmodel (geen taalmodel, vaste zoekwoorden)"
+
+# Het voorbeeld uit de meting van 9 december (zie impact.py). Alleen zodat het scherm het blok kan tonen.
+VOORBEELD_IMPACT = {"version": "nepmodel", "inferenceTime": {"total": 173, "unit": "ms"},
+                    "energy": {"total": 2602, "unit": "Wms"}, "emissions": {"total": 58, "unit": "ugCO2e"}}
+VOORBEELD_USAGE = {"prompt_tokens": 1500, "completion_tokens": 150}  # verzonnen, in de orde van een echte aanroep
+
+# (vraag, waarde, patroon, reden). De eerste treffer per vraag telt.
+REGELS = [
+    ("leverancier_beheert_dienst", "nee", r"eigen beheer|zelf (?:installeren|beheren)",
+     "U beheert de software zelf."),
+    ("leverancier_beheert_dienst", "ja", r"\bSaaS\b|clouddienst|online dienst|\bhosting\b|cloudgebaseerde?",
+     "De leverancier draait de dienst voor u."),
+    ("cloud", "ja", r"\bSaaS\b|clouddienst|cloudgebaseerde?|\bcloud\b",
+     "De dienst draait in de cloud."),
+    ("persoonsgegevens", "nee", r"(?:zonder|geen) persoonsgegevens",
+     "Volgens de omschrijving zitten er geen persoonsgegevens in."),
+    ("persoonsgegevens", "ja", r"persoonsgegevens|patiënt\w*|cliënt\w*|inwoners?",
+     "De omschrijving noemt gegevens over personen."),
+    ("gevoelige_gegevens", "ja", r"medisch\w*|lijkschouw|letsel\w*|strafrecht\w*|gezondheid\w*",
+     "Het gaat om medische of strafrechtelijke gegevens."),
+    ("ai", "ja", r"\bAI\b|AI-\w+|kunstmatige intelligentie|taalmodel",
+     "De omschrijving noemt AI."),
+    ("ketenkoppeling", "ja", r"koppeling\w*|basisregistrati\w*|ketenpartners?",
+     "De omschrijving noemt koppelingen met andere systemen."),
+]
+
+
+def voorstellen(omschrijving: str, vragen: list[dict]) -> list[dict]:
+    bekend = {v["id"] for v in vragen}
+    uit, gedaan = [], set()
+    for vraag, waarde, patroon, reden in REGELS:
+        if vraag in gedaan or vraag not in bekend:
+            continue
+        m = re.search(patroon, omschrijving, re.I)
+        if m:
+            gedaan.add(vraag)
+            uit.append({"vraag": vraag, "waarde": waarde, "reden": f"[Nepmodel] {reden}",
+                        "citaat": m.group(0)})
+    return uit
+
+
+def antwoord(berichten: list[dict]) -> str:
+    invoer = json.loads(berichten[-1]["content"])
+    return json.dumps({"voorstellen": voorstellen(invoer["omschrijving"], invoer["vragen"])},
+                      ensure_ascii=False)

@@ -15,6 +15,11 @@ Adressen:
     GET  /api/naslag                begrippen en bronnen in gewone taal (zitten ook in elke uitkomst)
     GET  /api/testaankopen          lijst van de testaankopen in cases/
     GET  /api/testaankopen/<naam>   de invoer van een testaankoop
+    GET  /api/uitleg                wat er naar GreenPT gaat, en of het nepmodel aan staat
+    POST /api/uitleg                een uitkomst -> uitleg in gewone taal (plek B)
+    GET  /api/voorstel              wat er naar GreenPT gaat, en of het nepmodel aan staat
+    POST /api/voorstel              {omschrijving, al_beantwoord} -> voorstellen voor antwoorden (plek A).
+                                    Verandert niets: alleen wat de inkoper overneemt gaat naar /api/uitkomst.
 
 Een fout in de invoer geeft 400 met een Nederlandse zin. Een onverwachte fout geeft 500 met een
 Nederlandse zin; de technische melding komt alleen in dit terminalvenster, nooit in de browser.
@@ -44,6 +49,8 @@ from motor.regels import RegelFout, laad_case  # noqa: E402
 from motor.stap1 import InvoerFout  # noqa: E402
 from motor.uitleg import NEPMODEL_VARIABELE, VERSTUURD_IN_EEN_ZIN, leg_uit  # noqa: E402
 from motor.uitleg.uitleg import OngeldigeUitkomst, nepmodel_aan  # noqa: E402
+from motor.voorstel import VERSTUURD_IN_EEN_ZIN as VOORSTEL_VERSTUURD  # noqa: E402
+from motor.voorstel import OngeldigeInvoer, stel_voor  # noqa: E402
 
 GEDEELD = ("static", "voorbeeld", "vendor")
 MAX_INVOER = 1_000_000  # bytes
@@ -105,6 +112,10 @@ class Afhandelaar(BaseHTTPRequestHandler):
             if pad == "/api/uitleg":
                 # Alleen wat het scherm vóór de klik moet weten. Geen sleutel, geen netwerk.
                 self._json(200, {"verstuurd": VERSTUURD_IN_EEN_ZIN, "nepmodel": nepmodel_aan()})
+                return
+            if pad == "/api/voorstel":
+                # Alleen wat het scherm vóór de klik moet weten. Geen sleutel, geen netwerk.
+                self._json(200, {"verstuurd": VOORSTEL_VERSTUURD, "nepmodel": nepmodel_aan()})
                 return
             if pad == "/api/naslag":
                 # De begrippen en bronnen los op te vragen. Ze zitten ook in elke uitkomst;
@@ -175,10 +186,25 @@ class Afhandelaar(BaseHTTPRequestHandler):
             traceback.print_exc()
             self._fout(500, "Er ging iets mis bij het maken van de uitleg. Kijk in het terminalvenster.")
 
+    def _voorstel(self) -> None:
+        try:
+            invoer = self._lees_json()
+            if invoer is None:
+                return
+            self._json(200, stel_voor(invoer))
+        except OngeldigeInvoer as fout:
+            self._fout(400, zin(fout))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis bij het maken van de voorstellen. Kijk in het terminalvenster.")
+
     def do_POST(self) -> None:  # noqa: N802
         pad = urlsplit(self.path).path
         if pad == "/api/uitleg":
             self._uitleg()
+            return
+        if pad == "/api/voorstel":
+            self._voorstel()
             return
         if pad != "/api/uitkomst":
             self._fout(404, "Dit adres bestaat niet.")
@@ -235,7 +261,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"Inkooptafel draait op http://127.0.0.1:{args.port}/  (stoppen: Ctrl+C)")
     if nepmodel_aan():
-        print(f"LET OP: {NEPMODEL_VARIABELE}=1. De uitleg komt van een nepmodel, niet van GreenPT.")
+        print(f"LET OP: {NEPMODEL_VARIABELE}=1. De uitleg en de voorstellen komen van een nepmodel, "
+              "niet van GreenPT.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

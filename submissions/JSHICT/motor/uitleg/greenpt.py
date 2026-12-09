@@ -22,10 +22,12 @@ from pathlib import Path
 
 @dataclass
 class Antwoord:
-    """Wat er terugkomt: de tekst, waarom het model stopte, en de tokens (nooit de sleutel)."""
+    """Wat er terugkomt: de tekst, waarom het model stopte, de tokens en het impactblok van
+    GreenPT (energie en CO2 van deze aanroep; leeg als de dienst het niet meestuurt). Nooit de sleutel."""
     tekst: str
     finish_reason: str | None = None
     usage: dict = field(default_factory=dict)
+    impact: dict = field(default_factory=dict)
 
     @property
     def denktokens(self) -> int:
@@ -106,4 +108,5 @@ def roep_aan(instellingen: dict, sleutel: str, berichten: list[dict]) -> Antwoor
     except (KeyError, IndexError, TypeError):
         raise NietBereikbaar("het antwoord van de dienst had een onbekende vorm") from None
     usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
-    return Antwoord(tekst=tekst, finish_reason=keuze.get("finish_reason"), usage=usage)
+    impact = data.get("impact") if isinstance(data.get("impact"), dict) else {}
+    return Antwoord(tekst=tekst, finish_reason=keuze.get("finish_reason"), usage=usage, impact=impact)

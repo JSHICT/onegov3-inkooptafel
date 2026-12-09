@@ -1,5 +1,6 @@
-# Instellingen voor de enige plek waar een taalmodel meedoet: plek B, de uitleg ná de motor
-# (het patroon staat in motor/uitleg/__init__.py). Het model legt uit; het kiest geen eisen, geen niveau en geen
+# Instellingen voor de twee plekken waar een taalmodel meedoet: plek A, voorstellen vóór de motor
+# (onderaan), en plek B, de uitleg ná de motor (het patroon staat in motor/uitleg/__init__.py).
+# Over plek B: het model legt uit; het kiest geen eisen, geen niveau en geen
 # profiel. De selectie is al klaar voordat het model iets ziet, en verandert daarna niet.
 #
 # Bronnen (gelezen op 9 december 2026):
@@ -42,4 +43,24 @@ uitleg:
   wachttijd_seconden: 20
   prompt: prompts/uitleg.md
   samenvatting_max_woorden: 150   # de prompt vraagt ongeveer 120; de controle staat 150 toe
+  sleutel_variabele: GREENPT_API_KEY
+
+# Plek A: voorstellen voor de antwoorden, vóór de motor. De inkoper beschrijft in vrije tekst wat
+# hij koopt; het model stelt per vraag een antwoord voor, met een letterlijk citaat uit die tekst.
+# Het model beslist niets: een voorstel gaat pas naar de motor als de inkoper het overneemt
+# (zie motor/voorstel/__init__.py). Zelfde aanbieder en model als hierboven, om dezelfde redenen.
+voorstel:
+  aanbieder: GreenPT
+  adres: https://api.greenpt.ai/v1/chat/completions
+  model: deepseek-v4.1-flash-1017
+  model_versie: snapshot van 17 oktober 2026
+  temperatuur: 0          # bij dezelfde tekst zo veel mogelijk hetzelfde voorstel
+  denken: none            # zie hierboven: denken at eerder alle tokens op
+  antwoordvorm: json_object
+  # Het antwoord is een korte lijst van hooguit 15 voorstellen (8 toetsvragen en 7 vragen uit de
+  # vragenboom). 1500 tokens is ruim; raakt het op, dan zegt het scherm dat en toont het niets.
+  max_tokens: 1500
+  wachttijd_seconden: 20
+  prompt: prompts/voorstel.md
+  omschrijving_max_tekens: 2000   # langer weigert de server met een nette zin (400)
   sleutel_variabele: GREENPT_API_KEY
