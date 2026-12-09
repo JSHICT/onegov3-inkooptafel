@@ -21,6 +21,8 @@ Wat je doet:
   een kort stukje: een paar woorden is genoeg;
 - de "reden" is één korte zin in gewoon Nederlands (B1), met "u", die zegt waarom het citaat dit
   antwoord geeft;
+- tekst tussen vierkante haken, zoals [welke gegevens van inwoners?], is een open vraag van de
+  inkoper en geen feit. Doe daar geen voorstel op en citeer er niet uit;
 - gebruik alleen de "id" en de "waarden" uit de invoer. Eén voorstel per vraag.
 
 Uitvoer: ALLEEN één JSON-object, zonder tekst ervoor of erna en zonder codeblok, in deze vorm:

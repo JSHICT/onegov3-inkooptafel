@@ -1196,6 +1196,32 @@ main:focus { outline: none; }
 .voorstel-melding:empty { display: none; }
 .voorstel-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Uitschrijven bij vraag 1: de knop rechtsboven in de kop, het paneel in de kleur van het model
+   (het model schrijft, de mens beslist met 'Gebruik deze tekst'). */
+.variant-c .uitschrijven-knop { margin-left: auto; min-height: 36px; padding: 4px 12px; display: inline-flex;
+  align-items: center; gap: 6px; }
+.uitschrijven-paneel {
+  margin: 4px 0 10px;
+  padding: 8px 12px 10px;
+  background: var(--model-zacht);
+  border: 1px solid var(--model);
+  border-left-width: 6px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.uitschrijven-paneel p { margin: 0; }
+.uitschrijven-label { font-weight: 700; }
+.variant-c .uitschrijven-paneel #uitschrijven-start { align-self: flex-start; }
+.uitschrijven-uitkomst { background: var(--vlak); border: 1px solid #d9b3cf; border-radius: 6px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px; }
+.uitschrijven-door { font-size: 0.85rem; color: var(--model-donker); }
+.uitschrijven-leeg { font-size: 0.9rem; color: var(--inkt-2); }
+mark.haak-vraag { background: transparent; color: var(--model-donker); border-bottom: 2px dotted var(--model);
+  font-style: italic; }
+.variant-c .knop-model:disabled { opacity: 0.55; cursor: not-allowed; }
+
 .voorstel {
   margin: 4px 0 2px 22px;
   padding: 2px 12px 8px;

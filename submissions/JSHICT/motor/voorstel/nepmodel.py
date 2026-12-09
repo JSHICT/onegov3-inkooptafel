@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 import re
 
+from .controle import zonder_open_vragen
+
 NAAM = "nepmodel (geen taalmodel, vaste zoekwoorden)"
 
 # Het voorbeeld uit de meting van 9 december (zie impact.py). Alleen zodat het scherm het blok kan tonen.
@@ -50,6 +52,8 @@ REGELS = [
 
 
 def voorstellen(omschrijving: str, vragen: list[dict]) -> list[dict]:
+    # Open vragen tussen haken ('[welke gegevens van inwoners?]') zijn geen feiten: niet doorzoeken.
+    omschrijving = zonder_open_vragen(omschrijving)
     bekend = {v["id"] for v in vragen}
     uit, gedaan = [], set()
     for vraag, waarde, patroon, reden in REGELS:

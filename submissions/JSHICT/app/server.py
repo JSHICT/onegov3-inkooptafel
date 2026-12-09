@@ -24,6 +24,9 @@ Adressen:
     POST /api/voorstel              {omschrijving, al_beantwoord} -> voorstellen voor antwoorden (plek A).
                                     Verandert niets: alleen wat de inkoper overneemt gaat naar /api/uitkomst.
                                     Het antwoord heeft 'aanroep_id', en elk voorstel een 'id'.
+    POST /api/uitschrijven          {tekst} -> een uitgeschreven omschrijving voor vraag 1, met de open
+                                    vragen tussen haken. Verandert niets: pas 'Gebruik deze tekst'
+                                    zet hem in het veld. Zonder sleutel: het nepmodel.
     POST /api/voorstel/keuze        {voorstel_id, actie, eind_waarde} -> wat de inkoper met een voorstel
                                     deed, in de lokale logboek-database (motor/database.py)
 
@@ -68,6 +71,7 @@ from motor.uitleg.uitleg import OngeldigeUitkomst, nepmodel_aan  # noqa: E402
 from motor.voorstel import VERSTUURD_IN_EEN_ZIN as VOORSTEL_VERSTUURD  # noqa: E402
 from motor.voorstel import OngeldigeInvoer, stel_voor  # noqa: E402
 from motor.voorstel.vragen import alle_vragen as voorstel_vragen  # noqa: E402
+from motor import uitschrijven  # noqa: E402
 from motor.database import OngeldigeKeuze, schrijf_keuze  # noqa: E402
 from motor import leverancier  # noqa: E402
 
@@ -243,6 +247,18 @@ class Afhandelaar(BaseHTTPRequestHandler):
             traceback.print_exc()
             self._fout(500, "Er ging iets mis bij het maken van de voorstellen. Kijk in het terminalvenster.")
 
+    def _uitschrijven(self) -> None:
+        try:
+            invoer = self._lees_json()
+            if invoer is None:
+                return
+            self._json(200, uitschrijven.schrijf_uit(invoer))
+        except uitschrijven.OngeldigeInvoer as fout:
+            self._fout(400, zin(fout))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis bij het uitschrijven. Kijk in het terminalvenster.")
+
     def _keuze(self) -> None:
         try:
             invoer = self._lees_json()
@@ -355,6 +371,9 @@ class Afhandelaar(BaseHTTPRequestHandler):
             return
         if pad == "/api/voorstel":
             self._voorstel()
+            return
+        if pad == "/api/uitschrijven":
+            self._uitschrijven()
             return
         if pad != "/api/uitkomst":
             self._fout(404, "Dit adres bestaat niet.")

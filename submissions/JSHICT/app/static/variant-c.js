@@ -272,6 +272,137 @@ function bouwNaamVelden() {
   return rij;
 }
 
+/* ---------- Uitschrijven (vraag 1) ---------- */
+
+// Het model schrijft een korte tekst uit tot een omschrijving zoals een inkoper die maakt. Het
+// voegt geen feiten toe: wat ontbreekt, zet het als open vraag tussen haken, en de server weigert
+// een uitkomst met een nieuw feit (motor/uitschrijven.py). Pas met 'Gebruik deze tekst' komt de
+// uitkomst in vraag 1. Er wordt niets beantwoord. Een klikroute bestuurt de onderdelen via hun id.
+let uitschrijven = null;   // dicht; open: { invoer, uitkomst, door, melding, bezig }
+
+function uitschrijvenDoor(r) {
+  if (r.nepmodel) return 'Voorgesteld door het nepmodel (geen taalmodel, vast sjabloon)';
+  return 'Voorgesteld door ' + modelNaam(r.model) + (r.aanbieder ? ' (' + r.aanbieder + ')' : '');
+}
+
+function openUitschrijven() {
+  if (uitschrijven) { annuleerUitschrijven(); return; }
+  const veld = $('#veld-aanschaf');
+  uitschrijven = { invoer: veld ? veld.value : ((invoer.aanschaf || {}).omschrijving || ''), uitkomst: null,
+    door: '', melding: '', bezig: false };
+  bouwStappen();
+  const invoerveld = $('#uitschrijven-invoer');
+  if (invoerveld) invoerveld.focus();
+}
+
+function annuleerUitschrijven() {
+  uitschrijven = null;   // vraag 1 blijft zoals hij was
+  bouwStappen();
+  const k = $('#uitschrijven-knop');
+  if (k) k.focus();
+}
+
+async function startUitschrijven() {
+  if (!uitschrijven || uitschrijven.bezig) return;
+  const veld = $('#uitschrijven-invoer');
+  if (veld) uitschrijven.invoer = veld.value;
+  const tekst = uitschrijven.invoer.trim();
+  if (!tekst) {
+    uitschrijven.melding = 'Typ eerst in een paar woorden wat u wilt aanschaffen.';
+    bouwStappen();
+    return;
+  }
+  Object.assign(uitschrijven, { bezig: true, uitkomst: null, door: '', melding: '' });
+  bouwStappen();
+  let r = null;
+  let fout = null;
+  try {
+    r = await api('/api/uitschrijven', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tekst }) });
+  } catch (e) { fout = e; }
+  if (!uitschrijven) return;   // intussen geannuleerd
+  uitschrijven.bezig = false;
+  if (fout) uitschrijven.melding = fout.message;
+  else {
+    uitschrijven.uitkomst = r.status === 'ok' ? r.tekst : null;
+    uitschrijven.door = uitschrijvenDoor(r);
+    uitschrijven.melding = r.melding || '';
+  }
+  bouwStappen();
+  const doel = uitschrijven.uitkomst ? $('#uitschrijven-gebruik') : $('#uitschrijven-uitkomst');
+  if (doel) doel.focus();
+}
+
+function gebruikUitgeschreven() {
+  const tekst = uitschrijven && uitschrijven.uitkomst;
+  if (!tekst) return;
+  const veld = $('#veld-aanschaf');
+  if (veld) veld.value = tekst;
+  bewaarOmschrijving();   // alleen de omschrijving van vraag 1
+  uitschrijven = null;
+  bouwStappen();
+  const verder = $('#knop-voorstel');
+  if (verder) { verder.focus(); verder.scrollIntoView({ block: 'nearest' }); }
+}
+
+// De uitkomst, met de open vragen tussen haken gemarkeerd: daar moet de inkoper nog iets invullen.
+function uitgeschrevenTekst(tekst) {
+  const p = el('p', 'uitschrijven-tekst');
+  tekst.split(/(\[[^\]]*\])/).forEach((deel) => {
+    if (!deel) return;
+    p.append(/^\[.*\]$/.test(deel) ? el('mark', 'haak-vraag', deel) : document.createTextNode(deel));
+  });
+  return p;
+}
+
+function bouwUitschrijfPaneel() {
+  const s = uitschrijven;
+  const paneel = el('div', 'uitschrijven-paneel');
+  paneel.id = 'uitschrijven-paneel';
+  const label = el('p', 'label-materiaal label-model');
+  label.append(icoon('model'), document.createTextNode('Model schrijft uit'));
+  paneel.append(label, el('p', 'voorstel-zin',
+    'Typ in een paar woorden wat u wilt aanschaffen. Het model schrijft het uit zoals een inkoper dat doet. ' +
+    'Het voegt geen feiten toe: wat ontbreekt, zet het als vraag tussen [haken]. U beslist of u de tekst gebruikt.'));
+  const veldLabel = el('label', 'utrecht-form-label uitschrijven-label', 'Uw korte tekst');
+  veldLabel.setAttribute('for', 'uitschrijven-invoer');
+  const veld = el('textarea', 'utrecht-textarea utrecht-textarea--html-textarea veld-omschrijving');
+  veld.id = 'uitschrijven-invoer';
+  veld.rows = 2;
+  veld.value = s.invoer;
+  veld.disabled = s.bezig;
+  veld.placeholder = 'Bijvoorbeeld: Wmo-portaal voor inwoners, SaaS';
+  veld.addEventListener('input', () => { s.invoer = veld.value; });
+  const start = knop('utrecht-button knop-model', s.bezig ? 'Bezig…' : 'Schrijf uit', startUitschrijven);
+  start.id = 'uitschrijven-start';
+  start.disabled = s.bezig;
+  paneel.append(veldLabel, veld, start);
+
+  const uitkomst = el('div', 'uitschrijven-uitkomst');
+  uitkomst.id = 'uitschrijven-uitkomst';
+  uitkomst.tabIndex = -1;
+  uitkomst.setAttribute('role', 'status');
+  if (s.bezig) uitkomst.append(el('p', 'voorstel-status', 'Bezig: het model schrijft uw tekst uit…'));
+  if (s.uitkomst) {
+    const bron = el('p', 'uitschrijven-door');
+    bron.append(el('span', 'voorstel-merk', 'Voorgesteld'), document.createTextNode(' ' + s.door.replace(/^Voorgesteld /, '')));
+    uitkomst.append(bron, uitgeschrevenTekst(s.uitkomst));
+  }
+  if (s.melding) uitkomst.append(el('p', 'voorstel-melding', s.melding));
+  if (!s.bezig && !s.uitkomst && !s.melding) uitkomst.append(el('p', 'uitschrijven-leeg', 'Hier komt de uitgeschreven tekst.'));
+  paneel.append(uitkomst);
+
+  const knoppen = el('div', 'voorstel-knoppen');
+  const gebruik = knop('utrecht-button knop-model', 'Gebruik deze tekst', gebruikUitgeschreven);
+  gebruik.id = 'uitschrijven-gebruik';
+  gebruik.disabled = !s.uitkomst || s.bezig;
+  const annuleer = knop('utrecht-button knop-model-rand', 'Annuleren', annuleerUitschrijven);
+  annuleer.id = 'uitschrijven-annuleer';
+  knoppen.append(gebruik, annuleer);
+  paneel.append(knoppen);
+  return paneel;
+}
+
 function openVraag(sleutel) {
   openStap = sleutel;
   bouwStappen();
@@ -375,6 +506,16 @@ function bouwOpen(v, nr) {
   nummer.append(el('span', 'sr-only', 'Vraag '), document.createTextNode(nr));
   kop.append(nummer, el('span', 'label-materiaal label-mens', 'Jij vult in'));
   blok.append(kop);
+  if (v.soort === 'tekst') {
+    // Rechtsboven: het model schrijft een korte tekst uit. Het paneel komt onder de kop.
+    const uit = knop('utrecht-button knop-model-rand uitschrijven-knop', 'Uitschrijven', openUitschrijven);
+    uit.id = 'uitschrijven-knop';
+    uit.prepend(icoon('model'));
+    uit.setAttribute('aria-expanded', String(!!uitschrijven));
+    uit.setAttribute('aria-controls', 'uitschrijven-paneel');
+    kop.append(uit);
+    if (uitschrijven) blok.append(bouwUitschrijfPaneel());
+  }
 
   if (v.soort === 'tekst') {
     const veldblok = el('div', 'utrecht-form-field');
@@ -1415,6 +1556,7 @@ async function kies(naam) {
     blad = 1;
     nootOpen = false;
     formeelWeetNiet = false;
+    uitschrijven = null;
     wisVoorstellen();
     wijziging = '';
     veranderd = new Set();

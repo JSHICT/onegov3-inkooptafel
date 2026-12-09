@@ -65,6 +65,26 @@ voorstel:
   omschrijving_max_tekens: 2000   # langer weigert de server met een nette zin (400)
   sleutel_variabele: GREENPT_API_KEY
 
+# De knop 'Uitschrijven' bij vraag 1: van een korte tekst een omschrijving zoals een inkoper die
+# schrijft. Het model voegt geen feiten toe: wat ontbreekt, zet het als open vraag tussen haken.
+# De server kijkt het na (motor/uitschrijven.py): een signaalwoord buiten de haken dat niet in de
+# invoer stond, en de uitkomst wordt geweigerd. De mens beslist met 'Gebruik deze tekst'.
+# Zelfde aanbieder en model als hierboven, om dezelfde redenen.
+uitschrijven:
+  aanbieder: GreenPT
+  adres: https://api.greenpt.ai/v1/chat/completions
+  model: deepseek-v4.1-flash-1017
+  model_versie: snapshot van 17 oktober 2026
+  temperatuur: 0          # bij dezelfde tekst zo veel mogelijk dezelfde uitkomst
+  denken: none            # zie hierboven: denken at eerder alle tokens op
+  antwoordvorm: json_object
+  max_tokens: 600         # 120 woorden is ongeveer 250 tokens; ruim de dubbele ruimte
+  wachttijd_seconden: 20
+  prompt: prompts/uitschrijven.md
+  invoer_max_tekens: 1000
+  uitkomst_max_woorden: 180   # de prompt vraagt 60 tot 120; langer wordt geweigerd
+  sleutel_variabele: GREENPT_API_KEY
+
 # Prijzen per model, in euro per miljoen tokens: 'in' is wat naar het model gaat (prompt), 'uit'
 # wat het model teruggeeft. GreenPT stuurt bij een antwoord geen prijs mee; motor/database.py rekent
 # de kosten van elke aanroep uit met deze tabel. Een model dat hier niet staat, krijgt geen kosten

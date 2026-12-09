@@ -29,6 +29,18 @@ def normaliseer(tekst: str) -> str:
     return re.sub(r"\s+", " ", tekst or "").strip()
 
 
+OPEN_VRAAG = re.compile(r"\[[^\[\]]*\]")
+
+
+def zonder_open_vragen(tekst: str) -> str:
+    """De tekst zonder de open vragen tussen vierkante haken (zoals 'Uitschrijven' ze neerzet).
+
+    '[welke gegevens van inwoners?]' is een vraag, geen feit: een voorstel mag daar niet op steunen.
+    Op de plek van de vraag komt een teken dat in geen citaat past, zodat een citaat er ook niet
+    overheen kan lopen."""
+    return OPEN_VRAAG.sub(" ¦ ", tekst or "")
+
+
 def lees(ruw: str) -> list:
     """De lijst 'voorstellen' uit het antwoord, of Afgekeurd."""
     tekst = (ruw or "").strip()
@@ -64,6 +76,8 @@ def keur(voorstel, omschrijving: str, vragen: dict, overslaan: dict[str, str],
         return None, "geen citaat"
     if normaliseer(citaat) not in normaliseer(omschrijving):
         return None, "het citaat staat niet letterlijk in de omschrijving"
+    if normaliseer(citaat) not in normaliseer(zonder_open_vragen(omschrijving)):
+        return None, "het citaat staat alleen in een open vraag tussen haken, en dat is geen feit"
     if not isinstance(reden, str) or not reden.strip():
         return None, "geen reden"
     if len(reden.split()) > MAX_REDEN_WOORDEN:

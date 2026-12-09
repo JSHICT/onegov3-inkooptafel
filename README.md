@@ -34,7 +34,7 @@ Per criterion in [docs/judging-criteria.md](docs/judging-criteria.md), where to 
 | X2 | Requirements that exclude suppliers without justification | Partly addressed: every requirement in the tender has a source and a reason, and scope removes what does not fit. Not reviewed by a procurement lawyer |
 | X3 | Showing every requirement for a level | Avoided: the BAG gets 38 requirements in the tender instead of 72 ([*Worked cases*](#worked-cases)) |
 | X4 | Autonomy washing | Unknown answers go to "controleren", not to the tender; a lower level needs a reason. Supplier claims: "yes" only counts with evidence ([`vergelijken.yaml`](submissions/JSHICT/regels/vergelijken.yaml)) |
-| X5 | Non-reproducible or closed | 497 tests; outcomes regenerate identically ([`tests/test_uitkomsten.py`](submissions/JSHICT/tests/test_uitkomsten.py)); the suggestion measurement with every suggestion in [`metingen/voorstellen-meting.json`](submissions/JSHICT/metingen/voorstellen-meting.json). The calls to GreenPT themselves need a key |
+| X5 | Non-reproducible or closed | 539 tests; outcomes regenerate identically ([`tests/test_uitkomsten.py`](submissions/JSHICT/tests/test_uitkomsten.py)); the suggestion measurement with every suggestion in [`metingen/voorstellen-meting.json`](submissions/JSHICT/metingen/voorstellen-meting.json). The calls to GreenPT themselves need a key |
 | C1 | Open-source viability | Not done |
 | C2 | Link to the DACC maturity model | Not done |
 | C3 | Usable by several organisations at once | Not done |
@@ -115,7 +115,7 @@ gemeenten", licence CC BY-NC-SA 4.0. **That file is therefore under CC BY-NC-SA 
 4.0 like our other rules (see *Licence*). The spreadsheet itself is not in the repository.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 497 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 539 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -236,6 +236,14 @@ no suggestion ("rather nothing than a guess").
   under one euro cent. In an earlier run `glm-5.3` was as accurate but used about five times the
   energy, and the check dropped three of its suggestions.
 
+**Uitschrijven** (write it out): a button at question 1 turns a few typed words into a purchase
+description as a municipal buyer writes it, via the same GreenPT model (`POST /api/uitschrijven`,
+[`motor/uitschrijven.py`](submissions/JSHICT/motor/uitschrijven.py)). It adds no facts: what is
+missing becomes an open question in [square brackets], the server refuses an outcome that names
+AI, medical data, cloud, a link to other systems and the like when the buyer did not, and a quote
+from inside brackets never counts as evidence for a suggested answer; the text only goes into
+question 1 when the buyer clicks "Gebruik deze tekst".
+
 ## Status at submission (10 December 2026)
 
 | Done | Not done |
@@ -247,7 +255,7 @@ no suggestion ("rather nothing than a guess").
 | C4, translation to the DACC matrix: **own proposal, informative.** Every outcome has a field `dacc` with criticality K1-K4, data classification D1-D4 and a SEAL level from our own matrix ([`regels/dacc.yaml`](submissions/JSHICT/regels/dacc.yaml)); it never changes the level or the selection, and it says so in plain words when it differs from the level from the SVB profiles | The real DACC definitions of K1-K4 and D1-D4 and the DACC matrix: not available to teams, so ours are not aligned with the DACC. The mentor said teams must devise them; the challenge text itself says the matrix comes from the DACC, which is why ours only informs. Shown small next to the level on the screen ("DACC-indicatie: K2 · D2 → SEAL-2", marked "eigen voorstel") and in the export |
 | Supplier questionnaire and comparison: questionnaire from the tender requirements, upload of the filled-in files, a count per supplier by fixed rules and a view of only the differences; no score, no ranking. Shown with two invented suppliers (`tools/demo_vergelijken.py`) | Suppliers answer in our CSV file only; a free-form offer (pdf) cannot be read yet. Not tried with real suppliers |
 | Choosing a lower level than the toets: only with a reason, and with a warning (record who decided, have it checked by the CISO and the FG) on the screen and in the export | Not tested with a real CISO or FG |
-| 497 tests (20 for the IBD list of critical processes, 13 for the three demo purchases, 15 for the fake model used without a key, 192 for the engine, server and explanation, 12 for choosing a lower level than the toets, 23 for the local log database, 16 that keep technical names out of sentences for the buyer, 20 for the Cybersecurity Act sentences, 20 for the supplier questionnaire and comparison, 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| 539 tests (35 for writing out the description at question 1, 7 for which question opens next, 20 for the IBD list of critical processes, 13 for the three demo purchases, 15 for the fake model used without a key, 192 for the engine, server and explanation, 12 for choosing a lower level than the toets, 23 for the local log database, 16 that keep technical names out of sentences for the buyer, 20 for the Cybersecurity Act sentences, 20 for the supplier questionnaire and comparison, 45 for the suggested answers, 61 for the DACC indication, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 
