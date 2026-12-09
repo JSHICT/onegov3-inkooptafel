@@ -16,7 +16,7 @@ Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechn
 2. The engine derives an SVB profile and an indicative SEAL level (the buyer may choose another level, only with a reason).
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
 4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. The 49 requirements that were assessed on scope also get one plain sentence, "Dit betekent voor u" (what it means for you in practice), from [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
-5. No decision is made by a language model; the optional explanation only describes the result.
+5. No decision is made by a language model. Optionally, a model suggests answers from the buyer's own description (the buyer accepts or changes each one), and explains the result afterwards.
 
 ## Run it
 
@@ -65,7 +65,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 252 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 294 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -94,8 +94,9 @@ asks the buyer to check (`bij_twijfel` in `voorwaarden.yaml`). Numbers from
 
 ## GreenPT
 
-Used for: a plain-language explanation of the outcome for the buyer. Not for the SEAL
-level, not for the classification, not for the selection. Tested with real calls on
+Used for two things, both optional: suggesting answers to the questions from the buyer's own
+description (AI-plek A, below), and a plain-language explanation of the outcome (AI-plek B). Not
+for the SEAL level, not for the classification, not for the selection. Tested with real calls on
 9 December 2026, in four rounds: all eight worked purchases with two models, then three more
 rounds with the chosen model only (56 calls, 3 to 15 seconds each, under one euro cent per
 explanation). In the first round the models named a wrong count for the "bestek" list in half of
@@ -124,13 +125,13 @@ and never go over the network.
   (standard-library `urllib`, `POST https://api.greenpt.ai/v1/chat/completions`), only via
   `leg_uit()` in `motor/uitleg/uitleg.py`, and only after the user clicks "Leg uit in gewone taal"
   (`POST /api/uitleg` in `submissions/JSHICT/app/server.py`).
-- Prompts: [`submissions/JSHICT/regels/prompts/`](submissions/JSHICT/regels/prompts/) (`uitleg.md`).
+- Prompts: [`submissions/JSHICT/regels/prompts/`](submissions/JSHICT/regels/prompts/) (`uitleg.md` for the explanation, `voorstel.md` for the suggested answers).
 - Prompts and responses logged in: `submissions/JSHICT/logboek/greenpt-YYYYMMDD.jsonl`, one JSON
   line per call with time, model, settings, prompt hash, the input sent, the raw answer, why the
   model stopped (`finish_reason`), the tokens used and the result of the check; never the key.
   These files stay local (`.gitignore`); `logboek/VOORBEELD.jsonl` is one real, approved call
   (9 December 2026, the office-suite purchase).
-- What is sent: only the SEAL level with its origin, the counters (under names that cannot be
+- What is sent for the explanation (plek B): only the SEAL level with its origin, the counters (under names that cannot be
   misread: `bestek`, not `eisen`, plus a ready-made `totaal_in_de_set`, so the model never has
   to add or subtract), and per requirement its ID,
   title, list (bestek, actielijst, controleren, weggelaten) and reason or trace. Not sent: the
@@ -147,7 +148,35 @@ and never go over the network.
 The key is read from the environment or from `submissions/JSHICT/.env` (`GREENPT_API_KEY`),
 which is ignored by git. Without a key the tool works fully and shows "Geen GreenPT-sleutel
 ingesteld". For a demo without a key, start the server with `INKOOPTAFEL_NEPMODEL=1`: the screen
-then says clearly that the explanation comes from a fake model.
+then says clearly that the explanation and the suggestions come from a fake model.
+
+### AI-plek A: voorstellen (suggested answers)
+
+The buyer may describe in their own words what they are buying. A model reads that text and
+suggests answers to the questions it really answers, each with a short reason and a **literal
+quote** from the text. **The buyer decides**: the screen sends a suggestion to the engine only
+when the buyer accepts it; until then nothing changes. Questions the text says nothing about get
+no suggestion ("rather nothing than a guess").
+
+- Endpoint: `POST /api/voorstel` with `{"omschrijving", "al_beantwoord"}` in
+  `submissions/JSHICT/app/server.py`; code in
+  [`submissions/JSHICT/motor/voorstel/`](submissions/JSHICT/motor/voorstel/), prompt
+  `regels/prompts/voorstel.md`, settings in the `voorstel` block of `regels/ai.yaml` (same pinned
+  DeepSeek model, temperature 0, thinking off, JSON, wait at most 20 seconds).
+- What is sent: only the description the buyer typed (at most 2000 characters) and the questions
+  that are still open, with their allowed answers (V1 to V8 of the classificatietoets and the
+  questions about the service). Not sent: answers already given, the organisation, the
+  requirements. The screen says this before the click (`GET /api/voorstel`).
+- Check (plain code): only known question IDs, only "ja" or "nee", the quote must appear
+  literally in the description (whitespace aside), no suggestion for a question already answered
+  or not shown. A suggestion that fails is dropped with its reason; if all fail, nothing is shown.
+- Logged in `logboek/voorstel-YYYYMMDD.jsonl` (local only), including the description.
+- Impact: GreenPT returns an `impact` block with every answer. We convert it to Wh and grams of
+  CO₂ and show it with the suggestions. Measured on the eight worked purchases (9 December 2026):
+  the model suggested 16 answers from the one-line purchase description, all 16 equal to the
+  answers in the case; for the other 104 questions it said nothing. All 8 calls together:
+  0.38 Wh, 0.031 g CO₂, under one euro cent. `glm-5.3` scored the same (15 of 15) but used about
+  five times the energy; three of its suggestions were dropped by the check.
 
 ## Status at submission (10 December 2026)
 
@@ -156,8 +185,8 @@ then says clearly that the explanation comes from a fake model.
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
 | Local web screen: questions, the set grouped per dimension with "Dit betekent voor u" per assessed requirement, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
-| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| 252 tests (192 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key. Suggested answers from the buyer's own description (AI-plek A), each with a literal quote, accepted by the buyer; tested on the eight purchases with energy and CO₂ per call (backend; the screen part is being built) | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
+| 294 tests (192 for the engine, server and explanation, 42 for the suggested answers, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 

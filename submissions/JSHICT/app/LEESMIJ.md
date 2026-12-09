@@ -16,8 +16,8 @@ dezelfde `export.js` als achter de knop Exporteren hieronder.
 
 De server gebruikt alleen de standaardbibliotheek van Python (plus PyYAML en jsonschema, die de
 motor al nodig heeft). Hij luistert alleen op 127.0.0.1; niets is van buiten deze computer
-bereikbaar. Er gaat alleen iets naar internet als u om een uitleg vraagt en er een
-GREENPT-sleutel is ingesteld (zie hieronder, het paarse blok).
+bereikbaar. Er gaat alleen iets naar internet als u om een uitleg of om voorstellen vraagt en er
+een GREENPT-sleutel is ingesteld (zie hieronder).
 
 | Adres | Wat |
 |---|---|
@@ -26,6 +26,8 @@ GREENPT-sleutel is ingesteld (zie hieronder, het paarse blok).
 | `GET /api/testaankopen/<naam>` | De invoer van die testaankoop |
 | `GET /api/uitleg` | Wat er naar GreenPT gaat, en of het nepmodel aan staat |
 | `POST /api/uitleg` | Een uitkomst → de uitleg in gewone taal, of een melding (geen sleutel, controle mislukt). Verandert de uitkomst niet |
+| `GET /api/voorstel` | Wat er naar GreenPT gaat bij een voorstel, en of het nepmodel aan staat |
+| `POST /api/voorstel` | `{"omschrijving", "al_beantwoord"}` → voorstellen voor antwoorden, elk met reden en citaat, plus de impact (energie, CO₂). Verandert niets: alleen wat de inkoper overneemt, gaat naar `/api/uitkomst` |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
 
 **Invoer van `POST /api/uitkomst`**: één JSON-object, dezelfde vorm als een bestand in `cases/`
@@ -88,6 +90,44 @@ dan verschijnt de reden in plaats van de uitleg.
   dat het een nepmodel is.
 
 Hoe de sleutel wordt gelezen en wat er gelogd wordt: zie de hoofd-README, sectie *GreenPT*.
+
+## AI-plek A: voorstellen
+
+De inkoper kan in eigen woorden beschrijven wat hij koopt. Na een klik leest een taalmodel (via
+GreenPT) die tekst en stelt antwoorden voor op de vragen waar de tekst echt iets over zegt. Bij
+elk voorstel staat een korte reden en een letterlijk citaat uit de tekst. **De inkoper beslist**:
+hij neemt een voorstel over of past het aan. Pas een overgenomen antwoord gaat naar de motor. Over
+vragen waar de tekst niets over zegt, doet het model geen voorstel.
+
+- **Wat er verstuurd wordt:** alleen de omschrijving (hooguit 2000 tekens) en de vragen die nog
+  open staan, met de mogelijke antwoorden. Niet de antwoorden die u al gaf, niet de organisatie,
+  niet de eisen. `GET /api/voorstel` geeft die zin, zodat het scherm hem vóór de klik toont.
+- **Controle (gewone code):** alleen bekende vragen, alleen "ja" of "nee", het citaat moet
+  letterlijk in de omschrijving staan, en een vraag die al beantwoord is krijgt geen voorstel. Een
+  fout voorstel gaat weg, met de reden in `weggegooid`.
+- **Impact:** GreenPT stuurt bij elk antwoord mee hoeveel energie en CO₂ de aanroep kostte. De
+  server rekent dat om naar Wh en gram (`impact.energie_wh`, `impact.co2_gram`). In de test met de
+  acht testaankopen was dat samen 0,38 Wh en 0,031 gram CO₂ (`docs/VOORSTELTEST.md`, buiten de repo).
+- **Zonder sleutel** wordt er niets verstuurd (`status: geen_sleutel`). **Met
+  `INKOOPTAFEL_NEPMODEL=1`** komen de voorstellen uit vaste zoekwoorden, met `[Nepmodel]` voor de
+  reden en voorbeeldwaarden voor de impact.
+
+Voorbeeld van een antwoord (nepmodel):
+
+```json
+{"status": "ok", "melding": null, "model": "nepmodel (geen taalmodel, vaste zoekwoorden)",
+ "aanbieder": "GreenPT", "nepmodel": true, "verstuurd": "Naar GreenPT gaat alleen de omschrijving ...",
+ "voorstellen": [{"vraag": "cloud", "waarde": "ja", "reden": "[Nepmodel] De dienst draait in de cloud.",
+                  "citaat": "SaaS"}],
+ "weggegooid": [],
+ "impact": {"duur_ms": 1, "rekentijd_ms": 173, "tokens_in": 1500, "tokens_uit": 150,
+            "energie_wh": 0.00072, "co2_gram": 0.000058, "bron": "nepmodel: voorbeeldwaarden, geen meting"}}
+```
+
+`vraag` is `V1` tot en met `V8` of de naam van een vraag uit de vragenboom (`cloud`, `ai`, ...).
+`waarde` is altijd `"ja"` of `"nee"`; voor de vragenboom zet het scherm dat om naar `true` of
+`false` in de scope. In `al_beantwoord` telt `null`, `"weet ik niet"` of `"onbekend"` als nog open:
+daar mag een voorstel komen.
 
 ## Wat hier staat
 
