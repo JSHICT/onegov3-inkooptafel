@@ -62,6 +62,7 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
         "tellers": tellers,
         "voorstellen": [],
         "meta": {
+            "voorbeeld": False,
             "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",
             "regels": "submissions/JSHICT/regels/",
             "gegenereerd_op": (nu or datetime.now().astimezone()).isoformat(timespec="seconds"),

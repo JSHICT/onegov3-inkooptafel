@@ -6,8 +6,10 @@
 #
 # Let op de voorwaarde bij een wettelijke eis. Normaal slaat de motor de scopecontrole over bij
 # wettelijke eisen. Hier is de voorwaarde de reikwijdte van de wet zelf: artikel 28 AVG gaat
-# alleen over de verwerking van persoonsgegevens. Daarom staat 'voorwaarde_uit_de_wet: ja'.
-# Zonder persoonsgegevens geldt het artikel niet; dat is geen scopekeuze van ons.
+# alleen over een verwerker die persoonsgegevens verwerkt voor de opdrachtgever. Er moeten dus
+# persoonsgegevens zijn EN een leverancier die de dienst beheert (anders is er geen verwerker).
+# Daarom staat 'voorwaarde_uit_de_wet: ja'. Is een van beide onbekend, dan blijft de eis staan
+# op 'controleren'.
 
 requirements:
   - id: JSHICT-AVG-28
@@ -32,12 +34,19 @@ eisen:
     voorwaarde_uit_de_wet: ja
     applies_when:
       - een_van: {persoonsgegevens: ja}
-    reden: >-
-      De dienst verwerkt geen persoonsgegevens. Artikel 28 AVG geldt alleen voor de verwerking van
-      persoonsgegevens, dus een verwerkersovereenkomst is niet nodig.
+        reden: >-
+          De dienst verwerkt geen persoonsgegevens. Artikel 28 AVG geldt alleen voor de verwerking van
+          persoonsgegevens, dus een verwerkersovereenkomst is niet nodig.
+      - een_van: {leverancier_beheert_dienst: ja}
+        reden: >-
+          De leverancier beheert de dienst niet; u verwerkt de persoonsgegevens zelf. Er is dan geen
+          verwerker, dus artikel 28 AVG vraagt geen verwerkersovereenkomst met deze leverancier.
+    reden: Artikel 28 AVG geldt alleen als een ander persoonsgegevens voor u verwerkt.
     citaat: >-
       De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling
       krachtens het Unierecht of het lidstatelijke recht die de verwerker ten aanzien van de
       verwerkingsverantwoordelijke bindt.
-    citaat_uit: AVG artikel 28 lid 3 (nog controleren tegen de tekst op EUR-Lex)
+    citaat_uit: >-
+      AVG artikel 28 lid 3. NIET GECONTROLEERD: EUR-Lex (CELEX 32016R0679) gaf op 9 december geen tekst
+      terug aan een automatische aanvraag. Een mens moet dit citaat letterlijk naast de Nederlandse tekst leggen.
     sterkte: sterk

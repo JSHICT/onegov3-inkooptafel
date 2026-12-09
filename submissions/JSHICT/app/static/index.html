@@ -10,10 +10,12 @@
 
 <a class="overslaan" href="#uitkomst">Direct naar de eisenset</a>
 
-<div class="strook" role="note">
+<div class="strook strook-motor verborgen" id="strook-motor" role="alert"></div>
+
+<div class="strook verborgen" id="strook-voorbeeld" role="note">
   <strong>Voorbeelddata, nog niet berekend door de motor.</strong>
   Eis-ID's, titels, teksten en bronnen komen echt uit <code>data/svb-maatregelen.yaml</code>;
-  de selectie zelf is nog niet gemaakt.
+  de selectie in dit bestand is niet door de motor gemaakt.
 </div>
 
 <header class="balk">
@@ -26,9 +28,9 @@
     <span id="kruimel-org">—</span> ·
     <span class="niveau" id="kruimel-niveau">—</span>
   </p>
-  <div class="wissel" role="group" aria-label="Kies een voorbeeld">
-    <button type="button" id="knop-klein" class="wissel-knop" aria-pressed="true">Roosterpakket</button>
-    <button type="button" id="knop-gevoelig" class="wissel-knop" aria-pressed="false">Forensische applicatie</button>
+  <div class="wissel">
+    <label for="keuze-case" class="wissel-label">Testaankoop</label>
+    <select id="keuze-case" class="keuzelijst"></select>
   </div>
   <div class="balk-acties">
     <button type="button" id="knop-vergelijk" class="wissel-knop">Vergelijk met…</button>
@@ -46,14 +48,36 @@
 
   <section class="kolom kolom-vragen" aria-labelledby="kop-vragen">
     <h1 id="kop-vragen">Vragen over je inkoop</h1>
-    <p class="kolom-uitleg">
-      Deze antwoorden horen bij het gekozen voorbeeld. Je kunt ze aanpassen; het scherm rekent
-      er nog niets mee.
-    </p>
-    <form id="vragen" novalidate></form>
+    <p class="kolom-uitleg" id="vragen-uitleg">—</p>
+    <form id="vragen" novalidate>
+      <p class="groepkop">Over de inkoop</p>
+      <div id="vragen-inkoop"></div>
+      <p class="groepkop">Classificatietoets</p>
+      <div id="vragen-toets"></div>
+      <p class="groepkop">Over de dienst</p>
+      <div id="vragen-dienst"></div>
+      <p class="groepkop">Niveau</p>
+      <div class="blok-mens">
+        <p class="materiaal-label">Jij vult in</p>
+        <label class="vraagtekst" for="niveau-keuze">Wilt u afwijken van het indicatieve niveau?</label>
+        <select id="niveau-keuze" class="keuzelijst">
+          <option value="">Indicatief volgen</option>
+          <option value="SEAL-2">SEAL-2</option>
+          <option value="SEAL-3">SEAL-3</option>
+          <option value="SEAL-4">SEAL-4</option>
+        </select>
+        <div id="niveau-reden-blok" class="verborgen">
+          <label class="vraagtekst" for="niveau-reden">Waarom wijkt u af? (verplicht)</label>
+          <textarea id="niveau-reden" rows="3" placeholder="Bijvoorbeeld: besluit van het college van 12 november"></textarea>
+        </div>
+        <div class="eis-voet"><span class="merkje">niveau.yaml · afwijken kan alleen met een reden</span></div>
+      </div>
+    </form>
   </section>
 
   <section class="kolom kolom-uitkomst" id="uitkomst" aria-labelledby="kop-uitkomst">
+
+    <div class="rekenfout verborgen" id="rekenfout" role="alert"></div>
 
     <div class="teller blok-regel">
       <p class="materiaal-label">Regel bepaalt</p>
@@ -93,7 +117,7 @@
 
     <div class="blok-model" id="modelblok">
       <p class="materiaal-label">Model stelt voor</p>
-      <p class="model-stempel">Voorbeeld van een modelvoorstel</p>
+      <p class="model-stempel">Nog niet aangesloten</p>
       <p id="model-tekst">—</p>
       <div class="knoprij">
         <button type="button" class="knop knop-model" id="knop-overnemen">Overnemen</button>
@@ -111,9 +135,10 @@
       <p class="materiaal-label">Regel bepaalt</p>
       <h2 id="kop-vergelijk">Twee inkopen naast elkaar</h2>
       <p class="kolom-uitleg">
-        Dit scherm vergelijkt alleen twee lijsten met eis-ID's uit de twee uitkomsten. Het
-        berekent niets; de redenen komen uit de bestanden zelf.
+        Kies links en rechts een testaankoop. De motor rekent beide uit; dit scherm zet ze
+        naast elkaar en toont per verschil de reden uit de andere uitkomst.
       </p>
+      <p class="melding" id="vergelijk-melding" role="status" aria-live="polite"></p>
     </div>
     <div class="vergelijk-keuze">
       <label for="keuze-a">Links</label>

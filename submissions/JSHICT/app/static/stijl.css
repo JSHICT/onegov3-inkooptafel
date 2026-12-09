@@ -464,6 +464,60 @@ a { color: var(--regel); }
 
 /* ---------- printen (Ctrl+P geeft een nette pdf) ---------- */
 
+/* ---------- gekoppeld aan de motor ---------- */
+
+.wissel { align-items: center; }
+.wissel-label { font-size: 13px; color: var(--inkt-3); }
+.keuzelijst {
+  font: inherit;
+  font-size: 14px;
+  background: var(--kaart);
+  color: var(--inkt);
+  border: 1px solid var(--haarlijn);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  max-width: 340px;
+}
+.blok-mens .keuzelijst { width: 100%; max-width: none; margin-bottom: 10px; }
+.blok-mens textarea {
+  font: inherit;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--haarlijn);
+  border-radius: var(--radius);
+  background: var(--papier);
+  color: var(--inkt);
+  resize: vertical;
+}
+.blok-mens input:disabled + label { color: var(--inkt-3); }
+
+.strook-motor { background: var(--model-zacht); border-bottom-color: var(--model); }
+.strook-motor strong { color: var(--model); }
+
+.rekenfout {
+  background: var(--mens-zacht);
+  border: 1px solid var(--mens);
+  border-left: 4px solid var(--mens);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+}
+.rekenfout strong { color: var(--mens); }
+
+.vraag-uitleg { margin: -4px 0 10px; font-size: 13.5px; color: var(--inkt-2); }
+.vraag-noot { margin: 0 0 10px; font-size: 13px; color: var(--inkt-3); }
+
+.vlag-afgeleid { padding: 10px 14px; margin-bottom: 10px; border-radius: var(--radius); }
+.vlag-regel { margin: 0 0 4px; font-size: 13.5px; color: var(--inkt-2); }
+.vlag-regel .eis-id { color: var(--regel); }
+
+#uitkomst[aria-busy="true"] .teller { opacity: 0.6; }
+
+@media print {
+  .strook-motor, .rekenfout { display: none !important; }
+}
+
 @media print {
   :root {
     --papier: #fff;

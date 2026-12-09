@@ -45,7 +45,9 @@ def bepaal(feiten: dict, b_score: int | None, keuze: str | None = None, reden: s
         if keuze not in doc["afwijken"]["toegestaan"]:
             raise InvoerFout(f"niveau_keuze moet een van {doc['afwijken']['toegestaan']} zijn")
         if not (reden or "").strip():
-            raise InvoerFout("een eigen niveau_keuze heeft een niveau_reden nodig")
+            raise InvoerFout(f"u kiest {keuze} in plaats van het indicatieve niveau {indicatief}, maar geeft geen reden "
+                             "(niveau_reden). Afwijken mag alleen met een reden die later na te lezen "
+                             "is, bijvoorbeeld een besluit van het bestuur")
         uit.update(seal=keuze, herkomst="eigen keuze",
                    redenering=f"Eigen keuze {keuze} (indicatief was {indicatief}). Reden: {reden.strip()}")
     return uit

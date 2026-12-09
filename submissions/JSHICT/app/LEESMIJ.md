@@ -1,14 +1,55 @@
 # Het scherm openen
 
+Vanuit `submissions/JSHICT`:
+
+```bash
+python app/server.py
+```
+
+Open daarna <http://127.0.0.1:8000/>. Is poort 8000 bezet: `python app/server.py --port 8010`.
+
+De server gebruikt alleen de standaardbibliotheek van Python (plus PyYAML en jsonschema, die de
+motor al nodig heeft). Hij luistert alleen op 127.0.0.1; niets is van buiten deze computer
+bereikbaar en er gaat niets naar internet.
+
+| Adres | Wat |
+|---|---|
+| `POST /api/uitkomst` | Invoer zoals `docs/MOTOR-EN-AI.md` par. 4 (`antwoorden`, `scope`, `niveau_keuze`, `niveau_reden`) → de uitkomst van de motor. Foute invoer geeft 400 met een Nederlandse zin in `fout` |
+| `GET /api/testaankopen` | De acht testaankopen uit `cases/` (naam, titel, bestand) |
+| `GET /api/testaankopen/<naam>` | De invoer van die testaankoop |
+| `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
+
+## Hoe het scherm nu werkt
+
+- **Testaankoop** (keuzelijst bovenin): kies een van de acht aankopen; het scherm laadt de
+  invoer en laat de motor rekenen.
+- **Elke wijziging** van een antwoord gaat meteen naar `POST /api/uitkomst`. De vragen onder
+  'Over de dienst' komen uit het veld `vragen` van de uitkomst, dus uit de vragenboom in
+  `regels/vlaggen.yaml`. Het scherm beslist zelf niet welke vraag zichtbaar is.
+- **Niveau**: kiest u een ander SEAL-niveau, dan is een reden verplicht. Zonder reden rekent de
+  motor niet en toont het scherm zijn foutzin.
+- **Vergelijk met…**: links en rechts een testaankoop (of 'wat nu op het scherm staat'). Een
+  verschil is een eis die links blijft staan (bestek, actielijst of controleren) en rechts is
+  weggelaten, met de reden uit de rechter uitkomst.
+- **Draait de server niet**, dan toont het scherm bovenin hoe u hem start, en laat het de twee
+  voorbeeldbestanden zien (alleen lezen). De strook 'Voorbeelddata' verschijnt alleen als
+  `meta.voorbeeld` true is, dus nooit bij een echte uitkomst.
+
+Adressen voor controle: `?case=ggd-forensisch`, `?open=controleren`,
+`?weergave=vergelijk&a=bag-purmerend-seal3&b=ggd-forensisch`, `?export=md`.
+
+*Wat hieronder staat, beschrijft de eerste versie met voorbeelddata. Het geldt nog voor de
+voorbeeldbestanden in `voorbeeld/`.*
+
+## Alleen de voorbeeldbestanden bekijken
+
 ```bash
 cd submissions/JSHICT/app
 python -m http.server 8000
 ```
 
-Open daarna <http://localhost:8000/static/>.
-
-Niet rechtstreeks het HTML-bestand openen: het scherm haalt de voorbeelddata op met `fetch`,
-en dat werkt alleen via een server.
+Open daarna <http://localhost:8000/static/>. Niet rechtstreeks het HTML-bestand openen: het
+scherm haalt de data op met `fetch`, en dat werkt alleen via een server.
 
 ## Wat hier staat
 
@@ -83,10 +124,8 @@ node -e "const a=require('./static/export.js');const d=require('./voorbeeld/uitk
 
 Dezelfde functie als achter de knop, zodat je de tekst kunt nakijken zonder te downloaden.
 
-## Als de motor er is
+## De motor is aangesloten
 
-De motor geeft dezelfde vorm terug als deze bestanden (`docs/MOTOR-EN-AI.md`, paragraaf 4).
-Dan hoeft in `static/app.js` alleen `laadVoorbeeld()` vervangen te worden door een aanroep van
-`POST /api/uitkomst`. De vragenlijst staat in twee arrays bovenin datzelfde bestand
-(`VRAGEN_TOETS` en `SCOPEVLAGGEN`); die worden vervangen zodra de vlaggen uit
-`submissions/JSHICT/regels/vlaggen.yaml` definitief zijn.
+Zie bovenaan. `SCOPEVLAGGEN` is uit `static/app.js` verdwenen: die vragen komen nu uit de
+motor. `VRAGEN_TOETS` bevat alleen nog de toetsvragen die het scherm toont; andere antwoorden
+uit een testaankoop (B1, I1 en dergelijke) gaan ongewijzigd mee naar de motor.

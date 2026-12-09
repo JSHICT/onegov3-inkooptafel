@@ -37,12 +37,20 @@ def naar_assessment(antwoorden: dict, object_naam: str) -> dict:
     doc = {"assessment": a}
     fouten = catalog.validate("assessment", doc)
     if fouten:
-        raise InvoerFout("antwoorden passen niet bij de toets:\n  " + "\n  ".join(fouten))
+        velden = sorted({f.split(":")[0].rsplit("/", 1)[-1] for f in fouten})
+        raise InvoerFout("deze antwoorden op de classificatietoets hebben een waarde die niet is "
+                         f"toegestaan: {', '.join(velden)}")
     return doc
 
 
 def profiel(antwoorden: dict, object_naam: str = "aankoop") -> dict:
-    p = toets.profile(naar_assessment(antwoorden, object_naam))
+    try:
+        p = toets.profile(naar_assessment(antwoorden, object_naam))
+    except InvoerFout:
+        raise
+    except ValueError as fout:  # toets.py meldt in het Engels welke keuze niet bestaat
+        vraag = str(fout).split(":")[0]
+        raise InvoerFout(f"het antwoord op toetsvraag {vraag} is geen toegestane keuze") from fout
     redenen = [f"proceskritikaliteit {p['proceskritikaliteit']}: {p['proceskritikaliteit_reden']}"]
     if p["B"] is not None:
         redenen.append(f"B {p['B']}: bepaald door {', '.join(p['B_bepaald_door'])}")

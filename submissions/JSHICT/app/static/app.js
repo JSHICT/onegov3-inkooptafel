@@ -1,33 +1,26 @@
 /* Inkooptafel — scherm.
  *
- * Het scherm rekent niets uit. Het laadt een voorbeeldbestand uit ../voorbeeld/ en toont
- * wat daarin staat. Zodra de motor er is, komt dezelfde vorm uit POST /api/uitkomst
- * (docs/MOTOR-EN-AI.md, paragraaf 4) en kan laadVoorbeeld() daardoor vervangen worden.
+ * Het scherm rekent niets uit en beslist niets. Het houdt de invoer bij (antwoorden, scope,
+ * niveau), stuurt die bij elke wijziging naar de motor (POST /api/uitkomst) en toont wat
+ * terugkomt. Welke vragen over de dienst zichtbaar zijn, komt uit het veld `vragen` van de
+ * uitkomst, en dus uit de vragenboom in regels/vlaggen.yaml.
  *
- * Ook het vergelijkscherm rekent niets uit: het zet twee lijsten met eis-ID's naast elkaar
- * en toont de redenen die al in de bestanden staan.
+ * Draait de motor niet, dan meldt het scherm hoe je hem start, en kan het nog wel de twee
+ * voorbeeldbestanden in ../voorbeeld/ tonen (alleen lezen).
  *
- * De vragen komen uit data/toets.yaml (classificatietoets) en
- * tooling/examples/scope-example.yaml (de vijf startervlaggen). Niets is verzonnen.
+ * Het vergelijkscherm rekent ook niets: het zet twee uitkomsten van de motor naast elkaar.
  */
 
 'use strict';
 
-/* ---------- de vragen ---------- */
+/* ---------- vaste vragen uit de classificatietoets (data/toets.yaml) ---------- */
 
-// Antwoordopties uit toets.yaml: proceskritikaliteit.inputs en vertrouwelijkheid.answers.
+// Alleen de toetsvragen die het scherm toont. Andere antwoorden uit een testaankoop
+// (zoals B1 of I1) blijven in de invoer staan en gaan mee naar de motor.
 const VRAGEN_TOETS = [
   {
-    id: 'aanschaf',
-    soort: 'tekst',
-    vraag: 'Wat ga je aanschaffen?',
-    herkomst: 'vrije omschrijving',
-    plaatshouder: 'Bijvoorbeeld: een roosterpakket voor 200 medewerkers'
-  },
-  {
     id: 'gevolg_72u',
-    soort: 'keuze',
-    vraag: 'Wat zijn de gevolgen als de dienst 72 uur uitvalt?',
+    vraag: 'Wat zijn de gevolgen als het proces 72 uur stilligt?',
     herkomst: 'toets.yaml · proceskritikaliteit',
     opties: [
       { waarde: 'beperkt', label: 'Beperkt' },
@@ -39,8 +32,7 @@ const VRAGEN_TOETS = [
   },
   {
     id: 'noodoplossing',
-    soort: 'keuze',
-    vraag: 'Is er een noodoplossing?',
+    vraag: 'Is er een betrouwbare noodoplossing?',
     herkomst: 'toets.yaml · proceskritikaliteit',
     opties: [
       { waarde: 'ja', label: 'Ja' },
@@ -50,20 +42,18 @@ const VRAGEN_TOETS = [
     ]
   },
   {
-    id: 'gemma',
-    soort: 'keuze',
-    vraag: 'Wat voor soort proces is dit (GEMMA)?',
-    herkomst: 'toets.yaml · proceskritikaliteit',
+    id: 'oordeel',
+    vraag: 'Oordeel van de proceseigenaar: wat voor proces is dit?',
+    herkomst: 'toets.yaml · proceskritikaliteit (kern of ondersteunend is een oordeel)',
     opties: [
-      { waarde: 'uitvoerend-primair', label: 'Uitvoerend-primair' },
-      { waarde: 'sturend', label: 'Sturend' },
+      { waarde: 'kritiek', label: 'Kritiek' },
+      { waarde: 'kern', label: 'Kern' },
       { waarde: 'ondersteunend', label: 'Ondersteunend' },
       { waarde: 'onbekend', label: 'Onbekend' }
     ]
   },
   {
     id: 'V5',
-    soort: 'keuze',
     vraag: 'Bevat de informatie niet-openbare persoonsgegevens, of maakt een combinatie iemand herkenbaar?',
     herkomst: 'toets.yaml · V5',
     opties: [
@@ -74,7 +64,6 @@ const VRAGEN_TOETS = [
   },
   {
     id: 'V3',
-    soort: 'keuze',
     vraag: 'Kan openbaarmaking iemand in levensgevaar brengen of onomkeerbare schade veroorzaken?',
     herkomst: 'toets.yaml · V3',
     opties: [
@@ -85,29 +74,29 @@ const VRAGEN_TOETS = [
   }
 ];
 
-// De vijf startervlaggen uit tooling/examples/scope-example.yaml.
-// Worker 3 levert de definitieve lijst; vervang alleen deze array.
-const SCOPEVLAGGEN = [
-  { id: 'persoonsgegevens', vraag: 'Gaan er persoonsgegevens in de dienst?' },
-  { id: 'hooggerubriceerd', vraag: 'Gaan er bijzondere of hooggerubriceerde gegevens in de dienst?' },
-  { id: 'leverancier_beheert_dienst', vraag: 'Beheert de leverancier de dienst?' },
-  { id: 'cloud', vraag: 'Draait de dienst in de cloud?' },
-  { id: 'ai', vraag: 'Zit er AI in de dienst?' }
-];
-
 const JA_NEE_WEET_NIET = [
-  { waarde: 'ja', label: 'Ja' },
-  { waarde: 'nee', label: 'Nee' },
-  { waarde: 'weet-ik-niet', label: 'Weet ik niet' }
+  { waarde: true, sleutel: 'ja', label: 'Ja' },
+  { waarde: false, sleutel: 'nee', label: 'Nee' },
+  { waarde: null, sleutel: 'weet-ik-niet', label: 'Weet ik niet' }
 ];
 
 const VOORBEELDEN = {
-  klein: { pad: '../voorbeeld/uitkomst-klein.json', naam: 'Roosterpakket' },
-  gevoelig: { pad: '../voorbeeld/uitkomst-gevoelig.json', naam: 'Forensische applicatie' }
+  klein: { pad: '../voorbeeld/uitkomst-klein.json', naam: 'Voorbeeldbestand: roosterpakket' },
+  gevoelig: { pad: '../voorbeeld/uitkomst-gevoelig.json', naam: 'Voorbeeldbestand: forensische applicatie' }
 };
 
-const geladen = {};      // naam -> uitkomst
-let huidigeNaam = 'klein';
+const STARTCOMMANDO = 'python app/server.py';
+
+/* ---------- toestand ---------- */
+
+let motorAan = false;
+let testaankopen = [];         // [{naam, titel, kort, bestand}]
+let bron = null;               // 'case:<naam>' of 'voorbeeld:<naam>'
+let invoer = null;             // wat naar de motor gaat
+let uitkomst = null;           // laatste geldige uitkomst
+const cache = {};              // bron -> uitkomst (alleen onveranderde testaankopen en voorbeelden)
+let rekenTeller = 0;
+let redenTimer = null;
 
 /* ---------- kleine hulpjes ---------- */
 
@@ -120,151 +109,265 @@ function el(tag, klas, tekst) {
   return node;
 }
 
-function vlagNaarAntwoord(waarde) {
-  if (waarde === true) return 'ja';
-  if (waarde === false) return 'nee';
-  return 'weet-ik-niet';
-}
-
-function labelVan(opties, waarde) {
-  const gevonden = opties.find((o) => o.waarde === waarde);
-  return gevonden ? gevonden.label : '';
-}
-
 function naamVan(data, terugval) {
   const a = data && data.aanschaf;
   if (a && a.kort) return a.kort;
   return terugval;
 }
 
+function alleenLezen() {
+  return !bron || bron.startsWith('voorbeeld:');
+}
+
+function getal(x) {
+  return x === null || x === undefined ? '–' : x;
+}
+
+/* ---------- praten met de motor ---------- */
+
+class MotorFout extends Error {}          // de motor antwoordde met een fout (400)
+class MotorWeg extends Error {}           // er is geen motor
+
+async function api(pad, opties) {
+  let antwoord;
+  try {
+    antwoord = await fetch(pad, Object.assign({ cache: 'no-store' }, opties || {}));
+  } catch (e) {
+    throw new MotorWeg('geen verbinding');
+  }
+  const soort = antwoord.headers.get('Content-Type') || '';
+  if (!soort.includes('application/json')) throw new MotorWeg('geen motor op dit adres');
+  const data = await antwoord.json();
+  if (!antwoord.ok) {
+    if (antwoord.status >= 500) throw new MotorWeg(data.fout || 'serverfout');
+    throw new MotorFout(data.fout || 'De invoer klopt niet.');
+  }
+  return data;
+}
+
+function bereken(inv) {
+  return api('/api/uitkomst', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(inv)
+  });
+}
+
+async function laadVoorbeeld(naam) {
+  const sleutel = 'voorbeeld:' + naam;
+  if (cache[sleutel]) return cache[sleutel];
+  const antwoord = await fetch(VOORBEELDEN[naam].pad, { cache: 'no-store' });
+  if (!antwoord.ok) throw new Error('kon ' + VOORBEELDEN[naam].pad + ' niet laden (' + antwoord.status + ')');
+  cache[sleutel] = await antwoord.json();
+  return cache[sleutel];
+}
+
+async function uitkomstVan(sleutel) {
+  if (sleutel === 'huidig') return uitkomst;
+  if (cache[sleutel]) return cache[sleutel];
+  if (sleutel.startsWith('voorbeeld:')) return laadVoorbeeld(sleutel.slice(10));
+  const naam = sleutel.slice(5);
+  const inv = await api('/api/testaankopen/' + encodeURIComponent(naam));
+  cache[sleutel] = await bereken(inv);
+  return cache[sleutel];
+}
+
+/* ---------- meldingen ---------- */
+
+function toonMotorWeg() {
+  motorAan = false;
+  const strook = $('#strook-motor');
+  strook.textContent = '';
+  strook.append(el('strong', null, 'De motor draait niet. '));
+  strook.append(document.createTextNode('Start hem vanuit de map submissions/JSHICT met '));
+  strook.append(el('code', null, STARTCOMMANDO));
+  strook.append(document.createTextNode(' en open daarna '));
+  strook.append(el('code', null, 'http://127.0.0.1:8000/'));
+  strook.append(document.createTextNode('. Tot die tijd kunt u alleen de twee voorbeeldbestanden bekijken.'));
+  strook.classList.remove('verborgen');
+}
+
+function toonFout(zin) {
+  const vak = $('#rekenfout');
+  if (!zin) {
+    vak.textContent = '';
+    vak.classList.add('verborgen');
+    return;
+  }
+  vak.textContent = '';
+  vak.append(el('strong', null, 'De motor rekent niet. '), document.createTextNode(zin));
+  vak.classList.remove('verborgen');
+}
+
 /* ---------- het vragenformulier ---------- */
 
-function bouwVraagblok(vraag, opties) {
+function vraagblok({ id, vraag, uitleg, herkomst, opties, gekozen, beantwoord, opKies }) {
   const blok = el('div', 'blok-mens');
-  blok.dataset.vraag = vraag.id;
+  blok.dataset.vraag = id;
 
-  const samenvatting = el('button', 'samenvatting verborgen');
+  const samenvatting = el('button', 'samenvatting');
   samenvatting.type = 'button';
-  const samTitel = el('span', 'sam-titel', vraag.vraag);
-  const samAntwoord = el('span', 'antwoord', '');
-  const samWijzig = el('span', 'wijzig', 'wijzig');
-  samenvatting.append(samTitel, samAntwoord, samWijzig);
+  const gekozenOptie = opties.find((o) => o.sleutel === gekozen);
+  samenvatting.append(
+    el('span', 'sam-titel', vraag),
+    el('span', 'antwoord', gekozenOptie ? gekozenOptie.label : ''),
+    el('span', 'wijzig', 'wijzig')
+  );
 
   const open = el('div', 'open-deel');
   open.append(el('p', 'materiaal-label', 'Jij vult in'));
+  const fieldset = el('fieldset');
+  fieldset.append(el('legend', null, vraag));
+  if (uitleg) fieldset.append(el('p', 'vraag-uitleg', uitleg));
+  const lijst = el('div', 'opties');
+  opties.forEach((optie, i) => {
+    const veldId = 'veld-' + id + '-' + i;
+    const rij = el('div', 'optie');
+    const invoerVeld = el('input');
+    invoerVeld.type = 'radio';
+    invoerVeld.name = id;
+    invoerVeld.id = veldId;
+    invoerVeld.value = optie.sleutel;
+    invoerVeld.checked = optie.sleutel === gekozen;
+    invoerVeld.disabled = alleenLezen();
+    const lab = el('label', null, optie.label);
+    lab.setAttribute('for', veldId);
+    rij.append(invoerVeld, lab);
+    lijst.append(rij);
+    invoerVeld.addEventListener('change', () => opKies(optie));
+  });
+  fieldset.append(lijst);
+  open.append(fieldset);
 
-  if (vraag.soort === 'tekst') {
-    const veldId = 'veld-' + vraag.id;
-    const vraagLabel = el('label', 'vraagtekst', vraag.vraag);
-    vraagLabel.setAttribute('for', veldId);
-    const veld = el('input');
-    veld.type = 'text';
-    veld.id = veldId;
-    veld.name = vraag.id;
-    veld.placeholder = vraag.plaatshouder || '';
-    open.append(vraagLabel, veld);
-    veld.addEventListener('change', () => {
-      if (veld.value.trim()) klapIn(blok, veld.value.trim());
-    });
-  } else {
-    const fieldset = el('fieldset');
-    const legend = el('legend', null, vraag.vraag);
-    const lijst = el('div', 'opties');
-    opties.forEach((optie, i) => {
-      const id = 'veld-' + vraag.id + '-' + i;
-      const rij = el('div', 'optie');
-      const invoer = el('input');
-      invoer.type = 'radio';
-      invoer.name = vraag.id;
-      invoer.id = id;
-      invoer.value = optie.waarde;
-      const lab = el('label', null, optie.label);
-      lab.setAttribute('for', id);
-      rij.append(invoer, lab);
-      lijst.append(rij);
-      invoer.addEventListener('change', () => klapIn(blok, optie.label));
-    });
-    fieldset.append(legend, lijst);
-    open.append(fieldset);
-  }
-
-  const herkomst = el('div', 'eis-voet');
-  herkomst.append(el('span', 'merkje', vraag.herkomst));
-  open.append(herkomst);
+  const voet = el('div', 'eis-voet');
+  voet.append(el('span', 'merkje', herkomst));
+  open.append(voet);
 
   blok.append(samenvatting, open);
+  const dicht = beantwoord && gekozenOptie;
+  samenvatting.classList.toggle('verborgen', !dicht);
+  open.classList.toggle('verborgen', !!dicht);
 
   samenvatting.addEventListener('click', () => {
     samenvatting.classList.add('verborgen');
     open.classList.remove('verborgen');
-    const eerste = open.querySelector('input');
+    const eerste = open.querySelector('input:checked') || open.querySelector('input');
     if (eerste) eerste.focus();
   });
-
   return blok;
 }
 
-function klapIn(blok, antwoordTekst) {
-  const samenvatting = blok.querySelector('.samenvatting');
-  const open = blok.querySelector('.open-deel');
-  samenvatting.querySelector('.antwoord').textContent = antwoordTekst;
-  samenvatting.classList.remove('verborgen');
-  open.classList.add('verborgen');
+function bouwInkoop() {
+  const doel = $('#vragen-inkoop');
+  doel.textContent = '';
+  const blok = el('div', 'blok-mens');
+  blok.append(el('p', 'materiaal-label', 'Jij vult in'));
+  const label = el('label', 'vraagtekst', 'Wat ga je aanschaffen?');
+  label.setAttribute('for', 'veld-aanschaf');
+  const veld = el('input');
+  veld.type = 'text';
+  veld.id = 'veld-aanschaf';
+  veld.placeholder = 'Bijvoorbeeld: een roosterpakket voor 200 medewerkers';
+  veld.value = (invoer && invoer.aanschaf && invoer.aanschaf.omschrijving) || '';
+  veld.disabled = alleenLezen();
+  veld.addEventListener('change', () => {
+    invoer.aanschaf = Object.assign({}, invoer.aanschaf, { omschrijving: veld.value.trim() });
+  });
+  blok.append(label, veld);
+  doel.append(blok);
 }
 
-function bouwFormulier() {
-  const form = $('#vragen');
-  form.textContent = '';
-
-  form.append(el('p', 'groepkop', 'Over de inkoop'));
-  VRAGEN_TOETS.slice(0, 1).forEach((v) => form.append(bouwVraagblok(v, [])));
-
-  form.append(el('p', 'groepkop', 'Classificatietoets'));
-  VRAGEN_TOETS.slice(1).forEach((v) => form.append(bouwVraagblok(v, v.opties)));
-
-  form.append(el('p', 'groepkop', 'Over de dienst'));
-  SCOPEVLAGGEN.forEach((vlag) => {
-    form.append(bouwVraagblok(
-      { id: 'scope_' + vlag.id, soort: 'keuze', vraag: vlag.vraag, herkomst: 'scope-example.yaml · ' + vlag.id },
-      JA_NEE_WEET_NIET
-    ));
+function bouwToets() {
+  const doel = $('#vragen-toets');
+  doel.textContent = '';
+  const antwoorden = (invoer && invoer.antwoorden) || {};
+  VRAGEN_TOETS.forEach((v) => {
+    const opties = v.opties.map((o) => ({ sleutel: o.waarde, label: o.label }));
+    doel.append(vraagblok({
+      id: 'toets-' + v.id,
+      vraag: v.vraag,
+      herkomst: v.herkomst,
+      opties,
+      gekozen: antwoorden[v.id],
+      beantwoord: v.id in antwoorden,
+      opKies: (optie) => {
+        invoer.antwoorden = Object.assign({}, invoer.antwoorden, { [v.id]: optie.sleutel });
+        wijziging();
+      }
+    }));
   });
-}
-
-function vulFormulier(data) {
-  document.querySelectorAll('#vragen .blok-mens').forEach((blok) => {
-    blok.querySelector('.samenvatting').classList.add('verborgen');
-    blok.querySelector('.open-deel').classList.remove('verborgen');
-    blok.querySelectorAll('input').forEach((i) => {
-      if (i.type === 'radio') i.checked = false;
-      else i.value = '';
-    });
-  });
-
-  const omschrijving = (data.aanschaf && data.aanschaf.omschrijving) || '';
-  const veld = document.querySelector('[name="aanschaf"]');
-  if (veld && omschrijving) {
-    veld.value = omschrijving;
-    klapIn(veld.closest('.blok-mens'), omschrijving);
+  const getoond = new Set(VRAGEN_TOETS.map((v) => v.id));
+  const overig = Object.keys(antwoorden).filter((k) => !getoond.has(k));
+  if (overig.length) {
+    doel.append(el('p', 'vraag-noot',
+      'Ook ingevuld in deze aankoop, en meegestuurd naar de motor: ' + overig.join(', ') + '.'));
   }
+}
 
-  VRAGEN_TOETS.slice(1).forEach((vraag) => {
-    const waarde = data.antwoorden ? data.antwoorden[vraag.id] : undefined;
-    if (waarde === undefined) return;
-    const invoer = document.querySelector(`[name="${vraag.id}"][value="${waarde}"]`);
-    if (!invoer) return;
-    invoer.checked = true;
-    klapIn(invoer.closest('.blok-mens'), labelVan(vraag.opties, waarde));
+function bouwDienst(u) {
+  const doel = $('#vragen-dienst');
+  doel.textContent = '';
+  if (!u || !u.vragen) {
+    doel.append(el('p', 'vraag-noot',
+      'Bij een voorbeeldbestand zijn deze vragen niet beschikbaar. Ze komen uit de motor.'));
+    return;
+  }
+  const scope = (invoer && invoer.scope) || {};
+  u.vragen.forEach((v) => {
+    const gekozen = v.vlag in scope
+      ? (JA_NEE_WEET_NIET.find((o) => o.waarde === scope[v.vlag]) || JA_NEE_WEET_NIET[2]).sleutel
+      : null;
+    doel.append(vraagblok({
+      id: 'scope-' + v.vlag,
+      vraag: v.vraag,
+      uitleg: v.uitleg,
+      herkomst: 'vlaggen.yaml · ' + v.vlag + (v.soort === 'vervolg' ? ' · vervolgvraag' : ''),
+      opties: JA_NEE_WEET_NIET,
+      gekozen,
+      beantwoord: v.vlag in scope,
+      opKies: (optie) => {
+        invoer.scope = Object.assign({}, invoer.scope, { [v.vlag]: optie.waarde });
+        wijziging();
+      }
+    }));
   });
 
-  SCOPEVLAGGEN.forEach((vlag) => {
-    if (!data.scope || !(vlag.id in data.scope)) return;
-    const antwoord = vlagNaarAntwoord(data.scope[vlag.id]);
-    const invoer = document.querySelector(`[name="scope_${vlag.id}"][value="${antwoord}"]`);
-    if (!invoer) return;
-    invoer.checked = true;
-    klapIn(invoer.closest('.blok-mens'), labelVan(JA_NEE_WEET_NIET, antwoord));
-  });
+  // Wat de motor zelf invulde: niet gevraagd, of afgeleid uit de toets.
+  const herkomst = u.scope_herkomst || {};
+  const gevraagd = new Set(u.vragen.map((v) => v.vlag));
+  const zelf = Object.keys(herkomst).filter((vlag) => !gevraagd.has(vlag) || herkomst[vlag] !== 'antwoord');
+  if (zelf.length) {
+    const blok = el('div', 'blok-regel-zacht vlag-afgeleid');
+    blok.append(el('p', 'materiaal-label', 'Regel bepaalt'));
+    zelf.forEach((vlag) => {
+      const waarde = u.scope[vlag] === true ? 'ja' : u.scope[vlag] === false ? 'nee' : 'weet ik niet';
+      const regel = el('p', 'vlag-regel');
+      regel.append(el('span', 'eis-id', vlag + ' = ' + waarde), document.createTextNode(' — ' + herkomst[vlag]));
+      blok.append(regel);
+    });
+    doel.append(blok);
+  }
+}
+
+function bouwNiveau(u) {
+  const keuze = $('#niveau-keuze');
+  const indicatief = u && u.niveau ? (u.niveau.indicatief || u.niveau.seal) : null;
+  keuze.options[0].textContent = indicatief ? `Indicatief volgen (${indicatief})` : 'Indicatief volgen';
+  keuze.value = (invoer && invoer.niveau_keuze) || '';
+  $('#niveau-reden').value = (invoer && invoer.niveau_reden) || '';
+  $('#niveau-reden-blok').classList.toggle('verborgen', !keuze.value);
+  keuze.disabled = alleenLezen();
+  $('#niveau-reden').disabled = alleenLezen();
+}
+
+function bouwFormulier(u) {
+  bouwInkoop();
+  bouwToets();
+  bouwDienst(u);
+  bouwNiveau(u);
+  $('#vragen-uitleg').textContent = alleenLezen()
+    ? 'Dit is een voorbeeldbestand: alleen lezen. Kies een testaankoop om zelf te rekenen.'
+    : 'Elke wijziging gaat meteen naar de motor. Welke vragen u ziet, bepaalt de vragenboom.';
 }
 
 /* ---------- de uitkomst ---------- */
@@ -280,7 +383,7 @@ function bouwEiskaart(eis) {
   kaart.append(el('p', 'eis-tekst', eis.tekst));
 
   const voet = el('div', 'eis-voet');
-  voet.append(el('span', 'bron', 'bron: ' + (eis.bron ? eis.bron.label : 'onbekend')));
+  voet.append(el('span', 'bron', 'bron: ' + (eis.bron ? (eis.bron.label || eis.bron.id) : 'onbekend')));
   (eis.spoor || []).forEach((stap) => {
     voet.append(el('span', 'scheiding', '·'));
     voet.append(el('span', 'merkje', stap));
@@ -315,6 +418,7 @@ function vulLijst(doelId, items, maak) {
 // De eisen per dimensie, elk als inklapbaar blok met een teller.
 function vulEisenPerDimensie(data) {
   const doel = $('#eisen');
+  const open = new Set([...doel.querySelectorAll('details[open]')].map((d) => d.dataset.dim));
   doel.textContent = '';
 
   const eisen = data.eisen || [];
@@ -328,22 +432,17 @@ function vulEisenPerDimensie(data) {
   window.Export.dimensiesVan(eisen).forEach((dim, index) => {
     const vanDim = eisen.filter((e) => (e.dimensie || 'overig') === dim.id);
     if (!vanDim.length) return;
-
-    // Eisen voor de opdrachtgever zelf staan al in de actielijst; die tellen we er apart bij,
-    // als het bestand de dimensie meegeeft.
     const actieVanDim = actielijst.filter((a) => (a.dimensie || null) === dim.id).length;
 
     const blok = el('details', 'inklap inklap-dim');
-    if (index === 0) blok.open = true;
+    blok.dataset.dim = dim.id;
+    blok.open = open.size ? open.has(dim.id) : index === 0;
 
     const kop = el('summary');
     kop.append(el('span', 'summary-tekst', `${dim.label} (${vanDim.length})`));
     blok.append(kop);
-
-    const samenvatting = actielijst.length && !actieVanDim && !actielijst.some((a) => 'dimensie' in a)
-      ? `${vanDim.length} naar het bestek · verdeling over de actielijst staat niet in dit bestand`
-      : `${vanDim.length} naar het bestek · ${actieVanDim} naar de actielijst`;
-    blok.append(el('p', 'inklap-uitleg', samenvatting));
+    blok.append(el('p', 'inklap-uitleg',
+      `${vanDim.length} naar het bestek · ${actieVanDim} naar de actielijst`));
 
     const vak = el('div', 'dim-vak');
     vanDim.forEach((eis) => vak.append(bouwEiskaart(eis)));
@@ -355,19 +454,23 @@ function vulEisenPerDimensie(data) {
 
 function toonUitkomst(data) {
   const t = data.tellers || {};
+  const meta = data.meta || {};
+
+  $('#strook-voorbeeld').classList.toggle('verborgen', !meta.voorbeeld);
 
   $('#kruimel-kort').textContent = (data.aanschaf && data.aanschaf.kort) || '—';
   $('#kruimel-org').textContent = (data.aanschaf && data.aanschaf.organisatie) || '—';
   $('#kruimel-niveau').textContent = data.niveau ? data.niveau.seal : '—';
 
-  $('#teller-tekst').textContent = `${t.eisen} eisen van toepassing · ${t.weggelaten} weggelaten`;
+  $('#teller-tekst').textContent = `${t.eisen} eisen in het bestek · ${t.weggelaten} weggelaten`;
   $('#teller-sub').textContent =
     `uit een bibliotheek van ${t.bibliotheek} · ${t.controleren} te controleren · ${t.actielijst} regelt u zelf`;
 
-  $('#niveau-redenering').textContent = data.niveau ? data.niveau.redenering : '';
+  const n = data.niveau || {};
+  $('#niveau-redenering').textContent = n.redenering ? `${n.seal} (${n.herkomst}). ${n.redenering}` : '';
   const p = data.profiel || {};
   $('#profiel-regel').textContent =
-    `proceskritikaliteit: ${p.proceskritikaliteit} · B${p.B} I${p.I} · vertrouwelijkheid: ${p.V}`;
+    `proceskritikaliteit: ${p.proceskritikaliteit} · B ${getal(p.B)} · I ${getal(p.I)} · vertrouwelijkheid: ${p.V}`;
 
   $('#aantal-eisen').textContent = t.eisen;
   $('#aantal-weggelaten').textContent = t.weggelaten;
@@ -375,40 +478,135 @@ function toonUitkomst(data) {
   $('#aantal-actielijst').textContent = t.actielijst;
 
   vulEisenPerDimensie(data);
-  vulLijst('weggelaten', data.weggelaten || [], (i) => bouwRij(i, 'weggelaten: '));
-  vulLijst('controleren', data.controleren || [], (i) => bouwRij(i, 'controleren: '));
-  vulLijst('actielijst', data.actielijst || [], (i) => bouwRij(i, 'actie: '));
+  vulLijst('weggelaten', data.weggelaten || [], (i) => bouwRij(i, (i.soort === 'niveau' ? 'niveau: ' : 'scope: ')));
+  vulLijst('controleren', data.controleren || [], (i) => bouwRij(i, ''));
+  vulLijst('actielijst', data.actielijst || [], (i) => bouwRij(i, ''));
 
   const voorstel = (data.voorstellen || [])[0];
-  $('#model-tekst').textContent = voorstel ? voorstel.tekst : 'Geen voorstel in dit voorbeeld.';
+  $('#model-tekst').textContent = voorstel
+    ? voorstel.tekst
+    : 'Nog geen modelvoorstel: de uitleg door een taalmodel is nog niet aangesloten. De selectie hierboven komt volledig uit de regels.';
   $('#model-melding').textContent = '';
+}
+
+/* ---------- rekenen ---------- */
+
+async function reken() {
+  if (alleenLezen() || !invoer) return;
+  const mijn = ++rekenTeller;
+  $('#uitkomst').setAttribute('aria-busy', 'true');
+  try {
+    const u = await bereken(invoer);
+    if (mijn !== rekenTeller) return;     // een nieuwere berekening is onderweg
+    uitkomst = u;
+    toonFout(null);
+    toonUitkomst(u);
+    bouwDienst(u);
+    bouwNiveau(u);
+  } catch (fout) {
+    if (mijn !== rekenTeller) return;
+    if (fout instanceof MotorWeg) {
+      toonMotorWeg();
+      toonFout('Er is geen verbinding met de motor.');
+    } else {
+      toonFout(fout.message);
+    }
+  } finally {
+    if (mijn === rekenTeller) $('#uitkomst').removeAttribute('aria-busy');
+  }
+}
+
+function wijziging() {
+  // De invoer wijkt nu af van de testaankoop: niet meer uit de cache vergelijken.
+  reken();
+}
+
+/* ---------- een testaankoop of voorbeeld kiezen ---------- */
+
+async function kies(sleutel) {
+  bron = sleutel;
+  $('#keuze-case').value = sleutel;
+  toonFout(null);
+  try {
+    if (sleutel.startsWith('voorbeeld:')) {
+      const data = await laadVoorbeeld(sleutel.slice(10));
+      invoer = { aanschaf: data.aanschaf, antwoorden: data.antwoorden || {}, scope: data.scope || {} };
+      uitkomst = data;
+      bouwFormulier(null);
+      toonUitkomst(data);
+      return;
+    }
+    const naam = sleutel.slice(5);
+    invoer = await api('/api/testaankopen/' + encodeURIComponent(naam));
+    invoer.antwoorden = invoer.antwoorden || {};
+    invoer.scope = invoer.scope || {};
+    bouwFormulier(null);
+    const u = await bereken(invoer);
+    cache[sleutel] = u;
+    uitkomst = u;
+    bouwFormulier(u);
+    toonUitkomst(u);
+  } catch (fout) {
+    if (fout instanceof MotorWeg) {
+      toonMotorWeg();
+      return kies('voorbeeld:klein');
+    }
+    toonFout(fout.message);
+  }
+}
+
+function vulKeuzelijst(lijst, metHuidig) {
+  lijst.textContent = '';
+  if (metHuidig) {
+    const optie = el('option', null, 'Wat nu op het scherm staat');
+    optie.value = 'huidig';
+    lijst.append(optie);
+  }
+  if (testaankopen.length) {
+    const groep = el('optgroup');
+    groep.label = 'Testaankopen (berekend door de motor)';
+    testaankopen.forEach((t) => {
+      const optie = el('option', null, t.titel);
+      optie.value = 'case:' + t.naam;
+      groep.append(optie);
+    });
+    lijst.append(groep);
+  }
+  const groep = el('optgroup');
+  groep.label = 'Voorbeeldbestanden (niet berekend)';
+  Object.keys(VOORBEELDEN).forEach((naam) => {
+    const optie = el('option', null, VOORBEELDEN[naam].naam);
+    optie.value = 'voorbeeld:' + naam;
+    groep.append(optie);
+  });
+  lijst.append(groep);
 }
 
 /* ---------- vergelijken ---------- */
 
-function idsVan(lijst) {
-  return new Set((lijst || []).map((item) => item.id));
+const PLAATS = { eisen: 'in het bestek', actielijst: 'op de actielijst', controleren: 'te controleren' };
+
+// Alles wat blijft staan: bestek, actielijst en controleren. Per eis: waar hij staat.
+function blijftVan(data) {
+  const kaart = new Map();
+  Object.keys(PLAATS).forEach((k) => (data[k] || []).forEach((item) => kaart.set(item.id, { item, plaats: k })));
+  return kaart;
 }
 
-// Waarom staat deze eis níet in de andere uitkomst? Het antwoord staat al in die uitkomst.
 function redenInAnder(ander, id) {
   const weg = (ander.weggelaten || []).find((w) => w.id === id);
   if (weg) return 'daar weggelaten: ' + weg.reden;
-  const ctrl = (ander.controleren || []).find((c) => c.id === id);
-  if (ctrl) return 'daar te controleren: ' + ctrl.reden;
-  const actie = (ander.actielijst || []).find((a) => a.id === id);
-  if (actie) return 'daar op de actielijst: ' + actie.reden;
   return 'daar niet in de uitkomst';
 }
 
-function bouwVerschilRij(eis, ander) {
+function bouwVerschilRij(info, ander) {
+  const eis = info.item;
   const rij = el('div', 'regel-rij');
   const titel = el('p', 'rij-titel');
   titel.append(el('span', 'eis-id', eis.id), document.createTextNode(' — ' + eis.titel));
   rij.append(titel);
-  if (eis.spoor && eis.spoor.length) {
-    rij.append(el('p', 'reden', 'hier: ' + eis.spoor.join(' · ')));
-  }
+  rij.append(el('p', 'reden', 'hier: ' + PLAATS[info.plaats] +
+    (info.plaats === 'controleren' && eis.reden ? ' — ' + eis.reden : '')));
   rij.append(el('p', 'reden', redenInAnder(ander, eis.id)));
   if (eis.status === 'wettelijk') {
     const voet = el('div', 'eis-voet');
@@ -418,43 +616,58 @@ function bouwVerschilRij(eis, ander) {
   return rij;
 }
 
-function toonVergelijking() {
-  const a = geladen[$('#keuze-a').value];
-  const b = geladen[$('#keuze-b').value];
+function tellerRegel(t) {
+  return `${t.eisen} in het bestek · ${t.actielijst} zelf regelen · ${t.controleren} te controleren · ${t.weggelaten} weggelaten`;
+}
+
+async function toonVergelijking() {
+  $('#vergelijk-melding').textContent = 'Bezig met rekenen…';
+  let a;
+  let b;
+  try {
+    [a, b] = await Promise.all([uitkomstVan($('#keuze-a').value), uitkomstVan($('#keuze-b').value)]);
+  } catch (fout) {
+    $('#vergelijk-melding').textContent = 'Kon niet vergelijken: ' + fout.message;
+    return;
+  }
+  $('#vergelijk-melding').textContent = '';
   if (!a || !b) return;
 
-  const ta = a.tellers || {};
-  const tb = b.tellers || {};
-
   $('#titel-a').textContent = naamVan(a, 'Links') + ' · ' + (a.niveau ? a.niveau.seal : '—');
-  $('#sub-a').textContent =
-    `${ta.eisen} van toepassing · ${ta.weggelaten} weggelaten · ${ta.controleren} te controleren · ${ta.actielijst} zelf regelen`;
+  $('#sub-a').textContent = tellerRegel(a.tellers || {});
   $('#titel-b').textContent = naamVan(b, 'Rechts') + ' · ' + (b.niveau ? b.niveau.seal : '—');
-  $('#sub-b').textContent =
-    `${tb.eisen} van toepassing · ${tb.weggelaten} weggelaten · ${tb.controleren} te controleren · ${tb.actielijst} zelf regelen`;
+  $('#sub-b').textContent = tellerRegel(b.tellers || {});
 
-  const idsA = idsVan(a.eisen);
-  const idsB = idsVan(b.eisen);
-
-  const alleenA = (a.eisen || []).filter((e) => !idsB.has(e.id));
-  const alleenB = (b.eisen || []).filter((e) => !idsA.has(e.id));
+  const blijftA = blijftVan(a);
+  const blijftB = blijftVan(b);
+  const alleenA = [...blijftA.values()].filter((i) => !blijftB.has(i.item.id));
+  const alleenB = [...blijftB.values()].filter((i) => !blijftA.has(i.item.id));
 
   $('#aantal-alleen-a').textContent = alleenA.length;
   $('#aantal-alleen-b').textContent = alleenB.length;
 
-  vulLijst('alleen-a', alleenA, (eis) => bouwVerschilRij(eis, b));
-  vulLijst('alleen-b', alleenB, (eis) => bouwVerschilRij(eis, a));
+  vulLijst('alleen-a', alleenA, (info) => bouwVerschilRij(info, b));
+  vulLijst('alleen-b', alleenB, (info) => bouwVerschilRij(info, a));
 
-  const gelijk = (a.eisen || []).filter((e) => idsB.has(e.id)).length;
+  const gelijk = [...blijftA.keys()].filter((id) => blijftB.has(id)).length;
   $('#vergelijk-gelijk').textContent =
-    `${gelijk} eisen staan in allebei de sets. Alleen de verschillen staan hierboven.`;
+    `${gelijk} eisen blijven in allebei staan (in het bestek, op de actielijst of te controleren). ` +
+    'Alleen de verschillen staan hierboven.';
 }
 
-function naarVergelijking() {
+function naarVergelijking(links, rechts) {
+  vulKeuzelijst($('#keuze-a'), true);
+  vulKeuzelijst($('#keuze-b'), true);
+  $('#keuze-a').value = links || 'huidig';
+  const standaardRechts = testaankopen.length
+    ? (bron === 'case:ggd-forensisch' ? 'case:bag-purmerend-seal3' : 'case:ggd-forensisch')
+    : 'voorbeeld:gevoelig';
+  $('#keuze-b').value = rechts || standaardRechts;
+  if (!$('#keuze-b').value) $('#keuze-b').selectedIndex = 1;
   $('#hoofdweergave').classList.add('verborgen');
   $('#vergelijking').classList.remove('verborgen');
-  toonVergelijking();
   $('#knop-terug').focus();
+  return toonVergelijking();
 }
 
 function terugNaarScherm() {
@@ -472,14 +685,13 @@ function bestandsnaamVan(data) {
 }
 
 function downloadMarkdown() {
-  const data = geladen[huidigeNaam];
-  if (!data) return;
-  const tekst = window.Export.maakMarkdown(data);
+  if (!uitkomst) return;
+  const tekst = window.Export.maakMarkdown(uitkomst);
   const blob = new Blob([tekst], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = el('a');
   link.href = url;
-  link.download = bestandsnaamVan(data);
+  link.download = bestandsnaamVan(uitkomst);
   document.body.append(link);
   link.click();
   link.remove();
@@ -494,56 +706,35 @@ function wisselExportmenu(open) {
   knop.setAttribute('aria-expanded', String(zichtbaar));
 }
 
-/* ---------- laden en wisselen ---------- */
-
-async function laadVoorbeeld(naam) {
-  if (geladen[naam]) return geladen[naam];
-  const antwoord = await fetch(VOORBEELDEN[naam].pad, { cache: 'no-store' });
-  if (!antwoord.ok) throw new Error('kon ' + VOORBEELDEN[naam].pad + ' niet laden (' + antwoord.status + ')');
-  geladen[naam] = await antwoord.json();
-  return geladen[naam];
-}
-
-async function wissel(naam) {
-  huidigeNaam = naam;
-  $('#knop-klein').setAttribute('aria-pressed', String(naam === 'klein'));
-  $('#knop-gevoelig').setAttribute('aria-pressed', String(naam === 'gevoelig'));
-  try {
-    const data = await laadVoorbeeld(naam);
-    vulFormulier(data);
-    toonUitkomst(data);
-  } catch (fout) {
-    $('#teller-tekst').textContent = 'Voorbeeld niet geladen';
-    $('#teller-sub').textContent = String(fout.message) +
-      ' — open de pagina via een lokale server, niet rechtstreeks vanaf schijf.';
-  }
-}
-
-function vulKeuzelijsten() {
-  [['#keuze-a', 'klein'], ['#keuze-b', 'gevoelig']].forEach(([sel, standaard]) => {
-    const lijst = $(sel);
-    lijst.textContent = '';
-    Object.keys(VOORBEELDEN).forEach((naam) => {
-      const optie = el('option', null, VOORBEELDEN[naam].naam);
-      optie.value = naam;
-      lijst.append(optie);
-    });
-    lijst.value = standaard;
-    lijst.addEventListener('change', toonVergelijking);
-  });
-}
+/* ---------- start ---------- */
 
 async function start() {
-  bouwFormulier();
-  vulKeuzelijsten();
+  try {
+    testaankopen = await api('/api/testaankopen');
+    motorAan = true;
+  } catch (fout) {
+    testaankopen = [];
+    toonMotorWeg();
+  }
+  vulKeuzelijst($('#keuze-case'), false);
 
-  $('#knop-klein').addEventListener('click', () => wissel('klein'));
-  $('#knop-gevoelig').addEventListener('click', () => wissel('gevoelig'));
-  $('#knop-vergelijk').addEventListener('click', async () => {
-    await Promise.all(Object.keys(VOORBEELDEN).map(laadVoorbeeld));
-    naarVergelijking();
-  });
+  $('#keuze-case').addEventListener('change', (e) => kies(e.target.value));
+  $('#keuze-a').addEventListener('change', toonVergelijking);
+  $('#keuze-b').addEventListener('change', toonVergelijking);
+  $('#knop-vergelijk').addEventListener('click', () => naarVergelijking());
   $('#knop-terug').addEventListener('click', terugNaarScherm);
+
+  $('#niveau-keuze').addEventListener('change', (e) => {
+    if (e.target.value) invoer.niveau_keuze = e.target.value;
+    else { delete invoer.niveau_keuze; delete invoer.niveau_reden; $('#niveau-reden').value = ''; }
+    $('#niveau-reden-blok').classList.toggle('verborgen', !e.target.value);
+    wijziging();
+  });
+  $('#niveau-reden').addEventListener('input', (e) => {
+    invoer.niveau_reden = e.target.value;
+    clearTimeout(redenTimer);
+    redenTimer = setTimeout(wijziging, 600);
+  });
 
   $('#knop-export').addEventListener('click', () => wisselExportmenu());
   $('#knop-markdown').addEventListener('click', () => { wisselExportmenu(false); downloadMarkdown(); });
@@ -559,30 +750,36 @@ async function start() {
       'Nog niet aangesloten. Straks open je hier het voorstel om het per veld aan te passen.';
   });
 
-  // Hulpjes voor schermafdrukken en controle:
-  //   ?voorbeeld=gevoelig   opent meteen het tweede voorbeeld
-  //   ?open=weggelaten      klapt die lijst meteen uit
-  //   ?weergave=vergelijk   opent het vergelijkscherm
-  //   ?export=md            zet de Markdown-uitvoer zichtbaar in de pagina, om te controleren
+  // Adressen voor schermafdrukken en controle:
+  //   ?case=ggd-forensisch            opent die testaankoop
+  //   ?voorbeeld=gevoelig             opent een voorbeeldbestand
+  //   ?open=controleren               klapt die lijst meteen uit (ook weggelaten, actielijst)
+  //   ?weergave=vergelijk&a=..&b=..   opent het vergelijkscherm (a en b: naam van een testaankoop)
+  //   ?export=md                      zet de Markdown-uitvoer zichtbaar in de pagina
   const params = new URLSearchParams(location.search);
-  const gevraagd = params.get('voorbeeld');
+  const casus = params.get('case');
+  const voorbeeld = params.get('voorbeeld');
+  let eerste = testaankopen.length ? 'case:' + testaankopen[0].naam : 'voorbeeld:klein';
+  if (casus && testaankopen.some((t) => t.naam === casus)) eerste = 'case:' + casus;
+  else if (voorbeeld && VOORBEELDEN[voorbeeld]) eerste = 'voorbeeld:' + voorbeeld;
+  await kies(eerste);
+
   const uitgeklapt = params.get('open');
-
-  await wissel(gevraagd && VOORBEELDEN[gevraagd] ? gevraagd : 'klein');
-
   if (uitgeklapt) {
     const blok = document.getElementById('blok-' + uitgeklapt);
     if (blok) blok.open = true;
   }
   if (params.get('weergave') === 'vergelijk') {
-    await Promise.all(Object.keys(VOORBEELDEN).map(laadVoorbeeld));
-    naarVergelijking();
+    const a = params.get('a');
+    const b = params.get('b');
+    await naarVergelijking(a ? 'case:' + a : null, b ? 'case:' + b : null);
   }
-  if (params.get('export') === 'md') {
+  if (params.get('export') === 'md' && uitkomst) {
     const dump = $('#md-dump');
-    dump.textContent = window.Export.maakMarkdown(geladen[huidigeNaam]);
+    dump.textContent = window.Export.maakMarkdown(uitkomst);
     dump.classList.remove('verborgen');
   }
+  document.body.dataset.klaar = 'ja';
 }
 
 document.addEventListener('DOMContentLoaded', start);

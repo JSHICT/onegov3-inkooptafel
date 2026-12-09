@@ -128,5 +128,11 @@ def bronnen() -> dict:
     return {s["id"]: s for s in catalog.load("sources")["sources"]}
 
 
+def vergeet() -> None:
+    """Lees de regelbestanden bij de volgende aanroep opnieuw in (na een wijziging in de YAML)."""
+    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen):
+        f.cache_clear()
+
+
 def laad_case(pad: Path) -> dict:
     return catalog.load_yaml(pad)

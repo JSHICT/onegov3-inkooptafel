@@ -1,0 +1,200 @@
+"""Kleine lokale server die het scherm met de motor verbindt.
+
+Starten, vanuit submissions/JSHICT:
+
+    python app/server.py              # http://127.0.0.1:8000/
+    python app/server.py --port 8010
+
+Alleen de standaardbibliotheek van Python. Luistert alleen op 127.0.0.1: niets is van buiten
+deze computer bereikbaar, en er gaat niets naar internet.
+
+Adressen:
+    GET  /                          -> doorsturen naar /static/
+    GET  /static/..., /voorbeeld/..., /vendor/...   bestanden uit app/
+    POST /api/uitkomst              invoer (antwoorden, scope, niveau_keuze, niveau_reden) -> uitkomst
+    GET  /api/testaankopen          lijst van de testaankopen in cases/
+    GET  /api/testaankopen/<naam>   de invoer van een testaankoop
+
+Een fout in de invoer geeft 400 met een Nederlandse zin. Een onverwachte fout geeft 500 met een
+Nederlandse zin; de technische melding komt alleen in dit terminalvenster, nooit in de browser.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import re
+import sys
+import traceback
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+APP_DIR = Path(__file__).resolve().parent
+TEAM_DIR = APP_DIR.parent
+if str(TEAM_DIR) not in sys.path:
+    sys.path.insert(0, str(TEAM_DIR))
+
+from motor import CASES_DIR, bereken, regels  # noqa: E402
+from motor.regels import RegelFout, laad_case  # noqa: E402
+from motor.stap1 import InvoerFout  # noqa: E402
+
+GEDEELD = ("static", "voorbeeld", "vendor")
+MAX_INVOER = 1_000_000  # bytes
+NAAM = re.compile(r"^[a-z0-9-]+$")
+
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+
+
+def testaankopen() -> list[dict]:
+    uit = []
+    for pad in sorted(CASES_DIR.glob("*.yaml")):
+        invoer = laad_case(pad)
+        aanschaf = invoer.get("aanschaf") or {}
+        uit.append({"naam": pad.stem, "titel": invoer.get("naam") or pad.stem,
+                    "kort": aanschaf.get("kort") or pad.stem, "bestand": f"cases/{pad.name}"})
+    return uit
+
+
+class Afhandelaar(BaseHTTPRequestHandler):
+    server_version = "Inkooptafel/1.0"
+
+    # ---------- antwoorden
+
+    def _json(self, status: int, data) -> None:
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _fout(self, status: int, zin: str) -> None:
+        self._json(status, {"fout": zin})
+
+    def _bestand(self, pad: Path) -> None:
+        data = pad.read_bytes()
+        soort = mimetypes.guess_type(pad.name)[0] or "application/octet-stream"
+        if soort.startswith("text/") or soort in ("application/json", "text/javascript"):
+            soort += "; charset=utf-8"
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", soort)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    # ---------- routes
+
+    def do_GET(self) -> None:  # noqa: N802
+        pad = unquote(urlsplit(self.path).path)
+        try:
+            if pad in ("/", ""):
+                self.send_response(HTTPStatus.FOUND)
+                self.send_header("Location", "/static/")
+                self.end_headers()
+                return
+            if pad == "/api/testaankopen":
+                self._json(200, testaankopen())
+                return
+            if pad.startswith("/api/testaankopen/"):
+                naam = pad.rsplit("/", 1)[1]
+                bestand = CASES_DIR / f"{naam}.yaml"
+                if not NAAM.match(naam) or not bestand.is_file():
+                    self._fout(404, f"Testaankoop '{naam}' bestaat niet.")
+                    return
+                self._json(200, laad_case(bestand))
+                return
+            if pad.startswith("/api/"):
+                self._fout(404, "Dit adres bestaat niet.")
+                return
+            self._statisch(pad)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis in de server. Kijk in het terminalvenster voor de details.")
+
+    def _statisch(self, pad: str) -> None:
+        delen = [d for d in pad.split("/") if d]
+        if not delen or delen[0] not in GEDEELD:
+            self.send_error(404, "Niet gevonden")
+            return
+        if pad.endswith("/"):
+            delen.append("index.html")
+        doel = (APP_DIR.joinpath(*delen)).resolve()
+        basis = (APP_DIR / delen[0]).resolve()
+        if basis not in doel.parents or not doel.is_file():
+            self.send_error(404, "Niet gevonden")
+            return
+        self._bestand(doel)
+
+    def do_POST(self) -> None:  # noqa: N802
+        pad = urlsplit(self.path).path
+        if pad != "/api/uitkomst":
+            self._fout(404, "Dit adres bestaat niet.")
+            return
+        try:
+            lengte = int(self.headers.get("Content-Length") or 0)
+            if lengte <= 0:
+                self._fout(400, "De invoer is leeg. Stuur antwoorden en scope als JSON.")
+                return
+            if lengte > MAX_INVOER:
+                self._fout(400, "De invoer is te groot.")
+                return
+            try:
+                invoer = json.loads(self.rfile.read(lengte).decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._fout(400, "De invoer is geen geldige JSON.")
+                return
+            if not isinstance(invoer, dict):
+                self._fout(400, "De invoer moet een object zijn met antwoorden en scope.")
+                return
+            regels.vergeet()  # wie de YAML aanpast, ziet het meteen
+            self._json(200, bereken(invoer))
+        except (InvoerFout, RegelFout) as fout:
+            self._fout(400, zin(fout))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._fout(500, "Er ging iets mis in de motor. Kijk in het terminalvenster voor de details.")
+
+    def log_message(self, fmt: str, *args) -> None:  # korter en zonder IP-adressen
+        sys.stderr.write(f"{self.command} {self.path} -> {args[1] if len(args) > 1 else ''}\n")
+
+
+def zin(fout: Exception) -> str:
+    tekst = str(fout).strip()
+    tekst = tekst[0].upper() + tekst[1:] if tekst else "De invoer klopt niet."
+    return tekst if tekst.endswith((".", "?", "!")) else tekst + "."
+
+
+def maak_server(poort: int) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer(("127.0.0.1", poort), Afhandelaar)
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Lokale server voor de inkooptafel.")
+    ap.add_argument("--port", type=int, default=8000, help="poort (standaard 8000)")
+    args = ap.parse_args(argv)
+    try:
+        server = maak_server(args.port)
+    except OSError:
+        print(f"Poort {args.port} is bezet. Kies een andere, bijvoorbeeld: python app/server.py --port 8010")
+        return 1
+    print(f"Inkooptafel draait op http://127.0.0.1:{args.port}/  (stoppen: Ctrl+C)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nGestopt.")
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

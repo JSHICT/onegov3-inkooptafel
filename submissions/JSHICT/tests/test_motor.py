@@ -167,13 +167,31 @@ def test_onbekend_bij_alles_laat_niets_wegvallen_door_scope():
 
 # ------------------------------------------------------------------ AVG
 
-def test_persoonsgegevens_ja_geeft_minstens_een_avg_eis():
+def _avg(u: dict) -> str:
+    for k in LIJSTEN:
+        if any(r["id"] == "JSHICT-AVG-28" for r in u[k]):
+            return k
+    raise AssertionError("AVG-eis ontbreekt")
+
+
+def test_persoonsgegevens_ja_met_verwerker_geeft_een_avg_eis_in_het_bestek():
+    u = bereken({"scope": {"persoonsgegevens": True, "leverancier_beheert_dienst": True}}, nu=NU)
+    assert any(r["bron"]["id"] == "avg" for r in u["eisen"])
+
+
+def test_persoonsgegevens_ja_en_beheer_onbekend_geeft_controleren():
     u = bereken({"scope": {"persoonsgegevens": True}}, nu=NU)
-    assert any(r["bron"]["id"] == "avg" for r in u["eisen"] + u["actielijst"])
+    assert _avg(u) == "controleren"
+
+
+def test_geen_verwerker_laat_de_avg_eis_weg_met_reden():
+    u = bereken({"scope": {"persoonsgegevens": True, "leverancier_beheert_dienst": False}}, nu=NU)
+    weg = {r["id"]: r for r in u["weggelaten"]}
+    assert "verwerker" in weg["JSHICT-AVG-28"]["reden"]
 
 
 def test_persoonsgegevens_nee_laat_de_avg_eis_weg_met_reden():
-    u = bereken({"scope": {"persoonsgegevens": False}}, nu=NU)
+    u = bereken({"scope": {"persoonsgegevens": False, "leverancier_beheert_dienst": True}}, nu=NU)
     weg = {r["id"]: r for r in u["weggelaten"]}
     assert "28 AVG" in weg["JSHICT-AVG-28"]["reden"]
 
