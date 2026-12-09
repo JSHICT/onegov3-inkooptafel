@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkooptafel — variant B, één scherm</title>
+<!-- Onveranderde bestanden van derden, zie ../vendor/HERKOMST.md -->
+<link rel="stylesheet" href="../vendor/nl-design-system-unstable-voorbeeld-design-tokens/theme.css">
+<link rel="stylesheet" href="../vendor/utrecht-component-library-css/index.css">
+<link rel="stylesheet" href="thema-nlds.css">
+<link rel="stylesheet" href="variant.css">
+</head>
+<body class="variant voorbeeld-theme" data-variant="b">
+
+<header class="kopbalk">
+  <div class="binnen">
+    <div>
+      <h1>Inkooptafel</h1>
+      <p class="ondertitel">Eisen voor digitale autonomie</p>
+    </div>
+    <button type="button" class="kop-help" id="knop-help" aria-expanded="false" aria-controls="helppaneel">
+      <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.3"/></svg>
+      <span>Help</span>
+    </button>
+  </div>
+</header>
+
+<div class="helppaneel verborgen" id="helppaneel">
+  <div class="binnen">
+    <p><strong>Wat doet dit hulpmiddel?</strong> U beantwoordt links de vragen over uw aankoop. Rechts ziet u
+      meteen wat vaste regels daaruit afleiden: het beschermingsniveau en welke eisen in het bestek horen. Een
+      taalmodel legt alleen uit; het beslist niets.</p>
+    <p>Alles draait op uw eigen computer. Er zijn geen accounts. Er gaat alleen iets naar buiten als u zelf op
+      'Leg uit in gewone taal' klikt.</p>
+  </div>
+</div>
+
+<nav class="kruimelbalk" aria-label="Kruimelpad">
+  <div class="binnen">
+    <ol>
+      <li><a href="index.html">Inkooptafel</a></li>
+      <li><span aria-current="page">Eisen bepalen</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+  <div class="binnen">
+    <div class="contextbalk">
+      <p class="context-wat">
+        <span id="ctx-kort">Aankoop</span><span class="punt" aria-hidden="true">·</span>
+        <span id="ctx-org">organisatie</span><span class="punt" aria-hidden="true">·</span>
+        <span class="seal-pil"><span class="sr-only">niveau </span><span id="ctx-seal">—</span></span>
+      </p>
+      <label class="context-keuze">Testaankoop
+        <select id="keuze-case"></select>
+      </label>
+    </div>
+    <p class="melding verborgen" id="melding" role="alert"></p>
+
+    <div class="b-balk">
+      <div class="paginakop">
+        <h2>Eisen voor uw aankoop</h2>
+        <p>Beantwoord de vragen; bij elk antwoord werkt het resultaat van de regels meteen bij.</p>
+      </div>
+      <div class="b-knoppen">
+        <button type="button" class="knop-rand" id="knop-vergelijk" aria-expanded="false" aria-controls="vergelijkpaneel">
+          <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 16H7M11 12l-4 4 4 4"/></svg>
+          Vergelijk met…</button>
+        <button type="button" class="knop-rand" id="knop-export" aria-expanded="false" aria-controls="exportmenu">
+          <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+          Exporteren</button>
+        <div class="exportmenu verborgen" id="exportmenu">
+          <button type="button" data-actie="markdown">Download als Markdown</button>
+          <button type="button" data-actie="print">Afdrukken of bewaren als pdf</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="paneel b-vergelijk verborgen" id="vergelijkpaneel" aria-labelledby="vergelijk-kop">
+      <div class="paneel-kop"><h3 id="vergelijk-kop">Vergelijk met…</h3></div>
+      <div class="paneel-lijf" style="padding: 16px 20px 20px;">
+        <label for="keuze-ander"><strong>Andere aankoop</strong></label><br>
+        <select id="keuze-ander" class="tekstveld" style="max-width: 420px;"></select>
+        <div id="vergelijk-uitkomst" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="b-scherm">
+      <section class="b-links" aria-labelledby="vragen-kop">
+        <div>
+          <h2 id="vragen-kop">Vragen over je inkoop</h2>
+          <p class="inleiding">Beantwoord de vragen over je inkoop. Op basis van je antwoorden bepalen de regels
+            welke eisen van toepassing zijn.</p>
+        </div>
+        <ol class="stappen" id="stappen"></ol>
+        <p class="lijst-telling" id="vragen-stand" aria-live="polite"></p>
+
+        <section class="model" aria-labelledby="model-kop">
+          <p class="label-materiaal label-model" id="model-kop">
+            <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>
+            Model legt uit
+          </p>
+          <p id="model-stempel">Uitleg in gewone taal, via GreenPT.</p>
+          <p>Het model legt alleen uit. De eisen komen uit de regels en veranderen niet door deze uitleg.</p>
+          <button type="button" class="knop-model utrecht-button" id="knop-uitleg">Leg uit in gewone taal</button>
+          <p class="verstuurd" id="model-verstuurd">Er gaat pas iets naar buiten als u op de knop klikt.</p>
+          <p class="verstuurd" id="model-melding" role="status" aria-live="polite"></p>
+          <div id="model-tekst"></div>
+        </section>
+      </section>
+
+      <section class="b-rechts" aria-labelledby="resultaat-kop">
+        <div class="resultaat">
+          <div class="resultaat-kop" id="resultaat">
+            <p class="label-materiaal label-regel">
+              <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+              Regel bepaalt
+            </p>
+            <h3 id="resultaat-kop">Resultaat van je inkoopprofiel</h3>
+            <div class="getallen js-getallen"></div>
+            <div class="voortgang js-voortgang" role="progressbar" aria-label="Aandeel in het bestek" aria-valuemin="0">
+              <div class="voortgang-vulling"></div>
+            </div>
+            <p class="voortgang-tekst js-voortgang-tekst"></p>
+            <p class="niveau-zin js-niveau-zin"></p>
+          </div>
+          <div class="lijsttabs" id="lijsttabs" role="tablist" aria-label="Lijsten"></div>
+          <div class="lijstpaneel" id="lijstpaneel" role="tabpanel">
+            <p class="lijst-uitleg" id="lijst-uitleg"></p>
+            <div class="zoekrij">
+              <label class="zoekveld">
+                <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <span class="sr-only">Zoek op eisnummer of onderwerp</span>
+                <input type="search" id="zoek" placeholder="Zoek op eisnummer of onderwerp">
+              </label>
+              <label class="filter">
+                <svg class="icoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                <span class="sr-only">Filter op dimensie</span>
+                <select id="dimensie"></select>
+              </label>
+            </div>
+            <p class="lijst-telling" id="lijst-telling" aria-live="polite"></p>
+            <ul class="eisen" id="eisenlijst"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="export.js"></script>
+<script src="gedeeld.js"></script>
+<script src="variant.js"></script>
+</body>
+</html>

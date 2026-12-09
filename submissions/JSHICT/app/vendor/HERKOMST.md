@@ -30,4 +30,13 @@ valt terug op de systeemletters als die er niet zijn.
 ## Niet aanpassen
 
 De bestanden in deze map blijven zoals ze zijn, zodat ze bij te werken zijn met een nieuwe
-`npm pack`. Onze eigen aanpassingen staan in `static/thema-nlds.css`.
+`npm pack`. Onze eigen aanpassingen staan in `static/thema-nlds.css`, en de opmaak van de twee
+stijlvarianten in `static/variant.css`.
+
+## Iconen
+
+De iconen in `static/variant-a.html`, `static/variant-b.html` en `static/variant.js` (document,
+zoeken, filter, help, doel, tekstballon, potlood, vinkje, pijlen, downloaden, afdrukken,
+vergelijken) zijn zelf getekend als inline SVG: een paar lijnen en cirkels op een raster van
+24 bij 24. Ze komen niet uit een iconenset en vallen onder dezelfde licentie als de rest van
+onze code. Er wordt niets van internet geladen.
