@@ -66,7 +66,7 @@ def test_case_posten_geeft_een_geldige_uitkomst(adres):
     status, u = _post(adres + "/api/uitkomst", invoer)
     assert status == 200
     for veld in ("profiel", "niveau", "eisen", "weggelaten", "controleren", "actielijst",
-                 "tellers", "voorstellen", "meta", "vragen"):
+                 "tellers", "meta", "vragen"):
         assert veld in u
     assert u["niveau"]["seal"] == "SEAL-3"
     assert u["meta"]["voorbeeld"] is False

@@ -177,7 +177,6 @@ def maak_uitkomst(case: dict, requirements: list[dict]) -> dict:
             "actielijst": len(actielijst),
             "bibliotheek": len(requirements),
         },
-        "voorstellen": case["voorstellen"],
         "meta": {
             "voorbeeld": True,
             "bibliotheek": "svb-maatregelen.yaml",
@@ -228,16 +227,6 @@ CASES = {
             "cloud": True,
             "ai": False,
         },
-        "voorstellen": [
-            {
-                "soort": "profielvoorstel",
-                "tekst": (
-                    "Op basis van je omschrijving lijkt dit een standaard SaaS-pakket zonder "
-                    "koppeling aan de basisregistraties. Klopt dat?"
-                ),
-                "status": "voorbeeld",
-            }
-        ],
     },
     "uitkomst-gevoelig.json": {
         "aanschaf": {
@@ -274,16 +263,6 @@ CASES = {
             "cloud": False,
             "ai": None,
         },
-        "voorstellen": [
-            {
-                "soort": "profielvoorstel",
-                "tekst": (
-                    "Op basis van je omschrijving lijkt dit een dienst met bijzondere "
-                    "persoonsgegevens in een forensisch proces. Klopt dat?"
-                ),
-                "status": "voorbeeld",
-            }
-        ],
     },
 }
 

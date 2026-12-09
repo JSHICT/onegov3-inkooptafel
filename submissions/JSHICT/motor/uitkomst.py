@@ -64,7 +64,6 @@ def bereken(invoer: dict, nu: datetime | None = None) -> dict:
         # De uitleg voor de lezer reist mee, zodat het scherm en de documenten in uitkomsten/
         # dezelfde begrippen en bronnen tonen. Zie motor/naslag.py.
         "naslag": naslag(),
-        "voorstellen": [],
         "meta": {
             "voorbeeld": False,
             "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",

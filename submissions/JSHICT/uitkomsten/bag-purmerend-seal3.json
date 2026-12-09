@@ -3913,7 +3913,6 @@
       }
     ]
   },
-  "voorstellen": [],
   "meta": {
     "voorbeeld": false,
     "bibliotheek": "data/svb-maatregelen.yaml + submissions/JSHICT/regels/extra-eisen.yaml",

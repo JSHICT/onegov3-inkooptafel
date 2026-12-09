@@ -1455,13 +1455,6 @@
     "actielijst": 4,
     "bibliotheek": 113
   },
-  "voorstellen": [
-    {
-      "soort": "profielvoorstel",
-      "tekst": "Op basis van je omschrijving lijkt dit een standaard SaaS-pakket zonder koppeling aan de basisregistraties. Klopt dat?",
-      "status": "voorbeeld"
-    }
-  ],
   "meta": {
     "voorbeeld": true,
     "bibliotheek": "svb-maatregelen.yaml",

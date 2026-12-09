@@ -1801,13 +1801,6 @@
     "actielijst": 4,
     "bibliotheek": 113
   },
-  "voorstellen": [
-    {
-      "soort": "profielvoorstel",
-      "tekst": "Op basis van je omschrijving lijkt dit een dienst met bijzondere persoonsgegevens in een forensisch proces. Klopt dat?",
-      "status": "voorbeeld"
-    }
-  ],
   "meta": {
     "voorbeeld": true,
     "bibliotheek": "svb-maatregelen.yaml",

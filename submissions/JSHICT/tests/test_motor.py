@@ -101,7 +101,7 @@ def test_controleren_heeft_open_vragen_en_reden(case):
 
 def test_uitvoer_volgt_het_contract(case):
     for veld in ("profiel", "niveau", "eisen", "weggelaten", "controleren", "actielijst",
-                 "tellers", "voorstellen", "meta"):
+                 "tellers", "meta"):
         assert veld in case
     for veld in ("proceskritikaliteit", "B", "I", "V", "redenen"):
         assert veld in case["profiel"]
