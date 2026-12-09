@@ -10,3 +10,8 @@ logboek/*.sqlite
 logboek/*.sqlite-journal
 logboek/*.sqlite-wal
 logboek/*.sqlite-shm
+# En elke andere SQLite-database in deze map, waar hij ook staat (bijv. een kopie of een andere LOGMAP).
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
