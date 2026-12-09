@@ -1,0 +1,304 @@
+# Kruisverwijzing: hoe onze uitgewerkte eisen aansluiten op bestaande kaders (S4).
+#
+# Dit bestand verandert NIETS aan de selectie. Het zet alleen naast een eis waar die eis
+# ook staat in een ander, openbaar kader. De motor neemt het over in de uitkomst, in het
+# veld 'kruisverwijzing'.
+#
+# Spelregels (dezelfde als in voorwaarden.yaml):
+# - Geen citaat, dan geen koppeling. Elk citaat is letterlijk overgenomen uit de genoemde
+#   tekst (hoogstens één zin, soms een deel van een zin), en nagelopen tegen de pdf.
+# - 'dekking: gedeeltelijk' betekent: de tekst onderbouwt een deel van de eis, niet alles.
+# - Alleen eisen uit voorwaarden.yaml die op scope beoordeeld zijn, plus JSHICT-AVG-28.
+#   Een eis zonder koppeling is niet "fout"; we vonden er geen tekst voor die past.
+#
+# SOV-doel (EU Cloud Sovereignty Framework, bron 'ecsf' in data/sources.yaml):
+#   overgenomen uit het source_label van de SVB-eis (bijvoorbeeld "EU | SOV-3 | SEAL-2 basis").
+#   Staat er geen SOV in het label, dan noemen we hier ook geen SOV-doel. We gokken niet.
+#   De namen van de doelen staan in docs/sovereignty-levels.md van de starter.
+#
+# Gelezen op 9 december 2026:
+bronnen:
+  gibit:
+    document: GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)
+    url: https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf
+    waarom_deze_versie: >-
+      De starter (data/sources.yaml, id 'gibit') verwijst naar de GIBIT-pagina van de VNG.
+      Die pagina (vng.nl/projecten/gibit) noemt GIBIT 2025 als de versie voor nieuwe
+      contracten. Wij citeren daarom de artikelen van GIBIT 2025.
+  vng-bestek-cloud:
+    document: >-
+      VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026),
+      Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)
+    url: https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf
+    let_op: >-
+      De PvE-eisen G.. gelden voor alle cloudvormen, S.. alleen voor SaaS en P.. alleen
+      voor PaaS/IaaS (kolom "Toepassingsgebied" in de bijlage).
+
+eisen:
+  JSHICT-AVG-28:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 31.1 (Verwerkersrelatie)
+        citaat: >-
+          Voor zover Leverancier in het kader van de uitvoering van de Overeenkomst
+          persoonsgegevens voor Opdrachtgever in de hoedanigheid van verwerker in de zin van de
+          Algemene Verordening Gegevensbescherming verwerkt, is op die verwerking de
+          Verwerkersovereenkomst van toepassing.
+        dekking: volledig
+
+  SVB-A-DS-03:
+    sov: [SOV-3]
+
+  SVB-A-DS-04:
+    sov: [SOV-3]
+
+  SVB-A-DS-05:
+    sov: [SOV-3, SOV-6]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G07 (Volledige data-export inclusief metadata)
+        citaat: >-
+          Data inclusief structuur en metadata is volledig exporteerbaar in open formaat
+          zodat migratie mogelijk blijft.
+        dekking: gedeeltelijk
+      - bron: gibit
+        plaats: artikel 29.6 onder ii (Exit-plan, overstap)
+        citaat: >-
+          het door Leverancier vernietigen van de Data waarvoor Opdrachtgever verantwoordelijk
+          is (tegen afgifte van een verklaring van vernietiging);
+        dekking: gedeeltelijk
+
+  SVB-A-DS-06:
+    sov: [SOV-3, SOV-4]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE S04 (Toegangsbeperking leverancier; alleen SaaS)
+        citaat: Toegang tot data is beperkt, gecontroleerd en gelogd.
+        dekking: volledig
+
+  SVB-A-OS-01:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 28.1 (Controlerecht)
+        citaat: >-
+          Opdrachtgever is gerechtigd de naleving door Leverancier van de wezenlijke
+          verplichtingen uit hoofde van de Overeenkomst, de Inkoopvoorwaarden en de daarmee
+          samenhangende overeenkomsten (SLA, Verwerkersovereenkomst, etc.), alsmede de
+          juistheid van toegezonden facturen, binnen een redelijke termijn door een
+          onafhankelijke ter zake deskundige aan geheimhouding gebonden derde te laten
+          controleren.
+        dekking: gedeeltelijk
+      - bron: vng-bestek-cloud
+        plaats: PvE G22 (Onafhankelijk audit- en toezichtrecht)
+        citaat: >-
+          Gemeente kan audits laten uitvoeren door onafhankelijke partijen op dienstverlening
+          en beveiliging.
+        dekking: gedeeltelijk
+
+  SVB-A-OS-03:
+    sov: [SOV-4]
+
+  SVB-A-OS-04:
+    sov: [SOV-4, SOV-7]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G23 (Transparantie in logging en processen)
+        citaat: Logging en processen zijn volledig inzichtelijk voor toezicht en controle.
+        dekking: gedeeltelijk
+
+  SVB-A-OS-05:
+    sov: [SOV-2]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau)
+        citaat: >-
+          Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige
+          bescherming.
+        dekking: gedeeltelijk
+
+  SVB-A-OS-06:
+    sov: [SOV-1, SOV-5]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G12 (Transparantie eigendomsstructuur en zeggenschap)
+        citaat: >-
+          Leverancier geeft inzicht in eigendom en governance zodat juridische
+          afhankelijkheden inzichtelijk zijn.
+        dekking: volledig
+      - bron: gibit
+        plaats: artikel 26.1 (Overname van onderneming)
+        citaat: >-
+          Leverancier staat ervoor in dat, wanneer zijn onderneming wordt overgenomen door een
+          derde, hij aan alle contractuele eisen zal blijven voldoen, dat de continuïteit
+          geborgd blijft en dat de overname niet in strijd is met de bepalingen van art.
+          2.163f Aanbestedingswet.
+        dekking: gedeeltelijk
+
+  SVB-A-OS-09:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 32.6 (Informatiebeveiliging)
+        citaat: Leverancier zal rapporteren over incidenten in verband met informatiebeveiliging.
+        dekking: gedeeltelijk
+
+  SVB-A-TS-01:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 29.1 (Exit-plan)
+        citaat: >-
+          Op eerste verzoek van een van de Partijen zullen Partijen een Exit-plan opstellen,
+          dan wel een bestaand Exit-plan bijwerken.
+        dekking: gedeeltelijk
+      - bron: vng-bestek-cloud
+        plaats: PvE G09 (Contractueel vastgelegde exit- en migratievoorwaarden)
+        citaat: >-
+          Exit en migratie zijn vooraf contractueel geregeld inclusief ondersteuning door
+          leverancier.
+        dekking: volledig
+
+  SVB-A-TS-02:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G34 (Scheiding van back-up- en productieomgeving)
+        citaat: Back-upomgeving is gescheiden van productieomgeving.
+        dekking: gedeeltelijk
+      - bron: gibit
+        plaats: artikel 32.5 (Informatiebeveiliging)
+        citaat: >-
+          Indien Partijen overeenkomen dat Leverancier periodieke back-ups maakt, zal hij deze
+          back-ups zodanig maken dat de Data bij een calamiteit met minimaal dataverlies
+          kunnen worden hersteld.
+        dekking: gedeeltelijk
+
+  SVB-A-TS-03:
+    sov: [SOV-6]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G03 (Inzicht in ketenafhankelijkheden)
+        citaat: >-
+          Leverancier verschaft volledig inzicht in onderliggende infrastructuur,
+          subverwerkers en afhankelijkheden.
+        dekking: gedeeltelijk
+
+  SVB-A-TS-04:
+    sov: [SOV-6]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G09 (Contractueel vastgelegde exit- en migratievoorwaarden)
+        citaat: >-
+          Exit en migratie zijn vooraf contractueel geregeld inclusief ondersteuning door
+          leverancier.
+        dekking: volledig
+      - bron: gibit
+        plaats: artikel 29.1 (Exit-plan)
+        citaat: >-
+          Op eerste verzoek van een van de Partijen zullen Partijen een Exit-plan opstellen,
+          dan wel een bestaand Exit-plan bijwerken.
+        dekking: volledig
+
+  SVB-A-TS-05:
+    sov: [SOV-6]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G10 (Vendor-agnostische architectuur)
+        citaat: >-
+          Oplossing is ontworpen zonder afhankelijkheid van specifieke
+          leverancierscomponenten.
+        dekking: gedeeltelijk
+
+  SVB-A-TS-06:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 8.1 (Interoperabiliteitseisen, normen en standaarden)
+        citaat: >-
+          Tot het Overeengekomen gebruik behoort dat de ICT Prestatie voldoet aan de in de
+          Overeenkomst (nader) gespecificeerde Interoperabiliteitseisen, normen en standaarden,
+          zoals de Gemeentelijke ICT-kwaliteitsnormen of internationaal erkende standaarden.
+        dekking: gedeeltelijk
+      - bron: vng-bestek-cloud
+        plaats: PvE G06 (Gebruik van open standaarden)
+        citaat: >-
+          Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit
+          mogelijk blijven.
+        dekking: gedeeltelijk
+
+  SVB-B-DS-01:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau)
+        citaat: >-
+          Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige
+          bescherming.
+        dekking: gedeeltelijk
+
+  SVB-B-DS-05:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G14 (Verplichting tot juridisch betwisten van datavorderingen)
+        citaat: Leverancier betwist externe toegangsvorderingen en informeert de gemeente.
+        dekking: gedeeltelijk
+
+  SVB-B-DS-06:
+    sov: [SOV-3]
+
+  SVB-B-DS-07:
+    sov: [SOV-3]
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 14.6 (AI-systemen)
+        citaat: >-
+          Leverancier waarborgt dat het AI-systeem capaciteiten heeft die de automatische
+          registratie van gebeurtenissen tijdens de werking van het AI-systeem (‘logging’)
+          mogelijk maken.
+        dekking: gedeeltelijk
+
+  SVB-B-OS-02:
+    koppelingen:
+      - bron: gibit
+        plaats: artikel 38.1 (Periodieke derdenverklaring)
+        citaat: >-
+          Leverancier zal bij generieke Dienstverlening op Afstand die door Leverancier aan
+          meerdere klanten wordt aangeboden beschikken over een jaarlijks hernieuwde
+          derdenverklaring (TPM) of geldige (ISO) certificering of beschrijving van een
+          vergelijkbaar kwaliteitssysteem van een register EDP-auditor of andere ter zake
+          onafhankelijke geaccrediteerde deskundige ter zake van de kwaliteit van de
+          informatiebeveiligingsprocessen bij Leverancier.
+        dekking: gedeeltelijk
+
+  SVB-B-OS-12:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE P03 (Control-plane binnen EU; alleen PaaS/IaaS)
+        citaat: Control-plane valt onder EU-jurisdictie.
+        dekking: gedeeltelijk
+
+  SVB-B-OS-21:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G27 (Periodieke tests van herstel- en uitwijkscenario’s)
+        citaat: Herstel- en uitwijkprocedures worden periodiek getest en gevalideerd.
+        dekking: gedeeltelijk
+
+  SVB-B-OS-22:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G28 (Verplichte informatievoorziening bij verstoringen)
+        citaat: Gemeente wordt tijdig geïnformeerd bij incidenten en verstoringen.
+        dekking: gedeeltelijk
+
+  SVB-B-TS-06:
+    sov: [SOV-6]
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G20 (Verplicht migratieplan)
+        citaat: Er is een toetsbaar en uitvoerbaar migratieplan beschikbaar.
+        dekking: gedeeltelijk
+
+  SVB-B-TS-07:
+    koppelingen:
+      - bron: vng-bestek-cloud
+        plaats: PvE G06 (Gebruik van open standaarden)
+        citaat: >-
+          Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit
+          mogelijk blijven.
+        dekking: gedeeltelijk

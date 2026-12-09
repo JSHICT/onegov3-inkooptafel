@@ -6,6 +6,7 @@ verkeerde uitkomst.
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -144,6 +145,72 @@ def begrippen() -> dict:
     return doc
 
 
+DEKKING = {"volledig", "gedeeltelijk"}
+
+
+def sov_uit_label(label: str) -> list[str]:
+    """De SOV-doelen die letterlijk in een source_label staan, bijv. 'EU | SOV-3 / SOV-6 | ...'."""
+    return sorted(set(re.findall(r"SOV-[1-8]", label or "")))
+
+
+@lru_cache(maxsize=1)
+def kruisverwijzing() -> dict:
+    """Per eis-ID: SOV-doel en koppelingen met GIBIT of de VNG-cloudhandreiking (S4).
+
+    Verandert niets aan de selectie; het wordt alleen bij de eis in de uitkomst gezet.
+    """
+    doc = catalog.load_yaml(REGELS_DIR / "kruisverwijzing.yaml")
+    bib = {r["id"]: r for r in bibliotheek()}
+    docs = doc.get("bronnen") or {}
+    for b, info in docs.items():
+        if b not in bronnen():
+            raise RegelFout(f"kruisverwijzing.yaml: bron '{b}' staat niet in data/sources.yaml")
+        if not info.get("document") or not info.get("url"):
+            raise RegelFout(f"kruisverwijzing.yaml: bron '{b}' mist document of url")
+    for eid, e in (doc.get("eisen") or {}).items():
+        waar = f"kruisverwijzing.yaml: {eid}"
+        if eid not in bib:
+            raise RegelFout(f"{waar}: deze eis bestaat niet in de bibliotheek")
+        if "sov" in e and e["sov"] != sov_uit_label(bib[eid].get("source_label")):
+            raise RegelFout(f"{waar}: sov {e['sov']} komt niet overeen met het source_label")
+        for k in e.get("koppelingen", []):
+            if k.get("bron") not in docs:
+                raise RegelFout(f"{waar}: koppeling met onbekende bron '{k.get('bron')}'")
+            for veld in ("plaats", "citaat"):
+                if not (k.get(veld) or "").strip():
+                    raise RegelFout(f"{waar}: '{veld}' ontbreekt; geen citaat = geen koppeling")
+            if k.get("dekking") not in DEKKING:
+                raise RegelFout(f"{waar}: dekking moet een van {sorted(DEKKING)} zijn")
+        if not e.get("sov") and not e.get("koppelingen"):
+            raise RegelFout(f"{waar}: geen sov en geen koppelingen; laat de eis dan weg")
+    return doc
+
+
+def kruisverwijzing_voor(eid: str, label: str) -> dict | None:
+    """Het veld 'kruisverwijzing' voor één eis in de uitkomst, of None als er niets is."""
+    doc = kruisverwijzing()
+    e = (doc.get("eisen") or {}).get(eid)
+    if not e:
+        return None
+    uit: dict = {}
+    if e.get("sov"):
+        uit["sov"] = list(e["sov"])
+        uit["sov_herkomst"] = f"source_label '{label}' (EU Cloud Sovereignty Framework)"
+    if e.get("koppelingen"):
+        uit["koppelingen"] = [
+            {
+                "bron": k["bron"],
+                "document": " ".join(doc["bronnen"][k["bron"]]["document"].split()),
+                "plaats": k["plaats"],
+                "url": doc["bronnen"][k["bron"]]["url"],
+                "citaat": " ".join(k["citaat"].split()),
+                "dekking": k["dekking"],
+            }
+            for k in e["koppelingen"]
+        ]
+    return uit
+
+
 def actielijst_reden(geval: str) -> str:
     for r in begrippen()["actielijst_redenen"]:
         if r["geval"] == geval:
@@ -153,7 +220,7 @@ def actielijst_reden(geval: str) -> str:
 
 def vergeet() -> None:
     """Lees de regelbestanden bij de volgende aanroep opnieuw in (na een wijziging in de YAML)."""
-    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen, begrippen):
+    for f in (vlaggen, bibliotheek, voorwaarden, niveau, bronnen, begrippen, kruisverwijzing):
         f.cache_clear()
 
 

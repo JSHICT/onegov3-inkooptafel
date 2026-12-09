@@ -61,7 +61,7 @@ def _tekst(x: str | None) -> str:
 
 def _basis(req: dict) -> dict:
     bron = regels.bronnen().get(req["source"], {})
-    return {
+    item = {
         "id": req["id"],
         "titel": req.get("title", ""),
         "tekst": _tekst(req["text"]),
@@ -77,6 +77,11 @@ def _basis(req: dict) -> dict:
             "concept": req["source"].startswith("svb-"),
         },
     }
+    # Alleen als er iets is: aansluiting op GIBIT, VNG-cloudhandreiking en SOV-doel (S4).
+    kv = regels.kruisverwijzing_voor(req["id"], req.get("source_label", ""))
+    if kv:
+        item["kruisverwijzing"] = kv
+    return item
 
 
 def _niveau_reden(req: dict, seal: str) -> str:

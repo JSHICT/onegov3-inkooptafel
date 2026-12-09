@@ -109,6 +109,22 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-2"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-2 | SEAL-1/2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige bescherming.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -134,6 +150,31 @@
         "label": "EU | SOV-1 / SOV-5 | SEAL-2 basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-1",
+          "SOV-5"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-1 / SOV-5 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G12 (Transparantie eigendomsstructuur en zeggenschap)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Leverancier geeft inzicht in eigendom en governance zodat juridische afhankelijkheden inzichtelijk zijn.",
+            "dekking": "volledig"
+          },
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 26.1 (Overname van onderneming)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Leverancier staat ervoor in dat, wanneer zijn onderneming wordt overgenomen door een derde, hij aan alle contractuele eisen zal blijven voldoen, dat de continuïteit geborgd blijft en dat de overname niet in strijd is met de bepalingen van art. 2.163f Aanbestedingswet.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
@@ -161,6 +202,26 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 29.1 (Exit-plan)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Op eerste verzoek van een van de Partijen zullen Partijen een Exit-plan opstellen, dan wel een bestaand Exit-plan bijwerken.",
+            "dekking": "gedeeltelijk"
+          },
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G09 (Contractueel vastgelegde exit- en migratievoorwaarden)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Exit en migratie zijn vooraf contractueel geregeld inclusief ondersteuning door leverancier.",
+            "dekking": "volledig"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -186,6 +247,26 @@
         "label": "Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 8.1 (Interoperabiliteitseisen, normen en standaarden)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Tot het Overeengekomen gebruik behoort dat de ICT Prestatie voldoet aan de in de Overeenkomst (nader) gespecificeerde Interoperabiliteitseisen, normen en standaarden, zoals de Gemeentelijke ICT-kwaliteitsnormen of internationaal erkende standaarden.",
+            "dekking": "gedeeltelijk"
+          },
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G06 (Gebruik van open standaarden)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit mogelijk blijven.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
@@ -377,6 +458,12 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is nee, dus hij valt weg."
@@ -441,6 +528,26 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 28.1 (Controlerecht)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Opdrachtgever is gerechtigd de naleving door Leverancier van de wezenlijke verplichtingen uit hoofde van de Overeenkomst, de Inkoopvoorwaarden en de daarmee samenhangende overeenkomsten (SLA, Verwerkersovereenkomst, etc.), alsmede de juistheid van toegezonden facturen, binnen een redelijke termijn door een onafhankelijke ter zake deskundige aan geheimhouding gebonden derde te laten controleren.",
+            "dekking": "gedeeltelijk"
+          },
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G22 (Onafhankelijk audit- en toezichtrecht)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Gemeente kan audits laten uitvoeren door onafhankelijke partijen op dienstverlening en beveiliging.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Deze eis geldt als de leverancier de dienst voor u beheert. Het antwoord is nee, dus hij valt weg."
@@ -504,6 +611,18 @@
         "label": "ABRO | 5.1.4 / 5.1.5",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G11 (EU/EER-jurisdictie of gelijkwaardig beschermingsniveau)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Data en dienstverlening vallen onder Europese wetgeving of gelijkwaardige bescherming.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -570,6 +689,18 @@
         "label": "DigiD/change-of-control | aanvullend",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G14 (Verplichting tot juridisch betwisten van datavorderingen)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Leverancier betwist externe toegangsvorderingen en informeert de gemeente.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -671,6 +802,18 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 38.1 (Periodieke derdenverklaring)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Leverancier zal bij generieke Dienstverlening op Afstand die door Leverancier aan meerdere klanten wordt aangeboden beschikken over een jaarlijks hernieuwde derdenverklaring (TPM) of geldige (ISO) certificering of beschrijving van een vergelijkbaar kwaliteitssysteem van een register EDP-auditor of andere ter zake onafhankelijke geaccrediteerde deskundige ter zake van de kwaliteit van de informatiebeveiligingsprocessen bij Leverancier.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als de dienst in de cloud draait. Het antwoord is nee, dus hij valt weg."
@@ -702,6 +845,18 @@
         "label": "EuroStack | Buy European Framework §2 III | versterkt",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE P03 (Control-plane binnen EU; alleen PaaS/IaaS)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Control-plane valt onder EU-jurisdictie.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -866,6 +1021,18 @@
         "label": "EuroStack | Buy European Framework §2 II | versterkt",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G06 (Gebruik van open standaarden)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit mogelijk blijven.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -1883,6 +2050,18 @@
         "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
         "concept": false
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 31.1 (Verwerkersrelatie)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Voor zover Leverancier in het kader van de uitvoering van de Overeenkomst persoonsgegevens voor Opdrachtgever in de hoedanigheid van verwerker in de zin van de Algemene Verordening Gegevensbescherming verwerkt, is op die verwerking de Verwerkersovereenkomst van toepassing.",
+            "dekking": "volledig"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3.",
         "Wettelijke eis. Of hij geldt, volgt uit de wet zelf:",
@@ -1921,6 +2100,12 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-3 versterkt' (EU Cloud Sovereignty Framework)"
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als er bijzondere of geheime gegevens in zitten. Het antwoord is 'weet ik niet', dus hij blijft staan tot dat bekend is.",
@@ -1957,6 +2142,22 @@
         "label": "EU | SOV-3 | SEAL-3 versterkt",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-3 versterkt' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 14.6 (AI-systemen)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Leverancier waarborgt dat het AI-systeem capaciteiten heeft die de automatische registratie van gebeurtenissen tijdens de werking van het AI-systeem (‘logging’) mogelijk maken.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -2064,6 +2265,18 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G27 (Periodieke tests van herstel- en uitwijkscenario’s)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Herstel- en uitwijkprocedures worden periodiek getest en gevalideerd.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is, of als er bijzondere of geheime gegevens in zitten. De antwoorden zijn 'weet ik niet' en 'weet ik niet', dus hij blijft staan tot dat bekend is.",
@@ -2102,6 +2315,18 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G28 (Verplichte informatievoorziening bij verstoringen)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Gemeente wordt tijdig geïnformeerd bij incidenten en verstoringen.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Deze eis geldt als het proces kritiek is, of als de dienst gekoppeld is aan landelijke voorzieningen of ketenpartners. De antwoorden zijn 'weet ik niet' en nee, dus hij blijft staan tot dat bekend is."
@@ -2136,6 +2361,22 @@
         "label": "EU | SOV-6 | SEAL-3 versterkt",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-6"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-6 | SEAL-3 versterkt' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G20 (Verplicht migratieplan)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Er is een toetsbaar en uitvoerbaar migratieplan beschikbaar.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
@@ -2267,6 +2508,12 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -2293,6 +2540,31 @@
         "label": "EU | SOV-3 / SOV-6 | SEAL-2 basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3",
+          "SOV-6"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 / SOV-6 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G07 (Volledige data-export inclusief metadata)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Data inclusief structuur en metadata is volledig exporteerbaar in open formaat zodat migratie mogelijk blijft.",
+            "dekking": "gedeeltelijk"
+          },
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 29.6 onder ii (Exit-plan, overstap)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "het door Leverancier vernietigen van de Data waarvoor Opdrachtgever verantwoordelijk is (tegen afgifte van een verklaring van vernietiging);",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
@@ -2322,6 +2594,23 @@
         "label": "EU | SOV-3 / SOV-4 | SEAL-2 basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-3",
+          "SOV-4"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-3 / SOV-4 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE S04 (Toegangsbeperking leverancier; alleen SaaS)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Toegang tot data is beperkt, gecontroleerd en gelogd.",
+            "dekking": "volledig"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
@@ -2436,6 +2725,12 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-4"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-4 | SEAL-2 basis' (EU Cloud Sovereignty Framework)"
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -2464,6 +2759,23 @@
         "label": "EU | SOV-4 / SOV-7 | SEAL-2 basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-4",
+          "SOV-7"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-4 / SOV-7 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G23 (Transparantie in logging en processen)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Logging en processen zijn volledig inzichtelijk voor toezicht en controle.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
@@ -2548,6 +2860,18 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 32.6 (Informatiebeveiliging)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Leverancier zal rapporteren over incidenten in verband met informatiebeveiliging.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Wettelijke eis: hij valt nooit weg door uw antwoorden over de dienst.",
@@ -2606,6 +2930,26 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G34 (Scheiding van back-up- en productieomgeving)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Back-upomgeving is gescheiden van productieomgeving.",
+            "dekking": "gedeeltelijk"
+          },
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 32.5 (Informatiebeveiliging)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Indien Partijen overeenkomen dat Leverancier periodieke back-ups maakt, zal hij deze back-ups zodanig maken dat de Data bij een calamiteit met minimaal dataverlies kunnen worden hersteld.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst.",
@@ -2635,6 +2979,22 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-6"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-6 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G03 (Inzicht in ketenafhankelijkheden)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Leverancier verschaft volledig inzicht in onderliggende infrastructuur, subverwerkers en afhankelijkheden.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -2662,6 +3022,30 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-6"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-6 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G09 (Contractueel vastgelegde exit- en migratievoorwaarden)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Exit en migratie zijn vooraf contractueel geregeld inclusief ondersteuning door leverancier.",
+            "dekking": "volledig"
+          },
+          {
+            "bron": "gibit",
+            "document": "GIBIT 2025, Artikelen (VNG Realisatie, 12 februari 2026)",
+            "plaats": "artikel 29.1 (Exit-plan)",
+            "url": "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf",
+            "citaat": "Op eerste verzoek van een van de Partijen zullen Partijen een Exit-plan opstellen, dan wel een bestaand Exit-plan bijwerken.",
+            "dekking": "volledig"
+          }
+        ]
+      },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",
         "Geldt voor elke aankoop op dit niveau, wat u ook antwoordt over de dienst."
@@ -2688,6 +3072,22 @@
         "label": "EU | SOV-6 | SEAL-2 basis",
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
+      },
+      "kruisverwijzing": {
+        "sov": [
+          "SOV-6"
+        ],
+        "sov_herkomst": "source_label 'EU | SOV-6 | SEAL-2 basis' (EU Cloud Sovereignty Framework)",
+        "koppelingen": [
+          {
+            "bron": "vng-bestek-cloud",
+            "document": "VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen (juli 2026), Bijlage PvE Gemeentelijke Cloud (pdf-pagina 46 tot 48)",
+            "plaats": "PvE G10 (Vendor-agnostische architectuur)",
+            "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+            "citaat": "Oplossing is ontworpen zonder afhankelijkheid van specifieke leverancierscomponenten.",
+            "dekking": "gedeeltelijk"
+          }
+        ]
       },
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel A).",

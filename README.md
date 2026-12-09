@@ -12,7 +12,7 @@ Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naa
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
 | Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
-| 140 tests (121 for the engine, server and explanation, 19 for the written-out outcomes) | |
+| 181 tests (121 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## What it does
 
@@ -51,6 +51,7 @@ comes from these files in [submissions/JSHICT/regels/](submissions/JSHICT/regels
 - [`voorwaarden.yaml`](submissions/JSHICT/regels/voorwaarden.yaml): per requirement the condition (`applies_when`), the reason when it drops out, who arranges it, and the quote it rests on.
 - [`extra-eisen.yaml`](submissions/JSHICT/regels/extra-eisen.yaml): one requirement of our own from law (AVG article 28, processor agreement), with its condition.
 - [`niveau.yaml`](submissions/JSHICT/regels/niveau.yaml): from the classification to SVB profile A/B/C and indicative SEAL-2/3/4, each rule with its quote.
+- [`kruisverwijzing.yaml`](submissions/JSHICT/regels/kruisverwijzing.yaml): for 23 of our worked-out requirements, where they also appear in GIBIT 2025 or the VNG cloud guidance (PvE annex), with article or PvE ID, a verbatim quote and whether it covers the requirement fully or partly; plus, for 14 requirements, the SOV objective of the EU Cloud Sovereignty Framework where the SVB label names one (S4); shown in the outcome, never used for the selection.
 - [`ai.yaml`](submissions/JSHICT/regels/ai.yaml) and [`prompts/uitleg.md`](submissions/JSHICT/regels/prompts/uitleg.md): settings and prompt for the explanation only; they cannot change the selection.
 
 The requirement texts and sources come unchanged from the starter: `data/svb-maatregelen.yaml`,
@@ -58,7 +59,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 140 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 181 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
