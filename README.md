@@ -13,7 +13,7 @@ Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechn
 1. The buyer answers a few questions from the "classificatietoets" and seven yes/no/don't-know questions about the service.
 2. The engine derives an SVB profile and an indicative SEAL level (the buyer may choose another level, only with a reason).
 3. Every requirement in the library ends up in exactly one list: "bestek" (ask the supplier), "actielijst" (arrange it yourself), "controleren" (stays until an unknown answer is known) or "weggelaten" (left out, always with a reason).
-4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is.
+4. Every requirement carries its public source and a trace of plain Dutch sentences explaining why it is where it is. The 49 requirements that were assessed on scope also get one plain sentence, "Dit betekent voor u" (what it means for you in practice), from [`eisen-in-gewone-taal.yaml`](submissions/JSHICT/regels/eisen-in-gewone-taal.yaml).
 5. No decision is made by a language model; the optional explanation only describes the result.
 
 ## Run it
@@ -63,7 +63,7 @@ The requirement texts and sources come unchanged from the starter: `data/svb-maa
 classification, uses the starter's `tooling/inkooptafel/toets.py` without changes.
 
 Tests: [submissions/JSHICT/tests/](submissions/JSHICT/tests/), run with `python -m pytest tests`
-from `submissions/JSHICT`: 247 tests. They check among other things that every requirement is in
+from `submissions/JSHICT`: 252 tests. They check among other things that every requirement is in
 exactly one list, that every left-out requirement has a reason, that the same input gives the same
 output, and that the outcome never changes through the explanation.
 
@@ -79,21 +79,26 @@ not separate them. Their scope does:
 
 | Purchase | Level | "Bestek" | "Actielijst" | "Controleren" | Left out by level | Left out by scope |
 |---|---|---:|---:|---:|---:|---:|
-| BAG application | SEAL-3 | 38 | 21 | 0 | 41 | 14 |
+| BAG application | SEAL-3 | 38 | 21 | 2 | 41 | 12 |
 | Forensic application (GGD) | SEAL-3 | 37 | 19 | 10 | 41 | 7 |
 
-Seven requirements stay for the GGD and drop out for the BAG (SVB-B-DS-02, B-DS-06, B-DS-09,
-B-OS-01, B-OS-21, B-TS-06, B-TS-12), each with the reason in the BAG outcome; none goes the other
-way. Numbers from `python -m motor --alle`; a test (`tests/test_motor.py`) checks the seven.
+Seven requirements stay in for the GGD but not for the BAG (SVB-B-DS-02, B-DS-06, B-DS-09,
+B-OS-01, B-OS-21, B-TS-06, B-TS-12); none goes the other way. For the BAG, five of them are left
+out, each with its reason. The other two (B-DS-02 and B-OS-01) go to "controleren": what would let
+them drop out for the BAG is not in the requirement text but in the source behind it (the ABRO
+says the measure is not needed for every service), so the tool does not drop them on its own and
+asks the buyer to check (`bij_twijfel` in `voorwaarden.yaml`). Numbers from
+`python -m motor --alle`; a test (`tests/test_motor.py`) checks the seven and the two.
 
 ## GreenPT
 
 Used for: a plain-language explanation of the outcome for the buyer. Not for the SEAL
 level, not for the classification, not for the selection. Tested with real calls on
-9 December 2026: all eight worked purchases with two models, then twice more with the chosen
-model only (48 calls, 3 to 15 seconds each, under one euro cent per explanation). In the first round the
-models named a wrong count for the "bestek" list in half of the explanations; after the fix below,
-every count in the second round was right. The automated tests use a fake model
+9 December 2026, in four rounds: all eight worked purchases with two models, then three more
+rounds with the chosen model only (56 calls, 3 to 15 seconds each, under one euro cent per
+explanation). In the first round the models named a wrong count for the "bestek" list in half of
+the explanations; after the fixes below, every count was right. Each round found something that
+is now covered by the check or the prompt (see the check below). The automated tests use a fake model
 and never go over the network.
 
 - Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
@@ -148,9 +153,9 @@ then says clearly that the explanation comes from a fake model.
 |---|---|
 | Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The check after a GreenPT call tests that every number is one of the counters, not that it is named with the right list |
-| Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
-| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
-| 247 tests (187 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+| Local web screen: questions, the set grouped per dimension with "Dit betekent voor u" per assessed requirement, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
+| Plain-language explanation via GreenPT, checked by plain code (requirement IDs, numbers, "geen"); tested in four rounds of real calls; works without a key | The AVG article 28 quote is checked against a second source, not yet against EUR-Lex itself |
+| 252 tests (192 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
 
 ## Assumptions and limitations
 

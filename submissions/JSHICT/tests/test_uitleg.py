@@ -400,6 +400,24 @@ def test_geen_bij_een_lijst_die_niet_leeg_is_wordt_afgekeurd(case, zin, lijst):
         controleer(_antwoord_met(zin, invoer), toegestane_ids(invoer), invoer=invoer)
 
 
+@pytest.mark.parametrize("case, zin, goed", [
+    # Echte zin uit ronde 4 (BAG op SEAL-2): klopt, want 0 door de scope en 85 door het niveau.
+    ("bag-purmerend", "In totaal zijn 85 eisen weggelaten, allemaal door het niveau. Geen eisen zijn "
+     "weggelaten door de scope.", True),
+    ("bag-purmerend", "Door de scope is niets weggelaten.", True),
+    ("bag-purmerend", "Geen eisen zijn weggelaten door het niveau.", False),             # 85
+    ("menging-kantoorsuite-cloud", "Geen eisen zijn weggelaten door de scope.", False),  # 11
+])
+def test_geen_bij_weggelaten_door_scope_of_niveau_kijkt_naar_die_deelteller(case, zin, goed):
+    invoer = _invoer_van(case)
+    antwoord = _antwoord_met(zin, invoer)
+    if goed:
+        controleer(antwoord, toegestane_ids(invoer), invoer=invoer)
+    else:
+        with pytest.raises(Afgekeurd, match="weggelaten door"):
+            controleer(antwoord, toegestane_ids(invoer), invoer=invoer)
+
+
 @pytest.mark.parametrize("zin", [   # echte goede zinnen uit ronde 3: 'geen' slaat niet op een lijst
     "Ook zijn eisen weggelaten omdat uw bestuur geen extra autonomie heeft gevraagd.",
     "Een ander deel valt weg door de scope: er zit geen AI in de dienst en het proces is niet kritiek.",
@@ -418,6 +436,18 @@ def test_prompt_vraagt_geen_in_plaats_van_0_en_geen_herhaling():
     assert '"geen eisen"' in prompt and 'niet "0 eisen"' in prompt
     assert 'nooit "geen" of "niets"' in prompt
     assert "Er is niets weggelaten" not in prompt, "dit voorbeeld nam het model letterlijk over (ronde 3)"
+
+
+def test_prompt_vraagt_de_vier_aantallen_in_de_samenvatting_zonder_voorbeeldgetallen():
+    from motor import REGELS_DIR
+    from motor.uitleg.uitleg import instellingen
+    prompt = (REGELS_DIR / instellingen()["prompt"]).read_text(encoding="utf-8")
+    regel = next(r for r in prompt.split("\n- ") if r.startswith("de samenvatting noemt altijd vier aantallen"))
+    for woord in ("bestek", "actielijst", "controleren", "weggelaten"):
+        assert woord in regel
+    # Les uit ronde 3a: geen voorbeeldzin met vaste getallen, die neemt het model over.
+    import re
+    assert not re.search(r"\d", regel), "geen vaste getallen in de regel over de samenvatting"
     assert "noem elk aantal één keer" in prompt
 
 

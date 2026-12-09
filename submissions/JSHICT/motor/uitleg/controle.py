@@ -43,18 +43,36 @@ for _naam in ("controleren", "actielijst", "bestek"):
     ]
 NUL_BIJ_LIJST = {k: [re.compile(p, re.I) for p in v] for k, v in _NUL_BIJ_LIJST.items()}
 
+# "Geen eisen zijn weggelaten door de scope" gaat over een deelteller, niet over het totaal. Gezien
+# in ronde 4 (bij de BAG op SEAL-2 klopte die zin: 0 door de scope, 85 door het niveau).
+_DEEL = ((re.compile(r"(?:door|vanwege|op grond van)\s+(?:de\s+)?scope", re.I), "weggelaten_door_scope"),
+         (re.compile(r"(?:door|vanwege|op grond van)\s+(?:het\s+)?niveau", re.I), "weggelaten_door_niveau"))
+
+
+def _welke_teller(lijst: str, tekst: str, m: re.Match) -> str:
+    """Bij 'weggelaten': kijk of de zin 'door de scope' of 'door het niveau' zegt."""
+    if lijst != "weggelaten":
+        return lijst
+    zin_na = re.split(r"[.;:!?]", tekst[m.end():], maxsplit=1)[0]
+    zin_voor = re.split(r"[.;:!?]", tekst[:m.start()])[-1]
+    for patroon, deel in _DEEL:
+        if patroon.search(zin_na) or patroon.search(zin_voor):
+            return deel
+    return lijst
+
 
 def controleer_geen(tekst: str, invoer: dict) -> None:
-    """'Geen' of 'niets' bij een lijst mag alleen als die teller 0 is."""
+    """'Geen' of 'niets' bij een lijst mag alleen als die teller 0 is. Bij 'weggelaten' telt de
+    deelteller als de zin 'door de scope' of 'door het niveau' zegt."""
     tellers = invoer.get("tellers") or {}
     for lijst, patronen in NUL_BIJ_LIJST.items():
-        waarde = tellers.get(lijst)
-        if not isinstance(waarde, int) or waarde == 0:
-            continue
         for p in patronen:
-            m = p.search(tekst)
-            if m:
-                raise Afgekeurd(f"de uitleg zegt '{m.group(0)}', maar er staan {waarde} eisen bij {lijst}")
+            for m in p.finditer(tekst):
+                teller = _welke_teller(lijst, tekst, m)
+                waarde = tellers.get(teller)
+                if isinstance(waarde, int) and waarde > 0:
+                    naam = lijst if teller == lijst else teller.replace("_", " ")
+                    raise Afgekeurd(f"de uitleg zegt '{m.group(0)}', maar er staan {waarde} eisen bij {naam}")
 
 
 def _woord(w: str) -> str:

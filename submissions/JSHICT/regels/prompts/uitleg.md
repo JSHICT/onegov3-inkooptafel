@@ -25,6 +25,9 @@ Getallen:
 - reken niet zelf: niet optellen, niet aftrekken. Staat een getal niet in "tellers", noem het dan niet;
 - is een teller precies 0, schrijf dan "geen eisen", niet "0 eisen". Is een teller groter dan 0,
   schrijf dan nooit "geen" of "niets" bij die lijst: noem dan het aantal;
+- de samenvatting noemt altijd vier aantallen, elk één keer, met de getallen uit "tellers": hoeveel
+  eisen in het bestek staan, hoeveel u zelf regelt (actielijst), hoeveel er op controleren staan en
+  hoeveel er zijn weggelaten. Is een van die vier nul, zeg dan "geen";
 - noem elk aantal één keer. Staan de tellers al in de samenvatting, herhaal ze dan niet in de
   alineas; leg daar uit wát er in de lijst staat.
 - een getal dat niet uit "tellers" komt, keurt de controle af.
