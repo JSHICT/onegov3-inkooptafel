@@ -8,7 +8,7 @@ Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naa
 
 | Done | Not done |
 |---|---|
-| Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have a worked-out scope condition (see *Assumptions*) |
+| Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
 | Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
 | Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
 | Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
@@ -90,7 +90,13 @@ there is no API key yet. Everything below is built and tested with a fake model.
 - Model (pinned name and version): `deepseek-v4.1-flash-1017`, the 17 October 2026 snapshot of
   DeepSeek V4.1 Flash on GreenPT, temperature 0.1, max 3000 tokens. Pinned in
   [`submissions/JSHICT/regels/ai.yaml`](submissions/JSHICT/regels/ai.yaml). Chosen because it is
-  the only chat model in GreenPT's catalogue with a fixed snapshot date in its name.
+  the only chat model that GreenPT recommends with a fixed snapshot date in its name, so the
+  explanation is repeatable. The catalogue has other dated models
+  (`mistral-small-3.2-24b-instruct-2506`, `qwen3-235b-a22b-instruct-2507`,
+  `deepseek-v4-flash-0731`), but GreenPT marks those "Not recommended"
+  ([docs.greenpt.ai/model-cards](https://docs.greenpt.ai/model-cards)). DeepSeek is a Chinese
+  model family; here it runs on GreenPT's infrastructure, it only explains, and switching
+  models is one line in `ai.yaml`.
 - Where it runs: GreenPT's European endpoint. GreenPT states that "Prompts are processed in the
   EU and are not used to train models" ([greenpt.com/api](https://greenpt.com/api)).
 - Called from: `roep_aan()` in
@@ -121,8 +127,10 @@ then says clearly that the explanation comes from a fake model.
 
 - SVB measures are concept material, not adopted policy. The tool says so in every outcome
   ("Advies, geen juridische conclusie").
-- Of the 113 SVB requirements, 48 have a worked-out scope condition (all 28 of profile A, 20 of
-  profile B). The other 24 of profile B and all 41 of profile C stay in on their level alone; the
+- Of the 113 SVB requirements, 48 have been assessed on scope: all 28 of profile A and 20 of
+  profile B. Of those 48, 24 got a scope condition (4 of A, 20 of B). The other 24 of profile A
+  apply always, on purpose: the SVB says the BIO2 baseline keeps applying in higher profiles.
+  The remaining 24 of profile B and all 41 of profile C stay in on their level alone; the
   outcome marks them "nog niet op scope beoordeeld" rather than dropping them silently
   ([`voorwaarden.yaml`](submissions/JSHICT/regels/voorwaarden.yaml)).
 - "B-score 4 or higher gives profile B" is our own translation of the SVB's "Hogere
