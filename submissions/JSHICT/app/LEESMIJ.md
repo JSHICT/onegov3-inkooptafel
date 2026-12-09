@@ -281,6 +281,7 @@ nodig om "openbaar" vast te stellen voor DACC, zes vragen), I1-I7 (veranderen ni
 | `static/variant-c.html` | Stuurt alleen door naar `index.html`, zodat oude links blijven werken |
 | `static/gedeeld.js` | Code die alle schermen delen: toetsvragen, de aanroep van de motor, hulpjes |
 | `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node; `uitkomsten/maak.py` gebruikt hem voor de acht documenten in `../uitkomsten/` |
+| `static/afdruk.js`, `static/afdruk.css` | Het document voor afdrukken of bewaren als pdf: een voorpagina en zeven genummerde hoofdstukken met tabellen, opgebouwd uit de uitkomst (geen afdruk van het scherm). `afdruk.css` geldt alleen voor papier (A4) |
 | `voorbeeld/uitkomst-klein.json`, `voorbeeld/uitkomst-gevoelig.json` | Twee vaste voorbeeldbestanden, alleen voor als de server niet draait (met de strook 'Voorbeelddata') |
 | `voorbeeld/maak-voorbeelden.py` | Maakt die twee bestanden uit `data/svb-maatregelen.yaml` |
 | `vendor/` | NL Design System-CSS onder EUPL-1.2, ongewijzigd; zie `vendor/HERKOMST.md` |

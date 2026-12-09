@@ -1,8 +1,8 @@
 # Per eis één zin in gewone taal: wat betekent deze eis in de praktijk voor u?
 #
-# Voor de eisen die op scope zijn beoordeeld (beoordeeld: ja in voorwaarden.yaml: 28 van
-# profiel A en 20 van profiel B) en voor de extra eis JSHICT-AVG-28. De motor zet de zin bij de
-# eis in de uitkomst, in het veld 'betekent_voor_u'. Een eis zonder zin krijgt dat veld niet.
+# Voor alle 113 eisen uit de SVB-bibliotheek (28 van profiel A, 44 van B en 41 van C) en voor
+# de extra eis JSHICT-AVG-28. De motor zet de zin bij de eis in de uitkomst, in het veld
+# 'betekent_voor_u'. Een eis zonder zin krijgt dat veld niet.
 #
 # Regels voor een zin:
 #   - hij steunt op de eistekst zelf (data/svb-maatregelen.yaml, of extra-eisen.yaml) en voegt
@@ -13,6 +13,10 @@
 # de zin zo geschreven dat hij in beide gevallen klopt, behalve waar de eistekst het zelf zegt.
 #
 # Herkomst: geschreven door het team op 9 december 2026, eis voor eis naast de eistekst.
+# Eerst de 48 eisen die op scope zijn beoordeeld (plus de AVG-eis). Op 9 december 2026 (opdracht
+# 57) kwamen de andere 65 erbij: 24 van profiel B en alle 41 van C. Bij een wettelijke
+# eis (Cbw/Cbb) begint de zin met 'Verplicht volgens de Cyberbeveiligingswet'. Een steekproef van 10 staat in docs/GEWONE-TAAL-STEEKPROEF.md (buiten de
+# repo), voor de nalezer.
 # Licentie: CC BY 4.0, net als de andere regels in deze map.
 
 eisen:
@@ -104,7 +108,7 @@ eisen:
     In beleid staat wie fysiek en digitaal bij uw systemen kan en hoe belangrijke onderdelen
     worden beheerd, en dat wordt aantoonbaar toegepast.
 
-  # ---------------------------------------------------------------- profiel B (20)
+  # ---------------------------------------------------------------- profiel B (44)
 
   SVB-B-DS-01: >-
     Uw gegevens, ook die over gebruik, blijven waar passend in Nederland, of na een bewust besluit
@@ -112,6 +116,12 @@ eisen:
   SVB-B-DS-02: >-
     De sleutels waarmee uw gegevens versleuteld zijn, beheert u zelf of een partij die u goedkeurt,
     en niet de cloudaanbieder.
+  SVB-B-DS-03: >-
+    Wordt een logbestand ten onrechte gewijzigd of gewist, dan is dat een beveiligingsincident. U
+    laat de logbestanden naar risico periodiek nakijken door een onafhankelijke persoon.
+  SVB-B-DS-04: >-
+    In uw beleid voor versleuteling (cryptografie) staat wanneer u versleutelt, wie de sleutels
+    beheert en op welke normen en sterkte de bescherming rust.
   SVB-B-DS-05: >-
     Komt de leverancier via support of beheer bij uw gegevens, dan gelden extra meldafspraken. Vraagt
     een buitenlandse overheid erom, dan hoort u dat, waar dat mag.
@@ -127,24 +137,67 @@ eisen:
   SVB-B-DS-09: >-
     Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken
     op over onderaannemers, beveiliging en uw recht om te controleren.
+  SVB-B-DS-10: >-
+    Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens hangen indeling, versleuteling
+    en beveiligingseisen aantoonbaar samen met uw risicoanalyse, en wijzigingen daarin zijn beheerst
+    en na te gaan.
   SVB-B-OS-01: >-
     U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere
     staten, en baseert daarop uw maatregelen en beveiligingsplan.
   SVB-B-OS-02: >-
     De leverancier laat u met een onafhankelijk controlerapport zien dat zijn beveiliging werkt,
     en hoe hij de erkende maatregelen voor cloudbeveiliging heeft ingevoerd.
+  SVB-B-OS-03: >-
+    Beheerrechten (privileged access) zijn beperkt via een beheersysteem (PAM), worden herbekeken en
+    gelogd, en zijn terug te voeren op een persoon. Uw service- en noodaccounts zijn ook geregeld.
+  SVB-B-OS-04: >-
+    Bewaking en logging zijn zwaarder ingericht: u kunt nagaan wie wat deed in het systeem, en er
+    zijn maatregelen om aanvallen te ontdekken en alarm te slaan.
+  SVB-B-OS-05: >-
+    Vóór en tijdens het contract laat de leverancier zien welke toeleveranciers hij gebruikt. Uw
+    beveiligingseisen gelden ook voor hen, en die keten neemt u mee in uw risicoanalyse.
+  SVB-B-OS-06: >-
+    De eigenaar van het proces beoordeelt elk jaar of uw leveranciers aan de beveiligingseisen
+    voldoen, laat risico's verkleinen en houdt een actueel overzicht van leveranciers en contracten bij.
+  SVB-B-OS-07: >-
+    Een externe leverancier krijgt alleen toegang tot uw netwerk na een afweging van de risico's,
+    onder duidelijke voorwaarden en voor een beperkte tijd. U legt die rechten vast.
+  SVB-B-OS-08: >-
+    Voor wijzigingen, incidenten, noodwijzigingen en de afhankelijkheden in het dagelijkse beheer
+    heeft u extra afspraken over wie beslist en wie controleert.
+  SVB-B-OS-09: >-
+    U ziet aantoonbaar wie de dienst levert, met onderaannemers, support en beheer: waar, onder welk
+    recht, met welke toegang, wat u mag controleren en wat zij melden.
+  SVB-B-OS-10: >-
+    Verandert er iets in eigendom, zeggenschap, financiering, onderaannemers, support, besturing,
+    sancties of toepasselijk recht, dan hoort u dat vooraf of meteen, en beoordeelt u de gevolgen.
+  SVB-B-OS-11: >-
+    Beveiligingsbeheer, zoals logging, bewaking, kwetsbaarheden, updates en incidentonderzoek, staat
+    aantoonbaar onder voldoende regie van u of de EU, en u kunt bij logs en bewijs.
   SVB-B-OS-12: >-
     De hele dienst die u afneemt, met datacenters, besturing en personeel met beheerrechten, zit
     in Europa en wordt vanuit Europa beheerd.
   SVB-B-OS-13: >-
     Bij strategische inkoop neemt u eisen op over hoeveel grip u houdt op het dagelijkse beheer,
     zodat die meetellen bij de keuze van de leverancier.
+  SVB-B-OS-14: >-
+    U houdt in de gaten of u te veel van één leverancier afhangt en of leveranciers financieel gezond
+    zijn, en u beoordeelt opnieuw bij grote of onverwachte veranderingen.
   SVB-B-OS-15: >-
     Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere
     geavanceerde dreigingen, voor zover die bij deze dienst passen.
   SVB-B-OS-16: >-
     In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een
     incident of een forensisch onderzoek.
+  SVB-B-OS-17: >-
+    Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid,
+    toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.
+  SVB-B-OS-18: >-
+    Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij
+    aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.
+  SVB-B-OS-19: >-
+    Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen
+    werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.
   SVB-B-OS-20: >-
     U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de
     leveranciersketen, de verbindingen, de toegang of het herstel.
@@ -154,18 +207,172 @@ eisen:
   SVB-B-OS-22: >-
     Met de leverancier en ketenpartners ligt vast hoe u elkaar bij een verstoring informeert, wie
     bereikbaar is en hoe u samen herstelt.
+  SVB-B-TS-01: >-
+    Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele
+    beschrijving van de opbouw: locaties, onderdelen, beheerketens en onderaannemers.
+  SVB-B-TS-02: >-
+    De leverancier helpt u als u wilt vertrekken: met actuele documentatie, overdraagbare gegevens en
+    instellingen, medewerking, testbare afspraken en inzicht in wat vertrek kan hinderen.
   SVB-B-TS-03: >-
     U heeft beleid voor het kiezen, beoordelen, beheren en beëindigen van clouddiensten, en herziet
     dat minstens eens per drie jaar en bij grote leverancierswijzigingen.
+  SVB-B-TS-04: >-
+    Ernstige kwetsbaarheden worden met voorrang opgelost. Uw systemen aan internet worden regelmatig
+    en bij elke nieuwe versie getest; een onoplosbaar ernstig probleem betekent: niet live.
+  SVB-B-TS-05: >-
+    In contract en afspraken overweegt u extra maatregelen voor als de leverancier van eigenaar of
+    zeggenschap wisselt, en wat dat betekent voor vertrouwelijkheid, veiligheid en privacy (AVG).
   SVB-B-TS-06: >-
     Voor de belangrijkste onderdelen heeft u een concreet alternatief klaar: een andere plek, of
     een uitgewerkte route om daarheen te verhuizen.
   SVB-B-TS-07: >-
     De dienst is gebouwd op open standaarden en vooral op open-sourcesoftware, zodat u minder
     vastzit aan één leverancier en later kunt overstappen.
+  SVB-B-TS-08: >-
+    U koopt waar het kan in losse delen in, bij meerdere leveranciers en technieken, zodat u minder
+    afhankelijk bent en per deel (kavel) kunt wisselen zonder grote gevolgen.
+  SVB-B-TS-09: >-
+    U beperkt actief dat u vastzit aan één leverancier: de dienst werkt samen met andere systemen en
+    is over te dragen, en een overstap is beheerst.
+  SVB-B-TS-10: >-
+    Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA),
+    doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en
+    crisiskanalen.
+  SVB-B-TS-11: >-
+    Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo
+    geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de
+    hand heeft.
   SVB-B-TS-12: >-
     U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na
     een verstoring op tijd te herstellen of elders te laten draaien.
+
+  # ---------------------------------------------------------------- profiel C (41)
+
+  SVB-C-DS-01: >-
+    Uw gegevens, ook log-, beheer- en supportgegevens, staan bij voorkeur in Nederland. Elders in
+    Europa (EER) mag als u alle eisen aantoont; daarbuiten alleen na uitdrukkelijk besluit.
+  SVB-C-DS-02: >-
+    U houdt de regie over de sleutels van uw versleutelde gegevens, of een partij die u goedkeurt.
+    De cloud- of hostingaanbieder kan nooit alleen over sleutels beschikken.
+  SVB-C-DS-03: >-
+    Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de
+    versleuteling zwaarder geregeld; waar nodig heeft u reservecertificaten van een andere leverancier.
+  SVB-C-DS-04: >-
+    Vraagt een overheid om gegevens, of wisselt de leverancier van eigenaar, dan gelden extra
+    afspraken: escalatie naar uw bestuur, en waar passend een meld- en bezwaarplicht.
+  SVB-C-DS-05: >-
+    Voor uw kroonjuwelen (uw belangrijkste gegevens en systemen) houdt u maximale regie over toegang
+    en verwerking; kritieke gegevens en beheerinformatie worden strenger gescheiden of beperkt.
+  SVB-C-DS-06: >-
+    Bij kritieke AI houdt u maximale of gescheiden regie over wat er met uw gegevens gebeurt, ook
+    prompts en logging. Trainen erop mag alleen na een bestuursbesluit.
+  SVB-C-DS-07: >-
+    Voor uw kroonjuwelen is opslag in de EU niet genoeg: u heeft echte controle, ook over metadata en
+    back-ups, en de aanbieder kan niet onversleuteld bij uw gegevens.
+  SVB-C-DS-08: >-
+    Bij een vitale dienst of bijzondere gegevens zijn zware contracteisen over onderaannemers,
+    beveiliging en uw recht om te controleren een harde voorwaarde, geen wens.
+  SVB-C-DS-09: >-
+    Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en
+    kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen
+    veranderen.
+  SVB-C-OS-01: >-
+    Public cloud past alleen als u aantoonbaar genoeg scheiding, regie, toegangsbeheer, logging,
+    sleutelregie, exit en continuïteit krijgt. Anders kiest u een andere plek, zoals aparte hosting.
+  SVB-C-OS-02: >-
+    Beheer en onderhoud op afstand door de leverancier of zijn toeleveranciers zijn zo veel mogelijk
+    beperkt, alleen volgens een vaste procedure toegestaan, en u kunt alles terugzien.
+  SVB-C-OS-03: >-
+    U ziet alle leveranciers, onderaannemers en afhankelijkheden, en per partij waar die bij kan en
+    welke eisen u contractueel aan haar heeft doorgegeven.
+  SVB-C-OS-04: >-
+    De leverancier meldt eigendom, zeggenschap, bestuur en geplande wijzigingen daarin, en u
+    beoordeelt ze. Samenwerking met buitenlandse bedrijven of overheden moet hij ook melden.
+  SVB-C-OS-05: >-
+    Speciale bevoegdheden bekijkt u minstens elk kwartaal opnieuw. Externe leveranciers krijgen alleen
+    toegang tot uw netwerk na een risicoafweging, tijdelijk en onder voorwaarden.
+  SVB-C-OS-06: >-
+    Uw werkwijze voor incidenten regelt ook de wettelijke meldingen aan het incidententeam (CSIRT),
+    en u heeft een procedure voor kwetsbaarheden die anderen bij u melden (CVD).
+  SVB-C-OS-07: >-
+    Bij een overname, fusie, verkoop of grote wijziging in eigendom, zeggenschap of afhankelijkheden
+    besluit uw bestuur: volstaan extra maatregelen, of is verhuizen of vertrekken nodig?
+  SVB-C-OS-08: >-
+    Kritiek beheer en support staan aantoonbaar onder zwaardere regie van u of de EU, en u toetst
+    regelmatig of dat ook bij een verstoring werkt.
+  SVB-C-OS-09: >-
+    Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of
+    gescheiden regie van u of de EU. U kunt zelf bij logs en bewijs.
+  SVB-C-OS-10: >-
+    Harde eis: moederbedrijf in Europa (EU, EER of EFTA), leverancier Europees en niet
+    beslissend in handen van buiten de EU. Anders valt hij voor u af.
+  SVB-C-OS-11: >-
+    Vitale dienstverlening besteedt u alleen onder voorwaarden uit, en de overheid blijft
+    verantwoordelijk voor het resultaat.
+  SVB-C-OS-12: >-
+    Stopt het contract, dan regelt u uitdrukkelijk dat de dienst doorloopt. Wordt uw leverancier
+    overgenomen, dan beoordeelt u opnieuw of hij geschikt is en wat de risico's zijn.
+  SVB-C-OS-13: >-
+    Bij kritieke voorzieningen kunt u aantoonbaar incidenten en logbestanden onderzoeken, ook
+    forensisch, zonder alleen af te hangen van de bereidheid of standaardwerkwijze van de leverancier.
+  SVB-C-OS-14: >-
+    Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of
+    vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.
+  SVB-C-OS-15: >-
+    Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier
+    onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.
+  SVB-C-OS-16: >-
+    Voor uw kroonjuwelen heeft u scenario's uitgewerkt voor langdurige uitval, sabotage, uitval van de
+    keten of leveranciers, verlies van beheer en verstoring van inloggen of toegang tot gegevens.
+  SVB-C-OS-17: >-
+    Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder
+    uitdrukkelijk besluit van u niet allemaal bij één partij of platform waar u geen grip op heeft.
+  SVB-C-OS-18: >-
+    Voor geselecteerde voorzieningen heeft u afspraken die ook in een crisis werken: voorrang bij
+    support, herstelinformatie, escalatie naar het bestuur, noodwijzigingen, overdracht en meldingen.
+  SVB-C-OS-19: >-
+    U rapporteert regelmatig hoe crisisbestendig deze voorzieningen zijn: open afhankelijkheden,
+    testresultaten, overgebleven risico's, uitzonderingen en verbeteringen.
+  SVB-C-TS-01: >-
+    De leverancier helpt aantoonbaar bij exit, controles en het toetsen van wijzigingen. U heeft actuele
+    informatie over opbouw, beheer, locaties en onderaannemers, en wijzigingen worden vooraf beoordeeld.
+  SVB-C-TS-02: >-
+    Voor uw kroonjuwelen staat exit niet alleen in het contract: er zijn duidelijke hersteldoelen,
+    back-ups op een aparte plek, en u test regelmatig of herstel lukt.
+  SVB-C-TS-03: >-
+    Het onderdeel is vanaf het ontwerp over te zetten naar een andere aanbieder; afhankelijkheid van
+    één leverancier mag alleen na een uitdrukkelijk besluit van u.
+  SVB-C-TS-04: >-
+    Waar nodig om bij een verstoring te kunnen blijven werken, heeft u aantoonbaar een alternatief
+    klaar: een tweede aanbieder, een terugvaloptie of een aparte voorziening.
+  SVB-C-TS-05: >-
+    U accepteert geen 'gouden kooi': gegevens in de EU op gesloten, buitenlandse kerntechniek waar u
+    niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.
+  SVB-C-TS-06: >-
+    Bij strategische aanbestedingen zet u minimumniveaus voor technische, operationele en
+    gegevenssoevereiniteit direct in de uitvraag, als technische eis en als beoordelingscriterium.
+  SVB-C-TS-07: >-
+    U test uw vertrekplan (exitplan) regelmatig, en past het aan op wat de test laat zien.
+  SVB-C-TS-08: >-
+    Bij overdracht van uw dienst blijft de oude partij nog even naast de nieuwe betrokken ('dubbele
+    dijkbewaking'), zodat kennis en kunde niet meteen wegvallen.
+  SVB-C-TS-09: >-
+    Vraagt de bestuurlijke impactanalyse erom, dan kan uw organisatie extra eisen stellen, zoals
+    zwaardere scheiding of een nationaal alternatief. Dat is een bestuurlijke keuze, geen hoger niveau.
+  SVB-C-TS-10: >-
+    Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u
+    noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de
+    leverancier uitvalt.
+  SVB-C-TS-11: >-
+    Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen en noodtoegang aan,
+    scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en
+    compenseert u.
+  SVB-C-TS-12: >-
+    Een vertrekplan op papier is niet genoeg: valt de gewone keten uit, dan kunt u aantoonbaar
+    uitwijken of doorstarten, om de dienst te herstellen of over te brengen.
+  SVB-C-TS-13: >-
+    Herstelgegevens, instellingen, documentatie, sleutels en beheerinformatie van uw kroonjuwelen zijn
+    zo geregeld dat herstel niet helemaal afhangt van één leverancier of beheerketen.
 
   # ---------------------------------------------------------------- extra eis (1)
 

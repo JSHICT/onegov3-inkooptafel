@@ -851,6 +851,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Wordt een logbestand ten onrechte gewijzigd of gewist, dan is dat een beveiligingsincident. U laat de logbestanden naar risico periodiek nakijken door een onafhankelijke persoon.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -880,6 +881,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "In uw beleid voor versleuteling (cryptografie) staat wanneer u versleutelt, wie de sleutels beheert en op welke normen en sterkte de bescherming rust.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1001,6 +1003,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens hangen indeling, versleuteling en beveiligingseisen aantoonbaar samen met uw risicoanalyse, en wijzigingen daarin zijn beheerst en na te gaan.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1077,6 +1080,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Beheerrechten (privileged access) zijn beperkt via een beheersysteem (PAM), worden herbekeken en gelogd, en zijn terug te voeren op een persoon. Uw service- en noodaccounts zijn ook geregeld.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1106,6 +1110,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bewaking en logging zijn zwaarder ingericht: u kunt nagaan wie wat deed in het systeem, en er zijn maatregelen om aanvallen te ontdekken en alarm te slaan.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1135,6 +1140,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Vóór en tijdens het contract laat de leverancier zien welke toeleveranciers hij gebruikt. Uw beveiligingseisen gelden ook voor hen, en die keten neemt u mee in uw risicoanalyse.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1162,6 +1168,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor wijzigingen, incidenten, noodwijzigingen en de afhankelijkheden in het dagelijkse beheer heeft u extra afspraken over wie beslist en wie controleert.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1191,6 +1198,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U ziet aantoonbaar wie de dienst levert, met onderaannemers, support en beheer: waar, onder welk recht, met welke toegang, wat u mag controleren en wat zij melden.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1218,6 +1226,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verandert er iets in eigendom, zeggenschap, financiering, onderaannemers, support, besturing, sancties of toepasselijk recht, dan hoort u dat vooraf of meteen, en beoordeelt u de gevolgen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1245,6 +1254,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Beveiligingsbeheer, zoals logging, bewaking, kwetsbaarheden, updates en incidentonderzoek, staat aantoonbaar onder voldoende regie van u of de EU, en u kunt bij logs en bewijs.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1274,6 +1284,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1306,6 +1317,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw: locaties, onderdelen, beheerketens en onderaannemers.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1333,6 +1345,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "De leverancier helpt u als u wilt vertrekken: met actuele documentatie, overdraagbare gegevens en instellingen, medewerking, testbare afspraken en inzicht in wat vertrek kan hinderen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1360,6 +1373,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Ernstige kwetsbaarheden worden met voorrang opgelost. Uw systemen aan internet worden regelmatig en bij elke nieuwe versie getest; een onoplosbaar ernstig probleem betekent: niet live.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1389,6 +1403,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U beperkt actief dat u vastzit aan één leverancier: de dienst werkt samen met andere systemen en is over te dragen, en een overstap is beheerst.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -1416,6 +1431,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en crisiskanalen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1448,6 +1464,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de hand heeft.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -1965,6 +1982,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Uw gegevens, ook log-, beheer- en supportgegevens, staan bij voorkeur in Nederland. Elders in Europa (EER) mag als u alle eisen aantoont; daarbuiten alleen na uitdrukkelijk besluit.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -1989,6 +2007,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U houdt de regie over de sleutels van uw versleutelde gegevens, of een partij die u goedkeurt. De cloud- of hostingaanbieder kan nooit alleen over sleutels beschikken.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2013,6 +2032,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u reservecertificaten van een andere leverancier.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2037,6 +2057,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Vraagt een overheid om gegevens, of wisselt de leverancier van eigenaar, dan gelden extra afspraken: escalatie naar uw bestuur, en waar passend een meld- en bezwaarplicht.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2061,6 +2082,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor uw kroonjuwelen (uw belangrijkste gegevens en systemen) houdt u maximale regie over toegang en verwerking; kritieke gegevens en beheerinformatie worden strenger gescheiden of beperkt.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2085,6 +2107,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij kritieke AI houdt u maximale of gescheiden regie over wat er met uw gegevens gebeurt, ook prompts en logging. Trainen erop mag alleen na een bestuursbesluit.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2109,6 +2132,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor uw kroonjuwelen is opslag in de EU niet genoeg: u heeft echte controle, ook over metadata en back-ups, en de aanbieder kan niet onversleuteld bij uw gegevens.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2133,6 +2157,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij een vitale dienst of bijzondere gegevens zijn zware contracteisen over onderaannemers, beveiliging en uw recht om te controleren een harde voorwaarde, geen wens.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2157,6 +2182,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2181,6 +2207,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Public cloud past alleen als u aantoonbaar genoeg scheiding, regie, toegangsbeheer, logging, sleutelregie, exit en continuïteit krijgt. Anders kiest u een andere plek, zoals aparte hosting.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2205,6 +2232,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Beheer en onderhoud op afstand door de leverancier of zijn toeleveranciers zijn zo veel mogelijk beperkt, alleen volgens een vaste procedure toegestaan, en u kunt alles terugzien.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2229,6 +2257,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U ziet alle leveranciers, onderaannemers en afhankelijkheden, en per partij waar die bij kan en welke eisen u contractueel aan haar heeft doorgegeven.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2253,6 +2282,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "De leverancier meldt eigendom, zeggenschap, bestuur en geplande wijzigingen daarin, en u beoordeelt ze. Samenwerking met buitenlandse bedrijven of overheden moet hij ook melden.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2277,6 +2307,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Speciale bevoegdheden bekijkt u minstens elk kwartaal opnieuw. Externe leveranciers krijgen alleen toegang tot uw netwerk na een risicoafweging, tijdelijk en onder voorwaarden.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2301,6 +2332,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Uw werkwijze voor incidenten regelt ook de wettelijke meldingen aan het incidententeam (CSIRT), en u heeft een procedure voor kwetsbaarheden die anderen bij u melden (CVD).",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2325,6 +2357,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij een overname, fusie, verkoop of grote wijziging in eigendom, zeggenschap of afhankelijkheden besluit uw bestuur: volstaan extra maatregelen, of is verhuizen of vertrekken nodig?",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2349,6 +2382,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Kritiek beheer en support staan aantoonbaar onder zwaardere regie van u of de EU, en u toetst regelmatig of dat ook bij een verstoring werkt.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2373,6 +2407,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf bij logs en bewijs.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2397,6 +2432,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Harde eis: moederbedrijf in Europa (EU, EER of EFTA), leverancier Europees en niet beslissend in handen van buiten de EU. Anders valt hij voor u af.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2421,6 +2457,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Vitale dienstverlening besteedt u alleen onder voorwaarden uit, en de overheid blijft verantwoordelijk voor het resultaat.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2445,6 +2482,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Stopt het contract, dan regelt u uitdrukkelijk dat de dienst doorloopt. Wordt uw leverancier overgenomen, dan beoordeelt u opnieuw of hij geschikt is en wat de risico's zijn.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2469,6 +2507,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij kritieke voorzieningen kunt u aantoonbaar incidenten en logbestanden onderzoeken, ook forensisch, zonder alleen af te hangen van de bereidheid of standaardwerkwijze van de leverancier.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2493,6 +2532,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2517,6 +2557,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2541,6 +2582,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor uw kroonjuwelen heeft u scenario's uitgewerkt voor langdurige uitval, sabotage, uitval van de keten of leveranciers, verlies van beheer en verstoring van inloggen of toegang tot gegevens.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2565,6 +2607,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij of platform waar u geen grip op heeft.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2589,6 +2632,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor geselecteerde voorzieningen heeft u afspraken die ook in een crisis werken: voorrang bij support, herstelinformatie, escalatie naar het bestuur, noodwijzigingen, overdracht en meldingen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2613,6 +2657,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U rapporteert regelmatig hoe crisisbestendig deze voorzieningen zijn: open afhankelijkheden, testresultaten, overgebleven risico's, uitzonderingen en verbeteringen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2637,6 +2682,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "De leverancier helpt aantoonbaar bij exit, controles en het toetsen van wijzigingen. U heeft actuele informatie over opbouw, beheer, locaties en onderaannemers, en wijzigingen worden vooraf beoordeeld.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2661,6 +2707,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Voor uw kroonjuwelen staat exit niet alleen in het contract: er zijn duidelijke hersteldoelen, back-ups op een aparte plek, en u test regelmatig of herstel lukt.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2685,6 +2732,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Het onderdeel is vanaf het ontwerp over te zetten naar een andere aanbieder; afhankelijkheid van één leverancier mag alleen na een uitdrukkelijk besluit van u.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2709,6 +2757,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Waar nodig om bij een verstoring te kunnen blijven werken, heeft u aantoonbaar een alternatief klaar: een tweede aanbieder, een terugvaloptie of een aparte voorziening.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2733,6 +2782,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U accepteert geen 'gouden kooi': gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2757,6 +2807,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij strategische aanbestedingen zet u minimumniveaus voor technische, operationele en gegevenssoevereiniteit direct in de uitvraag, als technische eis en als beoordelingscriterium.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2781,6 +2832,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U test uw vertrekplan (exitplan) regelmatig, en past het aan op wat de test laat zien.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2805,6 +2857,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Bij overdracht van uw dienst blijft de oude partij nog even naast de nieuwe betrokken ('dubbele dijkbewaking'), zodat kennis en kunde niet meteen wegvallen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2829,6 +2882,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Vraagt de bestuurlijke impactanalyse erom, dan kan uw organisatie extra eisen stellen, zoals zwaardere scheiding of een nationaal alternatief. Dat is een bestuurlijke keuze, geen hoger niveau.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2853,6 +2907,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2877,6 +2932,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2901,6 +2957,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Een vertrekplan op papier is niet genoeg: valt de gewone keten uit, dan kunt u aantoonbaar uitwijken of doorstarten, om de dienst te herstellen of over te brengen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -2925,6 +2982,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Herstelgegevens, instellingen, documentatie, sleutels en beheerinformatie van uw kroonjuwelen zijn zo geregeld dat herstel niet helemaal afhangt van één leverancier of beheerketen.",
       "spoor": [
         "Hoort niet bij niveau SEAL-3."
       ],
@@ -3520,6 +3578,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "De eigenaar van het proces beoordeelt elk jaar of uw leveranciers aan de beveiligingseisen voldoen, laat risico's verkleinen en houdt een actueel overzicht van leveranciers en contracten bij.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -3548,6 +3607,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Een externe leverancier krijgt alleen toegang tot uw netwerk na een afweging van de risico's, onder duidelijke voorwaarden en voor een beperkte tijd. U legt die rechten vast.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -3576,6 +3636,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U houdt in de gaten of u te veel van één leverancier afhangt en of leveranciers financieel gezond zijn, en u beoordeelt opnieuw bij grote of onverwachte veranderingen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -3604,6 +3665,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -3635,6 +3697,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort.",
@@ -3699,6 +3762,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "In contract en afspraken overweegt u extra maatregelen voor als de leverancier van eigenaar of zeggenschap wisselt, en wat dat betekent voor vertrouwelijkheid, veiligheid en privacy (AVG).",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."
@@ -3727,6 +3791,7 @@
         "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
         "concept": true
       },
+      "betekent_voor_u": "U koopt waar het kan in losse delen in, bij meerdere leveranciers en technieken, zodat u minder afhankelijk bent en per deel (kavel) kunt wisselen zonder grote gevolgen.",
       "spoor": [
         "Hoort bij niveau SEAL-3 (SVB-profiel B).",
         "Nog niet nagelopen of deze eis bij uw antwoorden over de dienst past; hij staat erin omdat hij bij SEAL-3 hoort."

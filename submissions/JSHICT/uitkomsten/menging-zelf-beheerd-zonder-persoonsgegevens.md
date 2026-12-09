@@ -135,8 +135,10 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: De sleutels waarmee uw gegevens versleuteld zijn, beheert u zelf of een partij die u goedkeurt, en niet de cloudaanbieder.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-03 — Logintegriteit geborgd**  
+  Dit betekent voor u: Wordt een logbestand ten onrechte gewijzigd of gewist, dan is dat een beveiligingsincident. U laat de logbestanden naar risico periodiek nakijken door een onafhankelijke persoon.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-04 — Cryptografiebeleid met sleutelbeheerverantwoordelijkheid**  
+  Dit betekent voor u: In uw beleid voor versleuteling (cryptografie) staat wanneer u versleutelt, wie de sleutels beheert en op welke normen en sterkte de bescherming rust.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-05 — Aanvullende transparantie bij support- en beheerdata-toegang**  
   Dit betekent voor u: Komt de leverancier via support of beheer bij uw gegevens, dan gelden extra meldafspraken. Vraagt een buitenlandse overheid erom, dan hoort u dat, waar dat mag.  
@@ -160,6 +162,7 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Gaat het om een vitale dienst of om bijzondere gegevens, dan neemt u extra contractafspraken op over onderaannemers, beveiliging en uw recht om te controleren.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-DS-10 — Classificatie en cryptografie gekoppeld aan workload-risicoanalyse**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: bij gevoelige gegevens hangen indeling, versleuteling en beveiligingseisen aantoonbaar samen met uw risicoanalyse, en wijzigingen daarin zijn beheerst en na te gaan.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-01 — Risicoanalyse inclusief statelijke dreigingen**  
   Dit betekent voor u: U maakt een risicoanalyse van het gebruik van de clouddienst, ook voor dreigingen vanuit andere staten, en baseert daarop uw maatregelen en beveiligingsplan.  
@@ -170,22 +173,31 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Sluit aan op: GIBIT 2025, Artikelen · artikel 38.1 (Periodieke derdenverklaring) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf>)  
   Citaat: “Leverancier zal bij generieke Dienstverlening op Afstand die door Leverancier aan meerdere klanten wordt aangeboden beschikken over een jaarlijks hernieuwde derdenverklaring (TPM) of geldige (ISO) certificering of beschrijving van een vergelijkbaar kwaliteitssysteem van een register EDP-auditor of andere ter zake onafhankelijke geaccrediteerde deskundige ter zake van de kwaliteit van de informatiebeveiligingsprocessen bij Leverancier.”
 - **SVB-B-OS-03 — Privileged access via PAM, herleidbaar naar individuen**  
+  Dit betekent voor u: Beheerrechten (privileged access) zijn beperkt via een beheersysteem (PAM), worden herbekeken en gelogd, en zijn terug te voeren op een persoon. Uw service- en noodaccounts zijn ook geregeld.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-04 — Verzwaarde monitoring en logging met herleidbare detectie**  
+  Dit betekent voor u: Bewaking en logging zijn zwaarder ingericht: u kunt nagaan wie wat deed in het systeem, en er zijn maatregelen om aanvallen te ontdekken en alarm te slaan.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-05 — Ketentransparantie toeleveranciers verplicht**  
+  Dit betekent voor u: Vóór en tijdens het contract laat de leverancier zien welke toeleveranciers hij gebruikt. Uw beveiligingseisen gelden ook voor hen, en die keten neemt u mee in uw risicoanalyse.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-06 — Jaarlijkse leveranciersbeoordeling op IB-eisen**  
+  Dit betekent voor u: De eigenaar van het proces beoordeelt elk jaar of uw leveranciers aan de beveiligingseisen voldoen, laat risico's verkleinen en houdt een actueel overzicht van leveranciers en contracten bij.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-07 — Netwerktoegang externe leveranciers risicogestuurd en tijdelijk**  
+  Dit betekent voor u: Een externe leverancier krijgt alleen toegang tot uw netwerk na een afweging van de risico's, onder duidelijke voorwaarden en voor een beperkte tijd. U legt die rechten vast.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-08 — Extra governance op changes, incidenten en noodwijzigingen**  
+  Dit betekent voor u: Voor wijzigingen, incidenten, noodwijzigingen en de afhankelijkheden in het dagelijkse beheer heeft u extra afspraken over wie beslist en wie controleert.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-09 — Service delivery chain aantoonbaar inzichtelijk**  
+  Dit betekent voor u: U ziet aantoonbaar wie de dienst levert, met onderaannemers, support en beheer: waar, onder welk recht, met welke toegang, wat u mag controleren en wat zij melden.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-10 — Wijzigingen eigendom, zeggenschap en control plane gemeld**  
+  Dit betekent voor u: Verandert er iets in eigendom, zeggenschap, financiering, onderaannemers, support, besturing, sancties of toepasselijk recht, dan hoort u dat vooraf of meteen, en beoordeelt u de gevolgen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-11 — Security operations onder voldoende organisatie/EU-regie**  
+  Dit betekent voor u: Beveiligingsbeheer, zoals logging, bewaking, kwetsbaarheden, updates en incidentonderzoek, staat aantoonbaar onder voldoende regie van u of de EU, en u kunt bij logs en bewijs.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-12 — Volledige service delivery chain vanuit Europees grondgebied**  
   Dit betekent voor u: De hele dienst die u afneemt, met datacenters, besturing en personeel met beheerrechten, zit in Europa en wordt vanuit Europa beheerd.  
@@ -196,6 +208,7 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: Bij strategische inkoop neemt u eisen op over hoeveel grip u houdt op het dagelijkse beheer, zodat die meetellen bij de keuze van de leverancier.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-14 — Leveranciersconcentratie en financiële gezondheid bewaakt**  
+  Dit betekent voor u: U houdt in de gaten of u te veel van één leverancier afhangt en of leveranciers financieel gezond zijn, en u beoordeelt opnieuw bij grote of onverwachte veranderingen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-15 — Dreigingsanalyse statelijke actoren expliciet betrokken**  
   Dit betekent voor u: Uw risicoanalyse houdt uitdrukkelijk rekening met aanvallen door andere staten en andere geavanceerde dreigingen, voor zover die bij deze dienst passen.  
@@ -204,10 +217,13 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Dit betekent voor u: In het contract staat welke loggegevens, hulp en onderzoeksmogelijkheden u krijgt bij een incident of een forensisch onderzoek.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-17 — Toeleveranciersbeveiliging aantoonbaar beoordeeld**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u heeft aantoonbaar beoordeeld hoe afhankelijkheid, toegang, kwetsbaarheden en contractafspraken van uw directe leveranciers uw beveiliging raken.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-18 — Beveiligingseisen toegepast bij verwerving en onderhoud**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: de beveiligingseisen uit uw risicoanalyse gelden bij aanschaf, ontwikkeling, wijziging en onderhoud van uw systemen, ook bij kwetsbaarheden.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-19 — Doeltreffendheid maatregelen periodiek geëvalueerd**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u bekijkt regelmatig of uw beveiligingsmaatregelen werken, en past ze aan waar risico's, incidenten of ervaring daarom vragen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-OS-20 — Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen**  
   Dit betekent voor u: U gaat na welke ernstige verstoringen de dienst echt kunnen raken, bijvoorbeeld in de leveranciersketen, de verbindingen, de toegang of het herstel.  
@@ -223,15 +239,19 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G28 (Verplichte informatievoorziening bij verstoringen) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Gemeente wordt tijdig geïnformeerd bij incidenten en verstoringen.”
 - **SVB-B-TS-01 — Opdrachtspecifieke architectuur beschikbaar**  
+  Dit betekent voor u: Bij grote afhankelijkheid, gevoelige gegevens of grote gevolgen bij uitval heeft u een actuele beschrijving van de opbouw: locaties, onderdelen, beheerketens en onderaannemers.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-02 — Leverancier ondersteunt exit- en retransitiestrategie**  
+  Dit betekent voor u: De leverancier helpt u als u wilt vertrekken: met actuele documentatie, overdraagbare gegevens en instellingen, medewerking, testbare afspraken en inzicht in wat vertrek kan hinderen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-03 — CSP-beleid voor clouddienstenselectie en -beëindiging**  
   Dit betekent voor u: U heeft beleid voor het kiezen, beoordelen, beheren en beëindigen van clouddiensten, en herziet dat minstens eens per drie jaar en bij grote leverancierswijzigingen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-04 — Hoog-risico kwetsbaarheden versneld gemitigeerd**  
+  Dit betekent voor u: Ernstige kwetsbaarheden worden met voorrang opgelost. Uw systemen aan internet worden regelmatig en bij elke nieuwe versie getest; een onoplosbaar ernstig probleem betekent: niet live.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-05 — Aanvullende governance bij change of control**  
+  Dit betekent voor u: In contract en afspraken overweegt u extra maatregelen voor als de leverancier van eigenaar of zeggenschap wisselt, en wat dat betekent voor vertrouwelijkheid, veiligheid en privacy (AVG).  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-06 — Concreet alternatief landingpad voor kritieke onderdelen**  
   Dit betekent voor u: Voor de belangrijkste onderdelen heeft u een concreet alternatief klaar: een andere plek, of een uitgewerkte route om daarheen te verhuizen.  
@@ -245,97 +265,142 @@ Deze 85 eisen horen bij een hoger niveau dan SEAL-2. Kiest u later een hoger niv
   Sluit aan op: VNG, Handreiking Eisen aan gemeentelijke Cloudvoorzieningen · PvE G06 (Gebruik van open standaarden) — gedeeltelijk (<https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf>)  
   Citaat: “Systemen maken gebruik van open standaarden zodat migratie en interoperabiliteit mogelijk blijven.”
 - **SVB-B-TS-08 — Modulaire sourcing en multi-leverancier-aanpak**  
+  Dit betekent voor u: U koopt waar het kan in losse delen in, bij meerdere leveranciers en technieken, zodat u minder afhankelijk bent en per deel (kavel) kunt wisselen zonder grote gevolgen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-09 — Lock-in actief beperkt via portabiliteit en overdraagbaarheid**  
+  Dit betekent voor u: U beperkt actief dat u vastzit aan één leverancier: de dienst werkt samen met andere systemen en is over te dragen, en een overstap is beheerst.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-10 — MFA en beveiligde communicatie op beheer- en supportkanalen**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet, waar passend: inloggen in meer stappen (MFA), doorlopende controle van wie ingelogd is, en beveiligde communicatie op uw beheer-, support- en crisiskanalen.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-11 — Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor kritieke diensten zijn herstel en doorwerken zo geregeld dat u verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter in de hand heeft.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-B-TS-12 — Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen**  
   Dit betekent voor u: U weet welke onderdelen, gegevens, instellingen en documentatie nodig zijn om de dienst na een verstoring op tijd te herstellen of elders te laten draaien.  
   Geldt pas vanaf SEAL-3 (profiel B); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-01 — Nederland als voorkeurslocatie voor kroonjuweel-data**  
+  Dit betekent voor u: Uw gegevens, ook log-, beheer- en supportgegevens, staan bij voorkeur in Nederland. Elders in Europa (EER) mag als u alle eisen aantoont; daarbuiten alleen na uitdrukkelijk besluit.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-02 — Sleutelbeheer bij organisatie — BYOK/HYOK/HSM/dual control**  
+  Dit betekent voor u: U houdt de regie over de sleutels van uw versleutelde gegevens, of een partij die u goedkeurt. De cloud- of hostingaanbieder kan nooit alleen over sleutels beschikken.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-03 — Cryptografie en cryptografische continuïteit verzwaard**  
+  Dit betekent voor u: Voor kritieke gegevens zijn versleutelingsbeleid, sleutelbeheer en het blijven werken van de versleuteling zwaarder geregeld; waar nodig heeft u reservecertificaten van een andere leverancier.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-04 — Bestuurlijke governance bij informatieverzoeken en eigendomswijzigingen**  
+  Dit betekent voor u: Vraagt een overheid om gegevens, of wisselt de leverancier van eigenaar, dan gelden extra afspraken: escalatie naar uw bestuur, en waar passend een meld- en bezwaarplicht.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-05 — Maximale regie op toegang en verwerking kroonjuwelen**  
+  Dit betekent voor u: Voor uw kroonjuwelen (uw belangrijkste gegevens en systemen) houdt u maximale regie over toegang en verwerking; kritieke gegevens en beheerinformatie worden strenger gescheiden of beperkt.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-06 — AI-verwerking Profiel C maximaal of selectief gescheiden beheerst**  
+  Dit betekent voor u: Bij kritieke AI houdt u maximale of gescheiden regie over wat er met uw gegevens gebeurt, ook prompts en logging. Trainen erop mag alleen na een bestuursbesluit.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-07 — Sovereignty washing voorkomen — volledige datacontrole inclusief metadata**  
+  Dit betekent voor u: Voor uw kroonjuwelen is opslag in de EU niet genoeg: u heeft echte controle, ook over metadata en back-ups, en de aanbieder kan niet onversleuteld bij uw gegevens.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-08 — Verzwaarde contracteisen onderaannemers als harde voorwaarde**  
+  Dit betekent voor u: Bij een vitale dienst of bijzondere gegevens zijn zware contracteisen over onderaannemers, beveiliging en uw recht om te controleren een harde voorwaarde, geen wens.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-DS-09 — Cryptografische behendigheid voor trust anchors**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen (trust anchors) en kroonjuwelen kunt u sleutels en versleuteling snel en beheerst aanpassen als dreiging of normen veranderen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-01 — Public cloud Profiel C: aantoonbaar of alternatieve plaatsing**  
+  Dit betekent voor u: Public cloud past alleen als u aantoonbaar genoeg scheiding, regie, toegangsbeheer, logging, sleutelregie, exit en continuïteit krijgt. Anders kiest u een andere plek, zoals aparte hosting.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-02 — Beheer op afstand maximaal beperkt en volledig herleidbaar**  
+  Dit betekent voor u: Beheer en onderhoud op afstand door de leverancier of zijn toeleveranciers zijn zo veel mogelijk beperkt, alleen volgens een vaste procedure toegestaan, en u kunt alles terugzien.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-03 — Leveranciers en afhankelijkheden volledig zichtbaar per te beschermen belang**  
+  Dit betekent voor u: U ziet alle leveranciers, onderaannemers en afhankelijkheden, en per partij waar die bij kan en welke eisen u contractueel aan haar heeft doorgegeven.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-04 — Eigendom en zeggenschap meldplichtig bij wijzigingen**  
+  Dit betekent voor u: De leverancier meldt eigendom, zeggenschap, bestuur en geplande wijzigingen daarin, en u beoordeelt ze. Samenwerking met buitenlandse bedrijven of overheden moet hij ook melden.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-05 — Speciale bevoegdheden kwartaalbeoordeling, externe toegang strikt tijdelijk**  
+  Dit betekent voor u: Speciale bevoegdheden bekijkt u minstens elk kwartaal opnieuw. Externe leveranciers krijgen alleen toegang tot uw netwerk na een risicoafweging, tijdelijk en onder voorwaarden.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-06 — Wettelijke CSIRT-meldingen en CVD-procedure ingericht**  
+  Dit betekent voor u: Uw werkwijze voor incidenten regelt ook de wettelijke meldingen aan het incidententeam (CSIRT), en u heeft een procedure voor kwetsbaarheden die anderen bij u melden (CVD).  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-07 — Bestuurlijke besluitplicht bij change of control kritieke categorie**  
+  Dit betekent voor u: Bij een overname, fusie, verkoop of grote wijziging in eigendom, zeggenschap of afhankelijkheden besluit uw bestuur: volstaan extra maatregelen, of is verhuizen of vertrekken nodig?  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-08 — Kritieke beheer- en supporttaken onder zwaardere organisatie/EU-regie**  
+  Dit betekent voor u: Kritiek beheer en support staan aantoonbaar onder zwaardere regie van u of de EU, en u toetst regelmatig of dat ook bij een verstoring werkt.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-09 — Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie**  
+  Dit betekent voor u: Beveiligingsbeheer van kritieke onderdelen, ook forensisch onderzoek, staat onder maximale of gescheiden regie van u of de EU. U kunt zelf bij logs en bewijs.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-10 — Jurisdiction & Governance als knock-outcriterium**  
+  Dit betekent voor u: Harde eis: moederbedrijf in Europa (EU, EER of EFTA), leverancier Europees en niet beslissend in handen van buiten de EU. Anders valt hij voor u af.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-11 — Vitale dienstverlening alleen onder strikte voorwaarden uitbesteed**  
+  Dit betekent voor u: Vitale dienstverlening besteedt u alleen onder voorwaarden uit, en de overheid blijft verantwoordelijk voor het resultaat.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-12 — Geschiktheidstest en risicoanalyse bij overname leverancier**  
+  Dit betekent voor u: Stopt het contract, dan regelt u uitdrukkelijk dat de dienst doorloopt. Wordt uw leverancier overgenomen, dan beoordeelt u opnieuw of hij geschikt is en wat de risico's zijn.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-13 — Forensische toegang onafhankelijk van leveranciersmedewerking geborgd**  
+  Dit betekent voor u: Bij kritieke voorzieningen kunt u aantoonbaar incidenten en logbestanden onderzoeken, ook forensisch, zonder alleen af te hangen van de bereidheid of standaardwerkwijze van de leverancier.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-14 — Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: krijgt u gerichte waarschuwingen over uw kroonjuwelen of vertrouwensvoorzieningen, dan beoordeelt en besluit u versneld, en past u maatregelen aantoonbaar aan.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-15 — Expliciete beoordeling leveranciers met onaanvaardbare risico's**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor kritieke onderdelen beoordeelt u of een leverancier onaanvaardbare risico's meebrengt, en werkt u waar nodig naar vervanging, uitsluiting of een alternatief.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-16 — Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen**  
+  Dit betekent voor u: Voor uw kroonjuwelen heeft u scenario's uitgewerkt voor langdurige uitval, sabotage, uitval van de keten of leveranciers, verlies van beheer en verstoring van inloggen of toegang tot gegevens.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-17 — Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij**  
+  Dit betekent voor u: Kritiek beheer, support, bewaking, logging, inloggen, beheerrechten en herstel liggen zonder uitdrukkelijk besluit van u niet allemaal bij één partij of platform waar u geen grip op heeft.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-18 — Crisisbestendige regie- en escalatieafspraken voor geselecteerde voorzieningen**  
+  Dit betekent voor u: Voor geselecteerde voorzieningen heeft u afspraken die ook in een crisis werken: voorrang bij support, herstelinformatie, escalatie naar het bestuur, noodwijzigingen, overdracht en meldingen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-OS-19 — Periodieke rapportage crisisbestendigheid Profiel C**  
+  Dit betekent voor u: U rapporteert regelmatig hoe crisisbestendig deze voorzieningen zijn: open afhankelijkheden, testresultaten, overgebleven risico's, uitzonderingen en verbeteringen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-01 — Aantoonbare leveranciersondersteuning exit, architectuurtransparantie en toetsing**  
+  Dit betekent voor u: De leverancier helpt aantoonbaar bij exit, controles en het toetsen van wijzigingen. U heeft actuele informatie over opbouw, beheer, locaties en onderaannemers, en wijzigingen worden vooraf beoordeeld.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-02 — Exit kroonjuwelen verbonden met hersteldoelen en getoetst herstelvermogen**  
+  Dit betekent voor u: Voor uw kroonjuwelen staat exit niet alleen in het contract: er zijn duidelijke hersteldoelen, back-ups op een aparte plek, en u test regelmatig of herstel lukt.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-03 — Portabiliteit-by-design; leveranciersafhankelijkheden op expliciet besluit**  
+  Dit betekent voor u: Het onderdeel is vanaf het ontwerp over te zetten naar een andere aanbieder; afhankelijkheid van één leverancier mag alleen na een uitdrukkelijk besluit van u.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-04 — Aantoonbaar alternatief landingpad, second source of gescheiden voorziening**  
+  Dit betekent voor u: Waar nodig om bij een verstoring te kunnen blijven werken, heeft u aantoonbaar een alternatief klaar: een tweede aanbieder, een terugvaloptie of een aparte voorziening.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-05 — Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen**  
+  Dit betekent voor u: U accepteert geen 'gouden kooi': gegevens in de EU op gesloten, buitenlandse kerntechniek waar u niet van af kunt, is voor kritieke voorzieningen een ongewenst risico.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-06 — Minimumniveaus soevereiniteit als technische specificaties in aanbesteding**  
+  Dit betekent voor u: Bij strategische aanbestedingen zet u minimumniveaus voor technische, operationele en gegevenssoevereiniteit direct in de uitvraag, als technische eis en als beoordelingscriterium.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-07 — Exit-plannen periodiek getest**  
+  Dit betekent voor u: U test uw vertrekplan (exitplan) regelmatig, en past het aan op wat de test laat zien.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-08 — Dubbele dijkbewaking bij overdracht dienstverlening**  
+  Dit betekent voor u: Bij overdracht van uw dienst blijft de oude partij nog even naast de nieuwe betrokken ('dubbele dijkbewaking'), zodat kennis en kunde niet meteen wegvallen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-09 — Aanvullende organisatie-eisen bij hoge bestuurlijke impactanalyse**  
+  Dit betekent voor u: Vraagt de bestuurlijke impactanalyse erom, dan kan uw organisatie extra eisen stellen, zoals zwaardere scheiding of een nationaal alternatief. Dat is een bestuurlijke keuze, geen hoger niveau.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-10 — Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: voor vertrouwensvoorzieningen en kroonjuwelen heeft u noodvoorzieningen, crisiscommunicatie en herstel geregeld, voor als het gewone beheer of de leverancier uitvalt.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-11 — Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord**  
+  Dit betekent voor u: Verplicht volgens de Cyberbeveiligingswet: u wijst kritieke beheerrollen en noodtoegang aan, scheidt ze zo veel mogelijk en bewaakt ze strenger. Kan scheiden niet, dan onderbouwt en compenseert u.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-12 — Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten**  
+  Dit betekent voor u: Een vertrekplan op papier is niet genoeg: valt de gewone keten uit, dan kunt u aantoonbaar uitwijken of doorstarten, om de dienst te herstellen of over te brengen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 - **SVB-C-TS-13 — Hersteldata kroonjuwelen niet volledig afhankelijk van één leverancier**  
+  Dit betekent voor u: Herstelgegevens, instellingen, documentatie, sleutels en beheerinformatie van uw kroonjuwelen zijn zo geregeld dat herstel niet helemaal afhangt van één leverancier of beheerketen.  
   Geldt pas vanaf SEAL-4 (profiel C); deze aankoop komt uit op SEAL-2.
 
 ### Door uw aankoop (5)

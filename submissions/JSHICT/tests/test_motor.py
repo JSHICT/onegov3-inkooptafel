@@ -412,19 +412,18 @@ def test_bij_twijfel_alleen_bij_sterkte_middel():
 
 # ------------------------------------------------------------------ eisen in gewone taal
 
-def test_betekent_voor_u_bij_beoordeelde_eisen_en_nergens_anders():
-    beoordeeld = {eid for eid, vw in regels.voorwaarden().items() if vw.get("beoordeeld") in ("ja", True)}
-    assert len(beoordeeld) == 49 and set(regels.gewone_taal()) == beoordeeld
+def test_betekent_voor_u_bij_elke_eis():
+    # Sinds opdracht 57 heeft elke eis uit de bibliotheek een zin, niet alleen de 49 die op
+    # scope zijn beoordeeld.
+    alle = {r["id"] for r in regels.bibliotheek()}
+    assert len(alle) == 114 and set(regels.gewone_taal()) == alle
     u = uitkomst("menging-ggd-ai-bestuur-seal4")  # SEAL-4: alle eisen in beeld
     gezien = set()
     for k in LIJSTEN:
         for r in u[k]:
-            if r["id"] in beoordeeld:
-                assert r["betekent_voor_u"].strip(), r["id"]
-                gezien.add(r["id"])
-            else:
-                assert "betekent_voor_u" not in r, r["id"]
-    assert gezien == beoordeeld
+            assert r["betekent_voor_u"].strip(), r["id"]
+            gezien.add(r["id"])
+    assert gezien == alle
 
 
 def test_gewone_taal_is_kort_en_spreekt_u_aan():
