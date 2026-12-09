@@ -1424,3 +1424,8 @@ p.stap-herkomst { margin: 2px 0 0; }
 }
 .bevestiging a { color: var(--regel); font-weight: 600; }
 .variant-c .kopbalk .bevestiging :focus-visible { outline-color: var(--mens-tekst); }
+
+/* ---------- het model stelde niets voor: uitleg en tip, compact ---------- */
+.voorstel-leeg { font-size: 0.9rem; line-height: 1.35; display: grid; gap: 4px; }
+.voorstel-leeg-kop { font-weight: 600; }
+.voorstel-leeg:focus-visible { outline-offset: 3px; }

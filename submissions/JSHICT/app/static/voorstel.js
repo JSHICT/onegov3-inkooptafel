@@ -23,6 +23,9 @@ let voorstelMelding = '';      // rustige melding: fout, of 'geen voorstellen'
 let voorstelVerstuurd = '';    // de zin van de server over wat er naar buiten gaat
 let voorstelVragen = null;     // de vragen waarvoor de server voorstellen kan doen (GET /api/voorstel)
 let voorstelNep = false;
+// Het model antwoordde, maar stelde niets voor: { duurMs, weggegooid }. Dan komt er een uitleg
+// met een tip in plaats van een kale melding.
+let voorstelLeeg = null;
 // Per vraag het id en de waarde van het voorstel dat het model deed. Blijft staan nadat het
 // voorstel is overgenomen of weggegooid, zodat een latere eigen keuze nog gemeld kan worden.
 let voorstelIds = new Map();       // de server draait met het nepmodel: er gaat dan niets naar buiten
@@ -73,6 +76,7 @@ function zichtbareVoorstellen() {
 }
 
 function wisVoorstellen() {
+  voorstelLeeg = null;
   voorstellen = new Map();
   voorstelIds = new Map();
   voorstelBron = null;
@@ -106,6 +110,7 @@ async function startVoorstel() {
   bewaarOmschrijving();
   const tekst = (invoer.aanschaf && invoer.aanschaf.omschrijving) || '';
   if (!tekst) {
+    voorstelLeeg = null;
     voorstelMelding = 'Vul eerst in wat u aanschaft. Het model leest alleen die omschrijving.';
     bouwStappen();
     const veld = $('#veld-aanschaf');
@@ -144,6 +149,7 @@ async function verstuurVoorstel() {
   const alBeantwoord = Object.assign({}, invoer.antwoorden, invoer.scope);
   voorstelFase = 'bezig';
   voorstelMelding = '';
+  voorstelLeeg = null;
   bouwStappen();
   const status = $('#voorstel-status');
   if (status) status.focus();
@@ -190,8 +196,20 @@ async function verstuurVoorstel() {
   voorstelMelding = n ? '' : u.melding || (voorstellen.size
     ? 'Het model deed alleen voorstellen bij vragen die dit scherm nu niet stelt. Er is niets overgenomen.'
     : 'Het model vond in uw omschrijving geen antwoorden op de vragen. Liever niets dan gokken.');
+  // Niets voorgesteld: geen kale melding, maar zeggen dat het model wel gelezen heeft, met een tip.
+  if (!n && !voorstellen.size) {
+    const duur = (u.impact && u.impact.duur_ms) || u.duur_ms;
+    voorstelLeeg = { duurMs: typeof duur === 'number' ? duur : null, weggegooid: (u.weggegooid || []).length };
+    voorstelMelding = '';
+    openStap = 'aanschaf';
+  }
   if (n) openStap = null;               // alle vragen dicht: dan staan de voorstellen in beeld
   bouwStappen();
+  if (voorstelLeeg) {
+    const leeg = $('#voorstel-leeg');
+    if (leeg) { leeg.scrollIntoView({ block: 'nearest' }); leeg.focus({ preventScroll: true }); }
+    return;
+  }
   const balk = $('#voorstel-balk');
   // Het eerste voorstel in beeld: het kan onder een rij beantwoorde vragen staan.
   const eerste = document.querySelector('#stappen .voorstel');
@@ -275,6 +293,41 @@ function eigenAntwoord(sleutel, optie) {
   overgenomen.delete(sleutel);
 }
 
+/* ---------- niets voorgesteld ---------- */
+
+const TIP_OMSCHRIJVING = 'Schrijf erbij: wie beheert het (de leverancier of uzelf), cloud of eigen servers, ' +
+  'welke gegevens erin staan, of er AI in zit, en of het gekoppeld is aan landelijke voorzieningen.';
+
+function leegTekst() {
+  const ms = voorstelLeeg.duurMs;
+  const duur = ms && ms >= 50 ? ' (' + (ms / 1000).toFixed(1).replace('.', ',') + ' s)' : '';
+  return 'Het model heeft uw omschrijving gelezen' + duur + ', maar vond geen antwoorden die het met uw tekst ' +
+    'kan onderbouwen. Het gokt niet.';
+}
+
+// Zet de voorbeeldtekst (voorbeeld.json) in het veld. De inkoper past hem aan en verstuurt opnieuw.
+async function voegVoorbeeldtekstIn() {
+  let tekst = '';
+  try {
+    tekst = (await api('voorbeeld.json')).omschrijving || '';
+  } catch (fout) {
+    tekst = '';
+  }
+  if (!tekst) {
+    voorstelMelding = 'De voorbeeldtekst kon niet geladen worden.';
+    bouwStappen();
+    return;
+  }
+  invoer.aanschaf = Object.assign({}, invoer.aanschaf, { omschrijving: tekst });
+  if (uitkomst) uitkomst.aanschaf = Object.assign({}, uitkomst.aanschaf, { omschrijving: tekst });
+  voorstelLeeg = null;
+  voorstelMelding = 'De voorbeeldtekst staat in het veld. Pas hem aan en laat het model opnieuw voorstellen.';
+  openStap = 'aanschaf';
+  bouwStappen();
+  const veld = $('#veld-aanschaf');
+  if (veld) { veld.value = tekst; veld.focus(); veld.scrollTop = 0; veld.setSelectionRange(0, 0); }
+}
+
 /* ---------- tonen ---------- */
 
 // Onder 'Wat ga je aanschaffen?': de knop, dan de bevestiging, dan de status.
@@ -299,6 +352,25 @@ function bouwVoorstelStart() {
     status.tabIndex = -1;
     status.setAttribute('role', 'status');
     blok.append(status);
+  } else if (voorstelLeeg) {
+    const leeg = el('div', 'voorstel-leeg');
+    leeg.id = 'voorstel-leeg';
+    leeg.tabIndex = -1;
+    leeg.setAttribute('role', 'status');
+    leeg.append(el('p', 'voorstel-leeg-kop', leegTekst()));
+    if (voorstelLeeg.weggegooid > 0) {
+      const w = voorstelLeeg.weggegooid;
+      leeg.append(el('p', null, `${w} ${w === 1 ? 'voorstel ging' : 'voorstellen gingen'} niet door de controle (geen letterlijk citaat).`));
+    }
+    leeg.append(el('p', null, TIP_OMSCHRIJVING));
+    blok.append(leeg);
+    const knoppen = el('div', 'voorstel-knoppen');
+    const vb = knop('utrecht-button knop-model', 'Voorbeeldtekst invoegen', voegVoorbeeldtekstIn);
+    vb.id = 'knop-voorbeeldtekst';
+    const b = knop('utrecht-button knop-model-rand', 'Opnieuw laten voorstellen', startVoorstel);
+    b.id = 'knop-voorstel';
+    knoppen.append(vb, b);
+    blok.append(knoppen);
   } else {
     blok.append(el('p', 'voorstel-zin',
       'Niet verplicht. Het model leest uw omschrijving en stelt antwoorden voor. U beslist per antwoord.'));
