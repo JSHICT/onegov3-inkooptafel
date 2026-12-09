@@ -1,11 +1,11 @@
 /* Inkooptafel — het hoofdscherm (index.html, eerder 'indeling C'): alles op één scherm,
  * zonder te scrollen.
  *
- * Net als app.js en variant.js beslist dit bestand niets. Het houdt de invoer bij, stuurt die
+ * Dit bestand beslist niets. Het houdt de invoer bij, stuurt die
  * bij elk antwoord naar de motor (POST /api/uitkomst) en toont wat terugkomt. Zoeken, filteren
  * en bladeren gebeurt alleen in de lijst die de motor gaf: de tellers blijven die van de motor.
  *
- * Wat anders is dan in variant B:
+ * Hoe het scherm werkt:
  *   - de pagina is precies zo hoog als het scherm; alleen de vragenkolom scrolt zelf;
  *   - beantwoorde vragen zijn compacte regels, alleen de open vraag is groot;
  *   - de lijst eisen heeft paginering; hoeveel er op een pagina passen, meet het scherm zelf;
@@ -1255,8 +1255,17 @@ async function kies(naam) {
   }
 }
 
-function vulKeuzelijst(keuze) {
+function vulKeuzelijst(keuze, metVoorbeeld) {
   keuze.textContent = '';
+  if (!metVoorbeeld) {
+    // De vergelijking kan alleen met een testaankoop.
+    testaankopen.forEach((t) => {
+      const o = el('option', null, t.kort || t.titel || t.naam);
+      o.value = t.naam;
+      keuze.append(o);
+    });
+    return;
+  }
   const nieuw = el('optgroup');
   nieuw.label = 'Zelf beginnen';
   const vb = el('option', null, 'Begin met een voorbeeld');
@@ -1554,7 +1563,7 @@ async function start() {
     melding(GEEN_MOTOR, true);
     return;
   }
-  vulKeuzelijst($('#keuze-case'));
+  vulKeuzelijst($('#keuze-case'), true);
 
   try {
     const info = await api('/api/uitleg');

@@ -105,8 +105,8 @@ Adressen voor controle: `?case=ggd-forensisch`, `?stap=3` (die vraag open), `?li
 (dat tabblad), `?blad=2` (die pagina van de lijst), `?eis=SVB-B-DS-01` (die eis in het
 zijpaneel).
 
-**Het vorige scherm** staat nog in `static/scherm-oud.html` (met `app.js` en `stijl.css`), ter
-vergelijking. Daar zitten ook de vaste voorbeeldbestanden voor als de server niet draait.
+`variant-c.*` is het hoofdscherm. Het vorige scherm en de proefindelingen A en B zijn verwijderd;
+ze staan nog in de git-geschiedenis.
 
 ## De uitleg in gewone taal (het paarse blok)
 
@@ -212,8 +212,6 @@ omschrijving.
 | `../motor/database.py`, `../motor/analyse.py` | De lokale logboek-database en het overzicht daarvan (zie *Wat er lokaal bewaard wordt*) |
 | `static/index.html`, `static/variant-c.js`, `static/variant-c.css` | Het scherm, in de stijl van NL Design System |
 | `static/variant-c.html` | Stuurt alleen door naar `index.html`, zodat oude links blijven werken |
-| `static/scherm-oud.html`, `static/app.js`, `static/stijl.css` | Het vorige scherm, ter vergelijking |
-| `static/variant-a.html`, `static/variant-b.html`, `static/variant.js`, `static/variant.css`, `static/thema-nlds.css` | Twee proefversies van een indeling (A en B). Ze werken nog, maar worden nergens meer gelinkt |
 | `static/gedeeld.js` | Code die alle schermen delen: toetsvragen, de aanroep van de motor, hulpjes |
 | `static/export.js` | Eén functie die een uitkomst als Markdown opschrijft. Werkt ook in Node; `uitkomsten/maak.py` gebruikt hem voor de acht documenten in `../uitkomsten/` |
 | `voorbeeld/uitkomst-klein.json`, `voorbeeld/uitkomst-gevoelig.json` | Twee vaste voorbeeldbestanden, alleen voor als de server niet draait (met de strook 'Voorbeelddata') |

@@ -30,15 +30,13 @@ valt terug op de systeemletters als die er niet zijn.
 ## Niet aanpassen
 
 De bestanden in deze map blijven zoals ze zijn, zodat ze bij te werken zijn met een nieuwe
-`npm pack`. Onze eigen aanpassingen staan in `static/thema-nlds.css`, en de opmaak van de twee
-stijlvarianten in `static/variant.css`.
+`npm pack`. Onze eigen aanpassingen en de opmaak van het scherm staan in `static/variant-c.css`.
 
 ## Welke NLDS-onderdelen indeling C gebruikt
 
 Indeling C is het hoofdscherm geworden: `static/index.html`, met de opmaak in
 `static/variant-c.css` en het gedrag in `static/variant-c.js`. Het laadt de twee bestanden
-hierboven en daarnaast alleen `static/variant-c.css` (niet `thema-nlds.css`, want dat heeft een
-donkere stand en het hoofdscherm is altijd licht). De kleuren gaan via de design tokens naar de componenten.
+hierboven en daarnaast alleen `static/variant-c.css`. Het hoofdscherm is altijd licht. De kleuren gaan via de design tokens naar de componenten.
 
 | Onderdeel op het scherm | NLDS-component (klasse uit de Utrecht-bibliotheek) |
 |---|---|
@@ -77,7 +75,7 @@ Voor `static/index.html` en `static/variant-c.js` geldt hetzelfde als hieronder;
 een kruisje (sluiten) en een pijl naar links bij.
 
 
-De iconen in `static/variant-a.html`, `static/variant-b.html` en `static/variant.js` (document,
+De iconen in `static/index.html` en `static/variant-c.js` (document,
 zoeken, filter, help, doel, tekstballon, potlood, vinkje, pijlen, downloaden, afdrukken,
 vergelijken) zijn zelf getekend als inline SVG: een paar lijnen en cirkels op een raster van
 24 bij 24. Ze komen niet uit een iconenset en vallen onder dezelfde licentie als de rest van

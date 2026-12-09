@@ -1,10 +1,9 @@
-/* Inkooptafel — wat het scherm en de twee stijlvarianten delen.
+/* Inkooptafel — de gedeelde basis van het scherm.
  *
  * Hier staat niets dat iets beslist. Alleen: welke toetsvragen het scherm toont, hoe je met de
- * server praat, en een paar kleine hulpjes. Uit app.js gehaald, zodat index.html,
- * variant-a.html en variant-b.html precies dezelfde vragen stellen en dezelfde API gebruiken.
+ * server praat, en een paar kleine hulpjes.
  *
- * Gewoon script, geen module: de namen hieronder zijn daarna in app.js en variant.js te
+ * Gewoon script, geen module: de namen hieronder zijn daarna in voorstel.js en variant-c.js te
  * gebruiken. Laad dit bestand dus vóór die twee.
  */
 
