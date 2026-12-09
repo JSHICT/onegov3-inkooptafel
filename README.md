@@ -1,18 +1,12 @@
 # onegov3-inkooptafel — team JSHICT
 
-Gebaseerd op de starter govtechnl/onegov3-inkooptafel.
+**A buyer at a municipality or other government body answers a few questions about one purchase
+and gets the digital-sovereignty requirements that fit that purchase: each with its public
+source, each placed in the tender or on the buyer's own action list, and a reason for every
+requirement that was left out.** Readable rules decide; no language model does.
 
 Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
-
-**Status: working at the end of day 1.** What is done and what is not:
-
-| Done | Not done |
-|---|---|
-| Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
-| Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
-| Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
-| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
-| 205 tests (145 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechnl/onegov3-inkooptafel).
 
 ## What it does
 
@@ -39,7 +33,17 @@ python -m motor --alle                      # all eight purchases as one table
 python -m pytest tests                      # the tests
 ```
 
-The server listens on 127.0.0.1 only. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
+The server listens on 127.0.0.1 only and needs no internet; only the optional explanation calls
+GreenPT, after a click and with a key. More detail: [submissions/JSHICT/app/LEESMIJ.md](submissions/JSHICT/app/LEESMIJ.md).
+
+Node.js is only needed to regenerate the outcome documents in `uitkomsten/` (they are committed,
+so you can read them without it).
+
+**Language.** This README is in English. All output for buyers is in Dutch, as
+[CONTRIBUTING.md](CONTRIBUTING.md) allows ("Output for buyers … may be in Dutch, because that is
+what goes into Dutch tenders"). The folder guides (`LEESMIJ.md`) and the comments in the rules are
+in Dutch on purpose as well: they are written for the same buyers and information managers, who
+are meant to read and change the rules without a programmer.
 
 ## Where the rules live
 
@@ -124,6 +128,16 @@ which is ignored by git. Without a key the tool works fully and shows "Geen Gree
 ingesteld". For a demo without a key, start the server with `INKOOPTAFEL_NEPMODEL=1`: the screen
 then says clearly that the explanation comes from a fake model.
 
+## Status at submission (10 December 2026)
+
+| Done | Not done |
+|---|---|
+| Rules engine ("motor") from questionnaire answers and scope to a focused requirement set, with a source per requirement and a reason per left-out requirement | Only 48 of the 113 SVB requirements have been assessed on scope; 24 of those got a condition (see *Assumptions*) |
+| Eight worked purchases in `cases/`, with their outcomes written out in `uitkomsten/` | The GreenPT explanation has not yet made a real call: no API key yet |
+| Local web screen: questions, the set grouped per dimension, compare two purchases, export to Markdown or print | Suggesting answers from free text (place A in our design) and questions per requirement (place C) are not built |
+| Plain-language explanation via GreenPT, checked by plain code; works without a key | The AVG article 28 quote still has to be checked by a person against EUR-Lex |
+| 205 tests (145 for the engine, server and explanation, 21 for the written-out outcomes, 39 for the links to GIBIT and the VNG cloud guidance) | |
+
 ## Assumptions and limitations
 
 - SVB measures are concept material, not adopted policy. The tool says so in every outcome
@@ -148,7 +162,9 @@ then says clearly that the explanation comes from a fake model.
 ## Licence
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Rules, data and docs: CC BY 4.0
-([LICENSE-DATA](LICENSE-DATA)). Both come unchanged from the starter.
+([LICENSE-DATA](LICENSE-DATA)). Both licence files come unchanged from the starter, and they
+cover our own work too: our code in `submissions/JSHICT` (engine, server, screen, tests) is
+Apache-2.0; our rules (`regels/`), cases and outcomes are CC BY 4.0.
 
 Exception: material in `resources/svb/` and the measure texts in `data/svb-maatregelen.yaml`
 come from the SVB and are not automatically covered by these licences (see

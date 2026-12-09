@@ -20,10 +20,24 @@ bereikbaar en er gaat niets naar internet.
 
 | Adres | Wat |
 |---|---|
-| `POST /api/uitkomst` | Invoer zoals `docs/MOTOR-EN-AI.md` par. 4 (`antwoorden`, `scope`, `niveau_keuze`, `niveau_reden`) → de uitkomst van de motor. Foute invoer geeft 400 met een Nederlandse zin in `fout` |
+| `POST /api/uitkomst` | Invoer als JSON (zie hieronder) → de uitkomst van de motor. Foute invoer geeft 400 met een Nederlandse zin in `fout` |
 | `GET /api/testaankopen` | De acht testaankopen uit `cases/` (naam, titel, bestand) |
 | `GET /api/testaankopen/<naam>` | De invoer van die testaankoop |
 | `/static/`, `/voorbeeld/` | Het scherm en de voorbeeldbestanden |
+
+**Invoer van `POST /api/uitkomst`**: één JSON-object, dezelfde vorm als een bestand in `cases/`
+(`GET /api/testaankopen/<naam>` geeft er een terug, handig als voorbeeld).
+
+| Veld | Wat |
+|---|---|
+| `antwoorden` | De antwoorden op de classificatietoets, plat: `oordeel` (kritiek, kern, ondersteunend of onbekend), `formeel_kritiek`, `gevolg_72u`, `noodoplossing`, de B- en I-vragen (`B1` … `I7`) en de V-vragen (`V1` … `V8`, `ja`/`nee`/`weet-ik-niet`). De vragen en waarden staan in `data/toets.yaml` |
+| `scope` | Per vlag uit `regels/vlaggen.yaml` `true`, `false` of `null` (weet ik niet), bijvoorbeeld `cloud`, `persoonsgegevens`, `ai` |
+| `niveau_keuze` | Een eigen niveau (`SEAL-1` … `SEAL-4`) in plaats van het indicatieve |
+| `niveau_reden` | Verplicht bij `niveau_keuze`: waarom u afwijkt. Zonder reden rekent de motor niet (400) |
+| `naam`, `aanschaf`, `toelichting` | Alleen voor de weergave |
+
+Alle velden mogen ontbreken: wat niet beantwoord is, telt als onbekend en komt in de uitkomst als
+"laat dit uitzoeken" of onder *controleren*. Een veld dat niet in deze tabel staat, geeft een 400.
 
 ## Hoe het scherm nu werkt
 

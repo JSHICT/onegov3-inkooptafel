@@ -1,4 +1,4 @@
-"""Alles aan elkaar: invoer -> uitkomst in de vorm van het contract (MOTOR-EN-AI.md par. 4).
+"""Alles aan elkaar: invoer -> uitkomst (de vorm staat in app/LEESMIJ.md, bij POST /api/uitkomst).
 
 Invoer (een dict, of een YAML-bestand in cases/):
     naam, aanschaf            (vrij, voor de weergave)

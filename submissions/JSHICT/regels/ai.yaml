@@ -1,5 +1,5 @@
 # Instellingen voor de enige plek waar een taalmodel meedoet: plek B, de uitleg ná de motor
-# (docs/MOTOR-EN-AI.md, par. 5). Het model legt uit; het kiest geen eisen, geen niveau en geen
+# (het patroon staat in motor/uitleg/__init__.py). Het model legt uit; het kiest geen eisen, geen niveau en geen
 # profiel. De selectie is al klaar voordat het model iets ziet, en verandert daarna niet.
 #
 # Bronnen (gelezen op 9 december 2026):

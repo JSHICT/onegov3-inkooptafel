@@ -8,8 +8,8 @@ aanschaf:
   kort: BAG-applicatie (SEAL-3)
 
 niveau_keuze: SEAL-3
-# Herkomst van deze variant: docs/BEGRIJPEN-EN-BOUWEN.md par. 6 (buiten de repo, in de
-# werkmap van het team). De reden hieronder is geschreven zoals een inkoper hem zou opgeven.
+# Deze variant (bewust een niveau hoger) is een aanname van het team. De reden hieronder is
+# geschreven zoals een inkoper hem zou opgeven.
 niveau_reden: >-
   De BAG is een wettelijke basisregistratie en hangt in een landelijke keten met de LV-BAG.
   Een storing of fout raakt dus ook andere overheden. Daarom kiezen de vier gemeenten bewust

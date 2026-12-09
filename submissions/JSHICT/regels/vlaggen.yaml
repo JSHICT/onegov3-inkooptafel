@@ -13,7 +13,8 @@
 #                'onbekend' betekent: die vraag is beantwoord met "weet ik niet".
 #   als_verborgen  de waarde die de motor gebruikt als de vraag niet verschijnt, met de reden.
 #
-# Herkomst van de vlaggen: docs/VLAGGEN-VOORSTEL.md (worker 3, 9 december), gekozen door Josh.
+# Herkomst van de vlaggen: keuze van het team (9 december), uitgewerkt naar de scopevoorbeelden
+# van de starter (tooling/examples/scope-example.yaml) en de SVB-maatregelen.
 
 antwoorden: [ja, nee, weet ik niet]
 

@@ -1,12 +1,13 @@
 """Maak de twee voorbeelduitkomsten voor het scherm.
 
-Dit is GEEN motor. Het is een hulpje dat voorbeelddata maakt in precies de vorm die de
-motor straks teruggeeft (zie docs/MOTOR-EN-AI.md, paragraaf 4), zodat het scherm met echte
-eis-ID's, titels, teksten en bronlabels uit data/svb-maatregelen.yaml getoond kan worden.
+Dit is GEEN motor. Het is een hulpje dat twee vaste voorbeeldbestanden maakt in de vorm van
+een uitkomst van de motor, met echte eis-ID's, titels, teksten en bronlabels uit
+data/svb-maatregelen.yaml. Het scherm toont ze als de server niet draait (alleen lezen, met de
+strook 'Voorbeelddata'); app/LEESMIJ.md gebruikt er een om de export buiten de browser te testen.
 
 Twee dingen zijn hier met opzet voorlopig, en staan daarom ook in meta:
   - de scopevoorwaarden hieronder (welke vlag welke eis raakt) zijn plaatshouders;
-    de echte voorwaarden komen van worker 3, met tests;
+    de echte voorwaarden staan in regels/voorwaarden.yaml, met tests;
   - de doelgroep per eis staat niet in de bibliotheek; hier staat een korte lijst eisen
     die de opdrachtgever zelf regelt, de rest geldt als leverancierseis.
 
@@ -28,8 +29,8 @@ BIBLIOTHEEK = CLONE / "data" / "svb-maatregelen.yaml"
 NIVEAU_VOLGORDE = ["SEAL-0", "SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
 
 # Plaatshouder-scopevoorwaarden: eis-id -> (vlag, verwachte waarde, reden als de vlag niet klopt).
-# Alleen een handvol eisen waar de koppeling voor de hand ligt. Worker 3 vervangt dit door
-# echte regels in YAML, met tests.
+# Alleen een handvol eisen waar de koppeling voor de hand ligt. De motor gebruikt dit niet: die
+# leest de echte regels uit regels/voorwaarden.yaml.
 SCOPEVOORWAARDEN = {
     "SVB-B-DS-07": ("ai", True, "Er zit geen AI-dienst in deze aanschaf."),
     "SVB-C-DS-06": ("ai", True, "Er zit geen AI-dienst in deze aanschaf."),

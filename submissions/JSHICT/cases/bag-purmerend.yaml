@@ -1,6 +1,6 @@
 # Testaankoop: SaaS-BAG-applicatie, gemeente Purmerend (en Oostzaan, Waterland, Wormerland).
 # Bron: cases/tenderned-bag-purmerend.md (TenderNed TN-569372).
-# Aannames staan per regel; ze komen uit docs/BEGRIJPEN-EN-BOUWEN.md par. 6 en moeten worden nagevraagd.
+# Aannames staan per regel; het zijn aannames van het team en ze moeten worden nagevraagd.
 naam: SaaS-BAG-applicatie, gemeente Purmerend
 aanschaf:
   omschrijving: Multi-tenant SaaS-applicatie voor de BAG voor vier gemeenten, met koppelingen, implementatie en hosting

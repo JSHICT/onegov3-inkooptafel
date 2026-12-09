@@ -1,6 +1,6 @@
 """Plek B: een uitleg in gewone taal van een uitkomst, door een taalmodel via GreenPT.
 
-Het model legt uit en beslist niets. Het vaste patroon (docs/MOTOR-EN-AI.md, par. 5):
+Het model legt uit en beslist niets. Het vaste patroon, in vijf stappen:
 
   1. schone invoer      -> invoer.schone_invoer()   (alleen wat nodig is; geen aanschaftekst,
                                                      geen organisatie, geen eisteksten)

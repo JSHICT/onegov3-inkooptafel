@@ -85,7 +85,7 @@ cloud:
 
 ## Waar de regels op rusten
 
-- **De vlaggen en voorwaarden:** `docs/VLAGGEN-VOORSTEL.md` (buiten de repo), gekozen door het team.
+- **De vlaggen en voorwaarden:** keuze van het team, uitgewerkt naar de scopevoorbeelden van de starter (`tooling/examples/scope-example.yaml`); per voorwaarde staat het citaat in `voorwaarden.yaml`.
 - **De meeste B-voorwaarden:** de SVB-*Handreiking Maatregelen en bewijsvoering*, par. 2.1. Die zegt per bron wanneer de SVB haar gebruikt:
   - ABRO alleen bij bijzondere opdrachten;
   - EuroStack alleen als het bestuur extra autonomie vraagt;
