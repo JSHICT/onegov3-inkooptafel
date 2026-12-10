@@ -1,3 +1,4 @@
+/* SOVRA · gemaakt door JSHICT · https://jshict.nl */
 /* Inkooptafel — het hoofdscherm (index.html, eerder 'indeling C'): alles op één scherm,
  * zonder te scrollen.
  *

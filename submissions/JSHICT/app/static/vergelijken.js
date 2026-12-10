@@ -1,3 +1,4 @@
+/* SOVRA · gemaakt door JSHICT · https://jshict.nl */
 /* Inkooptafel — het scherm 'Offertes vergelijken' (vergelijken.html).
  *
  * Dit scherm beslist niets en rekent niets uit. De server telt per leverancier volgens de vaste

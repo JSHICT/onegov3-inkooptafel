@@ -1,3 +1,4 @@
+# SOVRA · gemaakt door JSHICT · https://jshict.nl
 """Kleine lokale server die het scherm met de motor verbindt.
 
 Starten, vanuit submissions/JSHICT:

@@ -1,3 +1,4 @@
+# SOVRA · gemaakt door JSHICT · https://jshict.nl
 """De motor van team JSHICT: van antwoorden en scope naar een gerichte eisenset.
 
 Vier stappen (zie docs in de README):
