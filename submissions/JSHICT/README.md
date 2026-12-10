@@ -1,4 +1,4 @@
-# SOVRA · Team JSHICT
+# SOVRA · Team JSHICT / SOVRA
 
 Challenge 2, "Van beleid naar inkooptafel", OneGov Hackathon #3 (9–10 December 2026).
 

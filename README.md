@@ -1,6 +1,6 @@
 # SOVRA
 
-**Van beleid naar inkooptafel.** Team JSHICT ([jshict.nl](https://jshict.nl)), repository `onegov3-inkooptafel`.
+**Van beleid naar inkooptafel.** Team JSHICT / SOVRA ([jshict.nl](https://jshict.nl)), repository `onegov3-inkooptafel`.
 
 **A buyer at a municipality or other government body answers a few questions about one purchase
 and gets the digital-sovereignty requirements that fit that purchase: each with its public
@@ -319,4 +319,4 @@ with its licence files (see [app/vendor/HERKOMST.md](submissions/JSHICT/app/vend
 
 ## Team
 
-Team JSHICT, a solo entry.
+Team JSHICT / SOVRA, a solo entry.
