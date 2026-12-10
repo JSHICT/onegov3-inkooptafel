@@ -15,7 +15,7 @@ accepts it.
 Built at OneGov Hackathon #3 (9–10 December 2026), challenge 2 "Van beleid naar inkooptafel".
 Based on the starter [govtechnl/onegov3-inkooptafel](https://github.com/govtechnl/onegov3-inkooptafel).
 
-Public repository: <link follows> · Alkemio: <link follows>
+Public repository: https://github.com/JSHICT/onegov3-inkooptafel · Alkemio: <link follows>
 
 ## Judging criterion → where the evidence is
 
@@ -27,7 +27,7 @@ Per criterion in [docs/judging-criteria.md](docs/judging-criteria.md), where to 
 | M2 | Every selected requirement traceable to a public source | A source per requirement in every outcome ([`uitkomsten/`](submissions/JSHICT/uitkomsten/LEESMIJ.md)); test `test_elke_eis_heeft_een_bekende_bron` in [`tests/test_motor.py`](submissions/JSHICT/tests/test_motor.py) |
 | M3 | A reason for every requirement left out | The list "weggelaten" on the screen and in the export, always with a reason; test `test_elke_weggelaten_eis_heeft_een_nederlandse_reden` in [`tests/test_motor.py`](submissions/JSHICT/tests/test_motor.py) |
 | M4 | Selection rules explicit, no decision in a prompt | [*Where the rules live*](#where-the-rules-live); tests `test_een_regel_aanpassen_verandert_de_uitkomst` ([`test_motor.py`](submissions/JSHICT/tests/test_motor.py)), `test_uitleg_verandert_de_uitkomst_nooit` ([`test_uitleg.py`](submissions/JSHICT/tests/test_uitleg.py)), `test_een_voorstel_verandert_de_uitkomst_niet` ([`test_voorstel.py`](submissions/JSHICT/tests/test_voorstel.py)) |
-| M5 | Code and rules open, public repo linked in Alkemio | [*Licence*](#licence): code Apache-2.0, rules CC BY 4.0. **One exception:** [`ibd-kritieke-processen.yaml`](submissions/JSHICT/regels/ibd-kritieke-processen.yaml) is CC BY-NC-SA 4.0, because its source requires that. Public link and Alkemio: see above, follows on 10 December |
+| M5 | Code and rules open, public repo linked in Alkemio | [*Licence*](#licence): code Apache-2.0, rules CC BY 4.0. **One exception:** [`ibd-kritieke-processen.yaml`](submissions/JSHICT/regels/ibd-kritieke-processen.yaml) is CC BY-NC-SA 4.0, because its source requires that. Public repository: see above; Alkemio link follows on 10 December |
 | S1 | Works for different kinds of procurement | Eight purchases in [`cases/`](submissions/JSHICT/cases/), built on the starter cases (BAG in two variants, GGD, reseller) plus four mixes of our own (one after the HenT hosting case); `python -m motor --alle` |
 | S2 | Usable by non-technical users in about five minutes | **Not measured yet: to be measured on 10 December.** Plain Dutch on the screen, "Dit betekent voor u" for every requirement, "weet ik niet" as a real answer; one conversation with a buyer, not a test |
 | S3 | Coverage against the DACC library | **Not possible for us:** the DACC library is not shared with teams ([docs/requirements.md](docs/requirements.md)) |
